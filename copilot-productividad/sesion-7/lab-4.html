@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 4 - Controles del administrador sobre el alcance de Copilot">
+    <title>Lab 7.4 - Controles del administrador sobre el alcance de Copilot</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 7.4</div>
+                <h1 class="lab-title">Controles del administrador sobre el alcance de Copilot</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Equipo de 3-5 personas</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Documentación oficial de Microsoft y consulta con TI o seguridad</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">20 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Copilot solo usa lo que tú puedes abrir. Además, el administrador de SharePoint puede reducir lo que Copilot encuentra: con la búsqueda restringida de SharePoint (la búsqueda de la organización y Copilot solo incluyen una lista de sitios aprobados) o con la detección restringida de contenido (excluye sitios concretos de Copilot y de la búsqueda). Vas a entender estos controles y averiguar si tu organización los usa.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Entender qué controles puede usar el administrador para limitar el contenido que Copilot encuentra, además de los permisos
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Leer la documentación oficial: Búsqueda restringida de SharePoint (https://learn.microsoft.com/es-es/sharepoint/restricted-sharepoint-search) y Restringir la detección de sitios y contenido (https://learn.microsoft.com/es-es/sharepoint/restricted-content-discovery).</li><li class="lab-step">Responder en equipo: ¿qué hace cada control? ¿Cambian los permisos de los archivos? (respuesta: no; solo limitan lo que Copilot y la búsqueda de la organización encuentran)</li><li class="lab-step">¿Quién los configura? (respuesta: el administrador de SharePoint)</li><li class="lab-step">Si es posible, consultar con TI o seguridad: ¿usamos alguno de estos controles? ¿En qué sitios?</li><li class="lab-step">Si no es posible consultar ahora, anotarlo como tarea pendiente para la próxima reunión con TI</li><li class="lab-step">Registrar las respuestas en un resumen de 1 página: qué hace cada control, cuándo conviene usarlo y si aplica en tu organización (sí / no / pendiente)</li>
+                        </ol>
+                    </div>
+                    
+                    
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Este prompt no requiere archivo. Contrasta la respuesta con los enlaces de Microsoft Learn del laboratorio.</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Explícame en lenguaje sencillo dos controles del administrador de SharePoint que limitan el contenido que Microsoft 365 Copilot puede encontrar: la búsqueda restringida de SharePoint y la detección restringida de contenido. Para cada uno, dime qué hace, quién lo configura, si cambia los permisos de los archivos y cuándo conviene usarlo. Termina con 3 preguntas que puedo hacerle a TI para saber si mi organización los usa.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">¿Qué son la búsqueda restringida de SharePoint y la detección restringida de contenido en Microsoft 365? Explica en lenguaje sencillo qué hace cada una, si cambian los permisos de los archivos y cómo afectan a Microsoft 365 Copilot. Dame 3 preguntas para consultar a TI.</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Documentación oficial de Microsoft • Licencia: Contenido educativo bajo CC BY 4.0</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Resumen de 1 página sobre los controles del administrador y si se usan en la organización
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>El equipo leyó la documentación oficial de los dos controles</li><li>El equipo explica con sus palabras qué hace cada control y que no cambia los permisos</li><li>El equipo sabe a quién consultar para saber si su organización los usa</li></ul></div>
+        </div>
+        
+        <details class="lab-collapsible lab-respuestas">
+            <summary style="color: #00603A; font-size: 1rem;">Ver resumen de los controles</summary>
+            <div class="lab-collapsible-content"><p>Los dos controles los configura el administrador de SharePoint. Son opcionales y no cambian los permisos de los archivos.</p><ol class="verificacion-lista"><li><strong>Búsqueda restringida de SharePoint:</strong> la búsqueda de toda la organización y Copilot solo incluyen una lista de hasta 100 sitios aprobados, además del contenido propio de cada persona y lo que le compartieron. Sirve como medida temporal mientras se revisan permisos.</li><li><strong>Detección restringida de contenido:</strong> excluye sitios concretos de Copilot y de la búsqueda de la organización. Quien tiene acceso puede seguir abriendo los archivos del sitio directamente.</li><li><strong>Lo que no hacen:</strong> no corrigen la compartición excesiva ni cambian quién puede abrir un archivo. La solución de fondo sigue siendo revisar permisos (laboratorios 1 y 2).</li><li><strong>¿Cómo saber si mi organización los usa?</strong> Consultar con TI o seguridad.</li></ol></div>
+        </details>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/es-es/sharepoint/restricted-sharepoint-search" target="_blank" rel="noopener">Búsqueda restringida de SharePoint</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/es-es/sharepoint/restricted-content-discovery" target="_blank" rel="noopener">Restringir la detección de sitios y contenido de SharePoint</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-3.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-5.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

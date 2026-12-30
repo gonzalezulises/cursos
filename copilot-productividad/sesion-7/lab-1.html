@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 1 - Revisión de permisos del equipo">
+    <title>Lab 7.1 - Revisión de permisos del equipo</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 7.1</div>
+                <h1 class="lab-title">Revisión de permisos del equipo</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Equipo de 3-5 personas</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">SharePoint o OneDrive</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">20 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Tu equipo comparte muchos archivos en SharePoint, pero no está claro quién tiene acceso a qué. Vas a revisar los permisos de archivos importantes para detectar compartición excesiva (archivos compartidos con 'Todos' o enlaces anónimos) que amplían el alcance de Copilot.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Identificar archivos con permisos excesivos en el sitio de SharePoint del equipo
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Abrir el sitio de SharePoint del equipo (o una carpeta de OneDrive compartida con el equipo)</li><li class="lab-step">Elegir 5 archivos importantes (documentos, hojas de cálculo, presentaciones) del área</li><li class="lab-step">Para cada archivo, hacer clic en '...' → 'Administrar acceso' y revisar quién tiene acceso</li><li class="lab-step">Anotar si el archivo está compartido con 'Todos en la organización', con enlaces anónimos ('Cualquier persona con el vínculo') o con personas fuera de la organización</li><li class="lab-step">Discutir en equipo: ¿estos permisos son necesarios o representan riesgo?</li><li class="lab-step">Registrar en una tabla: Archivo, Permisos actuales (quién tiene acceso), ¿Es necesario?, Recomendación (mantener / restringir / eliminar acceso)</li><li class="lab-step">Identificar al menos 1 archivo con permisos excesivos y proponer cómo corregirlo (ejemplo: cambiar de 'Todos' a grupo específico del equipo)</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-7/Inventario-Permisos-Excesivos.xlsx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Inventario-Permisos-Excesivos.xlsx</div>
+                    <div class="download-desc"></div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Reemplaza [PEGAR AQUÍ...] con la lista de 5 archivos que revisaste en SharePoint, indicando con quién está compartido cada uno. Reemplaza [ESPECIFICAR área] con tu área de trabajo (ej. Finanzas, RH, TI). Si aún no revisaste tus archivos, usa como ejemplo las filas de Inventario-Permisos-Excesivos.xlsx.</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">He revisado los permisos de 5 archivos importantes del sitio de SharePoint de mi equipo. TAREA: ayúdame a analizar si estos permisos son excesivos y dame recomendaciones. INFORMACIÓN: [PEGAR AQUÍ: lista de 5 archivos con formato: Nombre del archivo | Compartido con (ej. 'Todos', 'Grupo X', 'Solo yo') | ¿Es necesario? (tu opinión inicial)]. CONTEXTO: trabajo en el área de [ESPECIFICAR área]. FORMATO: para cada archivo, dime si el permiso es adecuado o excesivo, y si es excesivo, qué cambio específico recomiendas (ej. 'Cambiar de Todos a Grupo Finanzas').</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Revisé permisos de 5 archivos de SharePoint del área de [ESPECIFICAR área]. LISTA: [PEGAR: Archivo 1, compartido con Todos | Archivo 2, compartido con Grupo X | ...]. ¿Estos permisos son adecuados o excesivos? Dame recomendaciones específicas para cada archivo que tenga permisos excesivos.</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Archivos reales del equipo en SharePoint • Licencia: Contenido educativo bajo CC BY 4.0</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Lista de 5 archivos con sus permisos actuales y recomendaciones de cambio (mantener, restringir o eliminar acceso)
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>El equipo revisó 5 archivos y documentó sus permisos actuales</li><li>Se identificó al menos 1 archivo con permisos excesivos ('Todos', enlaces anónimos o externos innecesarios)</li><li>Se propuso una recomendación concreta de cómo corregir el permiso excesivo</li></ul></div>
+        </div>
+        
+        <details class="lab-collapsible lab-respuestas">
+            <summary style="color: #00603A; font-size: 1rem;">Ver guía de permisos seguros</summary>
+            <div class="lab-collapsible-content"><p>Usa estas preguntas para evaluar si los permisos de un archivo son adecuados o excesivos:</p><ol class="verificacion-lista"><li><strong>¿Está compartido con 'Todos'?</strong> Solo si es información pública o general que toda la organización debe conocer (ejemplo: políticas, formularios generales). Si contiene información confidencial de un área específica, restringir a ese grupo.</li><li><strong>¿Tiene enlaces anónimos ('Cualquier persona con el vínculo')?</strong> Solo si es información pública y se necesita compartir fuera de la organización temporalmente. Usar fecha de expiración y contraseña. Si no es público, eliminar el enlace anónimo.</li><li><strong>¿Está compartido con personas fuera de la organización?</strong> Solo si es necesario para colaboración externa autorizada. Verificar que esas personas externas deben tener acceso.</li><li><strong>¿Está compartido con un grupo?</strong> ¿Todas las personas del grupo necesitan acceso? Si no, restringir a un subgrupo o personas específicas.</li><li><strong>Regla general:</strong> compartir solo con las personas o grupos que realmente necesitan el acceso para su trabajo. Revisar permisos trimestralmente.</li></ol></div>
+        </details>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/es-es/sharepoint/understanding-permission-levels" target="_blank" rel="noopener">Permisos de SharePoint y Microsoft 365</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/es-es/copilot/microsoft-365/microsoft-365-copilot-blueprint-oversharing" target="_blank" rel="noopener">Compartición excesiva: guía de Microsoft para Copilot</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    
+                    <a href="lab-2.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

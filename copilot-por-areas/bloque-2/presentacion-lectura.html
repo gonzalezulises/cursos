@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bloque 2 · Finanzas y operaciones: versión de lectura para teléfono.">
+    <title>Bloque 2 · Finanzas y operaciones</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=905a7b07c4">
+    <link rel="stylesheet" href="../static/css/lectura.css?v=64f8ae0eda">
+</head>
+<body data-theme="dark">
+    <main class="lectura">
+        <nav class="lectura-nav" aria-label="Navegación">
+            <a href="index.html">← Volver</a>
+            <a class="ver-presentacion" href="presentacion.html?modo=presentacion">Ver como presentación →</a>
+        </nav>
+        <header class="lectura-header">
+            <p>Versión para leer en el teléfono: las mismas láminas, una debajo de otra, con sus archivos para descargar.</p>
+        </header>
+<div class="slide slide-portada" id="slide-1">
+                <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+                <h1 class="portada-titulo">Bloque 2 · Finanzas y operaciones</h1>
+                <div class="portada-subtitulo">Finanzas · Operaciones</div>
+                <div class="portada-metadata">9:20 a. m. a 10:20 a. m. · 60 minutos · Potencia a tu equipo con Microsoft Copilot</div>
+            </div>
+<div class="slide slide-objetivo" id="slide-2">
+                <h2>Objetivo del bloque</h2>
+                <p class="objetivo-texto">Analizar datos de costos en Excel y convertir un informe técnico en una presentación para la dirección.</p>
+                <ul class="objetivo-lista"><li>Finanzas: Análisis del COGS de una nueva línea de productos en Excel</li><li>Operaciones: Presentación ejecutiva en PowerPoint a partir de un informe</li></ul>
+            </div>
+<div class="slide slide-agenda" id="slide-3">
+                <h2>Cómo usamos los 60 minutos</h2>
+                <div class="agenda-lista" style="--agenda-rows: 3">
+                    <div class="agenda-item">
+                        <span class="agenda-tiempo">0-5 min</span>
+                        <span class="agenda-actividad">Conexión, caso y demostración de la primera área</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        <span class="agenda-tiempo">5-30 min</span>
+                        <span class="agenda-actividad">Laboratorio de la primera área</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        <span class="agenda-tiempo">30-33 min</span>
+                        <span class="agenda-actividad">Caso y demostración de la segunda área</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        <span class="agenda-tiempo">33-58 min</span>
+                        <span class="agenda-actividad">Laboratorio de la segunda área</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        <span class="agenda-tiempo">58-60 min</span>
+                        <span class="agenda-actividad">Cierre del bloque: qué se lleva cada área</span>
+                    </div>
+                </div>
+            </div>
+<div class="slide slide-pregunta" id="slide-4">
+                <h2>Antes de empezar</h2>
+                
+                <div style="font-size:22px;line-height:1.4"><p class="objetivo-texto">Antes de abrir el archivo: si tuvieras que adivinar, ¿qué componente explica la mayor parte del costo de un producto nuevo?</p><p>Piénsalo 30 segundos y compártelo con quien tienes al lado.</p></div>
+            </div>
+<div class="slide slide-divisor" id="slide-5">
+                <div class="divisor-num">01</div>
+                
+                <h1 class="divisor-titulo">Finanzas: Análisis del COGS de una nueva línea de productos en Excel</h1>
+            </div>
+<div class="slide slide-contenido" id="slide-6">
+                <h2>El caso</h2>
+                <p>Operaciones te acaba de entregar las estimaciones del costo de los bienes vendidos (COGS) de EcoSmart, la nueva línea de productos de Fabrikam, y antes de que lleguen a la dirección tienes que validarlas: hay datos incompletos y cifras que no cuadran. Además, la dirección quiere saber qué componentes y materiales encarecen la producción para decidir dónde negociar con proveedores o ajustar procesos.</p>
+                <ul><li>Tu rol: líder de análisis financiero de Fabrikam.</li></ul>
+            <div class="demo-downloads"><strong>Los datos del caso</strong><div class="download-list"><div class="download-item"><a href="../materiales/finanzas/Estimaciones_COGS_EcoSmart.xlsx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">Estimaciones_COGS_EcoSmart.xlsx</span></a></div></div></div></div>
+<div class="slide slide-demo" id="slide-7" data-timer-min="2">
+                <h2>Demo: Copilot audita los datos antes de analizarlos</h2>
+                <div class="demo-duracion">2 minutos</div>
+                <div class="demo-setup"><strong>Herramienta:</strong> Excel para la web + Microsoft 365 Copilot</div>
+                
+                <div class="demo-prompt"><strong>Prompt:</strong> Trabajo en el área de análisis financiero de Fabrikam. Me pidieron analizar la hoja de cálculo de estimaciones de COGS de EcoSmart, la nueva línea de productos de Fabrikam. ¿Puedes revisar el conjunto de datos de esta hoja de cálculo y entregarme dos cosas en una hoja nueva: (1) una descripción clara de cada columna clave y su propósito, y (2) una lista de los datos faltantes o incoherentes que puedan afectar la exactitud? Presenta tus hallazgos en un formato breve y estructurado en una hoja nueva.</div>
+                
+                
+                
+                <div class="demo-resultado">
+                    <strong>Pasos de la demo:</strong>
+                    <ol><li>Muestra la hoja «Hoja1»: 50 filas de costos estimados por componente, material y proveedor, con huecos a simple vista.</li><li>Señala el selector de modo del panel: «Permitir edición» trabaja dentro del libro; «Solo chat» (<em>Chat only</em>) solo responde en el panel.</li><li>Pega el prompt modelo y señala sus 4 elementos: quién eres, qué archivo, qué necesitas y en qué formato.</li><li>Abre la hoja nueva que creó Copilot y vuelve a «Hoja1» para comprobar en la celda una de las filas sin proveedor.</li></ol>
+                </div>
+                
+            </div>
+<div class="slide slide-contenido" id="slide-8">
+                <h2>Tu turno: 25 minutos</h2>
+                <p>Que Copilot documente los datos y sus fallas, encuentre patrones y valores atípicos, grafique los cinco componentes con mayor COGS promedio y resuma los tres principales impulsores de costo, todo en hojas nuevas del mismo libro; y que tú compruebes en las celdas originales al menos dos de sus hallazgos.</p>
+                
+            <div class="demo-downloads"><strong>Archivos del laboratorio</strong><div class="download-list"><div class="download-item"><a href="../materiales/finanzas/Estimaciones_COGS_EcoSmart.xlsx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">Estimaciones_COGS_EcoSmart.xlsx</span></a></div></div></div><div class="slide-ctas"><a class="slide-cta" href="finanzas.html">Abrir el laboratorio con los pasos y prompts →</a><a class="slide-cta" href="finanzas-opcional.html">Si terminas antes: Escenarios hipotéticos de una adquisición en Excel →</a></div></div>
+<div class="slide slide-contenido" id="slide-9">
+                <h2>Si terminas antes: Escenarios hipotéticos de una adquisición en Excel</h2>
+                <p>Modelar tres escenarios hipotéticos en hojas nuevas del mismo libro, cada uno con los valores originales y los actualizados lado a lado y con gráficos que muestren el efecto, sin escribir una sola fórmula.</p>
+                <ul><li>Ejercicio opcional · 25 minutos · Excel para la web + Microsoft 365 Copilot</li></ul>
+            <div class="demo-downloads"><strong>Archivos del ejercicio opcional</strong><div class="download-list"><div class="download-item"><a href="../materiales/finanzas/Finanzas_Adquisicion_Relecloud.xlsx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">Finanzas_Adquisicion_Relecloud.xlsx</span></a></div></div></div><div class="slide-ctas"><a class="slide-cta" href="finanzas-opcional.html">Abrir el ejercicio opcional con los pasos y prompts →</a></div></div>
+<div class="slide slide-divisor" id="slide-10">
+                <div class="divisor-num">02</div>
+                
+                <h1 class="divisor-titulo">Operaciones: Presentación ejecutiva en PowerPoint a partir de un informe</h1>
+            </div>
+<div class="slide slide-contenido" id="slide-11">
+                <h2>El caso</h2>
+                <p>La caldera que calienta el edificio de oficinas de Adatum, que tiene 50 años, necesita una reparación mayor o incluso su reemplazo, y estás considerando cambiarla por un sistema de aire forzado. Ya tienes un informe que compara ambos sistemas, pero la alta dirección no va a leer un informe completo: necesita entender ventajas, desventajas y riesgos antes de que contactes a una empresa de climatización (HVAC) y arranques el proyecto.</p>
+                <ul><li>Tu rol: gerencia de operaciones de Adatum Corporation.</li></ul>
+            <div class="demo-downloads"><strong>Los datos del caso</strong><div class="download-list"><div class="download-item"><a href="../materiales/operaciones/Comparacion_Sistemas_Calefaccion.docx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">Comparacion_Sistemas_Calefaccion.docx</span></a></div></div></div></div>
+<div class="slide slide-demo" id="slide-12" data-timer-min="2">
+                <h2>Demo: Del informe de Word a una presentación ejecutiva</h2>
+                <div class="demo-duracion">2 minutos</div>
+                <div class="demo-setup"><strong>Herramienta:</strong> PowerPoint para la web + Microsoft 365 Copilot</div>
+                
+                <div class="demo-prompt"><strong>Prompt:</strong> Como responsable de operaciones de Adatum Corporation, necesito poner al día a la alta dirección sobre los sistemas de calefacción por caldera y por aire forzado antes de contactar a una empresa de climatización (HVAC) y arrancar formalmente el proyecto: la caldera de nuestro edificio de oficinas, que tiene 50 años, necesita una reparación mayor o su reemplazo. Crea una presentación ejecutiva a partir del informe adjunto. Incluye la situación actual, las ventajas y desventajas de cada sistema, el impacto en el aire acondicionado, las tasas de defectos y los costos de mantenimiento, y una diapositiva final con los próximos pasos. Usa un tono ejecutivo, entre 6 y 8 diapositivas y viñetas breves.</div>
+                
+                
+                
+                <div class="demo-resultado">
+                    <strong>Pasos de la demo:</strong>
+                    <ol><li>Selecciona el signo + del panel y adjunta el informe desde «Agregar contenido de trabajo» (<em>Add work content</em>).</li><li>Pega el prompt modelo y señala sus 4 elementos: quién eres y para qué, qué necesitas, a partir de qué archivo y con qué formato.</li><li>Responde las preguntas de Copilot o selecciona «Omitir todo» (<em>Skip all</em>); mientras genera, explica que puede tardar unos minutos.</li><li>Abre la diapositiva de defectos y mantenimiento y compara sus cifras con la tabla del informe.</li></ol>
+                </div>
+                
+            </div>
+<div class="slide slide-contenido" id="slide-13">
+                <h2>Tu turno: 25 minutos</h2>
+                <p>Convertir el informe en una presentación ejecutiva de 6 a 8 diapositivas, con una imagen generada por Copilot, una diapositiva nueva sobre la vida útil de cada sistema y un cierre de preguntas y respuestas, guardada en tu OneDrive.</p>
+                
+            <div class="demo-downloads"><strong>Archivos del laboratorio</strong><div class="download-list"><div class="download-item"><a href="../materiales/operaciones/Comparacion_Sistemas_Calefaccion.docx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">Comparacion_Sistemas_Calefaccion.docx</span></a></div></div></div><div class="slide-ctas"><a class="slide-cta" href="operaciones.html">Abrir el laboratorio con los pasos y prompts →</a><a class="slide-cta" href="operaciones-opcional.html">Si terminas antes: Plan de proyecto con hitos, riesgos y responsables en Loop →</a></div></div>
+<div class="slide slide-contenido" id="slide-14">
+                <h2>Si terminas antes: Plan de proyecto con hitos, riesgos y responsables en Loop</h2>
+                <p>Crear en Loop un área de trabajo con tres páginas editables hechas con Copilot: hitos y cronograma de 24 semanas, registro RAID con los riesgos de la ruta crítica y matriz RACI de responsabilidades.</p>
+                <ul><li>Ejercicio opcional · 25 minutos · Microsoft Loop + Microsoft 365 Copilot</li><li>No necesita archivos para empezar.</li></ul>
+            <div class="slide-ctas"><a class="slide-cta" href="operaciones-opcional.html">Abrir el ejercicio opcional con los pasos y prompts →</a></div></div>
+<div class="slide slide-sintesis" id="slide-15">
+                <h2>Qué se lleva cada área</h2>
+                <ul class="sintesis-lista"><li>Finanzas: Antes de analizar, pídele a Copilot que audite los datos, y comprueba tú en la celda lo que encontró.</li><li>Operaciones: Copilot convierte un informe en un borrador de presentación en minutos; el mensaje y la verificación de cada cifra siguen siendo tuyos.</li></ul>
+                <div class="mensaje-final">Pídele a Copilot que explique los datos antes de pedirle conclusiones, y que muestre de dónde sale cada número.</div>
+            </div>
+<div class="slide slide-anticipo" id="slide-16">
+                <h2>Lo que sigue</h2>
+                <div class="anticipo-fecha">Bloque 3 · Comercial y mercado</div>
+                <ul class="anticipo-temas"><li>Ventas · Marketing</li></ul>
+            </div>
+    </main>
+</body>
+</html>

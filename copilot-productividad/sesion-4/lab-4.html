@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 4 - Normalización de categorías y provincias">
+    <title>Lab 4.4 - Normalización de categorías y provincias</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 4.4</div>
+                <h1 class="lab-title">Normalización de categorías y provincias</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Individual</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Copilot en Excel</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">25 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Tu tabla tiene una columna de provincias o categorías con variantes: Panamá / PANAMA / Panama / Pma. / Ciudad de Panamá. Necesitas una lista estándar sin variantes.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Uniformar categorías que están escritas de múltiples formas
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Identifica la columna con categorías inconsistentes (provincias, departamentos, tipos, estados)</li><li class="lab-step">Define la lista oficial de valores válidos (ej: 10 provincias de Panamá)</li><li class="lab-step">Pide a Copilot una columna que mapee las variantes a la lista oficial</li><li class="lab-step">Revisa manualmente 30 registros para verificar el mapeo</li><li class="lab-step">Identifica valores que no se pudieron mapear (marca como 'REVISAR')</li><li class="lab-step">Documenta las reglas de mapeo para el equipo</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-4/Registro-Solicitudes-Errores.xlsx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Registro-Solicitudes-Errores.xlsx</div>
+                    <div class="download-desc">Tabla con provincias inconsistentes</div>
+                </div>
+            </a>
+            
+            <a href="../materiales/sesion-4/Provincias-Panama-Lista-Oficial.txt" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Provincias-Panama-Lista-Oficial.txt</div>
+                    <div class="download-desc">Lista oficial de 10 provincias de Panamá con ortografía correcta</div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Reemplaza [NOMBRE_COLUMNA] con la letra de la columna de tu tabla que contiene las provincias (por ejemplo: 'E' si las provincias están en la columna E). No reemplaces 'REVISAR: [valor original]' ni 'REVISAR: [valor]': es el formato que Copilot debe usar para los valores que no pueda mapear.</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Agrega una columna 'Provincia_Normalizada' que convierta los valores de <span class="prompt-variables">[NOMBRE_COLUMNA]</span> a la lista oficial de provincias de Panamá: Panamá, Coclé, Colón, Chiriquí, Herrera, Los Santos, Veraguas, Bocas del Toro, Darién, Panamá Oeste. Mapea variantes comunes: PANAMA → Panamá, Pma. → Panamá, Ciudad de Panamá → Panamá, Chiriqui → Chiriquí. Si un valor no se puede mapear, devuelve 'REVISAR: [valor original]'.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Necesito normalizar provincias de Panamá en Excel. Lista oficial: Panamá, Coclé, Colón, Chiriquí, Herrera, Los Santos, Veraguas, Bocas del Toro, Darién, Panamá Oeste. Columna original (D2:D300) tiene variantes: PANAMA, Pma., Panama, Ciudad de Panama, Chiriqui. Dame una fórmula que: 1) Mapee variantes a la provincia correcta, 2) Respete acentos (Panamá, Coclé, Chiriquí), 3) Devuelva 'REVISAR: [valor]' si no encuentra coincidencia. Explica la fórmula.</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Prácticas de Data Standardization • Licencia: Contenido educativo bajo CC BY 4.0</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Columna normalizada con categorías de la lista oficial más lista de valores no mapeados para revisión manual
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>Al menos 90% de los valores se mapearon correctamente a la lista oficial</li><li>Valores no mapeados están marcados como 'REVISAR: [valor original]' para revisión manual</li><li>La provincia normalizada respeta acentos: Panamá (no Panama), Coclé (no Cocle), Chiriquí (no Chiriqui)</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://support.microsoft.com/en-us/excel/find-and-remove-duplicates" target="_blank" rel="noopener">Encontrar y eliminar duplicados en Excel</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://support.microsoft.com/en-us/excel/filter-for-or-remove-duplicate-values" target="_blank" rel="noopener">Filtrar o eliminar valores duplicados</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://support.microsoft.com/en-US/Excel/use-conditional-formatting-to-highlight-information-in-excel" target="_blank" rel="noopener">Usar formato condicional para resaltar información</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-3.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-5.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

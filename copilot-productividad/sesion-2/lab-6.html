@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 6 - Refinamiento de memo ejecutivo">
+    <title>Lab 2.6 - Refinamiento de memo ejecutivo</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 2.6</div>
+                <h1 class="lab-title">Refinamiento de memo ejecutivo</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Todos los participantes</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Microsoft 365 Copilot</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">10 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Tienes un memo ejecutivo con buena información, pero en párrafos largos que dificultan la lectura rápida del Comité.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Hacer que Copilot pregunte lo que necesita y critique el formato antes de reescribir un memo
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Abre memo-ejecutivo-borrador.docx en Word con Copilot (sin licencia, copia su texto para pegarlo en Copilot Chat).</li><li class="lab-step">Escribe el prompt. En Word, cita el archivo con «/».</li><li class="lab-step">Responde las preguntas que te haga Copilot antes de que escriba.</li><li class="lab-step">Lee la lista de problemas de formato que encontró.</li><li class="lab-step">Revisa la versión final: tabla resumen al inicio, encabezados, viñetas y una página.</li><li class="lab-step">Comprueba que los montos, porcentajes y fechas sean los del memo original.</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-2/memo-ejecutivo-borrador.docx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">memo-ejecutivo-borrador.docx</div>
+                    <div class="download-desc"></div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> En la variante 'Sin licencia: Copilot Chat (Basic)', reemplaza [PEGA AQUÍ EL CONTENIDO DEL MEMO] con el texto completo del archivo descargable 'memo-ejecutivo-borrador.docx'.</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Quiero reescribir /memo-ejecutivo-borrador.docx para que el Comité Ejecutivo lo lea en dos minutos y decida si aprueba la licitación del sistema WMS.
+
+Antes de escribir, hazme las preguntas que necesites para hacerlo bien (máximo 3).
+
+Cuando te responda, revisa el memo con estos criterios: ¿hay párrafos de más de 4 líneas? ¿Tiene secciones con encabezado (Situación actual, Propuesta, Beneficios, Próximos pasos)? ¿Los números clave se ven a simple vista? ¿Cabe en una página? Enumera los problemas y luego reescríbelo con una tabla resumen al inicio (Tema, Decisión requerida, Fecha límite, Impacto presupuestario).</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Quiero reescribir el memo que pego abajo para que el Comité Ejecutivo lo lea en dos minutos y decida si aprueba la licitación del sistema WMS.
+
+[PEGA AQUÍ EL CONTENIDO DEL MEMO]
+
+Antes de escribir, hazme las preguntas que necesites para hacerlo bien (máximo 3).
+
+Cuando te responda, revisa el memo con estos criterios: ¿hay párrafos de más de 4 líneas? ¿Tiene secciones con encabezado (Situación actual, Propuesta, Beneficios, Próximos pasos)? ¿Los números clave se ven a simple vista? ¿Cabe en una página? Enumera los problemas y luego reescríbelo con una tabla resumen al inicio (Tema, Decisión requerida, Fecha límite, Impacto presupuestario).</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Técnicas de auto-refinamiento y preguntas previas aplicadas a comunicación ejecutiva • Licencia: Contenido educativo bajo CC BY 4.0</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Memo ejecutivo reescrito para lectura rápida, tras responder las preguntas de Copilot y revisar su crítica
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>Copilot te hizo preguntas antes de escribir y usó tus respuestas</li><li>Enumeró los problemas de formato antes de reescribir</li><li>El memo final tiene tabla resumen, encabezados de sección y viñetas, y cabe en una página</li><li>Los números (montos, porcentajes, fechas) coinciden con el memo original</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://www.wikihow.com/Write-a-Memo" target="_blank" rel="noopener">How to Write Effective Memos</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-5.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-7.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

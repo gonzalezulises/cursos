@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 6 - Etiquetas en SharePoint, OneDrive y Teams">
+    <title>Lab 6.6 - Etiquetas en SharePoint, OneDrive y Teams</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 6.6</div>
+                <h1 class="lab-title">Etiquetas en SharePoint, OneDrive y Teams</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Individual con validación del equipo</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Microsoft 365 Copilot o Copilot Chat + SharePoint/OneDrive</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">20 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Tu equipo guarda documentos en SharePoint y OneDrive, pero no todos saben cómo verificar las etiquetas de confidencialidad en esos espacios ni qué hacer cuando encuentran archivos sin etiquetar. Usarás Copilot para crear una guía práctica del equipo.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Documentar la estrategia de clasificación de archivos en espacios colaborativos con Copilot
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Usar Copilot (M365 o Chat) con el prompt de arriba para generar el borrador de la guía</li><li class="lab-step">Revisar el borrador: ¿los pasos son claros? ¿faltan detalles específicos de tu organización?</li><li class="lab-step">Abrir SharePoint (sitio de tu equipo) o OneDrive (carpeta compartida)</li><li class="lab-step">Subir los archivos etiquetados de labs anteriores: Lab6.3-Informe-Auditoria-Confidencial.docx, Lab6.3-Calendario-Capacitaciones-General.xlsx</li><li class="lab-step">Agregar la columna de Confidencialidad a la vista (si no está visible): clic en encabezado de columnas > Mostrar/ocultar columnas > Confidencialidad</li><li class="lab-step">Verificar que cada archivo muestra su etiqueta en la columna</li><li class="lab-step">Hacer clic en uno de los archivos, abrir panel de detalles, verificar que la etiqueta aparece en propiedades</li><li class="lab-step">Si tu organización tiene etiquetas de sitio: verificar si el sitio tiene etiqueta predeterminada (Configuración > Confidencialidad)</li><li class="lab-step">Tomar captura de la biblioteca con columna de Confidencialidad visible y al menos 2 archivos con etiquetas diferentes</li><li class="lab-step">Ajustar la guía generada por Copilot con los detalles específicos observados en tu organización (nombres de columnas, ubicación de configuración, comportamiento de etiquetas predeterminadas)</li><li class="lab-step">Validar la guía final con el equipo: ¿es clara? ¿faltan pasos? Compartir en el espacio del equipo (SharePoint o Teams)</li>
+                        </ol>
+                    </div>
+                    
+                    
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Actúa como consultor de gestión documental. Redacta una guía de 1 página para el equipo sobre cómo gestionar etiquetas de confidencialidad en SharePoint y OneDrive. Incluye: 1) Cómo ver la columna de confidencialidad en la biblioteca (pasos), 2) Qué hacer si un archivo no tiene etiqueta (proceso), 3) Cómo verificar permisos de acceso antes de compartir un archivo confidencial, 4) Diferencia entre etiqueta de archivo y etiqueta de sitio (cuál prevalece). Tono: práctico, paso a paso, para usuarios no técnicos.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Actúa como consultor de gestión documental. TAREA: redacta una guía práctica de 1 página para gestionar etiquetas de confidencialidad en SharePoint y OneDrive. ESTRUCTURA: 1) Introducción (2 líneas sobre por qué es importante), 2) Cómo ver la columna de confidencialidad en una biblioteca de SharePoint (pasos numerados), 3) Qué hacer si encuentras un archivo sin etiqueta en un espacio compartido (proceso), 4) Cómo verificar permisos antes de compartir un archivo confidencial, 5) Etiqueta de archivo vs etiqueta de sitio: cuál prevalece y por qué. FORMATO: pasos numerados, lenguaje claro para usuarios no técnicos. EXTENSIÓN: máximo 1 página (600 palabras).</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Prácticas de Microsoft Purview para SharePoint y OneDrive • Licencia: Contenido educativo bajo CC BY 4.0</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Guía de gestión de etiquetas en espacios colaborativos validada por el equipo, más captura de biblioteca con columna visible
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>Guía de 1 página generada con Copilot y ajustada con configuración real de la organización</li><li>Captura muestra biblioteca con columna de Confidencialidad visible y al menos 2 archivos etiquetados</li><li>El equipo validó la guía y la compartió en el espacio colaborativo</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/es-es/purview/sensitivity-labels-sharepoint-onedrive-files" target="_blank" rel="noopener">Etiquetas de confidencialidad para archivos en SharePoint y OneDrive</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-5.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-7.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

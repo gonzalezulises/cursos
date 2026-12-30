@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 1 - Taxonomía de mi organización">
+    <title>Lab 6.1 - Taxonomía de mi organización</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 6.1</div>
+                <h1 class="lab-title">Taxonomía de mi organización</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Equipo de 3-5 personas</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Microsoft 365 Copilot o Copilot Chat</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">15 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Tu equipo trabaja con documentos de diferentes niveles de sensibilidad, pero no todos conocen ejemplos concretos de qué información del área corresponde a cada nivel de la taxonomía oficial. Usarás Copilot para generar ejemplos relevantes del área.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Conocer los niveles de clasificación oficiales y generar ejemplos del área con Copilot
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Revisar la taxonomía oficial entregada por el área de seguridad o TI de tu organización (4 niveles: Público, General, Confidencial, Altamente Confidencial)</li><li class="lab-step">Abrir Copilot (M365 o Chat) y usar el prompt de arriba, especificando tu área de trabajo</li><li class="lab-step">Copilot genera 3 ejemplos por nivel (12 ejemplos totales)</li><li class="lab-step">Revisar en equipo cada ejemplo: ¿es realista para tu área? ¿está en el nivel correcto?</li><li class="lab-step">Si un ejemplo no es adecuado, pedir a Copilot que lo reemplace: 'El Ejemplo 2 de Confidencial no aplica a nuestra área. Dame otro ejemplo de documento confidencial del área de [tu área]'</li><li class="lab-step">Registrar en una tabla final validada por el equipo: Nivel, Definición oficial, Ejemplo 1, Ejemplo 2, Ejemplo 3</li><li class="lab-step">Si algún ejemplo no está claro, compáralo con el documento de referencia Taxonomia-Ejemplo-4Niveles.docx y aplica los criterios de autoevaluación de abajo</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-6/Taxonomia-Ejemplo-4Niveles.docx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Taxonomia-Ejemplo-4Niveles.docx</div>
+                    <div class="download-desc"></div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Reemplaza [ESPECIFICAR: ej. Recursos Humanos, Finanzas, Auditoría, TI] con el nombre de tu área (por ejemplo: 'Recursos Humanos'). No reemplaces [descripción]: es el formato que Copilot debe completar en su respuesta.</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Actúa como asesor de seguridad de información. Tengo esta taxonomía oficial de clasificación: Público (información para audiencia externa sin restricción), General/Interno (información rutinaria solo para empleados), Confidencial (daño moderado si se filtra), Altamente Confidencial (daño severo si se filtra). Mi área es [ESPECIFICAR: ej. Recursos Humanos, Finanzas, Auditoría, TI]. TAREA: Propón 3 ejemplos concretos y realistas de documentos o información de esta área que correspondan a CADA nivel de la taxonomía. FORMATO: tabla con columnas Nivel | Ejemplo 1 | Ejemplo 2 | Ejemplo 3.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Actúa como asesor de seguridad de información. CONTEXTO: trabajo en el área de [ESPECIFICAR: ej. Recursos Humanos, Finanzas, Auditoría Interna, TI]. TAXONOMÍA OFICIAL: 1) Público = audiencia externa sin restricción, 2) General/Interno = rutinario solo empleados, 3) Confidencial = daño moderado si filtra, 4) Altamente Confidencial = daño severo si filtra. TAREA: propón 3 ejemplos concretos de documentos o información de mi área que correspondan a cada nivel. FORMATO: Nivel 1: Público - Ejemplo 1: [descripción] - Ejemplo 2: [descripción] - Ejemplo 3: [descripción]. Repetir para niveles 2, 3 y 4. Los ejemplos deben ser específicos del área, no genéricos.</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Taxonomía oficial del cliente + generación con Copilot • Licencia: Contenido educativo bajo CC BY 4.0</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Tabla de niveles de clasificación con 3 ejemplos propios por nivel validados por el equipo
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>Cada nivel de la taxonomía tiene 3 ejemplos generados con Copilot y validados por el equipo</li><li>Los ejemplos son específicos del área de trabajo, no genéricos</li><li>El equipo alcanzó consenso sobre la clasificación de cada ejemplo</li></ul></div>
+        </div>
+        
+        <details class="lab-collapsible lab-respuestas">
+            <summary style="color: #00603A; font-size: 1rem;">Ver criterios de autoevaluación</summary>
+            <div class="lab-collapsible-content"><p>Usa estas preguntas para validar cada ejemplo sin depender de nadie más. Si la respuesta a la pregunta de un nivel es «sí», el ejemplo va en ese nivel o en uno más alto.</p><ol class="verificacion-lista"><li><strong>Público:</strong> ¿ya está aprobado para publicarse (web, prensa, folletos) y no causaría ningún daño si lo ve cualquier persona externa?</li><li><strong>General/Interno:</strong> ¿es información rutinaria para empleados (horarios, formularios, manuales de uso interno) cuya filtración sería solo una molestia?</li><li><strong>Confidencial:</strong> ¿contiene datos comerciales, de clientes, de proveedores o hallazgos internos cuya filtración causaría un daño moderado?</li><li><strong>Altamente Confidencial:</strong> ¿contiene datos personales sensibles (salarios, salud), estrategias, fusiones o cifras financieras no publicadas cuya filtración causaría un daño severo, legal o reputacional?</li><li><strong>Regla de desempate:</strong> si dudas entre dos niveles, elige el más alto (protege más).</li></ol></div>
+        </details>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/es-es/purview/sensitivity-labels" target="_blank" rel="noopener">Información sobre las etiquetas de confidencialidad</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    
+                    <a href="lab-2.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

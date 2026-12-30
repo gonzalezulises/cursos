@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 5 - Higiene de prompts">
+    <title>Lab 7.5 - Higiene de prompts</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 7.5</div>
+                <h1 class="lab-title">Higiene de prompts</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Individual</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Microsoft 365 Copilot</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">25 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Los prompts que usas con Copilot pueden contener información confidencial. Si no tienes cuidado, puedes exponer datos sensibles innecesariamente en el historial de Copilot o en respuestas que compartes. Vas a aplicar 5 principios de higiene de prompts para proteger la información.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Aplicar principios de higiene de prompts en consultas reales
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Revisar los 5 principios de higiene de prompts (diapositiva de la sesión o documento descargable Principios-Higiene-Prompts.docx): 1) No incluir información confidencial innecesaria. 2) Usar el archivo en lugar de pegar su contenido (con licencia Premium, / y el archivo; sin licencia, súbelo). 3) Ser específico. 4) Pedir que no revele datos sensibles en la respuesta. 5) Validar resultados.</li><li class="lab-step">Elegir 3 prompts propios de sesiones anteriores (1 a 6) o del trabajo diario que hayas usado con Copilot</li><li class="lab-step">Para cada prompt, identificar qué información confidencial contiene (ejemplos: nombres de clientes, montos, números de contrato, correos, RUC, datos personales)</li><li class="lab-step">Reescribir cada prompt aplicando al menos 1 de los 5 principios para proteger la información confidencial</li><li class="lab-step">Probar los prompts mejorados en Copilot y comparar las respuestas con los originales: ¿La respuesta sigue siendo útil? ¿Se protegió la información confidencial?</li><li class="lab-step">Registrar en una tabla: Prompt original, Qué información confidencial contenía, Principio(s) aplicado(s), Prompt reescrito</li><li class="lab-step">Explicar en 1 frase por prompt qué cambió y por qué es más seguro</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-7/Principios-Higiene-Prompts.docx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Principios-Higiene-Prompts.docx</div>
+                    <div class="download-desc"></div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Reemplaza [PEGAR AQUÍ TU PROMPT ORIGINAL] con un prompt real que hayas usado en sesiones anteriores (1-6) o en tu trabajo diario. Asegúrate de que el prompt original contenga información sensible o tenga problemas de seguridad/privacidad.</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Revisa el documento /Principios-Higiene-Prompts.docx y resume los 5 principios clave de higiene de prompts. Luego analiza este prompt que usé antes y dime qué principio viola: '[PEGAR AQUÍ TU PROMPT ORIGINAL]'. Dame una versión mejorada del prompt que aplique el principio violado.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Los 5 principios de higiene de prompts son: 1) No incluir información confidencial innecesaria, 2) Subir el archivo en lugar de pegar su contenido, 3) Ser específico, 4) Pedir que no revele datos sensibles en la respuesta, 5) Validar resultados. Analiza este prompt que usé antes: '[PEGAR AQUÍ TU PROMPT ORIGINAL]'. ¿Qué principio viola? Dame una versión mejorada que aplique ese principio.</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Prompts propios de sesiones anteriores o del trabajo diario • Licencia: Contenido educativo bajo CC BY 4.0</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            3 prompts reescritos con explicación de qué principio se aplicó en cada caso
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>Se reescribieron 3 prompts propios aplicando principios de higiene</li><li>Cada participante aplicó al menos 3 de los 5 principios en el conjunto de los 3 prompts</li><li>Se probaron los prompts mejorados en Copilot y se verificó que las respuestas siguen siendo útiles</li></ul></div>
+        </div>
+        
+        <details class="lab-collapsible lab-respuestas">
+            <summary style="color: #00603A; font-size: 1rem;">Ver ejemplos de prompts mejorados</summary>
+            <div class="lab-collapsible-content"><p>Aquí hay ejemplos de cómo aplicar los 5 principios de higiene de prompts:</p><ol class="verificacion-lista"><li><strong>Ejemplo 1 - No incluir información confidencial innecesaria:</strong> <br>Prompt original: 'Resume el contrato 2026-CONF-12345 de la empresa XYZ con RUC 1234567890, monto USD 250,000.' <br>Problema: Incluye número de contrato, nombre de empresa, RUC y monto que no son necesarios para obtener un resumen. <br>Principio aplicado: 1 (No incluir información confidencial innecesaria). <br>Prompt mejorado: 'Resume el contrato referenciado en /contrato_2026.docx, enfocándote en obligaciones y plazos.'</li><li><strong>Ejemplo 2 - Usar referencias a archivos:</strong> <br>Prompt original: 'Analiza estos datos de ventas: Cliente A: $50,000, Cliente B: $30,000, Cliente C: $75,000...' (pega 20 líneas de datos). <br>Problema: Pega contenido sensible directamente en el prompt. <br>Principio aplicado: 2 (Usar referencias a archivos). <br>Prompt mejorado: 'Analiza los datos de ventas del archivo /ventas_Q4_2026.xlsx y dame el top 5 de clientes por monto.'</li><li><strong>Ejemplo 3 - Ser específico y pedir que no revele datos sensibles:</strong> <br>Prompt original: 'Resume este informe de auditoría.' <br>Problema: Muy amplio, y si el resumen se va a compartir, podría revelar hallazgos confidenciales. <br>Principios aplicados: 3 (Ser específico) y 4 (Pedir que no revele datos sensibles). <br>Prompt mejorado: 'Resume el informe de auditoría /auditoria_2026.docx enfocándote en recomendaciones y acciones pendientes. No incluyas nombres de personas ni hallazgos específicos en el resumen, solo categorías generales.'</li><li><strong>Principio 5 (Validar resultados) aplica a todos los prompts:</strong> Siempre revisar la respuesta de Copilot antes de usarla en un documento formal, compartirla o tomar una decisión basada en ella. Copilot puede cometer errores o malinterpretar el contexto.</li></ol></div>
+        </details>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/es-es/microsoft-365/copilot/microsoft-365-copilot-privacy" target="_blank" rel="noopener">Datos, privacidad y seguridad de Microsoft Copilot</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-4.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-6.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

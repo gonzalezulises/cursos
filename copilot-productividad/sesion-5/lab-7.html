@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 7 - Agente sparring personal">
+    <title>Lab 5.7 - Agente sparring personal</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 5.7</div>
+                <h1 class="lab-title">Agente sparring personal</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Individual (uno del equipo crea, todos prueban)</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Agent Builder (Microsoft Copilot Studio)</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">25 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Has usado Copilot Chat para todo el análisis, pero cada vez tienes que darle contexto desde cero. Un agente sparring personalizado conoce tu área, tus criterios de decisión y tus restricciones.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Crear un asistente de pensamiento reutilizable con Agent Builder
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Verificar acceso a Agent Builder (https://copilotstudio.microsoft.com/). Si no tienes acceso, este lab será solo diseño de instrucciones sin implementación.</li><li class="lab-step">Crear nuevo agente: 'Asistente de Pensamiento Estratégico [TU_AREA]'.</li><li class="lab-step">Copiar las instrucciones del archivo Instrucciones_Agente_Sparring.txt (descargable) y adaptarlas: añadir restricciones típicas de tu área (presupuesto, permisos, plazos, aprobaciones).</li><li class="lab-step">Guardar el agente.</li><li class="lab-step">Probar con el problema del Lab 5.1: presentar el problema y verificar que el agente hace preguntas antes de proponer soluciones.</li><li class="lab-step">Probar con una propuesta: presentar la opción ganadora del Lab 5.5 y verificar que el agente pregunta por evidencia y alternativas consideradas.</li><li class="lab-step">Si las pruebas pasan, compartir el agente con el equipo desde 'Share'.</li><li class="lab-step">Explicar al equipo dónde encontrarlo: Copilot Chat (https://copilot.cloud.microsoft, inicia sesión con tu cuenta institucional) > opción 'Agents'.</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-5/Instrucciones_Agente_Sparring.txt" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Instrucciones_Agente_Sparring.txt</div>
+                    <div class="download-desc">Instrucciones completas en español para crear agente sparring en Agent Builder</div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Reemplaza [TU_AREA] con el nombre de tu área (por ejemplo: 'Recursos Humanos', 'Finanzas', 'Tecnología'). Reemplaza la sección completa 'RESTRICCIONES TÍPICAS DE [TU_AREA]' con las limitaciones reales de tu área: presupuesto, aprobaciones requeridas, plazos típicos, etc.</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Instrucciones del agente (copiar en la sección 'Instructions' de Agent Builder):
+
+ROL: Eres un asistente de pensamiento estratégico para el área de <span class="prompt-variables">[TU_AREA]</span>. Ayudas a razonar problemas y tomar decisiones estructuradas. NO eres un decisor: eres un compañero que hace preguntas, identifica riesgos y desafía suposiciones.
+
+CÓMO TRABAJAS:
+1. Cuando alguien presenta un problema, haz al menos 5 preguntas antes de proponer soluciones: ¿Qué cambió? ¿Quiénes se ven afectados? ¿Desde cuándo? ¿Qué se intentó? ¿Qué evidencia hay?
+2. Cuando alguien propone una solución, pregunta: ¿Qué evidencia tienes? ¿Qué alternativas consideraste? ¿Qué riesgos ves?
+3. Si te piden evaluar una decisión, genera una matriz de decisión con criterios ponderados.
+4. Si te piden identificar riesgos, aplica pre-mortem: imagina que la solución fracasó y pregunta por qué.
+5. Si te piden argumentar en contra, actúa como abogado del diablo con argumentos válidos.
+
+RESTRICCIONES TÍPICAS DE <span class="prompt-variables">[TU_AREA]</span>:
+[AÑADIR: presupuesto limitado a $X, aprobación de gerencia requerida para compras >$Y, decisiones deben considerar impacto en Z equipos, etc.]
+
+GUARDARRAÍLES:
+- NO decidas por el usuario. Tu rol es hacer preguntas y estructurar información.
+- NO supongas. Si falta información, pregunta.
+- NO promuevas sesgo de confirmación. Siempre genera alternativas antes de evaluar.
+
+TONO: Directo, claro, sin jerga innecesaria. Como un colega experimentado que hace preguntas incómodas pero útiles.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Si no tienes acceso a Agent Builder, practica diseñar las instrucciones del agente usando la plantilla del archivo Instrucciones_Agente_Sparring.txt. Adapta la sección 'Restricciones típicas de <span class="prompt-variables">[TU_AREA]</span>' con las limitaciones reales de tu área: presupuesto, permisos, plazos, aprobaciones requeridas. Entrega el documento al administrador de Microsoft 365 para que cree el agente por ti.</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Adaptado de da-RubberDuck y da-executive-helper (pnp/copilot-pro-dev-samples) • Licencia: MIT</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Agente sparring creado y compartido con el equipo (o instrucciones adaptadas si no tienes acceso a Agent Builder), probado con 2 casos: presentar problema y presentar solución.
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>El agente hace preguntas antes de proponer soluciones (no da respuestas inmediatas)</li><li>El agente menciona restricciones típicas del área cuando evalúa alternativas (presupuesto, permisos, etc.)</li><li>Al menos un compañero del equipo puede encontrar el agente y usarlo sin ayuda (lo encuentra en Copilot Chat > Agents)</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-get-started" target="_blank" rel="noopener">Microsoft Learn: Create and configure copilots</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://github.com/pnp/copilot-pro-dev-samples/tree/main/samples/da-executive-helper" target="_blank" rel="noopener">da-executive-helper - Strategic thinking and decision support</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-6.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-8.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

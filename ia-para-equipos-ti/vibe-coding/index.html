@@ -1,0 +1,2354 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Vibe Coding, Arquitectura y Gobernanza Operacional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="deck-stage.js"></script>
+<style>
+:root{
+  --bg:#0A1322;
+  --bg-2:#0E1A30;
+  --surface:#13243F;
+  --surface-2:#1A2F50;
+  --line:rgba(255,255,255,0.08);
+  --line-strong:rgba(255,255,255,0.16);
+  --ink:#EAEEF5;
+  --ink-dim:#A6B2C7;
+  --ink-mute:#6E7C95;
+  --green:#22B45C;
+  --green-soft:#2DD37A;
+  --green-deep:#0F6B36;
+  --gold:#E8B842;
+  --red:#E0573F;
+  --navy-deep:#06101F;
+
+  --type-display: 96px;
+  --type-title: 64px;
+  --type-subtitle: 44px;
+  --type-body: 30px;
+  --type-mono: 26px;
+  --type-small: 24px;
+  --type-eyebrow: 22px;
+
+  --pad-top:90px;
+  --pad-bottom:80px;
+  --pad-x:110px;
+  --gap-title:40px;
+  --gap-item:24px;
+
+  --font-sans:'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, monospace;
+  --font-serif:'IBM Plex Serif', Georgia, serif;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--ink);font-family:var(--font-sans);}
+deck-stage{background:#000;}
+section{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:var(--type-body);
+  line-height:1.45;
+  padding:var(--pad-top) var(--pad-x) var(--pad-bottom);
+  overflow:hidden;
+  position:relative;
+}
+
+/* common chrome */
+.chrome-top{
+  position:absolute; top:36px; left:var(--pad-x); right:var(--pad-x);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--font-mono); font-size:18px; color:var(--ink-mute);
+  letter-spacing:0.04em;
+}
+.chrome-top .mark{display:flex;align-items:center;gap:14px;}
+.chrome-top .mark .dot{width:10px;height:10px;background:var(--green);display:inline-block;}
+.chrome-top .mark b{color:var(--ink-dim);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;}
+.chrome-top .meta{display:flex;gap:28px;}
+.chrome-top .meta span::before{content:"//";color:var(--ink-mute);margin-right:8px;}
+.chrome-bot{
+  position:absolute; bottom:32px; left:var(--pad-x); right:var(--pad-x);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--font-mono); font-size:16px; color:var(--ink-mute);
+  letter-spacing:0.06em; text-transform:uppercase;
+}
+
+/* type system */
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:var(--type-eyebrow);
+  color:var(--green);
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  margin:0 0 var(--gap-title);
+  display:flex; align-items:center; gap:18px;
+}
+.eyebrow::before{content:"";width:48px;height:2px;background:var(--green);}
+h1.title{
+  font-size:var(--type-title);
+  line-height:1.05;
+  font-weight:600;
+  letter-spacing:-0.02em;
+  margin:0 0 var(--gap-title);
+  color:var(--ink);
+  max-width:1500px;
+  text-wrap:balance;
+}
+h1.display{
+  font-size:var(--type-display);
+  line-height:1.0;
+  font-weight:600;
+  letter-spacing:-0.035em;
+  margin:0 0 var(--gap-title);
+}
+h2.subtitle{
+  font-size:var(--type-subtitle);
+  line-height:1.15;
+  font-weight:400;
+  margin:0 0 var(--gap-item);
+  color:var(--ink);
+  letter-spacing:-0.01em;
+}
+.lede{ font-size:36px; line-height:1.4; color:var(--ink-dim); max-width:1400px; }
+.body{ font-size:var(--type-body); color:var(--ink-dim); }
+.mono{ font-family:var(--font-mono); }
+.green{ color:var(--green); }
+.gold{ color:var(--gold); }
+.dim{ color:var(--ink-mute); }
+em{ font-family:var(--font-serif); font-style:italic; color:var(--ink); font-weight:500;}
+
+/* utility blocks */
+.code{
+  font-family:var(--font-mono);
+  font-size:var(--type-mono);
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:32px 36px;
+  color:var(--ink);
+  line-height:1.55;
+  white-space:pre;
+  overflow:hidden;
+}
+.code .c-comment{ color:var(--ink-mute); }
+.code .c-key{ color:var(--green); }
+.code .c-str{ color:var(--gold); }
+.code .c-bad{ color:var(--red); }
+
+.tag{
+  display:inline-block;
+  font-family:var(--font-mono);
+  font-size:18px;
+  letter-spacing:0.06em;
+  padding:6px 12px;
+  border:1px solid var(--green);
+  color:var(--green);
+  text-transform:uppercase;
+}
+
+.kbd{
+  font-family:var(--font-mono);
+  background:var(--surface);
+  border:1px solid var(--line-strong);
+  border-bottom-width:2px;
+  padding:2px 10px;
+  border-radius:4px;
+  font-size:0.85em;
+  color:var(--ink);
+}
+
+.num-big{
+  font-family:var(--font-mono);
+  font-size:240px;
+  line-height:0.9;
+  font-weight:500;
+  color:var(--green);
+  letter-spacing:-0.04em;
+}
+
+/* layout helpers */
+.grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;}
+.grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+.grid-4{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.grid-12{ display:grid; grid-template-columns:repeat(12,1fr); gap:24px; }
+
+.card{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  padding:32px 36px;
+}
+.card .lbl{
+  font-family:var(--font-mono); font-size:18px;
+  color:var(--green); letter-spacing:0.08em; text-transform:uppercase;
+  margin-bottom:14px;
+}
+.card h3{
+  font-size:32px; font-weight:500; margin:0 0 12px;
+  letter-spacing:-0.01em;
+}
+.card p{ font-size:24px; color:var(--ink-dim); margin:0; line-height:1.4;}
+
+ul.bare{ list-style:none; padding:0; margin:0;}
+ul.bare li{ padding:14px 0; border-bottom:1px solid var(--line); display:flex; gap:20px; align-items:baseline;}
+ul.bare li:last-child{ border-bottom:none;}
+ul.bare li::before{
+  content:">";
+  color:var(--green);
+  font-family:var(--font-mono);
+  font-weight:600;
+}
+
+ul.check{ list-style:none; padding:0; margin:0; }
+ul.check li{
+  padding:18px 0; border-bottom:1px solid var(--line);
+  display:grid; grid-template-columns:56px 1fr; gap:18px; align-items:baseline;
+  font-size:30px;
+}
+ul.check li:last-child{ border-bottom:none;}
+ul.check li::before{
+  content:"[\00a0\00a0]";
+  font-family:var(--font-mono);
+  color:var(--green);
+  font-size:22px;
+  white-space:nowrap;
+}
+
+table.t{
+  width:100%; border-collapse:collapse;
+  font-size:24px;
+}
+table.t th, table.t td{
+  text-align:left; padding:9px 18px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+}
+table.t th{
+  font-family:var(--font-mono);
+  font-size:18px; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--green); font-weight:500;
+  border-bottom:1px solid var(--green);
+}
+table.t td.idx{ font-family:var(--font-mono); color:var(--ink-mute); width:80px;}
+table.t td.strat{ color:var(--ink); }
+
+/* problem slide spec */
+.problem{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:64px;
+  align-items:start;
+  margin-top:30px;
+}
+.problem .num{
+  font-family:var(--font-mono);
+  font-size:160px;
+  line-height:0.9;
+  color:var(--green);
+  font-weight:500;
+  letter-spacing:-0.03em;
+}
+.problem .num small{
+  display:block;
+  font-size:20px;
+  letter-spacing:0.1em;
+  color:var(--ink-mute);
+  text-transform:uppercase;
+  margin-top:14px;
+}
+
+/* section title slide */
+section.section{
+  background:
+    radial-gradient(ellipse at 30% 70%, rgba(34,180,92,0.12), transparent 60%),
+    var(--navy-deep);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+section.section .num{
+  font-family:var(--font-mono);
+  font-size:28px;
+  color:var(--green);
+  letter-spacing:0.2em;
+  margin-bottom:48px;
+}
+section.section h1{
+  font-size:120px;
+  font-weight:600;
+  letter-spacing:-0.03em;
+  line-height:0.95;
+  max-width:1500px;
+  margin:0 0 40px;
+}
+section.section .desc{
+  font-size:32px;
+  color:var(--ink-dim);
+  max-width:1100px;
+  line-height:1.4;
+}
+
+/* cover */
+section.cover{
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(34,180,92,0.18), transparent 55%),
+    radial-gradient(ellipse at 10% 100%, rgba(34,180,92,0.10), transparent 55%),
+    var(--navy-deep);
+  display:flex; flex-direction:column; justify-content:flex-end;
+}
+section.cover h1{
+  font-size:140px;
+  line-height:0.95;
+  font-weight:600;
+  letter-spacing:-0.04em;
+  margin:0 0 48px;
+  max-width:1600px;
+}
+section.cover h1 em{
+  font-family:var(--font-serif);
+  font-style:italic;
+  color:var(--green-soft);
+  font-weight:400;
+}
+section.cover .crumb{
+  font-family:var(--font-mono); font-size:22px;
+  color:var(--ink-dim); letter-spacing:0.12em; text-transform:uppercase;
+  display:flex; gap:24px; align-items:center;
+  margin-bottom:60px;
+}
+section.cover .crumb .pill{ background:var(--green); color:#001008; padding:8px 14px; font-weight:500;}
+section.cover .meta-row{
+  display:flex; justify-content:space-between; align-items:flex-end;
+  border-top:1px solid var(--line-strong);
+  padding-top:32px;
+}
+section.cover .meta-row .col{ font-family:var(--font-mono); font-size:18px; color:var(--ink-mute); letter-spacing:0.06em;}
+section.cover .meta-row .col b{ display:block; color:var(--ink); font-weight:500; font-size:22px; margin-top:6px; letter-spacing:0;}
+
+/* topology diagram */
+.topo{
+  display:grid; grid-template-columns:repeat(5, 1fr); gap:18px;
+  margin-top:40px;
+}
+.topo .t-cell{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  padding:28px 24px;
+  min-height:380px;
+  display:flex; flex-direction:column; gap:18px;
+  position:relative;
+}
+.topo .t-cell .idx{
+  font-family:var(--font-mono); font-size:18px; color:var(--ink-mute); letter-spacing:0.1em;
+}
+.topo .t-cell h4{
+  font-size:24px; font-weight:500; margin:0;
+  letter-spacing:-0.01em;
+}
+.topo .t-cell p{ font-size:18px; color:var(--ink-dim); margin:0; line-height:1.45;}
+.topo .t-cell .viz{ flex:0 0 90px; display:flex; align-items:center; justify-content:center; opacity:0.85;}
+.topo .t-cell.fit{ border-color:var(--green); }
+.topo .t-cell.fit::after{
+  content:"recomendado"; position:absolute; top:-1px; right:-1px;
+  background:var(--green); color:#001008;
+  font-family:var(--font-mono); font-size:14px; padding:4px 10px;
+  letter-spacing:0.08em; text-transform:uppercase;
+}
+
+/* labelled stat */
+.stat{
+  border-left:2px solid var(--green); padding-left:24px;
+}
+.stat b{ display:block; font-family:var(--font-mono); font-size:64px; color:var(--ink); letter-spacing:-0.02em;}
+.stat span{ font-family:var(--font-mono); font-size:18px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-mute);}
+
+/* repo tree */
+.tree{
+  font-family:var(--font-mono); font-size:24px;
+  line-height:1.55;
+  background:var(--bg-2); border:1px solid var(--line);
+  padding:36px 40px;
+  color:var(--ink);
+  white-space:pre;
+}
+.tree .dir{ color:var(--green);}
+.tree .com{ color:var(--ink-mute); }
+
+/* exercise card */
+.ex{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  padding:32px 40px;
+  display:grid;
+  grid-template-columns:1fr 1.3fr;
+  gap:48px;
+  margin-top:18px;
+}
+.ex .left h3{ font-size:28px; font-weight:500; margin:0 0 10px; letter-spacing:-0.01em;}
+.ex .left .meta{
+  font-family:var(--font-mono); font-size:16px; color:var(--ink-mute);
+  letter-spacing:0.08em; text-transform:uppercase; margin-bottom:14px;
+}
+.ex .left p{ font-size:20px; color:var(--ink-dim); margin:0 0 12px; line-height:1.4;}
+.ex .left .tools{ display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;}
+.ex .left .tools .tag{ font-size:16px;}
+.ex .right .lbl{
+  font-family:var(--font-mono); font-size:16px; color:var(--green);
+  letter-spacing:0.1em; text-transform:uppercase; margin-bottom:14px;
+}
+.ex .right pre{
+  font-family:var(--font-mono); font-size:19px;
+  background:var(--navy-deep); border:1px solid var(--line);
+  padding:22px 26px; margin:0;
+  color:var(--ink); line-height:1.5;
+  white-space:pre-wrap;
+}
+.ex ul.check li{ font-size:20px; padding:10px 0;}
+
+/* before / after */
+.ba{ display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+.ba .col{
+  border:1px solid var(--line);
+  padding:30px 32px;
+  background:var(--bg-2);
+}
+.ba .col.bad{ border-color:rgba(224,87,63,0.5);}
+.ba .col.good{ border-color:rgba(34,180,92,0.7);}
+.ba .col .head{
+  font-family:var(--font-mono); font-size:18px;
+  letter-spacing:0.1em; text-transform:uppercase;
+  margin-bottom:16px;
+}
+.ba .col.bad .head{ color:var(--red);}
+.ba .col.good .head{ color:var(--green);}
+.ba .col pre{
+  font-family:var(--font-mono); font-size:21px;
+  margin:0; color:var(--ink); white-space:pre-wrap; line-height:1.5;
+}
+
+/* pipeline */
+.pipe{
+  display:grid; grid-template-columns:repeat(10, 1fr); gap:6px;
+  margin-top:30px;
+}
+.pipe .step{
+  background:var(--bg-2); border:1px solid var(--line);
+  padding:24px 18px; text-align:left;
+  position:relative;
+  display:flex; flex-direction:column; gap:14px; min-height:200px;
+}
+.pipe .step .n{
+  font-family:var(--font-mono); font-size:20px; color:var(--green);
+}
+.pipe .step .ln{ font-size:20px; line-height:1.25; color:var(--ink);}
+.pipe .step.human{ border-color:var(--gold);}
+.pipe .step.human .n{ color:var(--gold);}
+
+/* stack */
+.stack{ display:grid; grid-template-columns:repeat(5,1fr); gap:20px; margin-top:24px;}
+.stack .col{
+  background:var(--bg-2); border:1px solid var(--line);
+  padding:28px 26px;
+  min-height:340px;
+}
+.stack .col .head{
+  font-family:var(--font-mono); font-size:18px; letter-spacing:0.1em;
+  color:var(--green); text-transform:uppercase; margin-bottom:18px;
+  padding-bottom:14px; border-bottom:1px solid var(--line);
+}
+.stack .col ul{ list-style:none; padding:0; margin:0;}
+.stack .col li{ font-size:22px; padding:8px 0; color:var(--ink);}
+.stack .col li small{ display:block; font-family:var(--font-mono); font-size:14px; color:var(--ink-mute); margin-top:2px;}
+
+/* closing */
+section.close{
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(34,180,92,0.14), transparent 65%),
+    var(--navy-deep);
+  display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+}
+section.close blockquote{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-weight:400;
+  font-size:88px;
+  line-height:1.05;
+  color:var(--ink);
+  margin:0 0 48px;
+  max-width:1500px;
+  letter-spacing:-0.02em;
+}
+section.close blockquote em{ color:var(--green-soft); font-family:var(--font-serif); font-style:italic;}
+section.close cite{
+  font-family:var(--font-mono); font-size:22px;
+  color:var(--ink-mute); font-style:normal;
+  letter-spacing:0.1em; text-transform:uppercase;
+}
+section.close cite::before{ content:"— "; color:var(--green);}
+
+/* tiny svgs */
+.svg-line{ stroke:var(--green); stroke-width:1.5; fill:none;}
+.svg-fill{ fill:var(--green); }
+
+/* deck nav · agregado para navegación entre slides y hub */
+.deck-nav{
+  position:absolute;
+  top:14px;
+  right:24px;
+  display:flex;
+  gap:8px;
+  z-index:50;
+  font-family:var(--font-mono);
+  font-size:14px;
+}
+.deck-nav a{
+  color:var(--ink-mute);
+  text-decoration:none;
+  padding:5px 12px;
+  border:1px solid var(--line);
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  background:rgba(10,19,34,0.45);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  transition:color 0.15s, border-color 0.15s, background 0.15s;
+}
+.deck-nav a:hover{
+  color:var(--ink);
+  border-color:var(--green);
+  background:rgba(34,180,92,0.12);
+}
+
+
+/* botón de pantalla completa real (Fullscreen API) */
+.fs-btn{
+  position:fixed; bottom:18px; right:20px;
+  z-index:2147483647;
+  width:46px; height:46px; line-height:1;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'IBM Plex Mono', ui-monospace, monospace; font-size:20px;
+  color:#6E7C95; background:rgba(10,19,34,0.55);
+  border:1px solid rgba(255,255,255,0.16); border-radius:8px;
+  cursor:pointer;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  transition:color .15s, border-color .15s, background .15s;
+}
+.fs-btn:hover{ color:#EAEEF5; border-color:#22B45C; background:rgba(34,180,92,0.16); }
+@media print{ .fs-btn{ display:none !important; } }
+
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+<!-- 01 COVER -->
+<section class="cover" data-label="01 Portada">
+  <div class="crumb">
+    <span class="pill">WORKSHOP</span>
+    <span>Arquitectura · Gobernanza · IA Agéntica</span>
+  </div>
+  <h1>La IA acelera el código.<br/><em>La arquitectura</em> decide si esa aceleración te ayuda o te entierra.</h1>
+  <div class="meta-row">
+    <div class="col">PRESENTADO PARA<b>Equipos de ingeniería</b></div>
+    <div class="col">FORMATO<b>Workshop · 2 días · 16 ejercicios</b></div>
+    <div class="col">TEMA<b>Vibe Coding & Gobernanza</b></div>
+    <div class="col">HERRAMIENTAS<b>Claude Code + Claude Cowork</b></div>
+  </div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 02 -->
+<section data-label="02 Tesis">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Vibe Coding & Gobernanza</b></div>
+    <div class="meta"><span>tesis · 01</span></div>
+  </div>
+  <p class="eyebrow">tesis de apertura</p>
+  <h1 class="display">El error más caro hoy<br/>no es <em>usar mal</em> la IA.</h1>
+  <p class="lede">Es adoptar IA sobre una arquitectura que no tolera aceleración.<br/>El daño no aparece en el primer sprint. Aparece tres trimestres después, cuando ya no se puede revertir sin reescribir.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>02 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 03 Three outcomes -->
+<section data-label="03 Tres salidas">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Vibe Coding & Gobernanza</b></div>
+    <div class="meta"><span>tesis · 02</span></div>
+  </div>
+  <p class="eyebrow">throughput de código × arquitectura</p>
+  <h1 class="title">La IA multiplica el throughput.<br/>La arquitectura decide qué se multiplica.</h1>
+  <div class="grid-3" style="margin-top:48px;">
+    <div class="card" style="border-color:rgba(34,180,92,0.6);">
+      <div class="lbl">salida A</div>
+      <h3>Capacidad compuesta</h3>
+      <p>Cada feature compone con la anterior. El sistema soporta más velocidad sin perder coherencia.</p>
+    </div>
+    <div class="card" style="border-color:rgba(232,184,66,0.5);">
+      <div class="lbl" style="color:var(--gold)">salida B</div>
+      <h3>Deuda técnica exponencial</h3>
+      <p>El equipo entrega más rápido, pero cada release agrega más fricción a la siguiente.</p>
+    </div>
+    <div class="card" style="border-color:rgba(224,87,63,0.5);">
+      <div class="lbl" style="color:var(--red)">salida C</div>
+      <h3>Colapso operativo</h3>
+      <p>La velocidad supera la capacidad de razonar el sistema. Los incidentes ya no tienen dueño.</p>
+    </div>
+  </div>
+  <p class="body" style="margin-top:48px;">No hay una cuarta. La elección la hace tu arquitectura, no tu IA.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>03 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 04 What this assessment evaluates -->
+<section data-label="04 Qué evalúa">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Vibe Coding & Gobernanza</b></div>
+    <div class="meta"><span>marco · 01</span></div>
+  </div>
+  <p class="eyebrow">qué evalúa este workshop</p>
+  <h1 class="title">No estamos eligiendo framework.<br/>Estamos detectando topología y construyendo gobernanza.</h1>
+  <div class="grid-2" style="margin-top:32px;">
+    <div>
+      <p class="lede" style="margin-top:0">Lo que medimos no es qué stack usas, sino si la <em>topología</em> de tu sistema es coherente con el nivel de aceleración que la IA va a producir sobre él. Cada concepto del workshop tiene su ejercicio sobre el repo real del equipo.</p>
+      <p class="body" style="margin-top:24px;">Día 01: 12 ejercicios de diagnóstico con Cowork. Día 02: 4 ejercicios maestros de implementación con Code.</p>
+    </div>
+    <div>
+      <ul class="bare">
+        <li>El dominio y su complejidad real</li>
+        <li>El nivel de autonomía deseado para la IA</li>
+        <li>La gobernanza que el equipo puede sostener</li>
+        <li>El modelo de colaboración humano-IA</li>
+        <li>La capacidad operativa del equipo hoy</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>04 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- Marker Día 1 -->
+<section class="section" data-label="Día 01 marker">
+  <div class="num">DÍA 01 · DIAGNÓSTICO</div>
+  <h1>Día 01<br/>Topologías + 12 problemas.</h1>
+  <p class="desc">Mañana: cinco topologías que pueden absorber IA. Tarde: los 12 modos de degradación que la IA introduce, cada uno con un ejercicio de diagnóstico sobre tu repo. Herramienta principal: Claude Cowork para explorar; Claude Code donde haya que correr análisis.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 05 SECTION: Topologías -->
+<section class="section" data-label="05 Sección Topologías">
+  <div class="num">PARTE 01 · 05</div>
+  <h1>Cinco topologías,<br/>cinco contextos.</h1>
+  <p class="desc">El mapa de arquitecturas que pueden absorber IA sin colapsar. La elección no es de gusto: cada topología tolera un perfil de complejidad y autonomía distinto.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 06 Cinco topologías -->
+<section data-label="06 Cinco topologías">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Topologías arquitectónicas</b></div>
+    <div class="meta"><span>parte 01</span></div>
+  </div>
+  <p class="eyebrow">cinco topologías · cinco contextos</p>
+  <h1 class="title">Cada arquitectura tolera un perfil distinto de aceleración.</h1>
+  <div class="topo">
+    <div class="t-cell fit">
+      <div class="idx">01</div>
+      <div class="viz"><svg width="120" height="70" viewBox="0 0 120 70"><rect x="2" y="2" width="116" height="66" class="svg-line"/><line x1="40" y1="2" x2="40" y2="68" class="svg-line"/><line x1="80" y1="2" x2="80" y2="68" class="svg-line"/></svg></div>
+      <h4>Modular Monolith</h4>
+      <p>Producto temprano o mediano con dominio cohesivo. Boundaries explícitos, despliegue único.</p>
+    </div>
+    <div class="t-cell fit">
+      <div class="idx">02</div>
+      <div class="viz"><svg width="120" height="70" viewBox="0 0 120 70"><polygon points="60,5 105,30 105,55 60,68 15,55 15,30" class="svg-line"/><circle cx="60" cy="40" r="14" class="svg-line"/></svg></div>
+      <h4>Hexagonal</h4>
+      <p>Necesidad de desacoplamiento y múltiples integraciones. Dominio aislado, adaptadores intercambiables.</p>
+    </div>
+    <div class="t-cell">
+      <div class="idx">03</div>
+      <div class="viz"><svg width="120" height="70" viewBox="0 0 120 70"><circle cx="20" cy="35" r="8" class="svg-line"/><circle cx="60" cy="35" r="8" class="svg-line"/><circle cx="100" cy="35" r="8" class="svg-line"/><line x1="28" y1="35" x2="52" y2="35" class="svg-line"/><line x1="68" y1="35" x2="92" y2="35" class="svg-line"/></svg></div>
+      <h4>Event-Driven</h4>
+      <p>Procesos asincrónicos y workflows complejos. Comunicación por eventos, acoplamiento temporal.</p>
+    </div>
+    <div class="t-cell">
+      <div class="idx">04</div>
+      <div class="viz"><svg width="120" height="70" viewBox="0 0 120 70"><rect x="20" y="15" width="40" height="40" class="svg-line"/><circle cx="90" cy="35" r="14" class="svg-line"/><line x1="60" y1="35" x2="76" y2="35" class="svg-line"/></svg></div>
+      <h4>Agent-Oriented</h4>
+      <p>Workflow-native: IA opera tareas semiautónomas con tools, memoria y pasos verificables.</p>
+    </div>
+    <div class="t-cell">
+      <div class="idx">05</div>
+      <div class="viz"><svg width="120" height="70" viewBox="0 0 120 70"><rect x="5" y="10" width="22" height="22" class="svg-line"/><rect x="35" y="10" width="22" height="22" class="svg-line"/><rect x="65" y="10" width="22" height="22" class="svg-line"/><rect x="95" y="10" width="22" height="22" class="svg-line"/><rect x="20" y="40" width="22" height="22" class="svg-line"/><rect x="50" y="40" width="22" height="22" class="svg-line"/><rect x="80" y="40" width="22" height="22" class="svg-line"/></svg></div>
+      <h4>Microservices</h4>
+      <p>Escala organizacional y dominios altamente separados. Costo operativo alto, autonomía alta.</p>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>07 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 07 most companies don't need microservices -->
+<section data-label="07 No necesitas microservicios">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Topologías arquitectónicas</b></div>
+    <div class="meta"><span>parte 01</span></div>
+  </div>
+  <div class="grid-2" style="align-items:center; height:100%;">
+    <div>
+      <p class="eyebrow">verdad incómoda</p>
+      <h1 class="title" style="margin-bottom:24px;">La mayoría de empresas no necesita microservicios.</h1>
+      <p class="lede">Los microservicios resuelven un problema <em>organizacional</em> de coordinación entre equipos. No resuelven un problema técnico de complejidad. Y traen consigo costos operativos que la IA <em>no</em> compensa: observabilidad distribuida, contratos, versionado, idempotencia, eventual consistency.</p>
+    </div>
+    <div>
+      <div class="stat" style="margin-bottom:36px;">
+        <span>punto de partida típico</span>
+        <b>Modular Monolith + Hexagonal</b>
+      </div>
+      <div class="stat" style="margin-bottom:36px;">
+        <span>cuando hay async real</span>
+        <b>Event-Driven moderado</b>
+      </div>
+      <div class="stat">
+        <span>cuando hay >40 ingenieros y 6+ dominios</span>
+        <b>Microservicios — no antes</b>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>08 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 08 Starting point -->
+<section data-label="08 Punto de partida">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Topologías arquitectónicas</b></div>
+    <div class="meta"><span>parte 01</span></div>
+  </div>
+  <p class="eyebrow">recomendación operativa</p>
+  <h1 class="title">Empieza simple. Hexagonal te da los boundaries que la IA va a respetar.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div class="card">
+      <div class="lbl">por qué Modular Monolith</div>
+      <ul class="bare" style="font-size:24px;">
+        <li>Boundaries explícitos sin overhead distribuido</li>
+        <li>Refactor barato — la IA puede mover código entre módulos</li>
+        <li>Observabilidad simple — un solo proceso</li>
+        <li>Tests rápidos — feedback loop corto para la IA</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="lbl">por qué Hexagonal</div>
+      <ul class="bare" style="font-size:24px;">
+        <li>El dominio no toca infraestructura — la IA no la corrompe</li>
+        <li>Ports & adapters son contratos legibles para LLMs</li>
+        <li>Permite reemplazar adaptadores sin tocar reglas de negocio</li>
+        <li>Habilita contract tests — verificables por fitness functions</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>09 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 09 SECTION: 12 problemas -->
+<section class="section" data-label="09 Sección 12 problemas">
+  <div class="num">PARTE 02 · 09</div>
+  <h1>Doce formas en que la IA<br/>degrada tu sistema.</h1>
+  <p class="desc">Ningún equipo cae en uno solo. Caen en cuatro o cinco al mismo tiempo, y los efectos se componen. Reconocerlos es prerrequisito para mitigarlos.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 10 Map of 12 problems -->
+<section data-label="10 Mapa 12 problemas">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Los 12 problemas del Vibe Coding</b></div>
+    <div class="meta"><span>parte 02</span></div>
+  </div>
+  <p class="eyebrow">mapa completo</p>
+  <h1 class="title">Cuatro categorías. Doce síntomas. Todos componibles.</h1>
+  <div class="grid-4" style="margin-top:40px;">
+    <div>
+      <div class="tag" style="margin-bottom:18px;">Estructural</div>
+      <ul class="bare" style="font-size:24px;">
+        <li>01 · Architecture Drift</li>
+        <li>02 · Context Collapse</li>
+        <li>03 · Complexity Inflation</li>
+        <li>07 · Hidden Coupling</li>
+      </ul>
+    </div>
+    <div>
+      <div class="tag" style="margin-bottom:18px;">Operacional</div>
+      <ul class="bare" style="font-size:24px;">
+        <li>04 · Memory Leaks</li>
+        <li>08 · Testing Theater</li>
+        <li>09 · Operational Fragility</li>
+      </ul>
+    </div>
+    <div>
+      <div class="tag" style="margin-bottom:18px;">Cognitivo</div>
+      <ul class="bare" style="font-size:24px;">
+        <li>06 · Semantic Inconsistency</li>
+        <li>10 · Prompt-Driven Architecture</li>
+        <li>12 · Skill Atrophy</li>
+      </ul>
+    </div>
+    <div>
+      <div class="tag" style="margin-bottom:18px;">Métrico</div>
+      <ul class="bare" style="font-size:24px;">
+        <li>05 · False Sense of Velocity</li>
+        <li>11 · Local Optimization Trap</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>11 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 11 Problem 01 -->
+<section data-label="11 Problema 01 Drift">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Los 12 problemas</b></div>
+    <div class="meta"><span>01 · drift</span></div>
+  </div>
+  <p class="eyebrow">problema 01 · architecture drift</p>
+  <h1 class="title">El sistema evoluciona como coral, no como arquitectura.</h1>
+  <div class="problem">
+    <div class="num">01<small>architecture drift</small></div>
+    <div>
+      <p class="lede" style="margin:0 0 28px;">Cada prompt agrega decisiones locales <em>razonables</em>. Pero nadie está defendiendo invariantes, boundaries, patrones, contratos, ni la semántica global del sistema.</p>
+      <ul class="bare" style="font-size:26px;">
+        <li>Decisiones aisladas se acumulan sin documentación</li>
+        <li>Patrones contradictorios coexisten en el mismo módulo</li>
+        <li>El "estilo de la casa" se diluye en cada PR generada por IA</li>
+        <li>Nadie puede explicar por qué el sistema está como está</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>12 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- Ejercicio 01 Drift -->
+<section data-label="Ejercicio 01 Auditoría drift">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio práctico · 01 / 16</b></div>
+    <div class="meta"><span>contra · architecture drift</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 01 · architecture drift</p>
+  <h1 class="title">Auditoría de drift sobre los últimos 90 días.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 30 min &nbsp;·&nbsp; ROL · arquitecto + Claude Code</div>
+      <h3>Objetivo</h3>
+      <p>Detectar dónde se degradó la arquitectura desde el último commit "estable" y producir un reporte priorizado de remediación.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Definir el commit base ("punto de salud")</li>
+        <li>Pedir auditoría de drift contra ese commit</li>
+        <li>Cruzar con ADRs vigentes — qué se violó</li>
+        <li>Priorizar 3 remediaciones por ratio impacto/coste</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude code</span><span class="tag">git history</span><span class="tag">remediación</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido · claude code</div>
+<pre>Compara el repo en HEAD contra commit
+&lt;SHA&gt;. Identifica drift respecto a:
+
+· /ai-system/architecture/boundaries.md
+· /ai-system/architecture/anti-patterns.md
+· /ai-system/architecture/adr/*.md
+
+Para cada violación reporta:
+  archivo:línea
+  regla violada
+  severidad (alta/media/baja)
+  remediación mínima viable
+
+Ordena por severidad descendente.
+No propongas refactors masivos.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>13 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 12 Problem 02 Context collapse -->
+<section data-label="12 Problema 02 Context collapse">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Los 12 problemas</b></div>
+    <div class="meta"><span>02 · context collapse</span></div>
+  </div>
+  <p class="eyebrow">problema 02 · context collapse</p>
+  <h1 class="title">La IA trabaja por ventanas de contexto. Tu sistema no.</h1>
+  <div class="problem">
+    <div class="num">02<small>context collapse</small></div>
+    <div>
+      <p class="lede" style="margin:0 0 28px;">La IA solo ve lo que cabe en su ventana. El sistema completo no cabe. A medida que el proyecto crece, la IA pierde comprensión histórica, olvida decisiones y contradice implementaciones previas.</p>
+      <div class="grid-2" style="gap:32px;">
+        <div class="card"><div class="lbl">síntoma</div><p>"La IA reimplementa algo que ya existe en otro módulo."</p></div>
+        <div class="card"><div class="lbl">causa</div><p>No tiene memoria persistente del sistema. Cada sesión empieza ciega.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>14 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- Ejercicio 02 Context collapse -->
+<section data-label="Ejercicio 02 Mini Memory Pack">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio práctico · 02 / 16</b></div>
+    <div class="meta"><span>contra · context collapse</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 02 · context collapse</p>
+  <h1 class="title">Carga el contexto del repo en una sesión Cowork.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 25 min &nbsp;·&nbsp; ROL · 1 ingeniero + Claude Cowork</div>
+      <h3>Objetivo</h3>
+      <p>Probar el efecto de un contexto curado vs vacío. Comparar respuestas de Cowork sobre la misma pregunta con y sin Memory Pack mínimo.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Abrir nueva conversación en Cowork sin contexto</li>
+        <li>Hacer una pregunta arquitectónica (ej. "¿dónde reescribiría el módulo X?")</li>
+        <li>Repetir con architecture.md + boundaries.md cargados</li>
+        <li>Comparar especificidad y propuestas reimplementadas</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude cowork</span><span class="tag">comparativa</span><span class="tag">memory pack</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido · claude cowork</div>
+<pre>[Adjuntar architecture.md + boundaries.md]
+
+Eres asistente arquitectónico de este
+repo. Antes de responder, lista:
+
+1. Qué módulos existen y sus responsabilidades
+2. Qué boundaries no se pueden cruzar
+3. Qué decisiones (ADR) están vigentes
+
+Luego responde:
+"¿Dónde y cómo agregaría una nueva
+capacidad de notificaciones sin violar
+los boundaries actuales?"
+
+Si falta evidencia, di "sin evidencia".</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>15 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 13 Problem 03 Complexity Inflation -->
+<section data-label="13 Problema 03 Complexity inflation">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Los 12 problemas</b></div>
+    <div class="meta"><span>03 · complexity inflation</span></div>
+  </div>
+  <p class="eyebrow">problema 03 · complexity inflation</p>
+  <h1 class="title">La IA sobreconstruye por defecto.</h1>
+  <div class="problem">
+    <div class="num">03<small>complexity inflation</small></div>
+    <div>
+      <p class="lede" style="margin:0 0 28px;">El modelo está entrenado con código de proyectos grandes. Por defecto produce abstracciones de proyectos grandes — incluso para problemas chicos.</p>
+      <div class="grid-4" style="gap:18px;">
+        <div class="card" style="padding:20px 24px;"><h3 style="font-size:24px;">Factories innecesarias</h3></div>
+        <div class="card" style="padding:20px 24px;"><h3 style="font-size:24px;">Interfaces absurdas</h3></div>
+        <div class="card" style="padding:20px 24px;"><h3 style="font-size:24px;">Generic hell</h3></div>
+        <div class="card" style="padding:20px 24px;"><h3 style="font-size:24px;">Wrappers infinitos</h3></div>
+      </div>
+      <p class="body" style="margin-top:28px;">Sin un presupuesto de complejidad explícito, la IA siempre elige la versión más sofisticada de la solución.</p>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>16 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- Ejercicio 03 Complexity inflation -->
+<section data-label="Ejercicio 03 Anti-overengineering">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio práctico · 03 / 16</b></div>
+    <div class="meta"><span>contra · complexity inflation</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 03 · complexity inflation</p>
+  <h1 class="title">Audita un módulo y elimina lo que no debería estar.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 20 min &nbsp;·&nbsp; ROL · 1 ingeniero + Claude Cowork</div>
+      <h3>Objetivo</h3>
+      <p>Establecer un presupuesto de complejidad explícito y detectar abstracciones innecesarias añadidas por la IA en los últimos sprints.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Elegir un módulo con &gt; 200 LoC añadidas en 30 días</li>
+        <li>Pedir a Cowork que liste interfaces, factories y wrappers con un solo uso</li>
+        <li>Marcar cuáles eliminar / inlinizar / mantener</li>
+        <li>Acordar 1 regla de presupuesto: "no factory sin 2+ implementaciones"</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude cowork</span><span class="tag">presupuesto complejidad</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido · claude cowork</div>
+<pre>Lee el módulo &lt;ruta&gt; y lista:
+
+1. Interfaces con 1 sola implementación
+2. Factories que solo se llaman en 1 sitio
+3. Wrappers que reexportan sin agregar valor
+4. Genéricos &lt;T&gt; con 1 sola instanciación
+5. Capas de adaptador sin cambio de tipo
+
+Para cada uno, propón:
+   - inlinizar
+   - eliminar
+   - mantener (justifica con &gt;1 razón)
+
+No reescribas el código. Solo el inventario.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>17 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 14 Problem 04 Memory Leaks -->
+<section data-label="14 Problema 04 Memory leaks">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Los 12 problemas</b></div>
+    <div class="meta"><span>04 · memory leaks</span></div>
+  </div>
+  <p class="eyebrow">problema 04 · memory leaks técnicos y cognitivos</p>
+  <h1 class="title">Hay leaks que el profiler no ve.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div class="card">
+      <div class="lbl">técnicos</div>
+      <h3 style="margin-bottom:18px;">Lo que el sistema acumula</h3>
+      <ul class="bare" style="font-size:24px;">
+        <li>Listeners sin cleanup</li>
+        <li>Caches infinitos</li>
+        <li>Sockets vivos</li>
+        <li>Referencias circulares</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:rgba(232,184,66,0.5);">
+      <div class="lbl" style="color:var(--gold);">cognitivos</div>
+      <h3 style="margin-bottom:18px;">Lo que el equipo deja de saber</h3>
+      <ul class="bare" style="font-size:24px;">
+        <li>Qué partes son críticas</li>
+        <li>Qué depende de qué</li>
+        <li>Qué puede romperse y cómo</li>
+        <li>Quién es dueño de cada subsistema</li>
+      </ul>
+    </div>
+  </div>
+  <p class="body" style="margin-top:36px; max-width:1500px;">Los segundos son peores. Los técnicos se diagnostican; los cognitivos se descubren cuando ya hubo un incidente.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>18 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- Ejercicio 04 Memory leaks -->
+<section data-label="Ejercicio 04 Audit leaks">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio práctico · 04 / 16</b></div>
+    <div class="meta"><span>contra · memory leaks</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 04 · memory leaks técnicos y cognitivos</p>
+  <h1 class="title">Inventaría lo que el sistema acumula y lo que nadie ya entiende.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 25 min &nbsp;·&nbsp; ROL · 1 ingeniero + Claude Code</div>
+      <h3>Objetivo</h3>
+      <p>Producir dos listas: leaks técnicos potenciales y leaks cognitivos (subsistemas sin dueño claro). Ambas alimentan el siguiente sprint.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Pedir a Claude Code un grep de listeners sin cleanup, caches sin eviction y sockets sin close</li>
+        <li>Listar los módulos que no aparecen en CODEOWNERS</li>
+        <li>Cruzar con incidentes recientes — ¿alguno tocó un módulo huérfano?</li>
+        <li>Asignar dueño a cada módulo huérfano antes de cerrar el ejercicio</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude code</span><span class="tag">codeowners</span><span class="tag">runbook</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido · claude code</div>
+<pre>Realiza dos auditorías en este repo:
+
+A. Técnica:
+   · addEventListener sin removeEventListener
+   · setInterval / setTimeout sin clear
+   · subscribe sin unsubscribe
+   · Map / Set globales que solo crecen
+   · sockets / streams sin close
+
+B. Cognitiva:
+   · módulos sin entrada en CODEOWNERS
+   · módulos modificados por IA en últimos
+     30 días sin revisión humana registrada
+
+Output: dos tablas markdown.
+Ruta · línea · síntoma.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>19 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 15 Problem 05 False velocity -->
+<section data-label="15 Problema 05 False velocity">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Los 12 problemas</b></div>
+    <div class="meta"><span>05 · false velocity</span></div>
+  </div>
+  <div class="grid-2" style="align-items:center; height:100%;">
+    <div>
+      <p class="eyebrow">problema 05 · false sense of velocity</p>
+      <h1 class="title">Generar código <em>no</em> es entregar capacidad sostenible.</h1>
+      <p class="lede">Las dashboards muestran más PRs, más líneas, más features. El sistema parece más rápido. Pero la velocidad de salida no es la misma cosa que la velocidad de aprendizaje del producto.</p>
+    </div>
+    <div>
+      <div class="num-big">3.4×</div>
+      <p class="body" style="margin-top:14px;">PRs por semana</p>
+      <hr style="border:none;border-top:1px solid var(--line); margin:32px 0;">
+      <div class="num-big" style="color:var(--gold);">+62%</div>
+      <p class="body" style="margin-top:14px;">tiempo medio para resolver incidentes en producción</p>
+      <p class="dim mono" style="font-size:18px; margin-top:24px;">// patrón observado en equipos sin gobernanza</p>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>20 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- Ejercicio 05 False velocity -->
+<section data-label="Ejercicio 05 Métricas sostenibles">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio práctico · 05 / 16</b></div>
+    <div class="meta"><span>contra · false velocity</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 05 · false sense of velocity</p>
+  <h1 class="title">Distingue throughput de aprendizaje real.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 20 min &nbsp;·&nbsp; ROL · tech lead + Claude Cowork</div>
+      <h3>Objetivo</h3>
+      <p>Identificar qué métricas actuales son <em>vanity</em> (PRs, líneas, features) y reemplazarlas por métricas sostenibles (lead-time, time-to-restore, change-fail-rate).</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Listar las 5 métricas que el equipo reporta hoy</li>
+        <li>Pedir a Cowork clasificarlas: vanity / saludable / mixta</li>
+        <li>Definir 4 métricas DORA + 1 de incidente para reemplazar las vanity</li>
+        <li>Acordar dónde se ven (dashboard único o muere)</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude cowork</span><span class="tag">DORA</span><span class="tag">dashboard</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido · claude cowork</div>
+<pre>Te paso las métricas que reportamos hoy:
+
+  · PRs/semana
+  · líneas modificadas
+  · features cerradas
+  · % cobertura
+  · velocidad story points
+
+Para cada una clasifica:
+   - vanity (mide actividad, no valor)
+   - saludable (mide capacidad)
+   - mixta (depende del uso)
+
+Propón 5 métricas que reemplacen las
+vanity, alineadas a DORA + lead-to-incident.
+Para cada una: definición, fuente de datos,
+frecuencia, dueño.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>21 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 16 Problem 06 Semantic Inconsistency -->
+<section data-label="16 Problema 06 Semantic inconsistency">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Los 12 problemas</b></div>
+    <div class="meta"><span>06 · semantic inconsistency</span></div>
+  </div>
+  <p class="eyebrow">problema 06 · semantic inconsistency</p>
+  <h1 class="title">La IA no entiende tu dominio.<br/>Predice plausibilidad lingüística.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div>
+      <p class="lede">El modelo no sabe qué significa <em>"transferencia"</em>, <em>"liquidación"</em> o <em>"cliente"</em> en tu sistema. Sabe qué palabras suelen acompañarlas en código que ha visto antes.</p>
+      <p class="body" style="margin-top:24px;">Cuando tu dominio tiene términos cargados — regulatorios, contractuales, de riesgo — la IA produce código que <em>parece</em> correcto pero contradice tu modelo.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">síntomas típicos</div>
+      <ul class="bare" style="font-size:24px;">
+        <li>Mismo concepto con tres nombres distintos</li>
+        <li>Validaciones que duplican lógica de dominio</li>
+        <li>Estados implícitos que el dominio prohíbe</li>
+        <li>Términos del lenguaje del negocio mal aplicados</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>22 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- Ejercicio 06 Semantic inconsistency -->
+<section data-label="Ejercicio 06 Glosario de dominio">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio práctico · 06 / 16</b></div>
+    <div class="meta"><span>contra · semantic inconsistency</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 06 · semantic inconsistency</p>
+  <h1 class="title">Extrae el lenguaje ubicuo que ya vive en el código.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 30 min &nbsp;·&nbsp; ROL · domain expert + ingeniero + Cowork</div>
+      <h3>Objetivo</h3>
+      <p>Producir <span class="mono">domain-glossary.md</span> con cada término del negocio que aparece en el código, su definición canónica y los aliases que se deben corregir.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Listar 20 términos del dominio que aparecen en código</li>
+        <li>Pedir a Cowork detectar aliases y sinónimos en el repo</li>
+        <li>Acordar el término canónico con el experto de dominio</li>
+        <li>Marcar deprecaciones para el siguiente refactor</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude cowork</span><span class="tag">domain expert</span><span class="tag">glossary</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido · claude cowork</div>
+<pre>Lista los 30 términos de dominio más
+frecuentes en el código (clases, tipos,
+nombres de variables, comentarios).
+
+Para cada término:
+   · forma canónica
+   · aliases detectados (Cliente / User /
+     Account / Customer)
+   · ubicaciones (rutas representativas)
+   · ¿estado, evento, agregado, valor?
+
+Marca los términos con &gt;1 alias como
+"normalizar". No renombres aún.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>23 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 17 Problem 07 Hidden Coupling -->
+<section data-label="17 Problema 07 Hidden coupling">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Los 12 problemas</b></div>
+    <div class="meta"><span>07 · hidden coupling</span></div>
+  </div>
+  <p class="eyebrow">problema 07 · hidden coupling explosion</p>
+  <h1 class="title">La IA crea acoplamientos que no aparecen en el diff.</h1>
+  <div class="problem">
+    <div class="num">07<small>hidden coupling</small></div>
+    <div>
+      <p class="lede" style="margin:0 0 28px;">Un campo agregado en un servicio. Un nuevo evento publicado. Un retry implícito. Tres semanas después, otro módulo depende silenciosamente de cualquiera de ellos. El acoplamiento ya está, pero no en el código que la IA mostró.</p>
+      <ul class="check" style="font-size:26px;">
+        <li>Servicios que comparten esquemas sin contrato explícito</li>
+        <li>Tareas que dependen de side-effects de otras tareas</li>
+        <li>Tests que pasan solo en cierto orden</li>
+        <li>Configuración compartida que nadie reclamó como dueño</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>24 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- Ejercicio 07 Hidden coupling -->
+<section data-label="Ejercicio 07 Coupling map">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio práctico · 07 / 16</b></div>
+    <div class="meta"><span>contra · hidden coupling</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 07 · hidden coupling explosion</p>
+  <h1 class="title">Vuelve visibles los acoplamientos que el diff no muestra.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 30 min &nbsp;·&nbsp; ROL · 1 ingeniero + Claude Code</div>
+      <h3>Objetivo</h3>
+      <p>Generar el grafo real de dependencias entre módulos y detectar acoplamientos no documentados, ciclos y violaciones a boundaries esperados.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Correr <span class="mono">dependency-cruiser</span> con configuración baseline</li>
+        <li>Pedir a Code anotar el grafo: ciclos, cross-feature, dominio→infra</li>
+        <li>Identificar acoplamientos vía side-effects (no en imports)</li>
+        <li>Escribir 1 ADR que decida cómo resolver el acoplamiento más caro</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude code</span><span class="tag">dependency-cruiser</span><span class="tag">grafo</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido · claude code</div>
+<pre>Genera el grafo de dependencias de este
+repo con dependency-cruiser. Luego:
+
+1. Lista los ciclos (orden topológico fallido)
+2. Imports de domain/* → infra/*
+3. Imports cross-feature
+4. Side-effect coupling: módulos que
+   se rompen si NO se importa otro
+   antes (revisa side-effects en index)
+
+Output: tabla por categoría +
+recomendación de boundary a codificar.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>25 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 18 Problem 08 Testing Theater -->
+<section data-label="18 Problema 08 Testing theater">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Los 12 problemas</b></div>
+    <div class="meta"><span>08 · testing theater</span></div>
+  </div>
+  <p class="eyebrow">problema 08 · testing theater</p>
+  <h1 class="title">Tests verdes ≠ sistema seguro.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div>
+      <p class="lede">La IA es muy buena escribiendo tests que pasan. Eso no es un cumplido.</p>
+      <p class="body" style="margin-top:24px;">Tests escritos contra la <em>implementación</em> que la IA acaba de escribir verifican que el código hace lo que el código dice — no que el sistema hace lo que el dominio requiere.</p>
+    </div>
+    <div class="ba">
+      <div class="col bad">
+        <div class="head">test de implementación</div>
+<pre>expect(svc.calc()).toBe(
+  svc.calc()
+)
+// pasa siempre</pre>
+      </div>
+      <div class="col good">
+        <div class="head">test de comportamiento</div>
+<pre>given: cuenta saldo 100
+when:  retiro 150
+then:  rechazado
+       y saldo == 100</pre>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>26 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- Ejercicio 08 Testing theater -->
+<section data-label="Ejercicio 08 Tests por comportamiento">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio práctico · 08 / 16</b></div>
+    <div class="meta"><span>contra · testing theater</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 08 · testing theater</p>
+  <h1 class="title">Reescribe tres tests de implementación como tests de comportamiento.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 30 min &nbsp;·&nbsp; ROL · 1 ingeniero + Claude Code</div>
+      <h3>Objetivo</h3>
+      <p>Convertir tests tautológicos generados por la IA en tests <em>given-when-then</em> contra reglas de dominio. Romperlos a propósito para validar señal.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Identificar 3 tests que verifican implementación, no comportamiento</li>
+        <li>Escribir cada uno como escenario de dominio (given/when/then)</li>
+        <li>Romper deliberadamente la regla — el test debe fallar</li>
+        <li>Restaurar — debe pasar</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude code</span><span class="tag">vitest</span><span class="tag">given-when-then</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido · claude code</div>
+<pre>Toma estos tests y reescríbelos como
+tests de comportamiento de dominio:
+
+  &lt;rutas&gt;
+
+Reglas:
+   · No mockear el código bajo prueba
+   · Solo mockear infra (DB, HTTP, time)
+   · Estructura given-when-then explícita
+   · El nombre del test es la regla
+     de negocio, no la función
+
+Después, modifica el dominio para violar
+la regla. El test DEBE fallar. Si pasa,
+el test sigue siendo teatro.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>27 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 19 Problem 09 Operational Fragility -->
+<section data-label="19 Problema 09 Operational fragility">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Los 12 problemas</b></div>
+    <div class="meta"><span>09 · operational fragility</span></div>
+  </div>
+  <p class="eyebrow">problema 09 · operational fragility</p>
+  <h1 class="title">La IA rara vez piensa en producción.</h1>
+  <p class="lede" style="margin-top:24px;">El modelo optimiza por código que <em>compila y pasa los tests</em>. Eso es la mitad inferior del ciclo de vida.</p>
+  <div class="grid-4" style="margin-top:48px;">
+    <div class="card"><div class="lbl">observabilidad</div><p>Logs sin estructura, métricas ausentes, traces que no atraviesan boundaries.</p></div>
+    <div class="card"><div class="lbl">backpressure</div><p>Consumidores sin límite. Productores que no respetan colas saturadas.</p></div>
+    <div class="card"><div class="lbl">retries</div><p>Reintentos sin backoff, sin idempotencia, sin circuit breakers.</p></div>
+    <div class="card"><div class="lbl">race conditions</div><p>Estado compartido sin locks, lecturas-modificaciones-escrituras no atómicas.</p></div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>28 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- Ejercicio 09 Operational fragility -->
+<section data-label="Ejercicio 09 Production readiness">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio práctico · 09 / 16</b></div>
+    <div class="meta"><span>contra · operational fragility</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 09 · operational fragility</p>
+  <h1 class="title">Production readiness checklist sobre un servicio real.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 25 min &nbsp;·&nbsp; ROL · 1 ingeniero + Claude Code</div>
+      <h3>Objetivo</h3>
+      <p>Aplicar la mitad operativa que la IA ignora: observabilidad, backpressure, retries, race conditions. Cerrar el ciclo con un PR de instrumentación.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Elegir un endpoint o consumer crítico (uno por equipo)</li>
+        <li>Pedir a Code el checklist y los gaps detectados</li>
+        <li>Generar un PR que añada logs estructurados, métricas y backoff</li>
+        <li>Validar: ¿el SLO es testeable con lo añadido?</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude code</span><span class="tag">opentelemetry</span><span class="tag">backoff</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido · claude code</div>
+<pre>Audita el servicio &lt;ruta&gt; contra este
+checklist de readiness:
+
+  [ ] Logs estructurados con trace_id
+  [ ] Métricas: latencia p50/p95/p99,
+      error rate, throughput
+  [ ] Retries con exponential backoff
+  [ ] Idempotencia donde reintenta
+  [ ] Circuit breaker en dependencias
+  [ ] Backpressure en consumers
+  [ ] Locks o atómicos en estado compartido
+
+Lista gaps con severidad y propón
+el PR mínimo viable que los cierra.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>29 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 20 Problem 10 Prompt-driven architecture -->
+<section data-label="20 Problema 10 Prompt-driven architecture">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Los 12 problemas</b></div>
+    <div class="meta"><span>10 · prompt-driven</span></div>
+  </div>
+  <p class="eyebrow">problema 10 · prompt-driven architecture</p>
+  <h1 class="title">Tu arquitectura no debería emerger de prompts ad-hoc.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div>
+      <p class="lede">Cuando cada feature se construye prompteando, la arquitectura es la suma agregada de las decisiones puntuales que la IA tomó esa semana — no una decisión consciente del equipo.</p>
+      <p class="body" style="margin-top:24px;">El resultado: un sistema cuyo diseño nadie eligió, pero todos heredan.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">señales tempranas</div>
+      <ul class="bare" style="font-size:24px;">
+        <li>Cada PR introduce una librería distinta para lo mismo</li>
+        <li>Los layers están mezclados de forma diferente en cada feature</li>
+        <li>El equipo descubre patrones nuevos leyendo el repo, no decidiéndolos</li>
+        <li>Las ADRs llegan después de la implementación, si llegan</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>30 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- Ejercicio 10 Prompt-driven -->
+<section data-label="Ejercicio 10 Refactor contractual">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio práctico · 10 / 16</b></div>
+    <div class="meta"><span>contra · prompt-driven architecture</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 10 · prompt-driven architecture</p>
+  <h1 class="title">Refactoriza un módulo con un prompt vago vs uno contractual.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 45 min &nbsp;·&nbsp; ROL · 1 ingeniero + Claude Cowork</div>
+      <h3>Objetivo</h3>
+      <p>Probar la diferencia entre un prompt vago y uno contractual sobre el <em>mismo</em> refactor. Comparar PRs lado a lado: drift introducido, archivos tocados, tests rotos.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Elegir un módulo de tamaño medio (300–800 LoC)</li>
+        <li>Pedir refactor con prompt vago en una rama</li>
+        <li>Pedir refactor con prompt contractual en otra</li>
+        <li>Comparar diff size, tests rotos, drift introducido</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude cowork</span><span class="tag">2 ramas</span><span class="tag">comparativa</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt contractual · claude cowork</div>
+<pre>Refactoriza módulo orders/ siguiendo:
+
+· Mantener la API pública intacta
+  (verificable: contract tests)
+· No modificar archivos fuera del módulo
+· No introducir nuevas librerías
+· Reducir complejidad ciclomática
+  máxima de cada función a &lt;= 10
+· Cobertura de comportamiento &gt;= 85%
+· Si encuentras un acoplamiento
+  hacia infra dentro del dominio,
+  detente y reporta. No lo arregles.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>31 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 21 Problem 11 Local Optimization -->
+<section data-label="21 Problema 11 Local optimization">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Los 12 problemas</b></div>
+    <div class="meta"><span>11 · local optimization</span></div>
+  </div>
+  <p class="eyebrow">problema 11 · local optimization trap</p>
+  <h1 class="title">Los sistemas complejos fallan por interacción, no por componente.</h1>
+  <div class="grid-2" style="margin-top:40px; align-items:start;">
+    <div>
+      <p class="lede">La IA mejora componentes individuales muy bien. El componente queda más rápido, más limpio, más legible. La interacción entre componentes — la única superficie donde fallan los sistemas serios — queda fuera de su vista.</p>
+    </div>
+    <div>
+      <div class="stat" style="margin-bottom:36px;"><span>refactor de un módulo</span><b>+18% performance local</b></div>
+      <div class="stat" style="margin-bottom:36px;"><span>impacto en flujo end-to-end</span><b style="color:var(--red)">−7% throughput global</b></div>
+      <p class="dim mono" style="font-size:18px; margin-top:24px;">// el módulo correcto, en el sistema equivocado</p>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>32 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- Ejercicio 11 Local optimization -->
+<section data-label="Ejercicio 11 End-to-end flow">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio práctico · 11 / 16</b></div>
+    <div class="meta"><span>contra · local optimization</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 11 · local optimization trap</p>
+  <h1 class="title">Mira el flujo entero antes de optimizar el componente.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 25 min &nbsp;·&nbsp; ROL · 2 ingenieros + Claude Cowork</div>
+      <h3>Objetivo</h3>
+      <p>Trazar un flujo end-to-end (request → respuesta o evento → side-effect) y detectar dónde una optimización local degrada el throughput global.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Elegir un flujo de negocio crítico (ej. "alta de cliente")</li>
+        <li>Pedir a Cowork dibujar el flujo con sus pasos y latencias</li>
+        <li>Marcar dónde la IA optimizó un módulo en los últimos 60 días</li>
+        <li>¿La optimización mejoró el flujo end-to-end? Validar con un smoke test</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude cowork</span><span class="tag">flow tests</span><span class="tag">smoke</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido · claude cowork</div>
+<pre>Traza el flujo end-to-end "&lt;nombre&gt;":
+
+1. Lista los pasos en orden
+   (módulo · operación · IO esperado)
+2. Para cada paso, latencia p95 conocida
+3. Marca pasos modificados en últimos
+   60 días (commit hash + autor)
+4. Identifica el cuello real
+   ("el flujo NO se acelera si optimizo X")
+
+Output: diagrama de cajas + tabla de
+métricas por paso + recomendación
+end-to-end.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>33 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 22 Problem 12 Skill Atrophy -->
+<section data-label="22 Problema 12 Skill atrophy">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Los 12 problemas</b></div>
+    <div class="meta"><span>12 · skill atrophy</span></div>
+  </div>
+  <p class="eyebrow">problema 12 · skill atrophy</p>
+  <h1 class="title">El equipo pierde capacidad de razonar el sistema.</h1>
+  <div class="problem">
+    <div class="num">12<small>skill atrophy</small></div>
+    <div>
+      <p class="lede" style="margin:0 0 28px;">Si la IA depura, modela, perfila y diseña por nosotros, el músculo se atrofia. La paradoja: cuando la IA falla — y va a fallar — el equipo ya no tiene la capacidad para tomar el relevo.</p>
+      <ul class="check" style="font-size:26px;">
+        <li>Depurar sin asistencia se vuelve incómodo</li>
+        <li>Modelar dominios se delega al modelo</li>
+        <li>Perfilar performance se omite porque "compila"</li>
+        <li>Diseñar sistemas se reduce a redactar prompts</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>34 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- Ejercicio 12 Skill atrophy -->
+<section data-label="Ejercicio 12 Sin IA">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio práctico · 12 / 16</b></div>
+    <div class="meta"><span>contra · skill atrophy</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 12 · skill atrophy</p>
+  <h1 class="title">Una hora sin IA. Reverse-engineering manual + retrospectiva.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 30 min &nbsp;·&nbsp; ROL · todo el equipo · sin asistencia IA + retro Cowork</div>
+      <h3>Objetivo</h3>
+      <p>Forzar al equipo a razonar sobre el sistema sin asistencia. Detectar qué músculos se atrofiaron y cuáles se mantienen. Cerrar con una retro estructurada.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Elegir un módulo que el equipo no haya tocado en 30 días</li>
+        <li>Cada persona explica en 5 min qué hace y por qué — sin abrir IDE</li>
+        <li>Discutir discrepancias contra lo que el código realmente hace</li>
+        <li>Retro con Cowork: ¿qué prácticas devuelven el músculo?</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">sin IA</span><span class="tag">claude cowork (retro)</span><span class="tag">human-in-the-loop</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt retro · claude cowork</div>
+<pre>Te paso las notas de la sesión sin-IA
+(adjuntas). Identifica:
+
+1. Conceptos que el equipo no pudo
+   reconstruir sin abrir el código
+2. Decisiones que solo conoce 1 persona
+3. Áreas donde la IA es load-bearing
+   (sin ella, el equipo se detiene)
+
+Propón 3 prácticas concretas para
+recuperar capacidad de razonar:
+   · pair sin IA
+   · architecture katas
+   · code reading sessions
+
+Una recomendación por mes, no más.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>35 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- Marker Día 2 -->
+<section class="section" data-label="Día 02 marker">
+  <div class="num">DÍA 02 · GOBERNANZA</div>
+  <h1>Día 02<br/>Estrategias + implementación.</h1>
+  <p class="desc">Mañana: una estrategia por cada dolor del Día 01, con sus 4 ejercicios maestros. Tarde: cómo se implementa la gobernanza en el repo (AI OS, prompts contractuales, fitness functions, pipeline, observabilidad) y stack recomendado. Herramienta principal: Claude Code en repo abierto.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 23 SECTION strategies -->
+<section class="section" data-label="23 Sección Estrategias">
+  <div class="num">PARTE 03 · 23</div>
+  <h1>Una estrategia<br/>por cada dolor.</h1>
+  <p class="desc">No hay una bala de plata. Hay doce intervenciones específicas, cada una atacando un modo de degradación distinto. Implementarlas no es opcional si quieres compounding en lugar de colapso.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 24 Master mitigation table — parte 1/2 -->
+<section data-label="24 Tabla maestra mitigación 1/2">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Estrategias de mitigación</b></div>
+    <div class="meta"><span>parte 03</span></div>
+  </div>
+  <p class="eyebrow">tabla maestra · 12 dolores · 12 estrategias · 1/2</p>
+  <h1 class="title">Para cada modo de degradación, una intervención específica.</h1>
+  <table class="t" style="margin-top:24px;">
+    <thead><tr><th>#</th><th>Dolor</th><th>Estrategia</th><th>Artefacto / Práctica</th></tr></thead>
+    <tbody>
+      <tr><td class="idx">01</td><td>Architecture drift</td><td class="strat">ADRs + fitness functions</td><td class="dim mono" style="font-size:20px">/architecture/adr/*.md</td></tr>
+      <tr><td class="idx">02</td><td>Context collapse</td><td class="strat">Architecture Memory Pack</td><td class="dim mono" style="font-size:20px">/ai-system/architecture/*</td></tr>
+      <tr><td class="idx">03</td><td>Complexity inflation</td><td class="strat">Presupuesto de complejidad</td><td class="dim mono" style="font-size:20px">checklist + revisión PR</td></tr>
+      <tr><td class="idx">04</td><td>Memory leaks</td><td class="strat">Profiling + ownership explícito</td><td class="dim mono" style="font-size:20px">CODEOWNERS + runbook</td></tr>
+      <tr><td class="idx">05</td><td>False velocity</td><td class="strat">Métricas sostenibles</td><td class="dim mono" style="font-size:20px">DORA + lead-to-incident</td></tr>
+      <tr><td class="idx">06</td><td>Semantic inconsistency</td><td class="strat">Lenguaje ubicuo</td><td class="dim mono" style="font-size:20px">domain-glossary.md</td></tr>
+    </tbody>
+  </table>
+  <div class="chrome-bot"><span>vibe coding</span><span>38 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 24 Master mitigation table — parte 2/2 -->
+<section data-label="24 Tabla maestra mitigación 2/2">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Estrategias de mitigación</b></div>
+    <div class="meta"><span>parte 03</span></div>
+  </div>
+  <p class="eyebrow">tabla maestra · 12 dolores · 12 estrategias · 2/2</p>
+  <h1 class="title">Para cada modo de degradación, una intervención específica.</h1>
+  <table class="t" style="margin-top:24px;">
+    <thead><tr><th>#</th><th>Dolor</th><th>Estrategia</th><th>Artefacto / Práctica</th></tr></thead>
+    <tbody>
+      <tr><td class="idx">07</td><td>Hidden coupling</td><td class="strat">Boundaries verificables</td><td class="dim mono" style="font-size:20px">dependency-cruiser</td></tr>
+      <tr><td class="idx">08</td><td>Testing theater</td><td class="strat">Tests por comportamiento</td><td class="dim mono" style="font-size:20px">contract + scenario tests</td></tr>
+      <tr><td class="idx">09</td><td>Operational fragility</td><td class="strat">Observabilidad first</td><td class="dim mono" style="font-size:20px">OpenTelemetry + SLOs</td></tr>
+      <tr><td class="idx">10</td><td>Prompt-driven arch.</td><td class="strat">Prompting contractual</td><td class="dim mono" style="font-size:20px">/prompts/*.md plantillas</td></tr>
+      <tr><td class="idx">11</td><td>Local optimization</td><td class="strat">Revisión end-to-end</td><td class="dim mono" style="font-size:20px">flow tests + smoke</td></tr>
+      <tr><td class="idx">12</td><td>Skill atrophy</td><td class="strat">Human-in-the-loop</td><td class="dim mono" style="font-size:20px">code review obligatorio</td></tr>
+    </tbody>
+  </table>
+  <div class="chrome-bot"><span>vibe coding</span><span>39 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- Ejercicio 13 Mapeo dolor-estrategia -->
+<section data-label="Ejercicio 13 Mapeo dolor-estrategia">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio práctico · 13 / 16</b></div>
+    <div class="meta"><span>tabla maestra · diagnóstico</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 13 · mapeo de dolores</p>
+  <h1 class="title">Cuáles de los 12 dolores tienes ahora. Prioriza tres.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 30 min &nbsp;·&nbsp; ROL · todo el equipo + Claude Cowork</div>
+      <h3>Objetivo</h3>
+      <p>Mapear cada uno de los 12 modos de degradación a evidencia concreta del repo del equipo, y elegir 3 dolores prioritarios para el siguiente sprint.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Para cada dolor, una evidencia concreta o "no aplica"</li>
+        <li>Cowork ayuda a buscar señales en el repo y en métricas</li>
+        <li>Votar los 3 dolores con mayor ratio impacto/coste de remediación</li>
+        <li>Asignar dueño y deadline a cada uno antes de cerrar</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude cowork</span><span class="tag">votación</span><span class="tag">priorización</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido · claude cowork</div>
+<pre>Para cada uno de los 12 dolores del
+Vibe Coding, busca en este repo señales:
+
+   01 drift · 02 context collapse ·
+   03 complexity inflation · 04 memory
+   leaks · 05 false velocity · 06 semantic
+   inconsistency · 07 hidden coupling ·
+   08 testing theater · 09 operational
+   fragility · 10 prompt-driven · 11
+   local optimization · 12 skill atrophy
+
+Output por dolor:
+   · evidencia (ruta · ejemplo · métrica)
+   · severidad (alta/media/baja)
+   · coste estimado de remediación
+
+Si no hay evidencia, di "no detectado".</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>40 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 25 ADRs + fitness functions deep dive -->
+<section data-label="25 ADRs + fitness">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Estrategias de mitigación</b></div>
+    <div class="meta"><span>drift</span></div>
+  </div>
+  <p class="eyebrow">contra architecture drift</p>
+  <h1 class="title">ADRs declaran la intención. Fitness functions la verifican.</h1>
+  <div class="grid-2" style="margin-top:40px; align-items:start;">
+    <div class="card">
+      <div class="lbl">ADR · architecture decision record</div>
+      <p style="font-size:24px; margin-bottom:16px;">Documento corto, versionado en el repo, que captura una decisión arquitectónica: contexto, decisión, consecuencias.</p>
+      <div class="code" style="font-size:20px;">
+<span class="c-comment"># ADR-007: Comunicación entre módulos</span>
+<span class="c-key">Status:</span> accepted
+<span class="c-key">Context:</span> el módulo billing necesita
+  reaccionar a eventos de orders.
+<span class="c-key">Decision:</span> usar event bus interno
+  con contratos versionados.
+<span class="c-key">Consequences:</span> no acoplamiento
+  síncrono. Coste: gestión de schemas.
+      </div>
+    </div>
+    <div class="card">
+      <div class="lbl">fitness function</div>
+      <p style="font-size:24px; margin-bottom:16px;">Test automatizado que verifica una propiedad de la arquitectura — no del feature. Falla el build si alguien la viola, incluso si es la IA.</p>
+      <div class="code" style="font-size:20px;">
+<span class="c-comment">// dependency-cruiser</span>
+{
+  <span class="c-key">"name"</span>: <span class="c-str">"no-domain-to-infra"</span>,
+  <span class="c-key">"severity"</span>: <span class="c-str">"error"</span>,
+  <span class="c-key">"from"</span>: { <span class="c-key">"path"</span>: <span class="c-str">"domain"</span> },
+  <span class="c-key">"to"</span>:   { <span class="c-key">"path"</span>: <span class="c-str">"infra"</span> }
+}
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>41 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- Ejercicio 14 ADRs + fitness functions -->
+<section data-label="Ejercicio 14 Fitness functions">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio práctico · 14 / 16</b></div>
+    <div class="meta"><span>estrategia · ADRs + fitness</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 14 · ADRs + fitness functions</p>
+  <h1 class="title">Codifica tres boundaries como fitness functions ejecutables.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 45 min &nbsp;·&nbsp; ROL · 1 ingeniero + Claude Code</div>
+      <h3>Objetivo</h3>
+      <p>Convertir tres reglas tácitas que viven solo en la cabeza del equipo en tests automatizados que fallan el build cuando se violan, con ADR adjunto.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Listar 3 reglas tácitas con el equipo (15 min)</li>
+        <li>Pedir a Code codificarlas con dependency-cruiser y ArchUnit</li>
+        <li>Correrlo contra el repo — esperar al menos una violación</li>
+        <li>Decidir: ¿se arregla el código o se actualiza la regla? Escribir ADR</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude code</span><span class="tag">dependency-cruiser</span><span class="tag">ADR</span><span class="tag">CI</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido · claude code</div>
+<pre>Necesito codificar 3 boundaries como
+reglas de dependency-cruiser:
+
+1. domain/* no puede importar de infra/*
+2. features/auth no puede importar de
+   features/billing
+3. shared/* no puede importar de
+   features/*
+
+Genera el archivo .dependency-cruiser.cjs
+completo, con severidad "error" y un
+mensaje claro por regla.
+
+Luego corre la herramienta y reporta
+cualquier violación encontrada.
+
+Por último, redacta ADR-NN.md con
+contexto, decisión y consecuencias.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>42 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 26 Memory pack -->
+<section data-label="26 Architecture Memory Pack">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Estrategias de mitigación</b></div>
+    <div class="meta"><span>context collapse</span></div>
+  </div>
+  <p class="eyebrow">contra context collapse</p>
+  <h1 class="title">Si la IA olvida tu sistema, dale memoria explícita.</h1>
+  <p class="lede" style="margin-top:24px; max-width:1500px;">El Architecture Memory Pack es un conjunto de documentos vivos que la IA carga al inicio de cada sesión. Es la "memoria a largo plazo" que el modelo no tiene por sí solo.</p>
+  <div class="grid-3" style="margin-top:40px;">
+    <div class="card"><div class="lbl">architecture.md</div><p>Topología, capas, estilos de comunicación, decisiones globales.</p></div>
+    <div class="card"><div class="lbl">boundaries.md</div><p>Qué módulo puede hablar con qué módulo, y bajo qué contrato.</p></div>
+    <div class="card"><div class="lbl">domain-glossary.md</div><p>Lenguaje ubicuo: cada término del negocio con su definición canónica.</p></div>
+    <div class="card"><div class="lbl">anti-patterns.md</div><p>Patrones específicamente prohibidos en este repo, con razones.</p></div>
+    <div class="card"><div class="lbl">adr/*.md</div><p>Decisiones tomadas y vigentes — la historia del porqué.</p></div>
+    <div class="card"><div class="lbl">coding-standards.md</div><p>Convenciones que la IA debe respetar en cada PR.</p></div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>43 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- Ejercicio 15 Architecture Memory Pack -->
+<section data-label="Ejercicio 15 Memory Pack">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio práctico · 15 / 16</b></div>
+    <div class="meta"><span>estrategia · architecture memory pack</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 15 · architecture memory pack</p>
+  <h1 class="title">Genera el Memory Pack desde el repo actual.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 60 min &nbsp;·&nbsp; ROL · 2 ingenieros + Claude Code</div>
+      <h3>Objetivo</h3>
+      <p>Producir <span class="mono">/ai-system/architecture/*</span> a partir del repo, no en blanco. La IA propone, los humanos aprueban línea por línea.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Apuntar Claude Code al repo en modo lectura</li>
+        <li>Pedir architecture.md, boundaries.md y glossary.md</li>
+        <li>Revisar línea por línea — corregir, no aceptar ciegamente</li>
+        <li>Commitear con un ADR-001 que registre el ejercicio</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude code</span><span class="tag">repo read-only</span><span class="tag">ADR-001</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido · claude code</div>
+<pre>Lee el repositorio completo. Genera:
+
+1. architecture.md — topología actual,
+   capas detectadas, estilos de
+   comunicación. Marca con [?] cualquier
+   inconsistencia.
+2. boundaries.md — qué módulo importa
+   de qué. Marca acoplamientos sospechosos.
+3. domain-glossary.md — términos del
+   dominio que aparecen en código,
+   con conteo y ubicaciones.
+
+No inventes. Si no hay evidencia, di
+"sin evidencia en el repo".</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>44 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 27 Boundaries verificables -->
+<section data-label="27 Boundaries verificables">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Estrategias de mitigación</b></div>
+    <div class="meta"><span>hidden coupling</span></div>
+  </div>
+  <p class="eyebrow">contra hidden coupling explosion</p>
+  <h1 class="title">Si un boundary no se puede verificar automáticamente, no existe.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div>
+      <p class="lede">Una regla escrita en un documento la IA puede ignorar sin que nadie lo note. Una regla codificada como test la IA <em>no puede</em> violar sin romper el build.</p>
+      <p class="body" style="margin-top:24px;">Toda decisión arquitectónica importante debería venir con un test que la verifica.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">herramientas que codifican boundaries</div>
+      <ul class="bare" style="font-size:24px;">
+        <li><span class="mono">dependency-cruiser</span> · grafos de dependencias</li>
+        <li><span class="mono">eslint-plugin-boundaries</span> · capas en JS/TS</li>
+        <li><span class="mono">tsarch</span> · arquitectura en TypeScript</li>
+        <li><span class="mono">ArchUnit</span> · arquitectura en JVM</li>
+        <li><span class="mono">jscpd</span> · duplicación detectable</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>45 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- Ejercicio 16 Boundaries verificables -->
+<section data-label="Ejercicio 16 Boundaries en eslint">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio práctico · 16 / 16</b></div>
+    <div class="meta"><span>estrategia · boundaries verificables</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 16 · boundaries verificables</p>
+  <h1 class="title">Codifica las capas de tu repo en eslint-plugin-boundaries.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 45 min &nbsp;·&nbsp; ROL · 1 ingeniero + Claude Code</div>
+      <h3>Objetivo</h3>
+      <p>Pasar las capas implícitas (domain, application, infra, ui) a configuración verificable en cada PR. Ningún boundary que no se ejecute en CI cuenta.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Definir las capas y sus reglas de visibilidad con el equipo</li>
+        <li>Pedir a Code generar la config <span class="mono">eslint-plugin-boundaries</span></li>
+        <li>Conectar al pipeline (paso 05: architecture tests)</li>
+        <li>Documentar excepciones explícitas si quedan</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude code</span><span class="tag">eslint-plugin-boundaries</span><span class="tag">CI</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido · claude code</div>
+<pre>Configura eslint-plugin-boundaries con
+estas capas y reglas:
+
+  · domain   → puede importar: domain
+  · application → domain, application
+  · infra    → domain, application, infra
+  · ui       → application, ui
+
+Reglas adicionales:
+   · features/* aisladas entre sí
+   · shared/* nunca importa de features/*
+   · tests pueden romper reglas, marcado
+
+Genera .eslintrc, mensaje por regla y un
+script npm run boundaries:check.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>46 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 28 SECTION: Implementación operativa -->
+<section class="section" data-label="28 Sección Implementación">
+  <div class="num">PARTE 04 · 28</div>
+  <h1>Cómo se implementa<br/>en el repo.</h1>
+  <p class="desc">La gobernanza no es una política en Confluence. Es un conjunto de archivos, prompts, fitness functions y pasos de pipeline que viven en el mismo repositorio que el código.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 29 AI Operating System tree -->
+<section data-label="29 AI Operating System">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Implementación operativa</b></div>
+    <div class="meta"><span>ai operating system</span></div>
+  </div>
+  <p class="eyebrow">ai operating system del repositorio</p>
+  <h1 class="title">Un directorio. Toda la gobernanza vive ahí.</h1>
+  <div class="grid-2" style="margin-top:24px; gap:48px; align-items:start;">
+    <div class="tree">
+<span class="dir">/ai-system</span>
+  <span class="dir">/architecture</span>
+    architecture.md       <span class="com">// topología</span>
+    boundaries.md         <span class="com">// reglas entre módulos</span>
+    domain-glossary.md    <span class="com">// lenguaje ubicuo</span>
+    anti-patterns.md      <span class="com">// qué nunca hacer</span>
+    <span class="dir">/adr</span>                  <span class="com">// decisiones</span>
+  <span class="dir">/prompts</span>
+    feature.md            <span class="com">// nueva feature</span>
+    refactor.md           <span class="com">// reescritura segura</span>
+    bugfix.md             <span class="com">// fix con regresión</span>
+    audit.md              <span class="com">// revisión de drift</span>
+  <span class="dir">/quality</span>
+    checklist.md
+    coding-standards.md
+    observability.md
+    </div>
+    <div>
+      <p class="body" style="font-size:28px; margin-top:0;">Cada archivo es un <em>contrato</em>. La IA los lee al inicio de cada sesión, los humanos los actualizan cuando cambian de opinión, el pipeline los verifica.</p>
+      <ul class="check" style="font-size:24px; margin-top:24px;">
+        <li>Versionado junto al código — no en otro sistema</li>
+        <li>Editado en PRs — cada cambio tiene revisión</li>
+        <li>Cargado por la IA explícitamente — no implícitamente</li>
+        <li>Validado por fitness functions — no solo escrito</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>48 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 30 Prompt: bad vs good -->
+<section data-label="30 Prompt malo vs contractual">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Implementación operativa</b></div>
+    <div class="meta"><span>prompt engineering estructural</span></div>
+  </div>
+  <p class="eyebrow">prompt engineering estructural</p>
+  <h1 class="title">El prompt es el contrato. Si no es preciso, no existe.</h1>
+  <div class="ba" style="margin-top:32px;">
+    <div class="col bad">
+      <div class="head">prompt vago — produce drift</div>
+<pre>Implementa autenticación JWT.</pre>
+      <p class="body" style="margin-top:18px; font-size:22px;">La IA elegirá librería, ubicación, estilo, contratos. Cada uno de esos puede contradecir tu sistema.</p>
+    </div>
+    <div class="col good">
+      <div class="head">prompt contractual — produce capacidad</div>
+<pre>Implementa autenticación JWT siguiendo:
+
+· Arquitectura hexagonal
+· Sin acceso directo a infra desde dominio
+· Reutilizar AuthPort existente
+· Compatibilidad con refresh tokens actuales
+· No modificar módulos billing/*
+· Cobertura mínima 85%
+· Generar contract tests
+· Logs estructurados obligatorios</pre>
+    </div>
+  </div>
+  <p class="body" style="margin-top:36px;">Plantillas de prompt viven en <span class="mono">/ai-system/prompts/</span>. La IA siempre opera con uno cargado.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>49 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 31 Architecture fitness functions -->
+<section data-label="31 Architecture fitness functions">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Implementación operativa</b></div>
+    <div class="meta"><span>fitness functions</span></div>
+  </div>
+  <p class="eyebrow">architecture fitness functions</p>
+  <h1 class="title">Tests para tu topología, no solo para tu lógica.</h1>
+  <div class="grid-2" style="margin-top:40px; align-items:start;">
+    <div>
+      <p class="lede">Un test unitario verifica un comportamiento. Una fitness function verifica una <em>propiedad estructural</em> del sistema: capas, dependencias, ciclos, complejidad ciclomática, peso de bundle.</p>
+      <p class="body" style="margin-top:24px;">Si la IA introduce un import desde dominio hacia infraestructura, el build falla. Punto.</p>
+    </div>
+    <div class="code" style="font-size:22px;">
+<span class="c-comment">// reglas mínimas</span>
+<span class="c-key">no-cycle</span>          <span class="c-comment">// sin ciclos en grafo</span>
+<span class="c-key">domain-no-infra</span>   <span class="c-comment">// dominio puro</span>
+<span class="c-key">no-cross-feature</span>  <span class="c-comment">// features aisladas</span>
+<span class="c-key">api-stable</span>        <span class="c-comment">// contratos versionados</span>
+<span class="c-key">bundle-budget</span>     <span class="c-comment">// peso máximo</span>
+<span class="c-key">complexity-cap</span>    <span class="c-comment">// ciclomática &lt; N</span>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>50 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 32 Pipeline 10 -->
+<section data-label="32 Pipeline 10 pasos">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Implementación operativa</b></div>
+    <div class="meta"><span>pipeline</span></div>
+  </div>
+  <p class="eyebrow">pipeline de pre-merge</p>
+  <h1 class="title">Diez pasos entre el código de la IA y main.</h1>
+  <div class="pipe">
+    <div class="step"><div class="n">01</div><div class="ln">IA implementa la feature</div></div>
+    <div class="step"><div class="n">02</div><div class="ln">Linter</div></div>
+    <div class="step"><div class="n">03</div><div class="ln">Type check</div></div>
+    <div class="step"><div class="n">04</div><div class="ln">Unit tests</div></div>
+    <div class="step"><div class="n">05</div><div class="ln">Architecture tests</div></div>
+    <div class="step"><div class="n">06</div><div class="ln">Security scan</div></div>
+    <div class="step"><div class="n">07</div><div class="ln">Performance smoke test</div></div>
+    <div class="step"><div class="n">08</div><div class="ln">Observability validation</div></div>
+    <div class="step human"><div class="n">09</div><div class="ln">Human review obligatorio</div></div>
+    <div class="step"><div class="n">10</div><div class="ln">Merge a main</div></div>
+  </div>
+  <p class="body" style="margin-top:48px; max-width:1500px;">El paso <span class="gold">09</span> es el único negociable solo en una dirección: nunca lo saques. Si lo sacas, todo lo anterior se reduce a un sello automático sin dueño.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>51 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 33 Observability first -->
+<section data-label="33 Observabilidad first">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Implementación operativa</b></div>
+    <div class="meta"><span>observabilidad first</span></div>
+  </div>
+  <p class="eyebrow">observabilidad first</p>
+  <h1 class="title">El log estructurado es el primer código que escribes, no el último.</h1>
+  <div class="grid-2" style="margin-top:32px;">
+    <div class="card">
+      <div class="lbl">log estructurado mínimo</div>
+      <div class="code" style="font-size:22px; padding:24px 28px;">
+{
+  <span class="c-key">"event"</span>: <span class="c-str">"payment_processed"</span>,
+  <span class="c-key">"trace_id"</span>: <span class="c-str">"a3f..."</span>,
+  <span class="c-key">"user_id"</span>: <span class="c-str">"usr_..."</span>,
+  <span class="c-key">"amount"</span>: 1450.00,
+  <span class="c-key">"currency"</span>: <span class="c-str">"PAB"</span>,
+  <span class="c-key">"latency_ms"</span>: 123,
+  <span class="c-key">"outcome"</span>: <span class="c-str">"ok"</span>
+}
+      </div>
+    </div>
+    <div>
+      <div class="lbl mono" style="font-size:18px; color:var(--green); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:18px;">métricas mínimas por servicio</div>
+      <ul class="check" style="font-size:26px;">
+        <li>Latencia (p50, p95, p99)</li>
+        <li>Memoria y CPU por proceso</li>
+        <li>Retries y dead-letter rate</li>
+        <li>Throughput por endpoint</li>
+        <li>Token usage de IA</li>
+        <li>Costo IA por feature</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>52 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 34 SECTION stack -->
+<section class="section" data-label="34 Sección Stack">
+  <div class="num">PARTE 05 · 34</div>
+  <h1>Stack recomendado<br/>para cada capa.</h1>
+  <p class="desc">La selección no es ideológica. Cada herramienta cubre una capa específica del sistema operativo de gobernanza que acabamos de describir.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 35 Stack -->
+<section data-label="35 Stack recomendado">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Stack recomendado</b></div>
+    <div class="meta"><span>parte 05</span></div>
+  </div>
+  <p class="eyebrow">stack recomendado por capa</p>
+  <h1 class="title">Cinco capas. Una elección defendible para cada una.</h1>
+  <div class="stack">
+    <div class="col">
+      <div class="head">base</div>
+      <ul>
+        <li>GitHub<small>// repo + ci/cd</small></li>
+        <li>Claude Code<small>// agente en repo</small></li>
+        <li>Codex<small>// asistencia inline</small></li>
+        <li>Cursor<small>// editor con IA</small></li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="head">governance</div>
+      <ul>
+        <li>ADRs<small>// decisiones</small></li>
+        <li>dependency-cruiser<small>// boundaries</small></li>
+        <li>eslint boundaries<small>// capas</small></li>
+        <li>CODEOWNERS<small>// dueños</small></li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="head">calidad</div>
+      <ul>
+        <li>Vitest<small>// unit + behaviour</small></li>
+        <li>Playwright<small>// e2e</small></li>
+        <li>Pact / contract<small>// integraciones</small></li>
+        <li>jscpd<small>// duplicación</small></li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="head">observabilidad</div>
+      <ul>
+        <li>OpenTelemetry<small>// traces + métricas</small></li>
+        <li>Grafana<small>// dashboards</small></li>
+        <li>Sentry<small>// errores</small></li>
+        <li>Loki<small>// logs estructurados</small></li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="head">workflows IA</div>
+      <ul>
+        <li>Temporal<small>// orquestación durable</small></li>
+        <li>LangGraph<small>// grafos de agentes</small></li>
+        <li>Mastra<small>// runtime de agentes</small></li>
+        <li>MCP servers<small>// tools tipados</small></li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>54 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 41 Insight: governance -->
+<section data-label="41 Gobernanza operacional">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Insight final</b></div>
+    <div class="meta"><span>cierre · 01</span></div>
+  </div>
+  <p class="eyebrow">insight final</p>
+  <h1 class="display" style="font-size:88px; max-width:1600px;">La IA convierte el desarrollo en un problema de <em>gobernanza operacional</em>.</h1>
+  <p class="lede" style="margin-top:32px;">No es un problema de productividad. No es un problema de herramienta. Es un problema de <em>cómo se decide</em> en un equipo cuando una parte del equipo es un modelo que nunca duerme y nunca recuerda.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>55 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 42 Closing quote -->
+<section class="close" data-label="42 Quien gana">
+  <blockquote>El equipo que gane no será el que <em>genere más código</em>.<br/>Será el que mejor controle complejidad, coherencia, memoria, boundaries y degradación sistémica.</blockquote>
+  <cite>Vibe Coding & Gobernanza · Workshop</cite>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 43 Next steps -->
+<section data-label="43 Próximos pasos">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Próximos pasos</b></div>
+    <div class="meta"><span>cierre · 03</span></div>
+  </div>
+  <p class="eyebrow">compromisos post-workshop · 30 días</p>
+  <h1 class="title">Tres entregables del Día 02 que viven en CI a partir de mañana.</h1>
+  <div class="grid-3" style="margin-top:48px;">
+    <div class="card">
+      <div class="lbl">semana 01</div>
+      <h3>Memory Pack en el repo</h3>
+      <p>Ejercicio 15. Un PR con <span class="mono">/ai-system/architecture/*</span> committeado, revisado y aprobado.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">semana 02</div>
+      <h3>Boundaries verificables</h3>
+      <p>Ejercicios 14 y 16. Tres fitness functions y la config de eslint-plugin-boundaries fallando el build cuando se violan.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">semana 03</div>
+      <h3>Auditoría de drift recurrente</h3>
+      <p>Ejercicio 01. Reporte de drift sobre los últimos 90 días, con tres remediaciones priorizadas y un cron mensual.</p>
+    </div>
+  </div>
+  <p class="body" style="margin-top:60px; font-size:32px;">Revisión a 30 días: los tres entregables corriendo en CI, el equipo demostrando uno de los ejercicios del Día 01 sin asistencia.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>57 / 57</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+</deck-stage>
+<script>
+// fallback: si href="#1" no dispara navegación, usar API de deck-stage
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('.deck-home');
+  if (!a) return;
+  var stage = document.querySelector('deck-stage');
+  if (stage && typeof stage.goTo === 'function'){
+    e.preventDefault();
+    stage.goTo(0);
+  }
+});
+</script>
+
+<button id="fsBtn" class="fs-btn" type="button" title="Pantalla completa (F)" aria-label="Pantalla completa">⛶</button>
+<script>
+(function(){
+  var btn = document.getElementById('fsBtn');
+  var el = document.documentElement;
+  var req = el.requestFullscreen || el.webkitRequestFullscreen;
+  var exit = document.exitFullscreen || document.webkitExitFullscreen;
+  if (!req) { btn.style.display = 'none'; return; }
+  function active(){ return document.fullscreenElement || document.webkitFullscreenElement; }
+  function toggle(){
+    if (active()) { exit.call(document); }
+    else { req.call(el).catch(function(){}); }
+  }
+  btn.addEventListener('click', toggle);
+  document.addEventListener('keydown', function(e){
+    if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) {
+      e.preventDefault(); toggle();
+    }
+  });
+  document.addEventListener('dblclick', function(e){ if (e.target !== btn) toggle(); });
+  function sync(){
+    var on = !!active();
+    btn.textContent = on ? '⤢' : '⛶';
+    btn.title = on ? 'Salir de pantalla completa (F)' : 'Pantalla completa (F)';
+  }
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('webkitfullscreenchange', sync);
+  sync();
+})();
+</script>
+</body>
+</html>

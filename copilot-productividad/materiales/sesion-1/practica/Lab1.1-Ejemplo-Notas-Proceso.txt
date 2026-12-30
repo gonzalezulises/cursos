@@ -1,0 +1,61 @@
+Notas de ejemplo para laboratorio 1.1 - Mapa de procesos del equipo
+=======================================================================
+
+Área: Recursos Humanos - Gestión de Talento
+Fecha: Octubre 2026
+
+PROCESOS IDENTIFICADOS POR EL EQUIPO:
+
+1. Reclutamiento y selección de personal
+   - Inicio: Solicitud de vacante aprobada
+   - Frecuencia: Mensual (promedio 3-5 vacantes/mes)
+   - Duración estimada: 4-6 semanas
+   - Dolor actual: 4/5 (procesos lentos, papeleo duplicado)
+
+2. Inducción de nuevos colaboradores
+   - Inicio: Contrato firmado
+   - Frecuencia: Mensual
+   - Duración: 2 semanas
+   - Dolor: 3/5 (checklists en papel, seguimiento manual)
+
+3. Evaluación de desempeño anual
+   - Inicio: Enero de cada año
+   - Frecuencia: Anual
+   - Duración: 3 meses
+   - Dolor: 5/5 (formularios en Excel sin consolidar, fechas incumplidas)
+
+4. Solicitud y aprobación de vacaciones
+   - Inicio: Colaborador solicita en formulario
+   - Frecuencia: Diaria
+   - Duración: 2-3 días
+   - Dolor: 2/5 (funciona pero es manual)
+
+5. Nómina mensual
+   - Inicio: Día 20 de cada mes
+   - Frecuencia: Mensual
+   - Duración: 5 días
+   - Dolor: 3/5 (validaciones manuales de asistencia y deducciones)
+
+6. Capacitación institucional
+   - Inicio: Plan anual aprobado
+   - Frecuencia: Trimestral
+   - Duración: 1 mes por ciclo
+   - Dolor: 4/5 (sin sistema de inscripciones, registros en papel)
+
+7. Solicitud de permisos y licencias
+   - Inicio: Colaborador solicita
+   - Frecuencia: Semanal
+   - Duración: 1 día
+   - Dolor: 2/5
+
+8. Actualización de expedientes de personal
+   - Inicio: Cambio de datos del colaborador
+   - Frecuencia: Mensual
+   - Duración: 3 días
+   - Dolor: 4/5 (archivos físicos desactualizados, sin control de versiones)
+
+PROCESO ELEGIDO PARA DOCUMENTAR:
+- Reclutamiento y selección de personal (Frecuencia 4 + Dolor 4 = 8 puntos)
+- Conocido por todo el equipo
+- Entre 8 y 10 pasos principales
+- Tiene inicio y fin claros

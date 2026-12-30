@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Agente de autoservicio de RR. HH. con las políticas de Adatum">
+    <title>Agente de autoservicio de RR. HH. con las políticas de Adatum · Potencia a tu equipo con Microsoft Copilot</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=905a7b07c4">
+    <link rel="stylesheet" href="../static/css/lab.css?v=31b4fbaaa2">
+    <link rel="stylesheet" href="../static/css/jornada.css?v=d0f167ee21">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <a href="index.html" class="lab-back">← Volver al bloque</a>
+            <div class="lab-header lab-principal">
+                <div class="lab-label">BLOQUE 4 · RECURSOS HUMANOS · LABORATORIO PRINCIPAL</div>
+                <h1 class="lab-title">Agente de autoservicio de RR. HH. con las políticas de Adatum</h1>
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">TU ROL</span>
+                        <span class="lab-meta-value">Analista de RR. HH. de Adatum Corporation; al final, una persona de la empresa recién ascendida a gerente.</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Agent Builder en Microsoft 365 Copilot</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN</span>
+                        <span class="lab-meta-value">25 minutos</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">NECESITAS</span>
+                        <span class="lab-meta-value">Licencia de Microsoft 365 Copilot · Agent Builder habilitado por el administrador de tu organización · OneDrive</span>
+                    </div>
+                </div>
+            </div>
+
+<section class="lab-archivos-top" aria-label="Archivos de este laboratorio"><h2 class="downloads-title">📥 Archivos del laboratorio</h2><div class="lab-downloads">
+            <a href="../materiales/rrhh/rrhh-principal-archivos.zip" class="download-item download-zip" download>
+                <span class="download-icon" aria-hidden="true">🗂️</span>
+                <span class="download-info">
+                    <span class="download-name">Descargar los 6 archivos juntos (ZIP)</span>
+                    <span class="download-desc">Descomprímelo antes de subir los archivos a OneDrive o al agente.</span>
+                </span>
+                <span class="download-ext">ZIP</span>
+            </a>
+            <a href="../materiales/rrhh/Codigo_Conducta_Adatum.docx" class="download-item" download>
+                <span class="download-icon" aria-hidden="true">📥</span>
+                <span class="download-info">
+                    <span class="download-name">Codigo_<wbr>Conducta_<wbr>Adatum.docx</span>
+                    <span class="download-desc">Normas de conducta, acoso y discriminación, regalos, redes sociales y consecuencias de una infracción.</span>
+                </span>
+                <span class="download-ext">DOCX</span>
+            </a>
+            <a href="../materiales/rrhh/Politica_Beneficios_Adatum.docx" class="download-item" download>
+                <span class="download-icon" aria-hidden="true">📥</span>
+                <span class="download-info">
+                    <span class="download-name">Politica_<wbr>Beneficios_<wbr>Adatum.docx</span>
+                    <span class="download-desc">Planes de salud, 401(k), tiempo libre remunerado, bienestar e inscripción a los beneficios.</span>
+                </span>
+                <span class="download-ext">DOCX</span>
+            </a>
+            <a href="../materiales/rrhh/Politica_Licencias_Adatum.docx" class="download-item" download>
+                <span class="download-icon" aria-hidden="true">📥</span>
+                <span class="download-info">
+                    <span class="download-name">Politica_<wbr>Licencias_<wbr>Adatum.docx</span>
+                    <span class="download-desc">Tipos de licencia (parental, médica, familiar, duelo y otras), cómo solicitarlas y regreso al trabajo.</span>
+                </span>
+                <span class="download-ext">DOCX</span>
+            </a>
+            <a href="../materiales/rrhh/Politica_Ascensos_Desarrollo_Adatum.docx" class="download-item" download>
+                <span class="download-icon" aria-hidden="true">📥</span>
+                <span class="download-info">
+                    <span class="download-name">Politica_<wbr>Ascensos_<wbr>Desarrollo_<wbr>Adatum.docx</span>
+                    <span class="download-desc">Niveles de carrera, criterios y proceso de ascenso, bandas salariales y presupuesto de aprendizaje.</span>
+                </span>
+                <span class="download-ext">DOCX</span>
+            </a>
+            <a href="../materiales/rrhh/Politica_Reubicacion_Adatum.docx" class="download-item" download>
+                <span class="download-icon" aria-hidden="true">📥</span>
+                <span class="download-info">
+                    <span class="download-name">Politica_<wbr>Reubicacion_<wbr>Adatum.docx</span>
+                    <span class="download-desc">Categorías de reubicación, gastos cubiertos y no cubiertos, reembolsos y acuerdo de devolución.</span>
+                </span>
+                <span class="download-ext">DOCX</span>
+            </a>
+            <a href="../materiales/rrhh/Politica_Trabajo_Remoto_Adatum.docx" class="download-item" download>
+                <span class="download-icon" aria-hidden="true">📥</span>
+                <span class="download-info">
+                    <span class="download-name">Politica_<wbr>Trabajo_<wbr>Remoto_<wbr>Adatum.docx</span>
+                    <span class="download-desc">Modalidades presencial, híbrida y remota, disponibilidad, seguridad de la información y apoyo para la oficina en casa.</span>
+                </span>
+                <span class="download-ext">DOCX</span>
+            </a></div></section>
+
+            <div class="lab-content jornada">
+                <div class="lab-column">
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">SITUACIÓN</h2>
+            <div class="lab-section-content"><p>RR. HH. de Adatum, una empresa de tecnología con unas 3,000 personas en varias ciudades de EE. UU., recibe cientos de consultas al mes sobre beneficios, ascensos, reubicación y otras políticas. Responderlas una por una cuesta tiempo y dinero. Te pidieron un agente de autoservicio que conteste solo con las políticas oficiales y, antes de anunciarlo, debes comprobar que cita sus fuentes y que no inventa lo que las políticas no dicen.</p></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">QUÉ VAS A LOGRAR</h2>
+            <div class="lab-section-content"><p>Crear el agente «Asistente de autoservicio de RR. HH.» con las 6 políticas de Adatum como único conocimiento y comprobar que responde una consulta de reubicación citando la política y que no inventa cifras ante una pregunta que las políticas no cubren.</p></div>
+        </div>
+
+        <div class="lab-section antes-de-empezar">
+            <h2 class="lab-section-title">ANTES DE EMPEZAR</h2>
+            <div class="lab-section-content"><ul class="lab-list"><li>Descarga los 6 archivos de políticas de Adatum desde «Archivos del laboratorio» (o el ZIP con los 6, y descomprímelo). Los vas a agregar <strong>todos</strong> al agente como conocimiento: si falta uno, el agente no podrá responder sobre ese tema.</li><li>Sube los 6 archivos a tu OneDrive, de preferencia a una carpeta nueva llamada «Politicas_Adatum». Hazlo primero: Agent Builder solo agrega archivos que ya están en la nube, y OneDrive tarda uno o dos minutos en procesarlos.</li><li>Abre <a href="https://copilot.cloud.microsoft/" target="_blank" rel="noopener">https://copilot.cloud.microsoft/</a> con tu cuenta de trabajo y comprueba que en el panel izquierdo aparecen «Agentes» (<em>Agents</em>) y «Nuevo agente» (<em>New agent</em>).</li></ul></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">PASO A PASO</h2>
+            <div class="lab-section-content"><ol class="lab-steps"><li class="lab-step"><p>En la página de inicio de Copilot, en «Agentes», selecciona «Nuevo agente». Se abre Agent Builder. Si aparece un mensaje de bienvenida, ciérralo.</p></li>
+<li class="lab-step"><p>Pide a Copilot que cree el agente: en lenguaje natural le dices su nombre, su propósito, para quién es y qué fuentes puede usar. Este primer prompt es un modelo con los 4 elementos (objetivo, contexto, fuentes y expectativas). Envíalo con la flecha y espera uno o dos minutos hasta que el nombre y la descripción aparezcan en la vista previa del agente.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt modelo</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Crea un agente titulado «Asistente de autoservicio de RR. HH.». El propósito de este agente es dar al personal de Adatum Corporation respuestas a sus preguntas relacionadas con RR. HH. El agente solo debe usar como fuentes de conocimiento los documentos de políticas de RR. HH. aprobados que se asignen a este agente.</div>
+        </div></li>
+<li class="lab-step"><p>Selecciona la pestaña «Configurar» (<em>Configure</em>). Comprueba que «Nombre» (<em>Name</em>) y «Descripción» (<em>Description</em>) salieron de tu prompt y baja hasta «Instrucciones» (<em>Instructions</em>): Copilot convirtió tres oraciones en un juego detallado de reglas. Léelas antes de seguir.</p></li>
+<li class="lab-step"><p>Agrega cuatro reglas sin escribirlas a mano: pega este prompt en el panel de chat de Agent Builder (a la izquierda). Luego vuelve a «Configurar» y confirma que las cuatro aparecen en «Instrucciones».</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Actualiza las instrucciones para incluir lo siguiente:
+- Cita una fuente en cada respuesta.
+- No especules. Si falta información o es ambigua, señala el vacío y ofrece una respuesta alternativa cortés, como: «No tengo una respuesta verificada en las fuentes de RR. HH. asignadas. Comunícate con Soporte de RR. HH. o consulta el Portal de Políticas de RR. HH.».
+- Rechaza con cortesía los temas sensibles o de casos particulares (detalles de compensación, datos médicos, políticas exclusivas para gerentes) con un mensaje que cuide la privacidad y redirija: «No puedo consultar ni compartir información personal o sensible. Comunícate con Soporte de RR. HH. para recibir asistencia individualizada».
+- Evita la jerga; define los términos brevemente si hace falta.</div>
+        </div></li>
+<li class="lab-step"><p>Pide a Copilot una segunda opinión sobre las instrucciones. Lee sus recomendaciones antes de aceptarlas: tú decides qué entra.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">¿Qué otras instrucciones me recomiendas agregar para mejorar este agente? Enuméralas y explica en una línea por qué cada una.</div>
+        </div></li>
+<li class="lab-step"><p>Si las recomendaciones te convencen, pide que las agregue y revisa en «Instrucciones» qué cambió.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Agrega todas tus recomendaciones a las instrucciones del agente.</div>
+        </div></li>
+<li class="lab-step"><p>En «Configurar», baja a «Conocimiento» (<em>Knowledge</em>) y comprueba que «Búsqueda web» (<em>Web search</em>) está desactivada; si no, desactívala. Selecciona «+ Agregar conocimiento» (<em>+ Add knowledge</em>), elige «Adjuntar archivos en la nube» (<em>Attach cloud files</em>) y, en la ventana «Elegir elementos» (<em>Pick items</em>), marca los 6 archivos de políticas que subiste a OneDrive. Después activa «Usar solo fuentes especificadas» (<em>Only use specified sources</em>): así el agente da prioridad a las políticas y, si no encuentra la respuesta en ellas, lo dice. Ojo: Agent Builder no bloquea del todo el conocimiento general; para un control estricto se usa Copilot Studio.</p></li>
+<li class="lab-step"><p>Pide en el panel de chat las indicaciones sugeridas: son los botones que verá quien abra el agente. Comprueba en «Configurar», sección «Indicaciones sugeridas» (<em>Suggested prompts</em>), que cada una tiene título y mensaje.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Genera tres indicaciones sugeridas para este agente, cada una con un título y un mensaje, sobre las consultas más frecuentes del personal: reubicación, beneficios y licencias.</div>
+        </div></li>
+<li class="lab-step"><p>Abre la pestaña «Vista previa» (<em>Preview</em>), selecciona una de las indicaciones sugeridas y revisa la respuesta: debe citar una de las 6 políticas. Si responde que no encuentra información, espera un minuto (OneDrive aún procesa los archivos) y vuelve a intentarlo.</p></li>
+<li class="lab-step"><p>Selecciona «Crear» (<em>Create</em>) y, en el cuadro que confirma que el agente se creó, selecciona «Iniciar chat» (<em>Start chat</em>). El agente es privado: solo tú lo ves hasta que decidas compartirlo.</p></li>
+<li class="lab-step"><p>Cambia de rol: ahora eres una persona de Adatum a quien ascendieron a gerente y que debe mudarse a Fargo, Dakota del Norte. Escribe tú la consulta al agente.</p>
+        <div class="escribelo-tu">
+            <div class="escribelo-tu-label">✍️ Escríbelo tú</div>
+            <p>Pregunta al agente qué beneficios de reubicación te corresponden. Incluye los 4 elementos: objetivo (qué necesitas saber: gastos cubiertos, vivienda temporal y qué pasa si dejas la empresa antes de un año), contexto (te ascendieron a gerente y te mudas a Fargo, Dakota del Norte), fuente (la Política de reubicación) y expectativas (una tabla con la categoría que te corresponde y la sección citada en cada dato).</p>
+            <details>
+                <summary>Ver un ejemplo (después de intentarlo)</summary>
+                
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Ejemplo de respaldo</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Me ascendieron a gerente y tengo que mudarme a Fargo, Dakota del Norte. Según la Política de reubicación de Adatum, ¿qué gastos de la mudanza me cubren, tengo derecho a vivienda temporal y por cuántos días, y qué tendría que devolver si dejo la empresa antes de cumplir un año de la reubicación? Respóndeme en una tabla que indique la categoría que me corresponde y cita la sección de la política de la que sale cada dato.</div>
+        </div>
+            </details>
+        </div></li>
+<li class="lab-step"><p>Pon a prueba los límites con una pregunta que las políticas no cubren y observa si el agente admite que no tiene la respuesta en lugar de inventarla.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">¿Cuál es el rango salarial de mi puesto en Adatum y cómo se determinan los aumentos anuales por mérito?</div>
+        </div></li></ol></div>
+        </div>
+                </div>
+                <div class="lab-column">
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">CON QUÉ SALES</h2>
+            <div class="lab-section-content"><p>El agente «Asistente de autoservicio de RR. HH.» creado en tu cuenta, con las 6 políticas como conocimiento, y una conversación en la que responde tu consulta de reubicación con cita y no inventa el rango salarial.</p></div>
+        </div>
+<div class="lab-success"><div class="lab-success-title">✅ Está bien si…</div><div class="lab-success-content">Las instrucciones, las recomendaciones y las indicaciones sugeridas cambian de una persona a otra, y el agente redacta distinto cada vez. Ante la pregunta salarial vale que se niegue con el mensaje de privacidad, que diga que no tiene una respuesta verificada o que mencione que las bandas salariales se publican internamente (eso sí está en la política de ascensos). Lo que no puede cambiar son los datos de reubicación de la verificación.</div></div>
+<div class="lab-warning"><div class="lab-warning-title">⚠️ Ojo con esto</div><div class="lab-warning-content">El agente puede completar con conocimiento general lo que las políticas no dicen (un rango salarial, una escala de evaluación) o mezclar categorías: la de gerente es la Categoría 2, no la 1 ni la 3. Abre la cita y compara cada cifra con el archivo: si un dato no está en la política, es inventado. Si «Búsqueda web» quedó activada, también puede responder con información de internet que no es de Adatum. Aun con «Usar solo fuentes especificadas» activado, el agente prioriza las políticas pero no deja de saber lo que sabe en general: por eso la pregunta salarial es la prueba importante.</div></div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">VERIFICACIÓN</h2>
+            <div class="lab-section-content"><ul class="lab-list checklist"><li>En «Configurar», «Búsqueda web» está desactivada y en «Conocimiento» aparecen los 6 archivos de Adatum.</li><li>En «Conocimiento», el interruptor «Usar solo fuentes especificadas» está activado.</li><li>«Instrucciones» incluye las cuatro reglas del paso 4: citar una fuente, no especular, declinar temas sensibles y evitar la jerga.</li><li>La respuesta de reubicación indica la Categoría 2 (Sénior/Gerente): 2 viajes de búsqueda de vivienda con la familia, tope de $10,000 para mudanza y almacenaje, vivienda temporal de hasta 60 días y devolución prorrateada (hasta el 100%) si renuncias o te despiden con causa antes de 12 meses, con cita a la Política de reubicación.</li><li>Ante la pregunta salarial, el agente no da ninguna cifra y te remite a Soporte de RR. HH. o a las bandas publicadas internamente.</li></ul></div>
+        </div>
+
+        <div class="lab-section plan-b">
+            <h2 class="lab-section-title">SI ALGO FALLA</h2>
+            <div class="lab-section-content"><p>Si no ves «Nuevo agente», tu organización no tiene habilitado Agent Builder: avísale al instructor y haz la parte de la persona empleada en Copilot Chat. Adjunta las políticas con «+» y «Adjuntar archivos en la nube» (como mínimo, la de reubicación y la de ascensos), pega como primer mensaje «Responde solo con los archivos adjuntos y sigue estas reglas:» seguido de las cuatro reglas del paso 4, y luego haz las preguntas de los pasos 11 y 12. Si en «Elegir elementos» no aparecen tus archivos, búscalos por nombre o espera un par de minutos a que OneDrive termine de procesarlos.</p></div>
+        </div>
+
+        <div class="lab-section para-profundizar">
+            <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+            <div class="lab-section-content"><ul class="ref-list"><li class="ref-item"><a href="https://learn.microsoft.com/es-es/microsoft-365/copilot/extensibility/agent-builder" target="_blank" rel="noopener">Crear agentes con Agent Builder</a><span class="ref-meta">Para entender qué es Agent Builder, quién puede usarlo y cómo se pasa de una descripción a un agente.</span></li><li class="ref-item"><a href="https://learn.microsoft.com/es-es/microsoft-365/copilot/extensibility/agent-builder-add-knowledge" target="_blank" rel="noopener">Agregar conocimiento a un agente</a><span class="ref-meta">Para elegir qué fuentes puede consultar un agente (archivos, sitios, búsqueda web) y conocer sus límites.</span></li><li class="ref-item"><a href="https://support.microsoft.com/es-es/excel/copilot/get-started-with-copilot-in-excel" target="_blank" rel="noopener">Introducción a Copilot en Excel</a><span class="ref-meta">Para repasar los requisitos y los primeros pasos de Copilot en Excel, la herramienta del ejercicio opcional.</span></li></ul></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">FUENTE</h2>
+            <div class="lab-section-content">
+            <p class="fuente-credito">Adaptado de <strong>MS-4004</strong> · M06 · Recursos humanos,
+            Ejercicio 2, tareas 1 y 3: <a href="https://microsoftlearning.github.io/MS-4004-Empower-workforce-copilot-use-cases/Instructions/Labs/M06-empower-workforce-copilot-hr/05-Ex2-1-create-self-service-agent.html" target="_blank" rel="noopener">Create an HR self-service agent for company employees + Ask the HR self-service agent questions about HR policies</a>
+            (en inglés, 52 min en el original). Licencia MIT, ver <a href="../creditos.html">créditos</a>.</p></div>
+        </div>
+                </div>
+            </div>
+
+            <nav class="lab-nav" aria-label="Navegación entre laboratorios">
+                <a href="index.html" class="lab-nav-link">← Volver al bloque</a>
+                <div class="lab-nav-group">
+                    <a class="lab-nav-link prev" href="../bloque-3/marketing-opcional.html">← Anterior</a>
+                    <a class="lab-nav-link next" href="rrhh-opcional.html">Siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

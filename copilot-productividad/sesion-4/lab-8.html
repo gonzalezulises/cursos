@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 8 - Diccionario de datos y reglas documentadas">
+    <title>Lab 4.8 - Diccionario de datos y reglas documentadas</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 4.8</div>
+                <h1 class="lab-title">Diccionario de datos y reglas documentadas</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Individual</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Copilot Chat + Word</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">25 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Has limpiado la tabla en los labs anteriores. Ahora necesitas documentar QUÉ hiciste y POR QUÉ, para que otros en el equipo puedan aplicar las mismas reglas a nuevos datos.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Documentar las reglas de limpieza para que el equipo las pueda replicar
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Abre tu archivo Excel limpio (resultado de labs 1-6)</li><li class="lab-step">Abre Copilot Chat</li><li class="lab-step">Pide un diccionario de datos de tu tabla</li><li class="lab-step">Copilot genera una tabla con: Columna, Descripción, Tipo, Formato, Regla de validación, Ejemplo</li><li class="lab-step">Copia la tabla a Word</li><li class="lab-step">Añade una sección 'Reglas de limpieza aplicadas' con las transformaciones que hiciste</li><li class="lab-step">Guarda el documento como 'Diccionario-Datos-[NOMBRE].docx' junto al archivo Excel</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-4/Registro-Solicitudes-Limpio.xlsx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Registro-Solicitudes-Limpio.xlsx</div>
+                    <div class="download-desc">Tabla limpia final (referencia para crear diccionario)</div>
+                </div>
+            </a>
+            
+            <a href="../materiales/sesion-4/Plantilla-Diccionario-Datos.xlsx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Plantilla-Diccionario-Datos.xlsx</div>
+                    <div class="download-desc">Plantilla Excel para documentar diccionario de datos</div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> En la variante 'Sin licencia: Copilot Chat (Basic)', reemplaza [LISTA LAS COLUMNAS] con los nombres reales de las columnas de tu tabla de Excel (por ejemplo: 'ID, Nombre_Normalizado, Fecha_Normalizada, Provincia_Normalizada, Monto, Estado').</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Analiza la tabla en este archivo Excel y redacta un diccionario de datos con 6 columnas: Columna (nombre), Descripción (qué representa), Tipo de dato (Texto / Número / Fecha / Categoría), Formato esperado (ej: dd/mm/aaaa, Nombre Propio, números enteros), Regla de validación (rango, valores permitidos), Ejemplo (un valor real válido). Incluye TODAS las columnas de la tabla. Presenta en formato tabla que pueda copiar a Word.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Ayúdame a crear un diccionario de datos. Mi tabla Excel tiene estas columnas: [LISTA LAS COLUMNAS]. Para cada una, genera una tabla con: Columna, Descripción, Tipo de dato (Texto/Número/Fecha), Formato esperado, Regla de validación, Ejemplo válido. Por ejemplo, para 'Nombre_Normalizado': Descripción: Nombre del solicitante | Tipo: Texto | Formato: Nombre Propio (primera letra mayúscula) | Regla: Sin espacios dobles, sin caracteres especiales | Ejemplo: Juan Pérez. Haz lo mismo para las demás columnas.</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Prácticas de Data Governance y Documentation • Licencia: Contenido educativo bajo CC BY 4.0</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Documento Word con diccionario de datos (tabla de 6 columnas) más sección de reglas de limpieza aplicadas
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>El diccionario tiene las 6 columnas requeridas para CADA columna de tu tabla</li><li>Cada regla de validación es específica (no genérica como 'debe ser válido')</li><li>La sección 'Reglas de limpieza aplicadas' lista al menos 5 transformaciones que hiciste (normalización de nombres, fechas, provincias, detección de duplicados, validación de rangos)</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/en-us/purview/unified-catalog-plan" target="_blank" rel="noopener">Planificar catálogo unificado con mejores prácticas</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/en-us/azure/databricks/lakehouse-architecture/data-governance/best-practices" target="_blank" rel="noopener">Mejores prácticas para gobernanza de datos</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/en-us/azure/data-catalog/data-catalog-how-to-documentation" target="_blank" rel="noopener">Cómo documentar fuentes de datos en Azure Data Catalog</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-7.html" class="lab-nav-link">← Lab anterior</a>
+                    
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

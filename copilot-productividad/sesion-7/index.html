@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sesión 7: Uso seguro de Microsoft 365 Copilot con información protegida">
+    <title>Sesión 7 - Uso seguro de Microsoft 365 Copilot con información protegida</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/hub.css?v=038f73bffb">
+    <style>
+        .session-page {
+            min-height: 100vh;
+            background: var(--bg-dark);
+            color: var(--text-dark-primary);
+            padding: var(--space-12) var(--space-6);
+        }
+        .session-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            color: var(--accent-cyan);
+            text-decoration: none;
+            margin-bottom: var(--space-8);
+            font-weight: var(--font-semibold);
+        }
+        .back-link:hover {
+            color: var(--text-dark-primary);
+        }
+        .session-hero {
+            margin-bottom: var(--space-12);
+        }
+        .session-hero h1 {
+            font-size: 3rem;
+            font-weight: var(--font-extrabold);
+            margin-bottom: var(--space-4);
+            line-height: 1.2;
+        }
+        .session-hero .highlight {
+            color: var(--accent-cyan);
+        }
+        .session-date-large {
+            font-size: 1.25rem;
+            color: var(--text-dark-secondary);
+            margin-bottom: var(--space-3);
+        }
+        .session-objective-large {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: var(--text-dark-secondary);
+            margin-top: var(--space-6);
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: var(--font-bold);
+            margin-bottom: var(--space-6);
+            color: var(--text-dark-primary);
+        }
+        .labs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--space-6);
+            margin-bottom: var(--space-12);
+        }
+        .lab-card {
+            background: var(--bg-dark-surface);
+            border: 1px solid var(--bg-dark-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            gap: var(--space-4);
+            transition: all var(--transition-base);
+        }
+        .lab-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 8px 24px rgba(79, 191, 139, 0.15);
+        }
+        .lab-number {
+            font-size: 2.5rem;
+            font-weight: var(--font-black);
+            color: var(--accent-cyan);
+            font-family: var(--font-mono);
+            min-width: 60px;
+        }
+        .lab-info h3 {
+            font-size: 1.125rem;
+            font-weight: var(--font-bold);
+            margin-bottom: var(--space-2);
+            color: var(--text-dark-primary);
+        }
+        .lab-info p {
+            font-size: 0.9375rem;
+            color: var(--text-dark-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--space-3);
+        }
+        .lab-duration {
+            font-size: 0.875rem;
+            color: var(--text-dark-tertiary);
+        }
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-4);
+            margin-top: var(--space-8);
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-4) var(--space-8);
+            background: var(--accent-text);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            font-weight: var(--font-semibold);
+            font-size: 1.125rem;
+            transition: all var(--transition-base);
+        }
+        .btn-primary:hover {
+            background: var(--accent-text-hover);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-4) var(--space-8);
+            background: transparent;
+            border: 2px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            font-weight: var(--font-semibold);
+            font-size: 1.125rem;
+            transition: all var(--transition-base);
+        }
+        .btn-secondary:hover {
+            background: rgba(79, 191, 139, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="session-page">
+        <div class="session-container">
+            <a href="../" class="back-link">← Volver al inicio</a>
+            
+            <div class="session-hero">
+                <h1>Sesión 7<br><span class="highlight">Uso seguro de Microsoft 365 Copilot con información protegida</span></h1>
+                <p class="session-date-large"><svg class="icon icon-calendar" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> 22 de diciembre de 2026</p>
+                <p class="session-objective-large"><strong>Objetivo:</strong> Identificar riesgos de seguridad al usar Copilot, revisar permisos de SharePoint, aplicar principios de higiene de prompts y comprender la auditoría de Copilot.</p>
+                
+                <div class="action-buttons">
+                    <a href="magistral.html" class="btn-primary">Ver Presentación Magistral</a>
+                    <a href="#labs" class="btn-secondary">Ir a Laboratorios</a>
+                </div>
+            </div>
+            
+            <h2 class="section-title" id="labs">Laboratorios Prácticos</h2>
+            <div class="labs-grid">
+                
+        <a href="lab-1.html" class="lab-card">
+            <div class="lab-number">1</div>
+            <div class="lab-info">
+                <h3>Revisión de permisos del equipo</h3>
+                <p>Identificar archivos con permisos excesivos en el sitio de SharePoint del equipo</p>
+                <span class="lab-duration"><svg class="icon icon-timer" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg> 20 min</span>
+            </div>
+        </a>
+        
+        <a href="lab-2.html" class="lab-card">
+            <div class="lab-number">2</div>
+            <div class="lab-info">
+                <h3>Detectar compartición excesiva</h3>
+                <p>Usar las herramientas de SharePoint para encontrar archivos compartidos con 'Todos' o enlaces anónimos</p>
+                <span class="lab-duration"><svg class="icon icon-timer" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg> 20 min</span>
+            </div>
+        </a>
+        
+        <a href="lab-3.html" class="lab-card">
+            <div class="lab-number">3</div>
+            <div class="lab-info">
+                <h3>Copilot con archivos cifrados</h3>
+                <p>Comprobar que Copilot no puede usar un archivo cifrado cuando tu usuario no tiene los derechos VIEW y EXTRACT</p>
+                <span class="lab-duration"><svg class="icon icon-timer" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg> 20 min</span>
+            </div>
+        </a>
+        
+        <a href="lab-4.html" class="lab-card">
+            <div class="lab-number">4</div>
+            <div class="lab-info">
+                <h3>Controles del administrador sobre el alcance de Copilot</h3>
+                <p>Entender qué controles puede usar el administrador para limitar el contenido que Copilot encuentra, además de los permisos</p>
+                <span class="lab-duration"><svg class="icon icon-timer" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg> 20 min</span>
+            </div>
+        </a>
+        
+        <a href="lab-5.html" class="lab-card">
+            <div class="lab-number">5</div>
+            <div class="lab-info">
+                <h3>Higiene de prompts</h3>
+                <p>Aplicar principios de higiene de prompts en consultas reales</p>
+                <span class="lab-duration"><svg class="icon icon-timer" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg> 25 min</span>
+            </div>
+        </a>
+        
+        <a href="lab-6.html" class="lab-card">
+            <div class="lab-number">6</div>
+            <div class="lab-info">
+                <h3>Consultar auditoría de Copilot</h3>
+                <p>Aprender a consultar los registros de auditoría de Copilot en Microsoft Purview</p>
+                <span class="lab-duration"><svg class="icon icon-timer" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg> 20 min</span>
+            </div>
+        </a>
+        
+        <a href="lab-7.html" class="lab-card">
+            <div class="lab-number">7</div>
+            <div class="lab-info">
+                <h3>Guía de uso responsable del equipo</h3>
+                <p>Crear una guía práctica de uso responsable de Copilot para el equipo</p>
+                <span class="lab-duration"><svg class="icon icon-timer" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg> 25 min</span>
+            </div>
+        </a>
+        
+        <a href="lab-8.html" class="lab-card">
+            <div class="lab-number">8</div>
+            <div class="lab-info">
+                <h3>Compromiso de mejora continua</h3>
+                <p>Cerrar el ciclo de 7 sesiones con un compromiso personal y de equipo</p>
+                <span class="lab-duration"><svg class="icon icon-timer" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg> 20 min</span>
+            </div>
+        </a>
+        
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 3 - Copilot con archivos cifrados">
+    <title>Lab 7.3 - Copilot con archivos cifrados</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 7.3</div>
+                <h1 class="lab-title">Copilot con archivos cifrados</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">En parejas</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Word, una etiqueta de confidencialidad con cifrado y Microsoft Copilot</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">20 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            En la sesión 6 aprendiste que las etiquetas de confidencialidad pueden cifrar archivos. Copilot respeta el cifrado: para usar el contenido de un archivo cifrado, tu usuario necesita los derechos VIEW y EXTRACT. Vas a comprobarlo en parejas con un memo de ejemplo.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Comprobar que Copilot no puede usar un archivo cifrado cuando tu usuario no tiene los derechos VIEW y EXTRACT
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Persona A: descarga Memo-Confidencial-Estrategia.docx (sección Archivos) y guárdalo en tu OneDrive.</li><li class="lab-step">Persona A: abre el memo en Word y aplica una etiqueta de confidencialidad de tu organización que cifre el archivo y dé a la Persona B permiso para leer, pero no el derecho EXTRACT (por ejemplo, una etiqueta tipo 'No reenviar' o con permisos que defines tú). Si no sabes cuál usar, pregunta a TI o seguridad.</li><li class="lab-step">Persona A: comparte el memo con la Persona B desde OneDrive.</li><li class="lab-step">Persona B: abre Microsoft Copilot (https://copilot.cloud.microsoft, inicia sesión con tu cuenta institucional). Con licencia Premium, referencia el memo con /; sin licencia, súbelo. Usa el prompt de abajo.</li><li class="lab-step">Persona B: observa la respuesta. Copilot debería indicar que no puede usar el contenido del archivo.</li><li class="lab-step">Capturar la respuesta (pantallazo o texto copiado).</li><li class="lab-step">Discutir: ¿qué significa esto para la seguridad de la información? ¿Quién configura los derechos de una etiqueta? (respuesta: el administrador de Microsoft Purview al crear o editar la etiqueta)</li><li class="lab-step">Escribir una explicación de 2 a 3 frases del comportamiento observado.</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-7/Memo-Confidencial-Estrategia.docx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Memo-Confidencial-Estrategia.docx</div>
+                    <div class="download-desc"></div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Escribe / y elige el memo que te compartió tu compañero (Persona A). Si tu archivo tiene otro nombre, cámbialo en el prompt.</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Resume el contenido de /Memo-Confidencial-Estrategia.docx en 5 puntos.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Resume el contenido del archivo adjunto en 5 puntos.</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Memo de ejemplo Memo-Confidencial-Estrategia.docx • Licencia: Contenido educativo bajo CC BY 4.0</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Captura de la respuesta de Copilot y explicación del comportamiento observado
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>La Persona B probó Copilot con el memo cifrado sin el derecho EXTRACT</li><li>Se capturó la respuesta de Copilot</li><li>La pareja explica por qué Copilot no puede usar el contenido cifrado sin EXTRACT</li></ul></div>
+        </div>
+        
+        <details class="lab-collapsible lab-respuestas">
+            <summary style="color: #00603A; font-size: 1rem;">Ver explicación esperada</summary>
+            <div class="lab-collapsible-content"><p>La respuesta esperada de Copilot debería ser algo como:</p><ol class="verificacion-lista"><li><strong>Mensaje de error o limitación:</strong> 'No puedo acceder al contenido de este archivo porque está protegido con cifrado' o 'No tengo permiso para leer este archivo'.</li><li><strong>Explicación del comportamiento:</strong> El archivo tiene una etiqueta de confidencialidad que aplica cifrado con restricciones de permisos. El usuario actual no tiene el derecho EXTRACT (copiar/extraer contenido), por lo tanto Copilot tampoco puede leer el contenido. Solo usuarios con el derecho EXTRACT pueden permitir que Copilot acceda al contenido del archivo.</li><li><strong>Implicación de seguridad:</strong> Las etiquetas de confidencialidad con cifrado son una barrera efectiva para limitar el acceso de Copilot a información altamente sensible. Si quieres que Copilot NO pueda leer un archivo, aplica una etiqueta con cifrado sin EXTRACT.</li><li><strong>Quién configura EXTRACT:</strong> Los administradores de Microsoft Purview configuran los derechos (VIEW, EXTRACT, EDIT, etc.) al crear o editar etiquetas de confidencialidad. Los usuarios finales no pueden cambiar estos derechos, solo pueden aplicar la etiqueta.</li></ol></div>
+        </details>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/es-es/purview/ai-m365-copilot-considerations" target="_blank" rel="noopener">Consideraciones de Purview para Microsoft 365 Copilot</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/es-es/purview/encryption-sensitivity-labels" target="_blank" rel="noopener">Cifrado mediante etiquetas de confidencialidad</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-2.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-4.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

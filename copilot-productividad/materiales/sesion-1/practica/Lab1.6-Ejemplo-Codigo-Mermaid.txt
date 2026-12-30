@@ -1,0 +1,40 @@
+Código Mermaid de ejemplo para laboratorio 1.6 - Diagrama de flujo
+========================================================================
+
+Proceso: Solicitud y aprobación de vacaciones
+Área: Recursos Humanos
+
+CÓDIGO MERMAID:
+
+flowchart TD
+    A[Colaborador solicita vacaciones] --> B{¿Tiene días disponibles?}
+    B -->|No| C[Notificar saldo insuficiente]
+    C --> Z[Fin]
+    B -->|Sí| D[Jefe inmediato revisa]
+    D --> E{¿Aprueba?}
+    E -->|No| F[Notificar rechazo con motivo]
+    F --> Z
+    E -->|Sí| G[RRHH valida fechas]
+    G --> H{¿Hay conflictos de cobertura?}
+    H -->|Sí| I[Coordinación con el equipo]
+    I --> J{¿Se resuelve?}
+    J -->|No| F
+    J -->|Sí| K[RRHH registra aprobación]
+    H -->|No| K
+    K --> L[Enviar confirmación al colaborador]
+    L --> M[Actualizar calendario de ausencias]
+    M --> N[Descontar días del saldo]
+    N --> Z
+
+INSTRUCCIONES PARA COPILOT:
+
+Para generar un diagrama similar de tu propio proceso, pídele a Copilot:
+
+"Con base en el documento /[BORRADOR_PROCESO], genera el código Mermaid 
+de tipo flowchart TD (diagrama de flujo de arriba hacia abajo) del proceso. 
+Usa rectángulos para pasos, rombos para decisiones y flechas para el flujo. 
+Incluye al menos una decisión si el proceso tiene excepciones o caminos 
+alternativos. Presenta solo el código Mermaid, sin explicaciones."
+
+Luego copia el código en un editor Mermaid (por ejemplo https://mermaid.live 
+si no tienes datos confidenciales, o instala Mermaid localmente en VS Code).

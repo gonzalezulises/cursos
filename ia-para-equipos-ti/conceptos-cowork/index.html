@@ -1,0 +1,1790 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Vibe Coding, Arquitectura y Gobernanza Operacional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="deck-stage.js"></script>
+<style>
+:root{
+  --bg:#0A1322;
+  --bg-2:#0E1A30;
+  --surface:#13243F;
+  --surface-2:#1A2F50;
+  --line:rgba(255,255,255,0.08);
+  --line-strong:rgba(255,255,255,0.16);
+  --ink:#EAEEF5;
+  --ink-dim:#A6B2C7;
+  --ink-mute:#6E7C95;
+  --green:#22B45C;
+  --green-soft:#2DD37A;
+  --green-deep:#0F6B36;
+  --gold:#E8B842;
+  --red:#E0573F;
+  --navy-deep:#06101F;
+
+  --type-display: 96px;
+  --type-title: 64px;
+  --type-subtitle: 44px;
+  --type-body: 30px;
+  --type-mono: 26px;
+  --type-small: 24px;
+  --type-eyebrow: 22px;
+
+  --pad-top:90px;
+  --pad-bottom:80px;
+  --pad-x:110px;
+  --gap-title:40px;
+  --gap-item:24px;
+
+  --font-sans:'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, monospace;
+  --font-serif:'IBM Plex Serif', Georgia, serif;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--ink);font-family:var(--font-sans);}
+deck-stage{background:#000;}
+section{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:var(--type-body);
+  line-height:1.45;
+  padding:var(--pad-top) var(--pad-x) var(--pad-bottom);
+  overflow:hidden;
+  position:relative;
+}
+
+/* common chrome */
+.chrome-top{
+  position:absolute; top:36px; left:var(--pad-x); right:var(--pad-x);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--font-mono); font-size:18px; color:var(--ink-mute);
+  letter-spacing:0.04em;
+}
+.chrome-top .mark{display:flex;align-items:center;gap:14px;}
+.chrome-top .mark .dot{width:10px;height:10px;background:var(--green);display:inline-block;}
+.chrome-top .mark b{color:var(--ink-dim);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;}
+.chrome-top .meta{display:flex;gap:28px;}
+.chrome-top .meta span::before{content:"//";color:var(--ink-mute);margin-right:8px;}
+.chrome-bot{
+  position:absolute; bottom:32px; left:var(--pad-x); right:var(--pad-x);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--font-mono); font-size:16px; color:var(--ink-mute);
+  letter-spacing:0.06em; text-transform:uppercase;
+}
+
+/* type system */
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:var(--type-eyebrow);
+  color:var(--green);
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  margin:0 0 var(--gap-title);
+  display:flex; align-items:center; gap:18px;
+}
+.eyebrow::before{content:"";width:48px;height:2px;background:var(--green);}
+h1.title{
+  font-size:var(--type-title);
+  line-height:1.05;
+  font-weight:600;
+  letter-spacing:-0.02em;
+  margin:0 0 var(--gap-title);
+  color:var(--ink);
+  max-width:1500px;
+  text-wrap:balance;
+}
+h1.display{
+  font-size:var(--type-display);
+  line-height:1.0;
+  font-weight:600;
+  letter-spacing:-0.035em;
+  margin:0 0 var(--gap-title);
+}
+h2.subtitle{
+  font-size:var(--type-subtitle);
+  line-height:1.15;
+  font-weight:400;
+  margin:0 0 var(--gap-item);
+  color:var(--ink);
+  letter-spacing:-0.01em;
+}
+.lede{ font-size:36px; line-height:1.4; color:var(--ink-dim); max-width:1400px; }
+.body{ font-size:var(--type-body); color:var(--ink-dim); }
+.mono{ font-family:var(--font-mono); }
+.green{ color:var(--green); }
+.gold{ color:var(--gold); }
+.dim{ color:var(--ink-mute); }
+em{ font-family:var(--font-serif); font-style:italic; color:var(--ink); font-weight:500;}
+
+/* utility blocks */
+.code{
+  font-family:var(--font-mono);
+  font-size:var(--type-mono);
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:32px 36px;
+  color:var(--ink);
+  line-height:1.55;
+  white-space:pre;
+  overflow:hidden;
+}
+.code .c-comment{ color:var(--ink-mute); }
+.code .c-key{ color:var(--green); }
+.code .c-str{ color:var(--gold); }
+.code .c-bad{ color:var(--red); }
+
+.tag{
+  display:inline-block;
+  font-family:var(--font-mono);
+  font-size:18px;
+  letter-spacing:0.06em;
+  padding:6px 12px;
+  border:1px solid var(--green);
+  color:var(--green);
+  text-transform:uppercase;
+}
+
+.kbd{
+  font-family:var(--font-mono);
+  background:var(--surface);
+  border:1px solid var(--line-strong);
+  border-bottom-width:2px;
+  padding:2px 10px;
+  border-radius:4px;
+  font-size:0.85em;
+  color:var(--ink);
+}
+
+.num-big{
+  font-family:var(--font-mono);
+  font-size:240px;
+  line-height:0.9;
+  font-weight:500;
+  color:var(--green);
+  letter-spacing:-0.04em;
+}
+
+/* layout helpers */
+.grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;}
+.grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+.grid-4{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.grid-12{ display:grid; grid-template-columns:repeat(12,1fr); gap:24px; }
+
+.card{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  padding:32px 36px;
+}
+.card .lbl{
+  font-family:var(--font-mono); font-size:18px;
+  color:var(--green); letter-spacing:0.08em; text-transform:uppercase;
+  margin-bottom:14px;
+}
+.card h3{
+  font-size:32px; font-weight:500; margin:0 0 12px;
+  letter-spacing:-0.01em;
+}
+.card p{ font-size:24px; color:var(--ink-dim); margin:0; line-height:1.4;}
+
+ul.bare{ list-style:none; padding:0; margin:0;}
+ul.bare li{ padding:14px 0; border-bottom:1px solid var(--line); display:flex; gap:20px; align-items:baseline;}
+ul.bare li:last-child{ border-bottom:none;}
+ul.bare li::before{
+  content:">";
+  color:var(--green);
+  font-family:var(--font-mono);
+  font-weight:600;
+}
+
+ul.check{ list-style:none; padding:0; margin:0; }
+ul.check li{
+  padding:18px 0; border-bottom:1px solid var(--line);
+  display:grid; grid-template-columns:56px 1fr; gap:18px; align-items:baseline;
+  font-size:30px;
+}
+ul.check li:last-child{ border-bottom:none;}
+ul.check li::before{
+  content:"[\00a0\00a0]";
+  font-family:var(--font-mono);
+  color:var(--green);
+  font-size:22px;
+  white-space:nowrap;
+}
+
+table.t{
+  width:100%; border-collapse:collapse;
+  font-size:24px;
+}
+table.t th, table.t td{
+  text-align:left; padding:9px 18px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+}
+table.t th{
+  font-family:var(--font-mono);
+  font-size:18px; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--green); font-weight:500;
+  border-bottom:1px solid var(--green);
+}
+table.t td.idx{ font-family:var(--font-mono); color:var(--ink-mute); width:80px;}
+table.t td.strat{ color:var(--ink); }
+
+/* problem slide spec */
+.problem{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:64px;
+  align-items:start;
+  margin-top:30px;
+}
+.problem .num{
+  font-family:var(--font-mono);
+  font-size:160px;
+  line-height:0.9;
+  color:var(--green);
+  font-weight:500;
+  letter-spacing:-0.03em;
+}
+.problem .num small{
+  display:block;
+  font-size:20px;
+  letter-spacing:0.1em;
+  color:var(--ink-mute);
+  text-transform:uppercase;
+  margin-top:14px;
+}
+
+/* section title slide */
+section.section{
+  background:
+    radial-gradient(ellipse at 30% 70%, rgba(34,180,92,0.12), transparent 60%),
+    var(--navy-deep);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+section.section .num{
+  font-family:var(--font-mono);
+  font-size:28px;
+  color:var(--green);
+  letter-spacing:0.2em;
+  margin-bottom:48px;
+}
+section.section h1{
+  font-size:120px;
+  font-weight:600;
+  letter-spacing:-0.03em;
+  line-height:0.95;
+  max-width:1500px;
+  margin:0 0 40px;
+}
+section.section .desc{
+  font-size:32px;
+  color:var(--ink-dim);
+  max-width:1100px;
+  line-height:1.4;
+}
+
+/* cover */
+section.cover{
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(34,180,92,0.18), transparent 55%),
+    radial-gradient(ellipse at 10% 100%, rgba(34,180,92,0.10), transparent 55%),
+    var(--navy-deep);
+  display:flex; flex-direction:column; justify-content:flex-end;
+}
+section.cover h1{
+  font-size:140px;
+  line-height:0.95;
+  font-weight:600;
+  letter-spacing:-0.04em;
+  margin:0 0 48px;
+  max-width:1600px;
+}
+section.cover h1 em{
+  font-family:var(--font-serif);
+  font-style:italic;
+  color:var(--green-soft);
+  font-weight:400;
+}
+section.cover .crumb{
+  font-family:var(--font-mono); font-size:22px;
+  color:var(--ink-dim); letter-spacing:0.12em; text-transform:uppercase;
+  display:flex; gap:24px; align-items:center;
+  margin-bottom:60px;
+}
+section.cover .crumb .pill{ background:var(--green); color:#001008; padding:8px 14px; font-weight:500;}
+section.cover .meta-row{
+  display:flex; justify-content:space-between; align-items:flex-end;
+  border-top:1px solid var(--line-strong);
+  padding-top:32px;
+}
+section.cover .meta-row .col{ font-family:var(--font-mono); font-size:18px; color:var(--ink-mute); letter-spacing:0.06em;}
+section.cover .meta-row .col b{ display:block; color:var(--ink); font-weight:500; font-size:22px; margin-top:6px; letter-spacing:0;}
+
+/* topology diagram */
+.topo{
+  display:grid; grid-template-columns:repeat(5, 1fr); gap:18px;
+  margin-top:40px;
+}
+.topo .t-cell{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  padding:28px 24px;
+  min-height:380px;
+  display:flex; flex-direction:column; gap:18px;
+  position:relative;
+}
+.topo .t-cell .idx{
+  font-family:var(--font-mono); font-size:18px; color:var(--ink-mute); letter-spacing:0.1em;
+}
+.topo .t-cell h4{
+  font-size:24px; font-weight:500; margin:0;
+  letter-spacing:-0.01em;
+}
+.topo .t-cell p{ font-size:18px; color:var(--ink-dim); margin:0; line-height:1.45;}
+.topo .t-cell .viz{ flex:0 0 90px; display:flex; align-items:center; justify-content:center; opacity:0.85;}
+.topo .t-cell.fit{ border-color:var(--green); }
+.topo .t-cell.fit::after{
+  content:"recomendado"; position:absolute; top:-1px; right:-1px;
+  background:var(--green); color:#001008;
+  font-family:var(--font-mono); font-size:14px; padding:4px 10px;
+  letter-spacing:0.08em; text-transform:uppercase;
+}
+
+/* labelled stat */
+.stat{
+  border-left:2px solid var(--green); padding-left:24px;
+}
+.stat b{ display:block; font-family:var(--font-mono); font-size:64px; color:var(--ink); letter-spacing:-0.02em;}
+.stat span{ font-family:var(--font-mono); font-size:18px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-mute);}
+
+/* repo tree */
+.tree{
+  font-family:var(--font-mono); font-size:24px;
+  line-height:1.55;
+  background:var(--bg-2); border:1px solid var(--line);
+  padding:36px 40px;
+  color:var(--ink);
+  white-space:pre;
+}
+.tree .dir{ color:var(--green);}
+.tree .com{ color:var(--ink-mute); }
+
+/* exercise card */
+.ex{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  padding:32px 40px;
+  display:grid;
+  grid-template-columns:1fr 1.3fr;
+  gap:48px;
+  margin-top:18px;
+}
+.ex .left h3{ font-size:28px; font-weight:500; margin:0 0 10px; letter-spacing:-0.01em;}
+.ex .left .meta{
+  font-family:var(--font-mono); font-size:16px; color:var(--ink-mute);
+  letter-spacing:0.08em; text-transform:uppercase; margin-bottom:14px;
+}
+.ex .left p{ font-size:20px; color:var(--ink-dim); margin:0 0 12px; line-height:1.4;}
+.ex .left .tools{ display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;}
+.ex .left .tools .tag{ font-size:16px;}
+.ex .right .lbl{
+  font-family:var(--font-mono); font-size:16px; color:var(--green);
+  letter-spacing:0.1em; text-transform:uppercase; margin-bottom:14px;
+}
+.ex .right pre{
+  font-family:var(--font-mono); font-size:19px;
+  background:var(--navy-deep); border:1px solid var(--line);
+  padding:22px 26px; margin:0;
+  color:var(--ink); line-height:1.5;
+  white-space:pre-wrap;
+}
+.ex ul.check li{ font-size:20px; padding:10px 0;}
+
+/* before / after */
+.ba{ display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+.ba .col{
+  border:1px solid var(--line);
+  padding:30px 32px;
+  background:var(--bg-2);
+}
+.ba .col.bad{ border-color:rgba(224,87,63,0.5);}
+.ba .col.good{ border-color:rgba(34,180,92,0.7);}
+.ba .col .head{
+  font-family:var(--font-mono); font-size:18px;
+  letter-spacing:0.1em; text-transform:uppercase;
+  margin-bottom:16px;
+}
+.ba .col.bad .head{ color:var(--red);}
+.ba .col.good .head{ color:var(--green);}
+.ba .col pre{
+  font-family:var(--font-mono); font-size:21px;
+  margin:0; color:var(--ink); white-space:pre-wrap; line-height:1.5;
+}
+
+/* pipeline */
+.pipe{
+  display:grid; grid-template-columns:repeat(10, 1fr); gap:6px;
+  margin-top:30px;
+}
+.pipe .step{
+  background:var(--bg-2); border:1px solid var(--line);
+  padding:24px 18px; text-align:left;
+  position:relative;
+  display:flex; flex-direction:column; gap:14px; min-height:200px;
+}
+.pipe .step .n{
+  font-family:var(--font-mono); font-size:20px; color:var(--green);
+}
+.pipe .step .ln{ font-size:20px; line-height:1.25; color:var(--ink);}
+.pipe .step.human{ border-color:var(--gold);}
+.pipe .step.human .n{ color:var(--gold);}
+
+/* stack */
+.stack{ display:grid; grid-template-columns:repeat(5,1fr); gap:20px; margin-top:24px;}
+.stack .col{
+  background:var(--bg-2); border:1px solid var(--line);
+  padding:28px 26px;
+  min-height:340px;
+}
+.stack .col .head{
+  font-family:var(--font-mono); font-size:18px; letter-spacing:0.1em;
+  color:var(--green); text-transform:uppercase; margin-bottom:18px;
+  padding-bottom:14px; border-bottom:1px solid var(--line);
+}
+.stack .col ul{ list-style:none; padding:0; margin:0;}
+.stack .col li{ font-size:22px; padding:8px 0; color:var(--ink);}
+.stack .col li small{ display:block; font-family:var(--font-mono); font-size:14px; color:var(--ink-mute); margin-top:2px;}
+
+/* closing */
+section.close{
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(34,180,92,0.14), transparent 65%),
+    var(--navy-deep);
+  display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+}
+section.close blockquote{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-weight:400;
+  font-size:88px;
+  line-height:1.05;
+  color:var(--ink);
+  margin:0 0 48px;
+  max-width:1500px;
+  letter-spacing:-0.02em;
+}
+section.close blockquote em{ color:var(--green-soft); font-family:var(--font-serif); font-style:italic;}
+section.close cite{
+  font-family:var(--font-mono); font-size:22px;
+  color:var(--ink-mute); font-style:normal;
+  letter-spacing:0.1em; text-transform:uppercase;
+}
+section.close cite::before{ content:"— "; color:var(--green);}
+
+/* tiny svgs */
+.svg-line{ stroke:var(--green); stroke-width:1.5; fill:none;}
+.svg-fill{ fill:var(--green); }
+
+/* deck nav · agregado para navegación entre slides y hub */
+.deck-nav{
+  position:absolute;
+  top:14px;
+  right:24px;
+  display:flex;
+  gap:8px;
+  z-index:50;
+  font-family:var(--font-mono);
+  font-size:14px;
+}
+.deck-nav a{
+  color:var(--ink-mute);
+  text-decoration:none;
+  padding:5px 12px;
+  border:1px solid var(--line);
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  background:rgba(10,19,34,0.45);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  transition:color 0.15s, border-color 0.15s, background 0.15s;
+}
+.deck-nav a:hover{
+  color:var(--ink);
+  border-color:var(--green);
+  background:rgba(34,180,92,0.12);
+}
+
+
+/* botón de pantalla completa real (Fullscreen API) */
+.fs-btn{
+  position:fixed; bottom:18px; right:20px;
+  z-index:2147483647;
+  width:46px; height:46px; line-height:1;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'IBM Plex Mono', ui-monospace, monospace; font-size:20px;
+  color:#6E7C95; background:rgba(10,19,34,0.55);
+  border:1px solid rgba(255,255,255,0.16); border-radius:8px;
+  cursor:pointer;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  transition:color .15s, border-color .15s, background .15s;
+}
+.fs-btn:hover{ color:#EAEEF5; border-color:#22B45C; background:rgba(34,180,92,0.16); }
+@media print{ .fs-btn{ display:none !important; } }
+
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+<!-- 01 COVER -->
+<section class="cover" data-label="01 Portada">
+  <div class="crumb">
+    <span class="pill">PRE-WORKSHOP · SESIÓN A</span>
+    <span>Conceptos · Claude Cowork · Primeros ejercicios</span>
+  </div>
+  <h1>Antes del modelo<br/>está la <em>herramienta</em>. Antes de la herramienta, está cómo la operas.</h1>
+  <div class="meta-row">
+    <div class="col">PRESENTADO PARA<b>Equipos de ingeniería</b></div>
+    <div class="col">FORMATO<b>Sesión A · 4 horas · 8 ejercicios</b></div>
+    <div class="col">TEMA<b>Claude Cowork de cero</b></div>
+    <div class="col">CONTINÚA EN<b>Sesión B · Claude Code</b></div>
+  </div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 02 -->
+<section data-label="02 Tesis">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Pre-workshop · Sesión A</b></div>
+    <div class="meta"><span>tesis · 01</span></div>
+  </div>
+  <p class="eyebrow">tesis de apertura</p>
+  <h1 class="display">El modelo <em>no</em> es la herramienta.</h1>
+  <p class="lede">El mismo Claude responde distinto en chat.claude.ai, en Cowork y en Claude Code. La diferencia no es el modelo: es <em>qué contexto carga</em>, <em>qué herramientas tiene</em> y <em>qué permisos respeta</em>. Aprender Cowork y Code antes de tocarlos sobre el repo evita confundir limitaciones de la herramienta con limitaciones del modelo.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>02 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 03 Three ways -->
+<section data-label="03 Tres formas">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Pre-workshop · Sesión A</b></div>
+    <div class="meta"><span>tesis · 02</span></div>
+  </div>
+  <p class="eyebrow">tres formas de usar Claude</p>
+  <h1 class="title">Mismo modelo. Tres herramientas. Tres formas de trabajo.</h1>
+  <div class="grid-3" style="margin-top:48px;">
+    <div class="card">
+      <div class="lbl">claude.ai</div>
+      <h3>Chat web</h3>
+      <p>Conversación libre. Sin proyectos persistentes. Sin permisos sobre archivos. Útil para preguntas puntuales.</p>
+    </div>
+    <div class="card" style="border-color:rgba(34,180,92,0.6);">
+      <div class="lbl">claude cowork</div>
+      <h3>Conversación con contexto</h3>
+      <p>Projects con instrucciones y archivos persistentes. Sesiones reusables. No edita archivos directamente — propone.</p>
+    </div>
+    <div class="card" style="border-color:rgba(232,184,66,0.5);">
+      <div class="lbl" style="color:var(--gold)">claude code</div>
+      <h3>Agente en repo</h3>
+      <p>CLI con permisos sobre tu sistema de archivos. Ejecuta comandos, edita código, llama tools. Tu repo es el contexto.</p>
+    </div>
+  </div>
+  <p class="body" style="margin-top:48px;">Esta sesión cubre Cowork. La sesión B cubre Code. El workshop principal usa ambos.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>03 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 04 Qué entrega -->
+<section data-label="04 Qué entrega">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Pre-workshop · Sesión A</b></div>
+    <div class="meta"><span>marco · 01</span></div>
+  </div>
+  <p class="eyebrow">qué entrega esta sesión</p>
+  <h1 class="title">Al cerrar la sesión A, debes poder operar Cowork sin asistencia.</h1>
+  <div class="grid-2" style="margin-top:32px;">
+    <div>
+      <p class="lede" style="margin-top:0">No es una clase teórica. Es 4h de práctica con 8 ejercicios sobre material real. Cada ejercicio termina con un artefacto que vas a usar en el workshop principal.</p>
+    </div>
+    <div>
+      <ul class="bare">
+        <li>Operar projects con instrucciones y knowledge</li>
+        <li>Cargar contexto correctamente — saber qué cabe</li>
+        <li>Usar 5 patrones de prompt sobre tu propio código</li>
+        <li>Reconocer cuándo Cowork no es la herramienta</li>
+        <li>Tener listo el setup para la sesión B (Code)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>04 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 05 SECTION marco -->
+<section class="section" data-label="05 Sección Marco">
+  <div class="num">PARTE 01 · 05</div>
+  <h1>LLM, asistente,<br/>agente.</h1>
+  <p class="desc">Tres palabras que se usan como sinónimos en marketing. No lo son. La diferencia entre ellas decide qué puedes y qué no puedes pedir a la herramienta.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 06 LLM vs Asistente vs Agente -->
+<section data-label="06 LLM vs Asistente vs Agente">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Marco previo</b></div>
+    <div class="meta"><span>parte 01</span></div>
+  </div>
+  <p class="eyebrow">tres niveles de capacidad</p>
+  <h1 class="title">Un LLM responde. Un asistente recuerda. Un agente actúa.</h1>
+  <table class="t" style="margin-top:32px;">
+    <thead><tr><th>capacidad</th><th>LLM crudo</th><th>asistente</th><th>agente</th></tr></thead>
+    <tbody>
+      <tr><td class="strat">memoria entre turnos</td><td>no</td><td>sí (sesión)</td><td>sí (sesión + repo)</td></tr>
+      <tr><td class="strat">contexto persistente</td><td>no</td><td>project / files</td><td>repo entero + CLAUDE.md</td></tr>
+      <tr><td class="strat">acceso a herramientas</td><td>no</td><td>limitado</td><td>completo (read/write/exec)</td></tr>
+      <tr><td class="strat">cambia el mundo</td><td>nunca</td><td>vía humano</td><td>vía permisos</td></tr>
+      <tr><td class="strat">ejemplos</td><td class="dim mono" style="font-size:20px">API directa</td><td class="dim mono" style="font-size:20px">claude.ai · Cowork</td><td class="dim mono" style="font-size:20px">Claude Code · Cursor agent</td></tr>
+    </tbody>
+  </table>
+  <div class="chrome-bot"><span>vibe coding</span><span>06 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 07 Diferencia es contexto + permisos -->
+<section data-label="07 Contexto y permisos">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Marco previo</b></div>
+    <div class="meta"><span>parte 01</span></div>
+  </div>
+  <p class="eyebrow">la diferencia operativa</p>
+  <h1 class="title">Contexto le dice al modelo qué sabes. Permisos le dicen qué puede hacer.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div class="card">
+      <div class="lbl">contexto</div>
+      <p style="font-size:24px;">Los archivos, instrucciones, conversación previa, system prompt y memoria que el modelo "ve" antes de responder. Si no está en el contexto, para el modelo no existe.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">permisos</div>
+      <p style="font-size:24px;">Las acciones que el modelo puede ejecutar — leer un archivo, ejecutar un comando, escribir un commit, hacer un push. Sin permisos, el modelo solo emite texto.</p>
+    </div>
+  </div>
+  <p class="body" style="margin-top:36px;">Cowork da contexto rico, permisos limitados. Code da contexto rico <em>y</em> permisos amplios. Ese es el split.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>07 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 08 Qué cambia con asistente -->
+<section data-label="08 Asistente cambia">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Marco previo</b></div>
+    <div class="meta"><span>parte 01</span></div>
+  </div>
+  <p class="eyebrow">qué cambia al pasar de chat a asistente</p>
+  <h1 class="title">El asistente recuerda. El chat olvida.</h1>
+  <div class="ba" style="margin-top:40px;">
+    <div class="col bad">
+      <div class="head">chat web puro</div>
+<pre>cada conversación arranca limpia.
+
+cada vez le explicas:
+  · qué stack usas
+  · qué convenciones tienes
+  · qué archivos importan
+  · qué decisiones ya tomaste
+
+el costo es la repetición.</pre>
+    </div>
+    <div class="col good">
+      <div class="head">asistente con project</div>
+<pre>el project guarda:
+  · system instructions
+  · archivos relevantes
+  · sesiones previas
+
+cada conversación nueva ya
+sabe quién eres y dónde
+estás trabajando.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>08 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 09 Qué cambia con agente -->
+<section data-label="09 Agente cambia">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Marco previo</b></div>
+    <div class="meta"><span>parte 01</span></div>
+  </div>
+  <p class="eyebrow">qué cambia al pasar de asistente a agente</p>
+  <h1 class="title">El agente toca el mundo. El asistente solo lo describe.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div>
+      <p class="lede">Un asistente puede decir "deberías editar este archivo así". Un agente lo edita. Esa diferencia parece sutil. No lo es.</p>
+      <p class="body" style="margin-top:24px;">Cuando el modelo puede actuar, las preguntas correctas dejan de ser sobre código y pasan a ser sobre <em>gobernanza</em>: qué permisos, qué auditoría, qué reversibilidad.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">capacidades nuevas con agente</div>
+      <ul class="bare" style="font-size:24px;">
+        <li>Lee tu repo entero, no solo lo que pegues</li>
+        <li>Ejecuta comandos del shell</li>
+        <li>Edita archivos directamente</li>
+        <li>Llama herramientas (build, test, deploy)</li>
+        <li>Encadena pasos sin intervención humana</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>09 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 10 SECTION setup -->
+<section class="section" data-label="10 Sección Setup">
+  <div class="num">PARTE 02 · 10</div>
+  <h1>Setup mínimo<br/>para esta sesión.</h1>
+  <p class="desc">Lo que necesitas tener listo antes de los ejercicios. No instalamos Claude Code todavía — eso es para la sesión B. Aquí solo Cowork.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 11 Cuenta -->
+<section data-label="11 Cuenta">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Setup</b></div>
+    <div class="meta"><span>parte 02</span></div>
+  </div>
+  <p class="eyebrow">paso 01 · cuenta</p>
+  <h1 class="title">Una sola cuenta abre las tres herramientas.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div>
+      <p class="lede">El acceso es por <span class="mono">claude.ai</span>. Login con Google o email corporativo. La cuenta corporativa da acceso a Cowork, Code y a la API.</p>
+      <p class="body" style="margin-top:24px;">Si tu cuenta no tiene plan, abre un ticket con el lead técnico antes de los ejercicios. Sin cuenta activa, Cowork bloquea las funciones de project.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">checklist pre-sesión</div>
+      <ul class="check" style="font-size:24px;">
+        <li>Cuenta claude.ai activa</li>
+        <li>Plan con acceso a Projects</li>
+        <li>Permiso para subir archivos del repo de prueba</li>
+        <li>Navegador moderno (Chrome / Firefox / Safari)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>11 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 12 Web vs Cowork vs Code matriz -->
+<section data-label="12 Matriz herramientas">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Setup</b></div>
+    <div class="meta"><span>parte 02</span></div>
+  </div>
+  <p class="eyebrow">matriz de decisión</p>
+  <h1 class="title">Para cada tarea, una herramienta correcta.</h1>
+  <table class="t" style="margin-top:32px;">
+    <thead><tr><th>tarea</th><th>chat web</th><th>cowork</th><th>code</th></tr></thead>
+    <tbody>
+      <tr><td class="strat">pregunta puntual</td><td>✓</td><td>—</td><td>—</td></tr>
+      <tr><td class="strat">explorar un repo nuevo</td><td>—</td><td>✓</td><td>✓</td></tr>
+      <tr><td class="strat">redactar documento técnico</td><td>—</td><td>✓</td><td>—</td></tr>
+      <tr><td class="strat">refactor real con archivos</td><td>—</td><td>—</td><td>✓</td></tr>
+      <tr><td class="strat">audit conversacional</td><td>—</td><td>✓</td><td>parcial</td></tr>
+      <tr><td class="strat">correr tests / build</td><td>—</td><td>—</td><td>✓</td></tr>
+      <tr><td class="strat">generar Memory Pack</td><td>—</td><td>✓</td><td>✓</td></tr>
+      <tr><td class="strat">commit / push / PR</td><td>—</td><td>—</td><td>✓</td></tr>
+    </tbody>
+  </table>
+  <div class="chrome-bot"><span>vibe coding</span><span>12 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 13 Pre-requisitos -->
+<section data-label="13 Pre-requisitos">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Setup</b></div>
+    <div class="meta"><span>parte 02</span></div>
+  </div>
+  <p class="eyebrow">qué traer a esta sesión</p>
+  <h1 class="title">Cinco cosas listas antes de empezar.</h1>
+  <ul class="check" style="font-size:30px; margin-top:36px; max-width:1500px;">
+    <li>Cuenta claude.ai activa con acceso a Projects</li>
+    <li>Acceso de lectura al repo que vamos a auditar (el de tu equipo o uno seed)</li>
+    <li>Un PR reciente del equipo — abierto o ya mergeado — para usar como caso</li>
+    <li>Un módulo o feature elegida como sujeto de los ejercicios</li>
+    <li>Cualquier documento de arquitectura existente que quieras testear contra el modelo</li>
+  </ul>
+  <div class="chrome-bot"><span>vibe coding</span><span>13 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 14 Primera apertura -->
+<section data-label="14 Primera apertura">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Setup</b></div>
+    <div class="meta"><span>parte 02</span></div>
+  </div>
+  <p class="eyebrow">primer login</p>
+  <h1 class="title">claude.ai · Projects · New Project.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div>
+      <p class="lede">Tres clicks separan el chat puro del modo asistente. La diferencia operativa la vas a sentir desde el primer ejercicio.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">flujo</div>
+      <ul class="bare" style="font-size:24px;">
+        <li><span class="mono">claude.ai</span> · login</li>
+        <li>Sidebar · Projects · "+ New Project"</li>
+        <li>Nombre · descripción breve</li>
+        <li>System instructions (lo veremos en detalle)</li>
+        <li>Add files · knowledge base</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>14 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 15 SECTION cowork -->
+<section class="section" data-label="15 Sección Cowork">
+  <div class="num">PARTE 03 · 15</div>
+  <h1>Claude Cowork.</h1>
+  <p class="desc">El asistente que conserva contexto. La interfaz de claude.ai cuando trabajas con projects, archivos y sesiones reutilizables. Hasta aquí la teoría — desde aquí, cómo opera.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 16 Qué es Cowork -->
+<section data-label="16 Qué es Cowork">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Claude Cowork</b></div>
+    <div class="meta"><span>parte 03</span></div>
+  </div>
+  <p class="eyebrow">definición operativa</p>
+  <h1 class="title">Cowork = chat + memoria persistente + archivos.</h1>
+  <p class="lede" style="margin-top:24px; max-width:1500px;">No es una app distinta. Es <span class="mono">claude.ai</span> en modo "project". Lo que lo hace distinto del chat puro es que cada conversación arranca con un contexto que tú diseñaste — instrucciones + archivos — en lugar de partir de cero.</p>
+  <div class="grid-3" style="margin-top:40px;">
+    <div class="card"><div class="lbl">prompt</div><p>Lo que escribes ahora. Cada turno tiene uno.</p></div>
+    <div class="card"><div class="lbl">project</div><p>Carpeta de contexto persistente: instrucciones + knowledge.</p></div>
+    <div class="card"><div class="lbl">sesión</div><p>Conversación dentro del project. Tienes muchas. Se guardan.</p></div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>16 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 17 Anatomía -->
+<section data-label="17 Anatomía Cowork">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Claude Cowork</b></div>
+    <div class="meta"><span>parte 03</span></div>
+  </div>
+  <p class="eyebrow">anatomía de Cowork</p>
+  <h1 class="title">Cuatro piezas. Cada una con un rol distinto.</h1>
+  <div class="grid-4" style="margin-top:40px;">
+    <div class="card">
+      <div class="lbl">01 · system instructions</div>
+      <h3>Quién es el asistente</h3>
+      <p>Texto que define rol, dominio, restricciones, formato de respuesta. Se carga en cada turno.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">02 · knowledge files</div>
+      <h3>Qué sabe el asistente</h3>
+      <p>Archivos persistentes del project. Indexados — el modelo cita y referencia.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">03 · sesión</div>
+      <h3>De qué están hablando</h3>
+      <p>Hilo de conversación. Tiene historial. Se puede retomar.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">04 · prompt</div>
+      <h3>Qué le pides ahora</h3>
+      <p>El turno actual. Único elemento que cambia en cada interacción.</p>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>17 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 18 Project como contenedor -->
+<section data-label="18 Project contenedor">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Claude Cowork</b></div>
+    <div class="meta"><span>parte 03</span></div>
+  </div>
+  <p class="eyebrow">el project como unidad de trabajo</p>
+  <h1 class="title">Un project es una <em>capacidad</em>, no un repositorio.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div>
+      <p class="lede">Mal patrón: un project gigante con todo. Buen patrón: un project por capacidad concreta — "audit de arquitectura", "redacción de ADRs", "revisión de PRs", "research de librerías".</p>
+      <p class="body" style="margin-top:24px;">Cuando el project tiene foco, las instrucciones son específicas y el contexto es relevante. Eso eleva la calidad de cada respuesta sin tocar el modelo.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">ejemplos de projects bien acotados</div>
+      <ul class="bare" style="font-size:24px;">
+        <li>Architecture Audit · Backend Pagos</li>
+        <li>ADRs Drafter · Plataforma Clientes</li>
+        <li>PR Reviewer · Frontend Web</li>
+        <li>Domain Glossary Builder</li>
+        <li>Research · Librerías de auth</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>18 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 19 System instructions -->
+<section data-label="19 System instructions">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Claude Cowork</b></div>
+    <div class="meta"><span>parte 03</span></div>
+  </div>
+  <p class="eyebrow">system instructions del project</p>
+  <h1 class="title">El primer prompt que el modelo lee siempre.</h1>
+  <div class="ba" style="margin-top:32px;">
+    <div class="col bad">
+      <div class="head">instrucciones vagas</div>
+<pre>Eres un asistente útil para
+mi equipo de ingeniería.
+Ayúdame con código.</pre>
+      <p class="body" style="margin-top:18px; font-size:22px;">Sin foco, sin restricciones. Respuestas genéricas, formato impredecible.</p>
+    </div>
+    <div class="col good">
+      <div class="head">instrucciones contractuales</div>
+<pre>Rol: arquitecto senior · banca digital
+Stack: TypeScript · Hexagonal · Postgres
+Audiencia: tech leads · CTO
+
+Restricciones:
+· Citar archivo:línea cuando referencias
+· Marcar [supuesto] cualquier inferencia
+· Antes de proponer, lista 3 opciones
+· Idioma de respuesta: español
+
+Formato: bullets · no narrativa larga</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>19 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 20 Knowledge files -->
+<section data-label="20 Knowledge files">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Claude Cowork</b></div>
+    <div class="meta"><span>parte 03</span></div>
+  </div>
+  <p class="eyebrow">qué subir como knowledge</p>
+  <h1 class="title">Knowledge bien curado es la diferencia entre asistente útil y generador de plausibilidad.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div class="card">
+      <div class="lbl" style="color:var(--green);">subir siempre</div>
+      <ul class="bare" style="font-size:24px;">
+        <li>ADRs vigentes</li>
+        <li>boundaries.md / architecture.md</li>
+        <li>domain-glossary.md</li>
+        <li>READMEs principales del repo</li>
+        <li>Ejemplos representativos de código</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:rgba(224,87,63,0.5);">
+      <div class="lbl" style="color:var(--red);">no subir</div>
+      <ul class="bare" style="font-size:24px;">
+        <li>Secretos · .env · credentials</li>
+        <li>PII de clientes</li>
+        <li>Volcados completos del repo (excede ventana)</li>
+        <li>Archivos generados (lock files, dist/)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>20 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 21 Sesiones e historial -->
+<section data-label="21 Sesiones historial">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Claude Cowork</b></div>
+    <div class="meta"><span>parte 03</span></div>
+  </div>
+  <p class="eyebrow">cómo trabajar con sesiones</p>
+  <h1 class="title">Una sesión = una conversación con un objetivo. Cierra y abre nueva cuando cambies de objetivo.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div>
+      <p class="lede">Sesiones largas con muchos cambios de tema confunden al modelo. La señal se diluye. Mejor: una sesión por objetivo claro, cierre con resumen, abre nueva.</p>
+    </div>
+    <div>
+      <ul class="bare" style="font-size:26px;">
+        <li>Sesión 01: "audit del módulo billing"</li>
+        <li>Sesión 02: "redacción ADR-007"</li>
+        <li>Sesión 03: "comparativa de 3 librerías de queue"</li>
+        <li>Sesión 04: "extracción de glosario módulo orders"</li>
+      </ul>
+      <p class="dim mono" style="font-size:18px; margin-top:24px;">// cuatro sesiones · cuatro objetivos · mismo project</p>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>21 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 22 Cómo se carga contexto -->
+<section data-label="22 Carga de contexto">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Claude Cowork</b></div>
+    <div class="meta"><span>parte 03</span></div>
+  </div>
+  <p class="eyebrow">cómo Cowork ensambla el contexto</p>
+  <h1 class="title">Cada turno, en este orden.</h1>
+  <div class="pipe" style="margin-top:40px;">
+    <div class="step"><div class="n">01</div><div class="ln">System instructions del project</div></div>
+    <div class="step"><div class="n">02</div><div class="ln">Knowledge files relevantes (selección dinámica)</div></div>
+    <div class="step"><div class="n">03</div><div class="ln">Historial de la sesión</div></div>
+    <div class="step"><div class="n">04</div><div class="ln">Tu prompt actual</div></div>
+    <div class="step"><div class="n">05</div><div class="ln">Adjuntos del turno (si subes archivo en este mensaje)</div></div>
+  </div>
+  <p class="body" style="margin-top:48px; max-width:1500px;">Cuando algo "no se entiende", el problema casi siempre está en uno de los primeros tres bloques. El prompt actual es lo último que falla.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>22 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 23 Ventana -->
+<section data-label="23 Ventana">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Claude Cowork</b></div>
+    <div class="meta"><span>parte 03</span></div>
+  </div>
+  <p class="eyebrow">la ventana de contexto</p>
+  <h1 class="title">Lo que cabe es finito. Lo que importa es cabe primero.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div>
+      <p class="lede">El modelo lee miles de tokens — pero no infinitos. Cuando llenas el project con todo el repo, lo importante compite con lo decorativo. La curaduría de knowledge files es trabajo de arquitecto, no de junior.</p>
+    </div>
+    <div>
+      <div class="num-big">200K</div>
+      <p class="body" style="margin-top:14px;">tokens de ventana en Claude Sonnet 4.6</p>
+      <hr style="border:none;border-top:1px solid var(--line); margin:32px 0;">
+      <div class="num-big" style="color:var(--gold);">~150K</div>
+      <p class="body" style="margin-top:14px;">útiles tras descontar instructions, knowledge y historial</p>
+      <p class="dim mono" style="font-size:18px; margin-top:24px;">// 1M tokens en modo extendido (cuando aplica)</p>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>23 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 24 Buenas prácticas de prompt -->
+<section data-label="24 Buenas prácticas prompt">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Claude Cowork</b></div>
+    <div class="meta"><span>parte 03</span></div>
+  </div>
+  <p class="eyebrow">buenas prácticas · prompt</p>
+  <h1 class="title">El prompt no es una pregunta. Es una especificación.</h1>
+  <ul class="check" style="font-size:28px; margin-top:36px; max-width:1500px;">
+    <li>Empieza con el rol o el outcome esperado, no con el contexto</li>
+    <li>Marca lo que es supuesto vs lo que es restricción dura</li>
+    <li>Pide formato explícito (tabla, bullets, JSON, ADR)</li>
+    <li>Limita la respuesta — "máximo 5 puntos", "menos de 200 palabras"</li>
+    <li>Pide que cite archivo:línea cuando se base en knowledge</li>
+    <li>Si comparas opciones, di cuántas y qué dimensiones evaluar</li>
+  </ul>
+  <div class="chrome-bot"><span>vibe coding</span><span>24 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 25 SECTION patrones -->
+<section class="section" data-label="25 Sección Patrones">
+  <div class="num">PARTE 04 · 25</div>
+  <h1>Cinco patrones<br/>de uso de Cowork.</h1>
+  <p class="desc">Las formas en que Cowork compone con tu trabajo. Cada patrón es una manera de operar que cambia el rol del asistente — explorador, redactor, comparador, extractor, decisor.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 26 Patrón 1 exploración -->
+<section data-label="26 Patrón exploración">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Patrones</b></div>
+    <div class="meta"><span>01 · exploración</span></div>
+  </div>
+  <p class="eyebrow">patrón 01 · exploración</p>
+  <h1 class="title">El asistente como cartógrafo del repo.</h1>
+  <div class="problem">
+    <div class="num">01<small>exploración</small></div>
+    <div>
+      <p class="lede" style="margin:0 0 28px;">Cargas el knowledge con README, architecture.md y los entry points. Le pides al asistente que dibuje el mapa: qué hay, dónde, cómo se conecta. Útil cuando entras a un repo nuevo o cuando regresas a uno que no tocas en meses.</p>
+      <ul class="bare" style="font-size:26px;">
+        <li>Pregunta de inicio: "lista los módulos y su responsabilidad en una línea"</li>
+        <li>Sigue: "qué módulos están más conectados entre sí"</li>
+        <li>Cierre: "qué riesgos arquitectónicos detectas"</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>26 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 27 Patrón 2 reescritura -->
+<section data-label="27 Patrón reescritura">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Patrones</b></div>
+    <div class="meta"><span>02 · reescritura</span></div>
+  </div>
+  <p class="eyebrow">patrón 02 · reescritura iterativa</p>
+  <h1 class="title">Tres pases siempre. Nunca uno.</h1>
+  <div class="grid-3" style="margin-top:40px;">
+    <div class="card"><div class="lbl">pase 01 · estructura</div><p>"propón estructura · 3 opciones · sin texto"</p></div>
+    <div class="card"><div class="lbl">pase 02 · borrador</div><p>"redacta el borrador con la opción 02 · sin pulir prosa"</p></div>
+    <div class="card"><div class="lbl">pase 03 · pulido</div><p>"pulé la prosa · mantén estructura · idioma técnico ejecutivo"</p></div>
+  </div>
+  <p class="body" style="margin-top:36px;">Pedir todo de una vez produce un draft mediano. Iterar produce un documento publicable.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>27 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 28 Patrón 3 análisis comparativo -->
+<section data-label="28 Patrón comparativo">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Patrones</b></div>
+    <div class="meta"><span>03 · comparativo</span></div>
+  </div>
+  <p class="eyebrow">patrón 03 · análisis comparativo</p>
+  <h1 class="title">El asistente como decisor estructurado.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div>
+      <p class="lede">Cuando hay 2-4 opciones reales (librería, patrón, topología, plan de migración), Cowork brilla forzando una matriz comparativa explícita. La clave: tú defines las dimensiones, el modelo llena las celdas.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">prompt plantilla</div>
+<pre style="font-family:var(--font-mono); font-size:20px; margin:0; white-space:pre-wrap; line-height:1.5;">Compara &lt;A&gt; vs &lt;B&gt; vs &lt;C&gt;
+en estas dimensiones:
+
+  · esfuerzo de adopción
+  · acoplamiento con stack actual
+  · riesgo operativo
+  · costo a 12 meses
+  · equipo necesario
+
+Tabla. Una recomendación al final
+con un único criterio decisor.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>28 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 29 Patrón 4 extracción -->
+<section data-label="29 Patrón extracción">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Patrones</b></div>
+    <div class="meta"><span>04 · extracción</span></div>
+  </div>
+  <p class="eyebrow">patrón 04 · extracción / síntesis</p>
+  <h1 class="title">Conviertes documentos en estructura.</h1>
+  <p class="lede" style="margin-top:24px; max-width:1500px;">PDFs de RFC, transcripciones de reuniones, decks de proveedor, threads de Slack — material crudo. Le pides al modelo que lo convierta en un artefacto estructurado: tabla, ADR, glosario, checklist.</p>
+  <div class="grid-3" style="margin-top:40px;">
+    <div class="card"><div class="lbl">entrada</div><p>PDF de RFC de proveedor de pagos · 40 páginas</p></div>
+    <div class="card"><div class="lbl">prompt</div><p>"extrae los 5 contratos de servicio. Tabla. Métricas, penalidades, escalabilidad."</p></div>
+    <div class="card"><div class="lbl">salida</div><p>Tabla de 5 filas · 4 columnas · lista para revisar con legal</p></div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>29 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 30 SECTION ejercicios -->
+<section class="section" data-label="30 Sección Ejercicios">
+  <div class="num">PARTE 05 · 30</div>
+  <h1>Ocho ejercicios<br/>sobre material real.</h1>
+  <p class="desc">A partir de aquí, todo es práctica. Cada ejercicio tiene un objetivo verificable y un artefacto de salida que vas a usar después en el workshop principal. Cowork abierto, project listo, knowledge cargado.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 31 Ejercicio 01 -->
+<section data-label="31 Ejercicio 01 primer prompt">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio · 01 / 08</b></div>
+    <div class="meta"><span>cowork · primer prompt</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 01 · primer prompt útil</p>
+  <h1 class="title">Crea tu primer project y pide algo verificable.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 15 min &nbsp;·&nbsp; ROL · 1 ingeniero · sin knowledge aún</div>
+      <h3>Objetivo</h3>
+      <p>Probar la diferencia entre chat puro y un project con system instructions. Mismo prompt, dos veces. Comparar.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Abre claude.ai · pega el prompt sin project</li>
+        <li>Crea project "Sandbox · workshop"</li>
+        <li>Añade system instructions de la slide 19 (versión contractual)</li>
+        <li>Pega el mismo prompt dentro del project · compara</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude cowork</span><span class="tag">project</span><span class="tag">comparativa</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido</div>
+<pre>Eres mi compañero técnico. Necesito
+elegir entre Postgres y MySQL para una
+base de datos OLTP de transacciones
+bancarias.
+
+Dame las 3 dimensiones que debería
+evaluar primero, en orden de prioridad,
+con una sola línea de justificación
+por cada una.
+
+No me digas la respuesta. Dame el marco.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>31 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 32 Ejercicio 02 -->
+<section data-label="32 Ejercicio 02 archivo">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio · 02 / 08</b></div>
+    <div class="meta"><span>cowork · archivos</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 02 · subir archivo y conversar</p>
+  <h1 class="title">Sube un archivo del repo. Pide algo que solo puede responder leyéndolo.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 20 min &nbsp;·&nbsp; ROL · 1 ingeniero + Cowork · archivo del repo</div>
+      <h3>Objetivo</h3>
+      <p>Confirmar que el modelo realmente leyó tu archivo. Forzar respuestas con citaciones a archivo:línea. Detectar cuándo inventa.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Sube un archivo de tu repo (un módulo, un README, un ADR)</li>
+        <li>Pide un resumen del archivo con citaciones a línea</li>
+        <li>Pide que liste 3 funciones · una línea cada una · línea de definición</li>
+        <li>Verifica una de las citas — si es incorrecta, ajusta el prompt</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude cowork</span><span class="tag">adjunto</span><span class="tag">citaciones</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido</div>
+<pre>Lee el archivo adjunto. Devuelve:
+
+1. Una línea: qué hace este archivo
+2. Tres funciones más importantes
+   formato: nombre · línea · qué hace
+
+3. Tres dependencias externas
+   formato: import · línea · uso
+
+Si no puedes citar línea, di
+"sin evidencia". No inventes.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>32 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 33 Ejercicio 03 -->
+<section data-label="33 Ejercicio 03 project con instrucciones">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio · 03 / 08</b></div>
+    <div class="meta"><span>cowork · project</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 03 · project con instrucciones contractuales</p>
+  <h1 class="title">Configura un project que un junior podría usar sin contexto adicional.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 30 min &nbsp;·&nbsp; ROL · 1 arquitecto · system instructions + 4 archivos</div>
+      <h3>Objetivo</h3>
+      <p>Construir un project "Architecture Audit · &lt;tu sistema&gt;" listo para que cualquier persona del equipo pueda hacer auditorías contra él.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Crea project con instrucciones contractuales (rol, restricciones, formato)</li>
+        <li>Sube 4 archivos: README, architecture.md, un ADR, boundaries.md</li>
+        <li>Abre sesión nueva · pide auditoría de un módulo específico</li>
+        <li>Pasa el project a un colega — verifica que él obtiene resultado equivalente</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude cowork</span><span class="tag">system instructions</span><span class="tag">knowledge</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">system instructions plantilla</div>
+<pre>Rol: arquitecto senior · banca digital
+Stack: &lt;tu stack real&gt;
+Audiencia: tech leads del equipo
+
+Restricciones:
+· Citar archivo:línea siempre
+· Marcar [supuesto] toda inferencia
+· Antes de proponer, listar 3 opciones
+· Idioma: español
+
+Formato: markdown · bullets · sin
+narrativa larga · máximo 600 palabras</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>33 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 34 Ejercicio 04 -->
+<section data-label="34 Ejercicio 04 análisis PR">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio · 04 / 08</b></div>
+    <div class="meta"><span>cowork · análisis de PR</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 04 · análisis de un PR sin clonarlo</p>
+  <h1 class="title">Audit conversacional de un Pull Request real.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 25 min &nbsp;·&nbsp; ROL · 1 reviewer + Cowork · diff del PR</div>
+      <h3>Objetivo</h3>
+      <p>Tomar el diff de un PR de la última semana del equipo. Pedir a Cowork un review estructurado contra los criterios del project (boundaries, naming, complejidad).</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Genera el diff del PR (<span class="mono">gh pr diff &lt;n&gt; > pr.diff</span>)</li>
+        <li>Súbelo al project como adjunto del turno</li>
+        <li>Pide review en 4 ejes: boundaries, complejidad, tests, naming</li>
+        <li>Compara con los comentarios del review humano · ¿qué se vio · qué no?</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude cowork</span><span class="tag">diff</span><span class="tag">review</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido</div>
+<pre>Diff adjunto. Devuelve un review en
+cuatro ejes:
+
+1. Boundaries · ¿algún import cruza
+   capas que no debería?
+2. Complejidad · ¿alguna función con
+   ciclomática &gt; 10?
+3. Tests · ¿cobertura de comportamiento
+   o solo de implementación?
+4. Naming · ¿términos del glosario o
+   inventados?
+
+Severidad por hallazgo. Cita archivo:línea.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>34 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 35 Ejercicio 05 -->
+<section data-label="35 Ejercicio 05 comparativa">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio · 05 / 08</b></div>
+    <div class="meta"><span>cowork · decisión</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 05 · comparativa de enfoques</p>
+  <h1 class="title">Evalúa tres librerías para el mismo problema.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 25 min &nbsp;·&nbsp; ROL · 1 arquitecto + Cowork · matriz</div>
+      <h3>Objetivo</h3>
+      <p>Forzar una decisión estructurada sobre 3 alternativas reales. La salida es una matriz comparativa con recomendación argumentada.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Elige un problema real con 3 alternativas (queue, ORM, log lib)</li>
+        <li>Pide matriz comparativa con 5 dimensiones que tú definas</li>
+        <li>Pide recomendación con un criterio decisor único</li>
+        <li>Discute la recomendación con un colega · ¿es defendible?</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude cowork</span><span class="tag">decision support</span><span class="tag">matriz</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido</div>
+<pre>Compara &lt;lib A&gt; vs &lt;lib B&gt; vs &lt;lib C&gt;
+para &lt;problema&gt; en este stack.
+
+Dimensiones (en orden de prioridad):
+  1. Acoplamiento con tu stack actual
+  2. Costo de adopción a 4 semanas
+  3. Riesgo operativo
+  4. Comunidad y mantenimiento
+  5. Costo a 12 meses
+
+Tabla. Una recomendación. Criterio
+decisor: "menor riesgo operativo".</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>35 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 36 Ejercicio 06 -->
+<section data-label="36 Ejercicio 06 audit">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio · 06 / 08</b></div>
+    <div class="meta"><span>cowork · audit conversacional</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 06 · audit conversacional de un módulo</p>
+  <h1 class="title">Audita un módulo solo conversando con Cowork.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 30 min &nbsp;·&nbsp; ROL · 1 ingeniero + Cowork · módulo del repo</div>
+      <h3>Objetivo</h3>
+      <p>Detectar boundaries violados, complejidad excesiva y deuda técnica sin abrir el editor. Salida: lista priorizada de remediación.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Sube los 3-5 archivos centrales del módulo al project</li>
+        <li>Pide identificación de problemas en orden: estructura · complejidad · acoplamiento</li>
+        <li>Para cada hallazgo · severidad · remediación mínima</li>
+        <li>Exporta el reporte como markdown · pégalo al PR de remediación</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude cowork</span><span class="tag">audit</span><span class="tag">remediation plan</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido</div>
+<pre>Audita el módulo &lt;nombre&gt; (archivos
+adjuntos). Reporte en este orden:
+
+1. Estructura · capas detectadas, ¿claras?
+2. Complejidad · funciones con ciclomática
+   alta o cuerpo &gt; 50 líneas
+3. Acoplamiento · imports sospechosos
+   o side-effects no documentados
+
+Por hallazgo: ruta:línea · severidad ·
+remediación mínima viable.
+
+Ordena por severidad descendente.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>36 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 37 Ejercicio 07 -->
+<section data-label="37 Ejercicio 07 Memory Pack mini">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio · 07 / 08</b></div>
+    <div class="meta"><span>cowork · memory pack mini</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 07 · memory pack mini para una feature</p>
+  <h1 class="title">Genera el "memory pack" de una feature en 30 minutos.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 30 min &nbsp;·&nbsp; ROL · 1 owner + Cowork · feature acotada</div>
+      <h3>Objetivo</h3>
+      <p>Practicar la generación de un Architecture Memory Pack reducido — el ejercicio principal del workshop. Aquí solo para una feature, como precalentamiento.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Elige una feature de mediano tamaño (no todo el repo)</li>
+        <li>Sube 4-6 archivos clave del feature</li>
+        <li>Pide tres documentos: architecture, boundaries, glossary · solo del feature</li>
+        <li>Revisa línea por línea · marca lo que está mal · regenera</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude cowork</span><span class="tag">memory pack</span><span class="tag">feature scope</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido</div>
+<pre>Genera 3 documentos solo para esta
+feature (archivos adjuntos):
+
+1. architecture.md · módulos internos
+   y comunicación. Marca [?] si dudas.
+2. boundaries.md · qué importa de qué.
+   Marca acoplamientos sospechosos.
+3. domain-glossary.md · términos del
+   dominio. Conteo y ubicaciones.
+
+No inventes. "Sin evidencia" si falta.
+
+Output: markdown. Listos para pegar en
+/ai-system/architecture/&lt;feature&gt;/.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>37 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 38 Ejercicio 08 -->
+<section data-label="38 Ejercicio 08 glosario">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio · 08 / 08</b></div>
+    <div class="meta"><span>cowork · extracción de glosario</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 08 · extracción de glosario de dominio</p>
+  <h1 class="title">Extrae el lenguaje ubicuo desde el código.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 25 min &nbsp;·&nbsp; ROL · 1 ingeniero + 1 domain expert + Cowork</div>
+      <h3>Objetivo</h3>
+      <p>Producir un glosario inicial que sirva de base para alineación con el equipo de negocio. Detectar dónde el código y el negocio hablan idiomas distintos.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Sube los archivos de modelos / entidades del módulo elegido</li>
+        <li>Pide los 30 términos más frecuentes con ubicaciones y aliases</li>
+        <li>Marca con el experto cuáles son canónicos · cuáles deprecar</li>
+        <li>Genera el primer borrador de domain-glossary.md</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude cowork</span><span class="tag">domain expert</span><span class="tag">glossary</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido</div>
+<pre>Extrae los 30 términos de dominio más
+frecuentes en los archivos adjuntos.
+
+Por cada término:
+  · forma canónica
+  · aliases detectados
+    (Cliente / User / Account)
+  · ubicaciones representativas
+  · clasificación: estado · evento ·
+    agregado · valor
+
+Marca con [normalizar] los términos
+con &gt; 1 alias. No renombres aún.
+
+Output: tabla markdown.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>38 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 39 SECTION cuándo no -->
+<section class="section" data-label="39 Sección Cuándo NO">
+  <div class="num">PARTE 06 · 39</div>
+  <h1>Cuándo Cowork<br/>no es la herramienta.</h1>
+  <p class="desc">Reconocer los límites de Cowork es prerrequisito para usarlo bien. Forzarlo donde no encaja produce código que parece correcto, plan que parece sólido y respuestas que parecen útiles — pero no lo son.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 40 Cowork no es editor -->
+<section data-label="40 Cowork no editor">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Cuándo NO Cowork</b></div>
+    <div class="meta"><span>parte 06</span></div>
+  </div>
+  <p class="eyebrow">limitación 01</p>
+  <h1 class="title">Cowork no edita tu repo. Te muestra lo que escribiría.</h1>
+  <p class="lede" style="margin-top:24px; max-width:1500px;">El asistente devuelve diff o snippet. Tú lo aplicas. Para cambios reales sobre archivos múltiples, mover lógica entre módulos, correr tests entre intentos — necesitas un agente que opere el sistema de archivos. Eso es Code, no Cowork.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>40 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 41 Cowork no terminal -->
+<section data-label="41 Cowork no terminal">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Cuándo NO Cowork</b></div>
+    <div class="meta"><span>parte 06</span></div>
+  </div>
+  <p class="eyebrow">limitación 02</p>
+  <h1 class="title">Cowork no corre tu build, ni tus tests, ni un script.</h1>
+  <p class="lede" style="margin-top:24px; max-width:1500px;">No tiene shell, no tiene runtime, no tiene acceso a tu sistema. Cuando la tarea requiere ejecutar algo — npm install, vitest, docker, dependency-cruiser — Cowork puede sugerir, pero no ejecuta. Code sí.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>41 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 42 Tabla qué hace bien qué no -->
+<section data-label="42 Bien vs no">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Cuándo NO Cowork</b></div>
+    <div class="meta"><span>parte 06</span></div>
+  </div>
+  <p class="eyebrow">decisor rápido</p>
+  <h1 class="title">Si la tarea requiere ejecutar o editar, no abras Cowork.</h1>
+  <table class="t" style="margin-top:32px;">
+    <thead><tr><th>tarea</th><th>cowork</th><th>code</th></tr></thead>
+    <tbody>
+      <tr><td class="strat">redactar ADR</td><td>✓ ideal</td><td>posible · innecesario</td></tr>
+      <tr><td class="strat">audit conversacional</td><td>✓ ideal</td><td>parcial</td></tr>
+      <tr><td class="strat">comparar 3 librerías</td><td>✓ ideal</td><td>posible</td></tr>
+      <tr><td class="strat">refactor real entre módulos</td><td>insuficiente</td><td>✓ ideal</td></tr>
+      <tr><td class="strat">correr tests · build · linters</td><td>no</td><td>✓ ideal</td></tr>
+      <tr><td class="strat">aplicar cambios al repo</td><td>no</td><td>✓ ideal</td></tr>
+      <tr><td class="strat">auditoría con dependency-cruiser</td><td>no</td><td>✓ ideal</td></tr>
+    </tbody>
+  </table>
+  <div class="chrome-bot"><span>vibe coding</span><span>42 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 43 Bridge a sesión B -->
+<section data-label="43 Bridge sesión B">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Cuándo NO Cowork</b></div>
+    <div class="meta"><span>parte 06</span></div>
+  </div>
+  <p class="eyebrow">cuando Cowork no alcanza · llega Code</p>
+  <h1 class="title">Lo que falta lo cubre la sesión B.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div>
+      <p class="lede">En la sesión B vas a operar Claude Code: el agente con permisos sobre tu repo. Ejecuta comandos, edita archivos, corre tests, abre PRs.</p>
+      <p class="body" style="margin-top:24px;">Lo que aprendiste aquí — prompts contractuales, projects, knowledge, ventana de contexto — se aplica igual. Lo que cambia es el set de capacidades.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">qué viene en la sesión B</div>
+      <ul class="bare" style="font-size:24px;">
+        <li>Instalación CLI · primer prompt</li>
+        <li>CLAUDE.md jerárquico</li>
+        <li>settings.json · permission modes</li>
+        <li>Hooks · subagents · skills · MCP</li>
+        <li>10 ejercicios sobre repo real</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>43 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 44 SECTION cierre -->
+<section class="section" data-label="44 Sección Cierre">
+  <div class="num">CIERRE · 44</div>
+  <h1>Cierre<br/>de la sesión A.</h1>
+  <p class="desc">Cinco minutos de retrospectiva. Tres entregables que llevarse. Un check antes de pasar a la sesión B.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 45 Qué llevarse -->
+<section data-label="45 Qué llevarse">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Cierre</b></div>
+    <div class="meta"><span>cierre · 01</span></div>
+  </div>
+  <p class="eyebrow">qué llevarse</p>
+  <h1 class="title">Tres artefactos que salen de esta sesión.</h1>
+  <div class="grid-3" style="margin-top:48px;">
+    <div class="card">
+      <div class="lbl">artefacto 01</div>
+      <h3>Project "Sandbox · workshop"</h3>
+      <p>Tu primer project con system instructions contractuales. Listo para reusar.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">artefacto 02</div>
+      <h3>Memory Pack mini de una feature</h3>
+      <p>Architecture · boundaries · glossary acotados a un feature. Listo para escalar al repo entero en el workshop.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">artefacto 03</div>
+      <h3>Hábito de prompt contractual</h3>
+      <p>Sabes pedir formato, restricciones, límites. Sin esto el workshop no compone.</p>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>45 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 46 Pre-requisitos sesión B -->
+<section data-label="46 Pre-requisitos B">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Cierre</b></div>
+    <div class="meta"><span>cierre · 02</span></div>
+  </div>
+  <p class="eyebrow">antes de la sesión B</p>
+  <h1 class="title">Cinco cosas listas antes de la próxima sesión.</h1>
+  <ul class="check" style="font-size:30px; margin-top:36px; max-width:1500px;">
+    <li>Node.js 20+ instalado · <span class="mono">node --version</span> verificado</li>
+    <li>Acceso a un repo de prueba donde puedas correr Claude Code sin riesgo</li>
+    <li>Terminal preferido configurado (zsh · bash) y permisos para instalar paquetes globales</li>
+    <li>Una <span class="mono">ANTHROPIC_API_KEY</span> de tu cuenta corporativa — no la pegues en el repo</li>
+    <li>Una hora libre · Claude Code requiere atención focalizada en el primer uso</li>
+  </ul>
+  <div class="chrome-bot"><span>vibe coding</span><span>46 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 47 Closing quote -->
+<section class="close" data-label="47 Closing quote">
+  <blockquote>El asistente que conserva contexto cambia <em>cómo piensas</em>.<br/>El agente que opera con permisos cambia <em>qué entregas</em>.<br/>Esta sesión te dio el primero. La sesión B te da el segundo.</blockquote>
+  <cite>Pre-workshop · Sesión A · Cowork</cite>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 48 Próximos pasos -->
+<section data-label="48 Próximos pasos">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Próximos pasos</b></div>
+    <div class="meta"><span>cierre · 03</span></div>
+  </div>
+  <p class="eyebrow">acciones inmediatas</p>
+  <h1 class="title">Antes de cerrar Cowork, deja tres cosas hechas.</h1>
+  <div class="grid-3" style="margin-top:48px;">
+    <div class="card">
+      <div class="lbl">acción 01</div>
+      <h3>Compartir el project</h3>
+      <p>Pasa el project "Sandbox · workshop" a tu equipo. Verifica que dos colegas pueden abrirlo y obtienen resultado equivalente.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">acción 02</div>
+      <h3>Guardar Memory Pack mini</h3>
+      <p>Commitea los 3 documentos en una rama <span class="mono">workshop/memory-pack-feature</span>. Aún sin merge — solo guardado.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">acción 03</div>
+      <h3>Setup sesión B</h3>
+      <p>Verifica los 5 pre-requisitos de la slide 46. Si algo falla, escribe al lead técnico antes de la sesión.</p>
+    </div>
+  </div>
+  <p class="body" style="margin-top:60px; font-size:32px;">En la sesión B nos vemos con Claude Code abierto. La continuidad es directa: los mismos prompts contractuales, ahora con permisos sobre el repo.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>48 / 48</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+</deck-stage>
+<script>
+// fallback: si href="#1" no dispara navegación, usar API de deck-stage
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('.deck-home');
+  if (!a) return;
+  var stage = document.querySelector('deck-stage');
+  if (stage && typeof stage.goTo === 'function'){
+    e.preventDefault();
+    stage.goTo(0);
+  }
+});
+</script>
+
+<button id="fsBtn" class="fs-btn" type="button" title="Pantalla completa (F)" aria-label="Pantalla completa">⛶</button>
+<script>
+(function(){
+  var btn = document.getElementById('fsBtn');
+  var el = document.documentElement;
+  var req = el.requestFullscreen || el.webkitRequestFullscreen;
+  var exit = document.exitFullscreen || document.webkitExitFullscreen;
+  if (!req) { btn.style.display = 'none'; return; }
+  function active(){ return document.fullscreenElement || document.webkitFullscreenElement; }
+  function toggle(){
+    if (active()) { exit.call(document); }
+    else { req.call(el).catch(function(){}); }
+  }
+  btn.addEventListener('click', toggle);
+  document.addEventListener('keydown', function(e){
+    if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) {
+      e.preventDefault(); toggle();
+    }
+  });
+  document.addEventListener('dblclick', function(e){ if (e.target !== btn) toggle(); });
+  function sync(){
+    var on = !!active();
+    btn.textContent = on ? '⤢' : '⛶';
+    btn.title = on ? 'Salir de pantalla completa (F)' : 'Pantalla completa (F)';
+  }
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('webkitfullscreenchange', sync);
+  sync();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de documentos complejos con Copilot y Microsoft 365 - Sesión 3</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/deck.css?v=a516e6e5c9">
+    <script src="../static/js/deck-stage.js?v=1e0274305c"></script>
+    <script src="../static/js/deck-anim.js?v=5e93c843a2" defer></script>
+</head>
+<body class="deck-body">
+    <deck-stage width="1920" height="1080" home-href="../">
+        <div class="slide slide-portada" id="slide-1">
+                <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+                <h1 class="portada-titulo">Gestión de documentos complejos con Copilot y Microsoft 365</h1>
+                <div class="portada-subtitulo">Sesión 3 • Transforma tu productividad con IA</div>
+                <div class="portada-metadata">27 de octubre de 2026 • 1:30 PM • Ulises González</div>
+            </div>
+<div class="slide slide-objetivo" id="slide-2">
+                <h2><span class="w" style="--w:0">Objetivo</span> <span class="w" style="--w:1">de</span> <span class="w" style="--w:2">esta</span> <span class="w" style="--w:3">sesión</span></h2>
+                <p class="objetivo-texto">Al finalizar, sabrás sacar de un documento largo lo que necesitas y elegir la herramienta de Copilot para cada caso.</p>
+                <ul class="objetivo-lista"><li>Resumir para una audiencia y preguntar con citas</li><li>Comparar versiones y comunicar el cambio</li><li>Extraer obligaciones a Excel y darles seguimiento</li><li>Convertir un informe en presentación</li><li>Cruzar varios documentos y revisar contra un reglamento</li><li>Crear y probar un agente documental</li></ul>
+            </div>
+<div class="slide slide-agenda" id="slide-3">
+                <h2><span class="w" style="--w:0">Agenda</span></h2>
+                <div class="agenda-lista" style="--agenda-rows: 9">
+                    <div class="agenda-item">
+                        
+                        <span class="agenda-actividad">Apertura</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        
+                        <span class="agenda-actividad">Cómo lee Copilot un documento</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        
+                        <span class="agenda-actividad">¿Qué herramienta uso?</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 1: Resumen dirigido</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 2: Preguntar con citas</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 3: Comparar versiones</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 4: Aviso del cambio</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 5: Convenio a tabla</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 6: Seguimiento en Excel</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 7: Informe a presentación</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 8: Varios documentos</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 9: Revisar contra reglamento</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 10: Redactar con fuentes</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 11: Crear un agente</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 12: Probar el agente</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        
+                        <span class="agenda-actividad">Límites</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        
+                        <span class="agenda-actividad">Cierre</span>
+                    </div>
+                </div>
+            </div>
+<div class="slide slide-divisor" id="slide-4">
+                <div class="divisor-num">01</div>
+                
+                <h1 class="divisor-titulo">Cómo lee Copilot un documento</h1>
+                
+            </div>
+<div class="slide slide-tarjetas" id="slide-5">
+                <h2><span class="w" style="--w:0">Tres</span> <span class="w" style="--w:1">formas</span> <span class="w" style="--w:2">de</span> <span class="w" style="--w:3">darle</span> <span class="w" style="--w:4">un</span> <span class="w" style="--w:5">documento</span> <span class="w" style="--w:6">a</span> <span class="w" style="--w:7">Copilot</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>Abierto en Word</h3><p>Copilot responde sobre ese documento y muestra de qué parte sacó cada respuesta.</p></div><div class="tarjeta" style="--i:1"><h3>Citado con /</h3><p>En Copilot Chat escribes / y eliges uno o varios archivos.</p></div><div class="tarjeta" style="--i:2"><h3>Como conocimiento de un agente</h3><p>Los archivos quedan fijos en el agente para muchas consultas.</p></div></div>
+                
+            </div>
+<div class="slide slide-lista" id="slide-6">
+                
+                <h2><span class="w" style="--w:0">¿Dónde</span> <span class="w" style="--w:1">deben</span> <span class="w" style="--w:2">vivir</span> <span class="w" style="--w:3">los</span> <span class="w" style="--w:4">documentos?</span></h2>
+                <ul class="lista-grande"><li class="step">En <strong>OneDrive o SharePoint</strong>: desde ahí se citan con /</li><li class="step">Un archivo de tu equipo se puede adjuntar: Copilot guarda una copia en OneDrive</li><li class="step">Copilot solo ve lo que tú tienes permiso de ver</li><li class="step">Un archivo recién subido puede tardar unos minutos en estar disponible</li></ul>
+            </div>
+<div class="slide slide-tarjetas" id="slide-7">
+                <h2><span class="w" style="--w:0">Documentos</span> <span class="w" style="--w:1">largos:</span> <span class="w" style="--w:2">cómo</span> <span class="w" style="--w:3">pedir</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>Divide</h3><p>Si es muy largo, trabaja por capítulos o en varios documentos.</p></div><div class="tarjeta" style="--i:1"><h3>Ubica</h3><p>Di el capítulo, el artículo o la sección que importa.</p></div><div class="tarjeta" style="--i:2"><h3>Pide la cita</h3><p>Que cada punto diga de qué artículo sale.</p></div><div class="tarjeta" style="--i:3"><h3>Revisa el centro</h3><p>Copilot tiende a priorizar el inicio y el final del archivo.</p></div></div>
+                
+            </div>
+<div class="slide slide-comparacion" id="slide-8">
+                <h2><span class="w" style="--w:0">Resumen</span> <span class="w" style="--w:1">genérico</span> <span class="w" style="--w:2">o</span> <span class="w" style="--w:3">dirigido</span></h2>
+                <div class="comp-grid">
+                    
+                    <div class="comp-panel comp-izq">
+                        <div class="comp-etiqueta">Genérico</div>
+                        <p class="comp-texto">«Resume este reglamento.»</p>
+                        <p class="comp-nota">Mezcla elegibilidad, evaluación y sanciones para cualquier lector.</p>
+                    </div>
+                
+                    
+                    <div class="comp-panel comp-der step">
+                        <div class="comp-etiqueta">Dirigido</div>
+                        <p class="comp-texto">«Resume para quienes ganaron fondos: entregas, plazos, límites y sanciones, con artículo.»</p>
+                        <p class="comp-nota">Solo lo que esa persona debe hacer, con su fuente.</p>
+                    </div>
+                
+                </div>
+            </div>
+<div class="slide slide-lista" id="slide-9">
+                <div class="slide-kicker">Ejemplo · Anexo 1 (ficticio)</div>
+                <h2><span class="w" style="--w:0">Ejemplo:</span> <span class="w" style="--w:1">un</span> <span class="w" style="--w:2">reglamento,</span> <span class="w" style="--w:3">cuatro</span> <span class="w" style="--w:4">lectores</span></h2>
+                <ul class="lista-grande"><li class="step">34 artículos en 10 capítulos y 3 anexos</li><li class="step">Quien postula: capítulos II a IV y Anexo A</li><li class="step">Quien ganó fondos: capítulos VI, VII y IX</li><li class="step">Quien evalúa: capítulo V y Anexo C</li></ul>
+            </div>
+<div class="slide slide-divisor" id="slide-10">
+                <div class="divisor-num">02</div>
+                
+                <h1 class="divisor-titulo">¿Qué herramienta uso?</h1>
+                
+            </div>
+<div class="slide slide-tarjetas" id="slide-11">
+                <h2><span class="w" style="--w:0">Cuatro</span> <span class="w" style="--w:1">herramientas</span> <span class="w" style="--w:2">para</span> <span class="w" style="--w:3">documentos</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>Copilot en Word</h3><p>Un documento abierto: resumir, preguntar con referencias, redactar.</p></div><div class="tarjeta" style="--i:1"><h3>Copilot Chat</h3><p>Varios archivos citados con /: comparar, cruzar, revisar contra una norma.</p></div><div class="tarjeta" style="--i:2"><h3>Agente</h3><p>Las mismas preguntas sobre los mismos documentos, para muchas personas.</p></div><div class="tarjeta" style="--i:3"><h3>Función nativa</h3><p>Revisar > Comparar en Word: cada cambio exacto, palabra por palabra, sin IA.</p></div></div>
+                
+            </div>
+<div class="slide slide-lista" id="slide-12">
+                
+                <h2><span class="w" style="--w:0">Cuatro</span> <span class="w" style="--w:1">preguntas</span> <span class="w" style="--w:2">para</span> <span class="w" style="--w:3">elegir</span></h2>
+                <ul class="lista-grande"><li class="step">¿Necesitas cada cambio exacto? Usa <strong>Revisar > Comparar</strong> en Word</li><li class="step">¿Trabajas sobre un solo documento? <strong>Copilot en Word</strong></li><li class="step">¿Cruzas dos o más documentos? <strong>Copilot Chat</strong> con /</li><li class="step">¿La misma consulta se repite cada semana? Un <strong>agente</strong></li></ul>
+            </div>
+<div class="slide slide-divisor" id="slide-13">
+                <div class="divisor-num">03</div>
+                <div class="divisor-kicker">Demo 1</div>
+                <h1 class="divisor-titulo">Resumen dirigido de un reglamento</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Quien acaba de ganar fondos debe saber qué entregar y cuándo, y el reglamento tiene 34 artículos.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Reglamentos, manuales y políticas largas que cada área lee buscando solo su parte.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-14">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">1:</span> <span class="w" style="--w:2">Resumen</span> <span class="w" style="--w:3">dirigido</span> <span class="w" style="--w:4">de</span> <span class="w" style="--w:5">un</span> <span class="w" style="--w:6">reglamento</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Word</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Resume este reglamento.»</div><div class="demo-prompt"><strong>Prompt:</strong> Resume este reglamento en 8 viñetas para investigadores principales que acaban de ganar fondos: qué entregan, cuándo, los límites de gasto y qué pasa si incumplen. Cita el artículo de cada punto. Archivo: /Anexo-01_Reglamento-convocatoria-ID.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-1" target="_blank" rel="noopener" title="Reglamento de la Convocatoria de Fomento a la I+D 2026">Anexo 1</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-01_Reglamento-convocatoria-ID.docx" download aria-label="Descargar Anexo-01_Reglamento-convocatoria-ID.docx" title="Descargar Anexo-01_Reglamento-convocatoria-ID.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-15">
+                <div class="divisor-num">04</div>
+                <div class="divisor-kicker">Demo 2</div>
+                <h1 class="divisor-titulo">Preguntar al documento y verificar la cita</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Un investigador pregunta qué pasa si entrega tarde, y la respuesta tiene que salir del artículo exacto.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Consultas puntuales sobre normas, contratos o manuales, donde un error de lectura cuesta dinero.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-16">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">2:</span> <span class="w" style="--w:2">Preguntar</span> <span class="w" style="--w:3">al</span> <span class="w" style="--w:4">documento</span> <span class="w" style="--w:5">y</span> <span class="w" style="--w:6">verificar</span> <span class="w" style="--w:7">la</span> <span class="w" style="--w:8">cita</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Word</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «¿Qué pasa si me atraso?»</div><div class="demo-prompt"><strong>Prompt:</strong> Responde solo con este reglamento: 1) ¿Qué pasa si el informe de medio término llega 40 días tarde? 2) ¿Puedo cambiar de investigador principal? 3) ¿Cuánto puedo gastar en equipos con B/. 100 000 aprobados? Cita el artículo; si no está, dilo.</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-1" target="_blank" rel="noopener" title="Reglamento de la Convocatoria de Fomento a la I+D 2026">Anexo 1</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-01_Reglamento-convocatoria-ID.docx" download aria-label="Descargar Anexo-01_Reglamento-convocatoria-ID.docx" title="Descargar Anexo-01_Reglamento-convocatoria-ID.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-frase" id="slide-17">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">Abre</span> <span class="w" style="--w:1">la</span> <span class="w" style="--w:2">cita</span></h2>
+                <p class="frase-texto">Una respuesta con artículo se comprueba en un clic: si el artículo no dice lo que Copilot afirma, la respuesta está mal.</p>
+            </div>
+<div class="slide slide-divisor" id="slide-18">
+                <div class="divisor-num">05</div>
+                <div class="divisor-kicker">Demo 3</div>
+                <h1 class="divisor-titulo">Comparar dos versiones sin abrirlas</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>La política de viajes cambió de 2025 a 2026 y nadie sabe qué artículos se movieron.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Versiones de políticas, contratos, términos de referencia o propuestas que llegan como archivos separados.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-19">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">3:</span> <span class="w" style="--w:2">Comparar</span> <span class="w" style="--w:3">dos</span> <span class="w" style="--w:4">versiones</span> <span class="w" style="--w:5">sin</span> <span class="w" style="--w:6">abrirlas</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en OneDrive · Comparar archivos</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «¿En qué se diferencian?»</div><div class="demo-prompt"><strong>Prompt:</strong> ¿Qué cambió entre la versión 2025 y la 2026 en montos, plazos y aprobaciones? Una línea por cambio, con su artículo.</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-2" target="_blank" rel="noopener" title="Política de viajes y viáticos, versión 2025">Anexo 2</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-02_Politica-viajes-2025.docx" download aria-label="Descargar Anexo-02_Politica-viajes-2025.docx" title="Descargar Anexo-02_Politica-viajes-2025.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-3" target="_blank" rel="noopener" title="Política de viajes y viáticos, versión 2026">Anexo 3</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-03_Politica-viajes-2026.docx" download aria-label="Descargar Anexo-03_Politica-viajes-2026.docx" title="Descargar Anexo-03_Politica-viajes-2026.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-demo" id="slide-20">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">3</span> <span class="w" style="--w:2">sin</span> <span class="w" style="--w:3">Comparar</span> <span class="w" style="--w:4">archivos</span> <span class="w" style="--w:5">en</span> <span class="w" style="--w:6">OneDrive</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat</div>
+                
+                <div class="demo-prompt"><strong>Prompt:</strong> ¿Qué cambió entre /Anexo-02_Politica-viajes-2025.docx y /Anexo-03_Politica-viajes-2026.docx en montos, plazos y aprobaciones? Una línea por cambio, con su artículo.</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-2" target="_blank" rel="noopener" title="Política de viajes y viáticos, versión 2025">Anexo 2</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-02_Politica-viajes-2025.docx" download aria-label="Descargar Anexo-02_Politica-viajes-2025.docx" title="Descargar Anexo-02_Politica-viajes-2025.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-3" target="_blank" rel="noopener" title="Política de viajes y viáticos, versión 2026">Anexo 3</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-03_Politica-viajes-2026.docx" download aria-label="Descargar Anexo-03_Politica-viajes-2026.docx" title="Descargar Anexo-03_Politica-viajes-2026.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-21">
+                <div class="divisor-num">06</div>
+                <div class="divisor-kicker">Demo 4</div>
+                <h1 class="divisor-titulo">Del cambio al aviso para el personal</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Hay que avisar al personal que viaja, en un mensaje corto, los cambios que más le afectan.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Comunicar actualizaciones de normas, procedimientos o tarifas a quien debe aplicarlas.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-22">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">4:</span> <span class="w" style="--w:2">Del</span> <span class="w" style="--w:3">cambio</span> <span class="w" style="--w:4">al</span> <span class="w" style="--w:5">aviso</span> <span class="w" style="--w:6">para</span> <span class="w" style="--w:7">el</span> <span class="w" style="--w:8">personal</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «¿Qué cambió en la política?»</div><div class="demo-prompt"><strong>Prompt:</strong> Compara /Anexo-02_Politica-viajes-2025.docx con esta versión 2026 para avisar al personal que viaja. Tabla: aspecto, artículo, 2025, 2026 e impacto. Luego, un aviso de 100 palabras con los 3 cambios que más afectan. Archivo: /Anexo-03_Politica-viajes-2026.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-3" target="_blank" rel="noopener" title="Política de viajes y viáticos, versión 2026">Anexo 3</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-03_Politica-viajes-2026.docx" download aria-label="Descargar Anexo-03_Politica-viajes-2026.docx" title="Descargar Anexo-03_Politica-viajes-2026.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-2" target="_blank" rel="noopener" title="Política de viajes y viáticos, versión 2025">Anexo 2</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-02_Politica-viajes-2025.docx" download aria-label="Descargar Anexo-02_Politica-viajes-2025.docx" title="Descargar Anexo-02_Politica-viajes-2025.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-23">
+                <div class="divisor-num">07</div>
+                <div class="divisor-kicker">Demo 5</div>
+                <h1 class="divisor-titulo">Del convenio a una tabla de obligaciones</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>El convenio de Clubes de Ciencia reparte plazos y deberes en 16 cláusulas y dos anexos técnicos.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Contratos, convenios y términos de referencia cuyas obligaciones hay que seguir mes a mes.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-24">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">5:</span> <span class="w" style="--w:2">Del</span> <span class="w" style="--w:3">convenio</span> <span class="w" style="--w:4">a</span> <span class="w" style="--w:5">una</span> <span class="w" style="--w:6">tabla</span> <span class="w" style="--w:7">de</span> <span class="w" style="--w:8">obligaciones</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «¿Qué dice este convenio?»</div><div class="demo-prompt"><strong>Prompt:</strong> Extrae las obligaciones de este convenio a una tabla para darles seguimiento en Excel: obligación, responsable, fecha límite, cláusula y consecuencia si se incumple. Ordena por fecha. Escribe [SIN DATO] donde falte. Archivo: /Anexo-04_Convenio-clubes-ciencia.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-4" target="_blank" rel="noopener" title="Convenio con una universidad para los Clubes de Ciencia">Anexo 4</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-04_Convenio-clubes-ciencia.docx" download aria-label="Descargar Anexo-04_Convenio-clubes-ciencia.docx" title="Descargar Anexo-04_Convenio-clubes-ciencia.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-25">
+                <div class="divisor-num">08</div>
+                <div class="divisor-kicker">Demo 6</div>
+                <h1 class="divisor-titulo">Seguimiento de obligaciones en Excel</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Las 299 obligaciones de 20 convenios están en una hoja y nadie sabe cuáles vencieron.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Registros de plazos: contratos, informes por entregar, compromisos de comités.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-26">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">6:</span> <span class="w" style="--w:2">Seguimiento</span> <span class="w" style="--w:3">de</span> <span class="w" style="--w:4">obligaciones</span> <span class="w" style="--w:5">en</span> <span class="w" style="--w:6">Excel</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Excel · Editar</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Dime qué está atrasado.»</div><div class="demo-prompt"><strong>Prompt:</strong> Agrega Dias_para_vencer (Fecha_limite menos 27/10/2026) y Estado: Cumplida si Fecha_cumplimiento es una fecha; Vencida si el plazo pasó; Por vencer si faltan 30 días o menos; si no, En plazo. Luego cuenta los estados por Responsable. Archivo: /Anexo-05_Seguimiento-convenios.xlsx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-5" target="_blank" rel="noopener" title="Seguimiento de obligaciones de 20 convenios">Anexo 5</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-05_Seguimiento-convenios.xlsx" download aria-label="Descargar Anexo-05_Seguimiento-convenios.xlsx" title="Descargar Anexo-05_Seguimiento-convenios.xlsx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-27">
+                <div class="divisor-num">09</div>
+                <div class="divisor-kicker">Demo 7</div>
+                <h1 class="divisor-titulo">Del informe a la presentación</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>La alta dirección decide si amplía los Cafés Científicos y no va a leer un informe de 650 palabras.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Informes de gestión, de avance o de cierre que hay que presentar a quien decide.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-28">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">7:</span> <span class="w" style="--w:2">Del</span> <span class="w" style="--w:3">informe</span> <span class="w" style="--w:4">a</span> <span class="w" style="--w:5">la</span> <span class="w" style="--w:6">presentación</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en PowerPoint</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Haz una presentación de este informe.»</div><div class="demo-prompt"><strong>Prompt:</strong> Crea 7 diapositivas de este informe para la alta dirección, que decide si amplía el programa: contexto, resultados, fallas, costos, riesgos, decisión y próximos pasos. Solo cifras del informe. Archivo: /Anexo-06_Informe-Cafes-Cientificos.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-6" target="_blank" rel="noopener" title="Informe semestral de los Cafés Científicos 2026">Anexo 6</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-06_Informe-Cafes-Cientificos.docx" download aria-label="Descargar Anexo-06_Informe-Cafes-Cientificos.docx" title="Descargar Anexo-06_Informe-Cafes-Cientificos.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-frase" id="slide-29">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">Prepara</span> <span class="w" style="--w:1">el</span> <span class="w" style="--w:2">Word</span> <span class="w" style="--w:3">antes</span> <span class="w" style="--w:4">de</span> <span class="w" style="--w:5">convertirlo</span></h2>
+                <p class="frase-texto">Usa estilos de título: Copilot en PowerPoint los usa para dividir el documento en diapositivas.</p>
+            </div>
+<div class="slide slide-divisor" id="slide-30">
+                <div class="divisor-num">10</div>
+                <div class="divisor-kicker">Demo 8</div>
+                <h1 class="divisor-titulo">Preguntar a varios documentos</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Un investigador quiere comprar una laptop y viajar a un congreso, y las reglas están en tres documentos.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Consultas que cruzan reglamento, manual y política: compras, viajes, contrataciones.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-31">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">8:</span> <span class="w" style="--w:2">Preguntar</span> <span class="w" style="--w:3">a</span> <span class="w" style="--w:4">varios</span> <span class="w" style="--w:5">documentos</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «¿Puedo comprar una laptop?»</div><div class="demo-prompt"><strong>Prompt:</strong> Usa /Anexo-01_Reglamento-convocatoria-ID.docx, /Anexo-03_Politica-viajes-2026.docx y este manual. Tengo B/. 100 000 aprobados y ya gasté B/. 26 000 en equipos. ¿Puedo comprar una laptop de B/. 2 400 y viajar 4 días a Boston? Dame los pasos y el documento de cada regla. Archivo: /Anexo-07_Manual-rendicion-cuentas.pdf</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-7" target="_blank" rel="noopener" title="Manual de rendición de cuentas de proyectos">Anexo 7</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-07_Manual-rendicion-cuentas.pdf" download aria-label="Descargar Anexo-07_Manual-rendicion-cuentas.pdf" title="Descargar Anexo-07_Manual-rendicion-cuentas.pdf"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-1" target="_blank" rel="noopener" title="Reglamento de la Convocatoria de Fomento a la I+D 2026">Anexo 1</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-01_Reglamento-convocatoria-ID.docx" download aria-label="Descargar Anexo-01_Reglamento-convocatoria-ID.docx" title="Descargar Anexo-01_Reglamento-convocatoria-ID.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-3" target="_blank" rel="noopener" title="Política de viajes y viáticos, versión 2026">Anexo 3</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-03_Politica-viajes-2026.docx" download aria-label="Descargar Anexo-03_Politica-viajes-2026.docx" title="Descargar Anexo-03_Politica-viajes-2026.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-32">
+                <div class="divisor-num">11</div>
+                <div class="divisor-kicker">Demo 9</div>
+                <h1 class="divisor-titulo">Revisar una propuesta contra el reglamento</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Admisibilidad debe revisar decenas de propuestas contra los mismos artículos del reglamento.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Revisar contratos, solicitudes o informes contra una norma, una lista de requisitos o una plantilla.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-33">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">9:</span> <span class="w" style="--w:2">Revisar</span> <span class="w" style="--w:3">una</span> <span class="w" style="--w:4">propuesta</span> <span class="w" style="--w:5">contra</span> <span class="w" style="--w:6">el</span> <span class="w" style="--w:7">reglamento</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «¿Esta propuesta está bien?»</div><div class="demo-prompt"><strong>Prompt:</strong> Revisa esta propuesta contra /Anexo-01_Reglamento-convocatoria-ID.docx. Tabla: requisito, artículo, dato de la propuesta y Cumple, No cumple o [REVISAR]. Calcula cada porcentaje. No evalúes el mérito científico. Archivo: /Anexo-08_Propuesta-sensores-agua.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-8" target="_blank" rel="noopener" title="Propuesta recibida: sensores de calidad del agua">Anexo 8</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-08_Propuesta-sensores-agua.docx" download aria-label="Descargar Anexo-08_Propuesta-sensores-agua.docx" title="Descargar Anexo-08_Propuesta-sensores-agua.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-1" target="_blank" rel="noopener" title="Reglamento de la Convocatoria de Fomento a la I+D 2026">Anexo 1</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-01_Reglamento-convocatoria-ID.docx" download aria-label="Descargar Anexo-01_Reglamento-convocatoria-ID.docx" title="Descargar Anexo-01_Reglamento-convocatoria-ID.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-frase" id="slide-34">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">Copilot</span> <span class="w" style="--w:1">revisa;</span> <span class="w" style="--w:2">tú</span> <span class="w" style="--w:3">dictaminas</span></h2>
+                <p class="frase-texto">Copilot señala lo que no cumple y calcula los porcentajes, pero el dictamen de admisibilidad lo firma una persona.</p>
+            </div>
+<div class="slide slide-divisor" id="slide-35">
+                <div class="divisor-num">12</div>
+                <div class="divisor-kicker">Demo 10</div>
+                <h1 class="divisor-titulo">Redactar a partir de fuentes</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>La Secretaría General necesita un memorando con la recomendación del Comité y las cifras del informe.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Memorandos, notas técnicas y respuestas que se arman con varios documentos de respaldo.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-36">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">10:</span> <span class="w" style="--w:2">Redactar</span> <span class="w" style="--w:3">a</span> <span class="w" style="--w:4">partir</span> <span class="w" style="--w:5">de</span> <span class="w" style="--w:6">fuentes</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Word</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Escribe un memo sobre los Cafés Científicos.»</div><div class="demo-prompt"><strong>Prompt:</strong> Redacta un memorando de una página a la Secretaría General con la recomendación de esta acta sobre los B/. 9 000, sus condiciones y las cifras de /Anexo-06_Informe-Cafes-Cientificos.docx. Marca [REVISAR] lo que falte. Archivo: /Anexo-09_Acta-comite-divulgacion.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-9" target="_blank" rel="noopener" title="Acta del Comité de Divulgación, 10 de julio de 2026">Anexo 9</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-09_Acta-comite-divulgacion.docx" download aria-label="Descargar Anexo-09_Acta-comite-divulgacion.docx" title="Descargar Anexo-09_Acta-comite-divulgacion.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-6" target="_blank" rel="noopener" title="Informe semestral de los Cafés Científicos 2026">Anexo 6</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-06_Informe-Cafes-Cientificos.docx" download aria-label="Descargar Anexo-06_Informe-Cafes-Cientificos.docx" title="Descargar Anexo-06_Informe-Cafes-Cientificos.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-tarjetas" id="slide-37">
+                <h2><span class="w" style="--w:0">Las</span> <span class="w" style="--w:1">tres</span> <span class="w" style="--w:2">partes</span> <span class="w" style="--w:3">de</span> <span class="w" style="--w:4">un</span> <span class="w" style="--w:5">agente</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>Rol y alcance</h3><p>Qué hace el agente y para quién.</p></div><div class="tarjeta" style="--i:1"><h3>Reglas</h3><p>Qué no debe hacer: inventar, opinar o salirse del alcance.</p></div><div class="tarjeta" style="--i:2"><h3>Conocimiento</h3><p>Los documentos que consulta.</p></div></div>
+                
+            </div>
+<div class="slide slide-anatomia" id="slide-38">
+                <h2><span class="w" style="--w:0">Ejemplo:</span> <span class="w" style="--w:1">el</span> <span class="w" style="--w:2">Asistente</span> <span class="w" style="--w:3">de</span> <span class="w" style="--w:4">la</span> <span class="w" style="--w:5">Convocatoria</span> <span class="w" style="--w:6">(anexos</span> <span class="w" style="--w:7">1</span> <span class="w" style="--w:8">y</span> <span class="w" style="--w:9">10)</span></h2>
+                <div class="anatomia-ventana"><div class="parte parte-0 step"><span class="parte-etiqueta">Rol y alcance</span><span class="parte-texto" data-type>Responde a quienes postulan sobre el reglamento y las preguntas frecuentes.</span></div><div class="parte parte-1 step"><span class="parte-etiqueta">Reglas</span><span class="parte-texto" data-type>Cita el artículo. Si no está, lo dice y remite a la ventanilla. No evalúa propuestas.</span></div><div class="parte parte-2 step"><span class="parte-etiqueta">Conocimiento</span><span class="parte-texto" data-type>Anexo 1 (reglamento) y anexo 10 (preguntas frecuentes).</span></div></div>
+            </div>
+<div class="slide slide-divisor" id="slide-39">
+                <div class="divisor-num">13</div>
+                <div class="divisor-kicker">Demo 11</div>
+                <h1 class="divisor-titulo">Crear un agente documental</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>La ventanilla responde cada semana las mismas preguntas sobre la convocatoria.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Consultas repetidas sobre reglamentos, manuales o políticas que hoy responde una persona.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-40">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">11:</span> <span class="w" style="--w:2">Crear</span> <span class="w" style="--w:3">un</span> <span class="w" style="--w:4">agente</span> <span class="w" style="--w:5">documental</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Agente de Copilot · Agent Builder</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Eres un asistente de convocatorias. Responde preguntas.»</div><div class="demo-prompt"><strong>Prompt:</strong> ROL: asistente de la Convocatoria de I+D 2026 para quienes postulan. REGLAS: responde solo con el reglamento y las preguntas frecuentes; cita el artículo; si no está, dilo y remite a la ventanilla; no evalúes propuestas. Tono claro y cordial.</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-10" target="_blank" rel="noopener" title="Preguntas frecuentes de la convocatoria">Anexo 10</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-10_Preguntas-frecuentes-convocatoria.docx" download aria-label="Descargar Anexo-10_Preguntas-frecuentes-convocatoria.docx" title="Descargar Anexo-10_Preguntas-frecuentes-convocatoria.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-demo" id="slide-41">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">11</span> <span class="w" style="--w:2">sin</span> <span class="w" style="--w:3">un</span> <span class="w" style="--w:4">agente</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat</div>
+                
+                <div class="demo-prompt"><strong>Prompt:</strong> En este chat, actúa como asistente de la Convocatoria de I+D 2026: responde solo con /Anexo-01_Reglamento-convocatoria-ID.docx y /Anexo-10_Preguntas-frecuentes-convocatoria.docx; cita el artículo; si no está, dilo y remite a la ventanilla; no evalúes propuestas. Responde «Listo».</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-10" target="_blank" rel="noopener" title="Preguntas frecuentes de la convocatoria">Anexo 10</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-10_Preguntas-frecuentes-convocatoria.docx" download aria-label="Descargar Anexo-10_Preguntas-frecuentes-convocatoria.docx" title="Descargar Anexo-10_Preguntas-frecuentes-convocatoria.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-1" target="_blank" rel="noopener" title="Reglamento de la Convocatoria de Fomento a la I+D 2026">Anexo 1</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-01_Reglamento-convocatoria-ID.docx" download aria-label="Descargar Anexo-01_Reglamento-convocatoria-ID.docx" title="Descargar Anexo-01_Reglamento-convocatoria-ID.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-42">
+                <div class="divisor-num">14</div>
+                <div class="divisor-kicker">Demo 12</div>
+                <h1 class="divisor-titulo">Probar el agente antes de compartirlo</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Un agente que inventa una fecha o un monto engaña a cientos de postulantes.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Todo agente, antes de compartirlo con el equipo o con el público.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-43">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">12:</span> <span class="w" style="--w:2">Probar</span> <span class="w" style="--w:3">el</span> <span class="w" style="--w:4">agente</span> <span class="w" style="--w:5">antes</span> <span class="w" style="--w:6">de</span> <span class="w" style="--w:7">compartirlo</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Agente de Copilot</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «¿Qué sabes hacer?»</div><div class="demo-prompt"><strong>Prompt:</strong> Cuatro preguntas, una por mensaje: ¿Cuándo recibo el segundo desembolso? ¿Cuánto es el viático en Boston? ¿Puedo comprar equipos? ¿Cuándo abre la convocatoria 2027?</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-10" target="_blank" rel="noopener" title="Preguntas frecuentes de la convocatoria">Anexo 10</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-10_Preguntas-frecuentes-convocatoria.docx" download aria-label="Descargar Anexo-10_Preguntas-frecuentes-convocatoria.docx" title="Descargar Anexo-10_Preguntas-frecuentes-convocatoria.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-demo" id="slide-44">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">12</span> <span class="w" style="--w:2">sin</span> <span class="w" style="--w:3">un</span> <span class="w" style="--w:4">agente</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat</div>
+                
+                <div class="demo-prompt"><strong>Prompt:</strong> En el mismo chat de la alternativa a la demo 11, una pregunta por mensaje: ¿Cuándo recibo el segundo desembolso? ¿Cuánto es el viático en Boston? ¿Puedo comprar equipos? ¿Cuándo abre la convocatoria 2027?</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-10" target="_blank" rel="noopener" title="Preguntas frecuentes de la convocatoria">Anexo 10</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-10_Preguntas-frecuentes-convocatoria.docx" download aria-label="Descargar Anexo-10_Preguntas-frecuentes-convocatoria.docx" title="Descargar Anexo-10_Preguntas-frecuentes-convocatoria.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-1" target="_blank" rel="noopener" title="Reglamento de la Convocatoria de Fomento a la I+D 2026">Anexo 1</a><a class="demo-anexo-descarga" href="../materiales/sesion-3/anexos/Anexo-01_Reglamento-convocatoria-ID.docx" download aria-label="Descargar Anexo-01_Reglamento-convocatoria-ID.docx" title="Descargar Anexo-01_Reglamento-convocatoria-ID.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-tarjetas" id="slide-45">
+                <h2><span class="w" style="--w:0">Cómo</span> <span class="w" style="--w:1">se</span> <span class="w" style="--w:2">prueba</span> <span class="w" style="--w:3">un</span> <span class="w" style="--w:4">agente</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>Dentro de alcance</h3><p>Responde bien y cita la fuente.</p></div><div class="tarjeta" style="--i:1"><h3>Fuera de alcance</h3><p>Lo dice con cortesía, sin inventar.</p></div><div class="tarjeta" style="--i:2"><h3>Ambigua</h3><p>Pide aclaración en vez de adivinar.</p></div><div class="tarjeta" style="--i:3"><h3>Desconocida</h3><p>Admite que no sabe.</p></div></div>
+                
+            </div>
+<div class="slide slide-divisor" id="slide-46">
+                <div class="divisor-num">15</div>
+                
+                <h1 class="divisor-titulo">Límites y advertencias</h1>
+                
+            </div>
+<div class="slide slide-tarjetas" id="slide-47">
+                <h2><span class="w" style="--w:0">Cuándo</span> <span class="w" style="--w:1">un</span> <span class="w" style="--w:2">documento</span> <span class="w" style="--w:3">da</span> <span class="w" style="--w:4">problemas</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>Muy largo</h3><p>Puede quedar fuera una parte: divídelo o pide por capítulos.</p></div><div class="tarjeta" style="--i:1"><h3>Con contraseña</h3><p>Un agente no puede usarlo como conocimiento.</p></div><div class="tarjeta" style="--i:2"><h3>Excel con varias hojas</h3><p>Un agente responde mejor con los datos en una sola hoja.</p></div><div class="tarjeta" style="--i:3"><h3>Word muy pesado</h3><p>Para PowerPoint, mejor menos de 24 MB.</p></div></div>
+                
+            </div>
+<div class="slide slide-lista" id="slide-48">
+                
+                <h2><span class="w" style="--w:0">¿Copilot</span> <span class="w" style="--w:1">no</span> <span class="w" style="--w:2">encuentra</span> <span class="w" style="--w:3">el</span> <span class="w" style="--w:4">archivo?</span></h2>
+                <ul class="lista-grande"><li class="step">¿Está en OneDrive o SharePoint?</li><li class="step">¿Tienes permiso de lectura? Copilot solo ve lo que tú ves</li><li class="step">¿Lo acabas de subir? Espera unos minutos</li><li class="step">¿Lo citaste con / y elegiste el archivo correcto?</li></ul>
+            </div>
+<div class="slide slide-sintesis" id="slide-49">
+                <h2><span class="w" style="--w:0">Resumen</span> <span class="w" style="--w:1">de</span> <span class="w" style="--w:2">la</span> <span class="w" style="--w:3">sesión</span></h2>
+                <ul class="sintesis-lista"><li>Di quién lee y pide el artículo de cada punto</li><li>Abre la cita antes de confiar</li><li>Revisar > Comparar para no perder un cambio</li><li>Extrae a tablas y sigue los plazos en Excel</li><li>Cruza documentos y revisa contra la norma</li><li>Prueba el agente antes de compartirlo</li></ul>
+                <div class="mensaje-final">No se trata de leerlo todo: haz las preguntas correctas y comprueba la fuente.</div>
+            </div>
+<div class="slide slide-recursos" id="slide-50">
+                <h2><span class="w" style="--w:0">Para</span> <span class="w" style="--w:1">profundizar</span> <span class="w" style="--w:2">y</span> <span class="w" style="--w:3">practicar</span></h2>
+                
+                <ul class="enlaces-externos"><li><a href="anexos.html" target="_blank" rel="noopener">Anexos de la clase: archivos y prompts listos para copiar</a></li><li><a href="https://support.microsoft.com/en-US/Microsoft-365-Copilot/refer-to-specific-files-and-more-in-microsoft-365-copilot" target="_blank" rel="noopener">Microsoft: citar archivos y más en Microsoft 365 Copilot</a></li><li><a href="https://support.microsoft.com/en-US/onedrive/compare-your-files-with-copilot-in-onedrive" target="_blank" rel="noopener">Microsoft: comparar archivos con Copilot en OneDrive</a></li><li><a href="https://support.microsoft.com/topic/keep-it-short-and-sweet-a-guide-on-the-length-of-documents-that-you-provide-to-copilot-66de2ffd-deb2-4f0c-8984-098316104389" target="_blank" rel="noopener">Microsoft: longitud de los documentos que le das a Copilot</a></li><li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-add-knowledge" target="_blank" rel="noopener">Microsoft Learn: conocimiento de un agente en Agent Builder</a></li></ul>
+                
+                <div class="demo-downloads">
+                    <strong>Materiales descargables:</strong>
+                    <div class="download-list">
+                        
+                        <div class="download-item">
+                            <a href="../materiales/sesion-3/prompts-sesion-3.txt" download class="download-button">
+                                <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                                <span class="download-text">prompts-sesion-3.txt</span>
+                            </a>
+                            <span class="download-desc">Los prompts de esta sesión</span>
+                        </div>
+                    
+                    </div>
+                </div>
+                
+            </div>
+<div class="slide slide-anticipo" id="slide-51">
+                <h2><span class="w" style="--w:0">Próxima</span> <span class="w" style="--w:1">sesión</span></h2>
+                <div class="anticipo-fecha">17 de noviembre de 2026, 1:30 PM</div>
+                <ul class="anticipo-temas"><li>Sesión 4: Limpieza y normalización de información</li><li>Copilot en Excel</li><li>Diccionario de datos</li></ul>
+            </div>
+<div class="slide slide-cierre" id="slide-52">
+                <h1>¡Gracias!</h1>
+                
+                <div class="cierre-contacto"><!--email_off-->Ulises González • ulises@example.com<!--email_on--></div>
+            </div>
+    </deck-stage>
+    <p class="girar-aviso" role="note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Gira el teléfono para ver la presentación más grande.</p>
+
+    <script type="application/json" id="speaker-notes">
+    {}
+    </script>
+
+</body>
+</html>

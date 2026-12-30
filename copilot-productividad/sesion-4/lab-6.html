@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 6 - Validación de rangos y valores atípicos">
+    <title>Lab 4.6 - Validación de rangos y valores atípicos</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 4.6</div>
+                <h1 class="lab-title">Validación de rangos y valores atípicos</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Individual</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Copilot en Excel</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">15 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Tu tabla tiene montos, edades o cantidades con valores imposibles: monto de -$5,000, edad de 150 años, o solicitud de 10,000 laptops. Necesitas marcar los valores fuera de rango.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Detectar valores fuera de rango o ilógicos
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Identifica columnas numéricas críticas (montos, cantidades, edades)</li><li class="lab-step">Define el rango válido para cada columna (ej: monto entre 0 y 10,000)</li><li class="lab-step">Pide a Copilot que resalte valores fuera del rango</li><li class="lab-step">Revisa los valores resaltados: ¿son errores o casos especiales válidos?</li><li class="lab-step">Marca los errores para corrección manual</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-4/Registro-Solicitudes-Errores.xlsx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Registro-Solicitudes-Errores.xlsx</div>
+                    <div class="download-desc">Tabla con 3 montos fuera del rango 0-10,000</div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Reemplaza [NOMBRE_COLUMNA] con la letra de la columna de tu tabla que contiene los valores numéricos (por ejemplo: 'G'), [MÍNIMO] con el valor mínimo válido (por ejemplo: 0), y [MÁXIMO] con el valor máximo válido (por ejemplo: 10000).</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Resalta con formato condicional (color rojo) las celdas de la columna <span class="prompt-variables">[NOMBRE_COLUMNA]</span> que estén fuera del rango [MÍNIMO] a [MÁXIMO]. Además, agrega una columna 'Fuera_de_Rango' que diga 'Sí' si el valor no está en el rango válido, 'No' si está OK. Cuenta cuántos valores están fuera de rango.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Necesito validar rangos en Excel. Columna F2:F300 tiene montos que deben estar entre 0 y 10,000. Dame: 1) Fórmula de formato condicional para resaltar en rojo valores < 0 o > 10,000, 2) Fórmula para columna que diga 'Sí' si está fuera de rango, 'No' si es válido, 3) Fórmula para contar valores fuera de rango. Explica paso a paso.</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Prácticas de Data Validation • Licencia: Contenido educativo bajo CC BY 4.0</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Valores fuera de rango resaltados más conteo de valores problemáticos
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>Valores fuera de rango están resaltados en rojo</li><li>El conteo de valores fuera de rango es correcto (3 en este archivo de práctica)</li><li>Revisaste los 3 valores y confirmaste que son errores (no casos especiales válidos)</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://support.microsoft.com/en-US/Outlook/copilot-pages/summarize-an-email-thread-with-copilot-in-outlook" target="_blank" rel="noopener">Resumir un hilo de correo con Copilot en Outlook</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/extract-node-workflow" target="_blank" rel="noopener">Agregar un nodo de extracción en workflows</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-5.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-7.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

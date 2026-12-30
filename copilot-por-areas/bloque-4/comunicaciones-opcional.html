@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Métricas del boletín interno en Excel">
+    <title>Métricas del boletín interno en Excel · Potencia a tu equipo con Microsoft Copilot</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=905a7b07c4">
+    <link rel="stylesheet" href="../static/css/lab.css?v=31b4fbaaa2">
+    <link rel="stylesheet" href="../static/css/jornada.css?v=d0f167ee21">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <a href="index.html" class="lab-back">← Volver al bloque</a>
+            <div class="lab-header lab-opcional">
+                <div class="lab-label">BLOQUE 4 · COMUNICACIONES · EJERCICIO OPCIONAL</div>
+                <h1 class="lab-title">Métricas del boletín interno en Excel</h1>
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">TU ROL</span>
+                        <span class="lab-meta-value">Responsable de comunicaciones de Boulder Innovations.</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Excel para la web + Microsoft 365 Copilot</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN</span>
+                        <span class="lab-meta-value">25 minutos</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">NECESITAS</span>
+                        <span class="lab-meta-value">Licencia de Microsoft 365 Copilot · OneDrive</span>
+                    </div>
+                </div>
+            </div>
+
+<section class="lab-archivos-top" aria-label="Archivos de este laboratorio"><h2 class="downloads-title">📥 Archivos del laboratorio</h2><div class="lab-downloads">
+            <a href="../materiales/comunicaciones/Tasas_Clic_Boletin_T4_Boulder.xlsx" class="download-item" download>
+                <span class="download-icon" aria-hidden="true">📥</span>
+                <span class="download-info">
+                    <span class="download-name">Tasas_<wbr>Clic_<wbr>Boletin_<wbr>T4_<wbr>Boulder.xlsx</span>
+                    <span class="download-desc">Correos enviados, abiertos y clics del boletín del T4 en 10 departamentos, con las tasas calculadas por fórmula.</span>
+                </span>
+                <span class="download-ext">XLSX</span>
+            </a></div></section>
+
+            <div class="lab-content jornada">
+                <div class="lab-column">
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">SITUACIÓN</h2>
+            <div class="lab-section-content"><p>El equipo directivo de Boulder Innovations quiere saber cómo recibe cada departamento el boletín trimestral: cuántos lo abren y cuántos hacen clic en su contenido. Tienes los datos del T4 de diez departamentos y poco tiempo para calcular promedios a mano. Necesitas un resumen breve que diga quién está más y menos involucrado, y qué hacer al respecto.</p></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">QUÉ VAS A LOGRAR</h2>
+            <div class="lab-section-content"><p>Obtener en el libro de Excel hojas nuevas con las tendencias, un gráfico de apertura y clics por departamento, el ranking de los tres mejores y los tres peores, y un resumen ejecutivo con recomendaciones priorizadas.</p></div>
+        </div>
+
+        <div class="lab-section antes-de-empezar">
+            <h2 class="lab-section-title">ANTES DE EMPEZAR</h2>
+            <div class="lab-section-content"><ul class="lab-list"><li>Descarga «Tasas_Clic_Boletin_T4_Boulder.xlsx» desde «Archivos del laboratorio» y súbelo a tu OneDrive.</li><li>Dos conceptos: la tasa de apertura es cuántas personas abrieron el correo del total que lo recibió (60 de 100 = 60%); la tasa de clics es cuántas de las que lo abrieron hicieron clic en algún enlace (15 de 60 = 25%).</li></ul></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">PASO A PASO</h2>
+            <div class="lab-section-content"><ol class="lab-steps"><li class="lab-step"><p>En <a href="https://copilot.cloud.microsoft/" target="_blank" rel="noopener">https://copilot.cloud.microsoft/</a>, abre el «Iniciador de aplicaciones» (<em>App launcher</em>), selecciona «Más aplicaciones» (<em>More apps</em>) y luego Excel. Abre «Tasas_Clic_Boletin_T4_Boulder.xlsx» desde tu OneDrive.</p></li>
+<li class="lab-step"><p>Abre el panel de Copilot (ícono abajo a la derecha), deja el selector de modelo en «Automático» (<em>Auto</em>) y comprueba que el modo es «Permitir edición» (<em>Allow editing</em>) y no «Solo chat» (<em>Chat only</em>).</p></li>
+<li class="lab-step"><p>Pide las tendencias generales.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Resume las tendencias de esta hoja de cálculo e identifica los departamentos con una participación inferior al promedio. Compara el desempeño de cada departamento con el promedio general y muestra los resultados en una hoja nueva.</div>
+        </div></li>
+<li class="lab-step"><p>Vuelve a «Hoja1» (Copilot puede haberle cambiado el nombre) y pide un gráfico.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Agrega un gráfico de barras que compare la tasa de apertura y la tasa de clics de cada departamento. Muéstralo en una hoja nueva.</div>
+        </div></li>
+<li class="lab-step"><p>Vuelve a «Hoja1» y pide el ranking.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Clasifica los departamentos según su tasa de clics y resalta los tres primeros y los tres últimos. Muestra los resultados en una hoja nueva.</div>
+        </div></li>
+<li class="lab-step"><p>Vuelve a «Hoja1» y escribe tú el prompt del resumen para el equipo directivo.</p>
+        <div class="escribelo-tu">
+            <div class="escribelo-tu-label">✍️ Escríbelo tú</div>
+            <p>Pide un resumen breve para el equipo directivo sobre la participación de los departamentos. Incluye los 4 elementos: objetivo (el resumen), contexto (es para el equipo directivo), fuente (los datos de la hoja) y expectativas (la tasa de apertura promedio, la tasa de clics promedio, los departamentos por debajo del promedio, sugerencias para mejorarlos y el resultado en una hoja nueva).</p>
+            <details>
+                <summary>Ver un ejemplo (después de intentarlo)</summary>
+                
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Ejemplo de respaldo</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Crea un resumen breve para el equipo directivo sobre la participación de los departamentos en el boletín del T4, con base en los datos de esta hoja. Indica la tasa de apertura promedio de todos los departamentos, la tasa de clics promedio y los departamentos con participación inferior al promedio. Agrega sugerencias para mejorar la apertura y los clics en los departamentos con peores resultados. Muestra el resumen en una hoja nueva.</div>
+        </div>
+            </details>
+        </div></li>
+<li class="lab-step"><p>Pide a Copilot que mejore el resumen con sugerencias priorizadas. Revísalas antes de aceptarlas.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">¿Qué más agregarías a este resumen para que sea más útil para el equipo directivo? Prioriza cada sugerencia como Alta, Media o Baja y preséntalas como propuestas para que yo decida cuáles incluir.</div>
+        </div></li>
+<li class="lab-step"><p>Quédate con lo importante.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Agrega las sugerencias de prioridad Alta y Media en una hoja nueva.</div>
+        </div></li></ol></div>
+        </div>
+                </div>
+                <div class="lab-column">
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">CON QUÉ SALES</h2>
+            <div class="lab-section-content"><p>«Tasas_Clic_Boletin_T4_Boulder.xlsx» con las hojas nuevas que creó Copilot: tendencias, gráfico de barras, ranking por tasa de clics, resumen ejecutivo y sugerencias de prioridad Alta y Media.</p></div>
+        </div>
+<div class="lab-success"><div class="lab-success-title">✅ Está bien si…</div><div class="lab-success-content">El promedio puede salir como 66.7% de apertura y 38.3% de clics (promedio simple de los diez departamentos) o como 67.0% y 39.7% (calculado sobre el total de correos). Los dos métodos son válidos: lo importante es que sepas cuál usó Copilot. Los nombres de las hojas y la redacción de las sugerencias también varían.</div></div>
+<div class="lab-warning"><div class="lab-warning-title">⚠️ Ojo con esto</div><div class="lab-warning-content">Revisa que el ranking use la tasa de clics y no la cantidad de clics: no es lo mismo, porque los departamentos reciben distinta cantidad de correos. Y comprueba los casos límite: Ventas (39.8% de clics) queda apenas por encima del promedio con cualquiera de los dos métodos; si Copilot la pone por debajo, pregúntale cómo calculó el promedio.</div></div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">VERIFICACIÓN</h2>
+            <div class="lab-section-content"><ul class="lab-list checklist"><li>Los tres primeros por tasa de clics son Recursos humanos (51.3%), Atención al cliente (50.0%) y Gestión de producto (46.7%).</li><li>Los tres últimos son Ingeniería (21.6%), Legal (24.0%) y Finanzas (30.0%).</li><li>El resumen señala a Ingeniería, Finanzas, TI y Legal por debajo del promedio tanto en apertura como en clics.</li><li>«Hoja1» conserva sus datos: Copilot agregó hojas, no cambió las cifras originales.</li></ul></div>
+        </div>
+
+        <div class="lab-section plan-b">
+            <h2 class="lab-section-title">SI ALGO FALLA</h2>
+            <div class="lab-section-content"><p>Si Copilot no crea hojas nuevas, revisa que el modo sea «Permitir edición»: en «Solo chat» responde en el panel y puedes copiar la tabla. Si el gráfico no aparece, pide primero una tabla con Departamento, Tasa de apertura (%) y Tasa de clics (%) en una hoja nueva, y luego el gráfico a partir de esa tabla.</p></div>
+        </div>
+
+        <div class="lab-section para-profundizar">
+            <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+            <div class="lab-section-content"><ul class="ref-list"><li class="ref-item"><a href="https://support.microsoft.com/es-es/microsoft-365-copilot/get-started-with-microsoft-365-copilot-chat" target="_blank" rel="noopener">Introducción a Microsoft 365 Copilot Chat</a><span class="ref-meta">Para empezar a usar Copilot Chat en el trabajo, la herramienta del laboratorio principal.</span></li><li class="ref-item"><a href="https://support.microsoft.com/es-es/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot" target="_blank" rel="noopener">Cómo escribir prompts en Microsoft 365 Copilot</a><span class="ref-meta">Para practicar los elementos de un buen prompt y cómo iterar el tono y el detalle de una respuesta.</span></li><li class="ref-item"><a href="https://support.microsoft.com/es-es/excel/copilot/visualize-your-data-with-copilot-in-excel" target="_blank" rel="noopener">Visualizar datos con Copilot en Excel</a><span class="ref-meta">Para pedir gráficos a Copilot en Excel, como en el ejercicio opcional del boletín.</span></li></ul></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">FUENTE</h2>
+            <div class="lab-section-content">
+            <p class="fuente-credito">Adaptado de <strong>MS-4004</strong> · M08 · Comunicaciones,
+            Ejercicio 1, tarea 3: <a href="https://microsoftlearning.github.io/MS-4004-Empower-workforce-copilot-use-cases/Instructions/Labs/M08-empower-workforce-copilot-communications/03-Ex1-3-use-excel-analyze-communication-metrics.html" target="_blank" rel="noopener">Use Copilot in Excel to analyze communication metrics</a>
+            (en inglés, 48 min en el original). Licencia MIT, ver <a href="../creditos.html">créditos</a>.</p></div>
+        </div>
+                </div>
+            </div>
+
+            <nav class="lab-nav" aria-label="Navegación entre laboratorios">
+                <a href="index.html" class="lab-nav-link">← Volver al bloque</a>
+                <div class="lab-nav-group">
+                    <a class="lab-nav-link prev" href="comunicaciones.html">← Anterior</a>
+                    <a class="lab-nav-link next" href="../bloque-5/servicio-al-cliente.html">Siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

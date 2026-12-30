@@ -1,0 +1,3232 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Pre-Workshop · Sesión 0 · Fundamentos de Prompt</title>
+<meta name="description" content="Pre-workshop sesión 0 · 8 horas · 60 ejercicios sobre fundamentos de prompt para equipos de IT del banco (core + canales digitales).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="deck-stage.js"></script>
+<style>
+:root{
+  --bg:#0A1322;
+  --bg-2:#0E1A30;
+  --surface:#13243F;
+  --surface-2:#1A2F50;
+  --line:rgba(255,255,255,0.08);
+  --line-strong:rgba(255,255,255,0.16);
+  --ink:#EAEEF5;
+  --ink-dim:#A6B2C7;
+  --ink-mute:#6E7C95;
+  --green:#22B45C;
+  --green-soft:#2DD37A;
+  --green-deep:#0F6B36;
+  --gold:#E8B842;
+  --red:#E0573F;
+  --navy-deep:#06101F;
+
+  --type-display: 96px;
+  --type-title: 64px;
+  --type-subtitle: 44px;
+  --type-body: 30px;
+  --type-mono: 26px;
+  --type-small: 24px;
+  --type-eyebrow: 22px;
+
+  --pad-top:90px;
+  --pad-bottom:80px;
+  --pad-x:110px;
+  --gap-title:40px;
+  --gap-item:24px;
+
+  --font-sans:'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, monospace;
+  --font-serif:'IBM Plex Serif', Georgia, serif;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--ink);font-family:var(--font-sans);}
+deck-stage{background:#000;}
+section{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:var(--type-body);
+  line-height:1.45;
+  padding:var(--pad-top) var(--pad-x) var(--pad-bottom);
+  overflow:hidden;
+  position:relative;
+}
+
+.chrome-top{
+  position:absolute; top:36px; left:var(--pad-x); right:var(--pad-x);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--font-mono); font-size:18px; color:var(--ink-mute);
+  letter-spacing:0.04em;
+}
+.chrome-top .mark{display:flex;align-items:center;gap:14px;}
+.chrome-top .mark .dot{width:10px;height:10px;background:var(--green);display:inline-block;}
+.chrome-top .mark b{color:var(--ink-dim);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;}
+.chrome-top .meta{display:flex;gap:28px;}
+.chrome-top .meta span::before{content:"//";color:var(--ink-mute);margin-right:8px;}
+.chrome-bot{
+  position:absolute; bottom:32px; left:var(--pad-x); right:var(--pad-x);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--font-mono); font-size:16px; color:var(--ink-mute);
+  letter-spacing:0.06em; text-transform:uppercase;
+}
+
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:var(--type-eyebrow);
+  color:var(--green);
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  margin:0 0 var(--gap-title);
+  display:flex; align-items:center; gap:18px;
+}
+.eyebrow::before{content:"";width:48px;height:2px;background:var(--green);}
+h1.title{
+  font-size:var(--type-title);
+  line-height:1.05;
+  font-weight:600;
+  letter-spacing:-0.02em;
+  margin:0 0 var(--gap-title);
+  color:var(--ink);
+  max-width:1500px;
+  text-wrap:balance;
+}
+h1.display{
+  font-size:var(--type-display);
+  line-height:1.0;
+  font-weight:600;
+  letter-spacing:-0.035em;
+  margin:0 0 var(--gap-title);
+}
+h2.subtitle{
+  font-size:var(--type-subtitle);
+  line-height:1.15;
+  font-weight:400;
+  margin:0 0 var(--gap-item);
+  color:var(--ink);
+  letter-spacing:-0.01em;
+}
+.lede{ font-size:36px; line-height:1.4; color:var(--ink-dim); max-width:1400px; }
+.body{ font-size:var(--type-body); color:var(--ink-dim); }
+.mono{ font-family:var(--font-mono); }
+.green{ color:var(--green); }
+.gold{ color:var(--gold); }
+.dim{ color:var(--ink-mute); }
+em{ font-family:var(--font-serif); font-style:italic; color:var(--ink); font-weight:500;}
+
+.tag{
+  display:inline-block;
+  font-family:var(--font-mono);
+  font-size:18px;
+  letter-spacing:0.06em;
+  padding:6px 12px;
+  border:1px solid var(--green);
+  color:var(--green);
+  text-transform:uppercase;
+}
+.tag.gold{ border-color:var(--gold); color:var(--gold);}
+
+.grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;}
+.grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+.grid-4{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.grid-5{ display:grid; grid-template-columns:repeat(5,1fr); gap:20px;}
+
+.card{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  padding:32px 36px;
+}
+.card .lbl{
+  font-family:var(--font-mono); font-size:18px;
+  color:var(--green); letter-spacing:0.08em; text-transform:uppercase;
+  margin-bottom:14px;
+}
+.card .n{
+  font-family:var(--font-mono); font-size:64px; line-height:1;
+  color:var(--green); margin-bottom:18px; letter-spacing:-0.03em;
+}
+.card h3{
+  font-size:32px; font-weight:500; margin:0 0 12px;
+  letter-spacing:-0.01em;
+}
+.card p{ font-size:22px; color:var(--ink-dim); margin:0; line-height:1.4;}
+
+ul.bare{ list-style:none; padding:0; margin:0;}
+ul.bare li{ padding:14px 0; border-bottom:1px solid var(--line); display:flex; gap:20px; align-items:baseline;}
+ul.bare li:last-child{ border-bottom:none;}
+ul.bare li::before{
+  content:">";
+  color:var(--green);
+  font-family:var(--font-mono);
+  font-weight:600;
+}
+
+ul.check{ list-style:none; padding:0; margin:0; }
+ul.check li{
+  padding:16px 0; border-bottom:1px solid var(--line);
+  display:grid; grid-template-columns:56px 1fr; gap:18px; align-items:baseline;
+  font-size:26px;
+}
+ul.check li:last-child{ border-bottom:none;}
+ul.check li::before{
+  content:"[\00a0\00a0]";
+  font-family:var(--font-mono);
+  color:var(--green);
+  font-size:22px;
+  white-space:nowrap;
+}
+
+table.t{
+  width:100%; border-collapse:collapse;
+  font-size:22px;
+}
+table.t th, table.t td{
+  text-align:left; padding:11px 18px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+}
+table.t th{
+  font-family:var(--font-mono);
+  font-size:17px; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--green); font-weight:500;
+  border-bottom:1px solid var(--green);
+}
+table.t td.strat{ color:var(--ink); }
+table.t td.mono{ font-family:var(--font-mono); font-size:19px; color:var(--ink-dim);}
+
+section.section{
+  background:
+    radial-gradient(ellipse at 30% 70%, rgba(34,180,92,0.12), transparent 60%),
+    var(--navy-deep);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+section.section .num{
+  font-family:var(--font-mono);
+  font-size:28px;
+  color:var(--green);
+  letter-spacing:0.2em;
+  margin-bottom:48px;
+}
+section.section h1{
+  font-size:120px;
+  font-weight:600;
+  letter-spacing:-0.03em;
+  line-height:0.95;
+  max-width:1500px;
+  margin:0 0 40px;
+}
+section.section .desc{
+  font-size:32px;
+  color:var(--ink-dim);
+  max-width:1100px;
+  line-height:1.4;
+}
+
+section.cover{
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(34,180,92,0.18), transparent 55%),
+    radial-gradient(ellipse at 10% 100%, rgba(34,180,92,0.10), transparent 55%),
+    var(--navy-deep);
+  display:flex; flex-direction:column; justify-content:flex-end;
+}
+section.cover h1{
+  font-size:130px;
+  line-height:0.95;
+  font-weight:600;
+  letter-spacing:-0.04em;
+  margin:0 0 48px;
+  max-width:1600px;
+}
+section.cover h1 em{
+  font-family:var(--font-serif);
+  font-style:italic;
+  color:var(--green-soft);
+  font-weight:400;
+}
+section.cover .crumb{
+  font-family:var(--font-mono); font-size:22px;
+  color:var(--ink-dim); letter-spacing:0.12em; text-transform:uppercase;
+  display:flex; gap:24px; align-items:center;
+  margin-bottom:60px;
+}
+section.cover .crumb .pill{ background:var(--green); color:#001008; padding:8px 14px; font-weight:500;}
+section.cover .meta-row{
+  display:flex; justify-content:space-between; align-items:flex-end;
+  border-top:1px solid var(--line-strong);
+  padding-top:32px;
+}
+section.cover .meta-row .col{ font-family:var(--font-mono); font-size:18px; color:var(--ink-mute); letter-spacing:0.06em;}
+section.cover .meta-row .col b{ display:block; color:var(--ink); font-weight:500; font-size:22px; margin-top:6px; letter-spacing:0;}
+
+/* exercise card */
+.ex{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  padding:32px 40px;
+  display:grid;
+  grid-template-columns:1fr 1.25fr;
+  gap:48px;
+  margin-top:18px;
+}
+.ex .left h3{ font-size:30px; font-weight:500; margin:0 0 10px; letter-spacing:-0.01em;}
+.ex .left .meta{
+  font-family:var(--font-mono); font-size:16px; color:var(--ink-mute);
+  letter-spacing:0.08em; text-transform:uppercase; margin-bottom:14px;
+}
+.ex .left p{ font-size:22px; color:var(--ink-dim); margin:0 0 12px; line-height:1.4;}
+.ex .left .tools{ display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;}
+.ex .left .tools .tag{ font-size:15px;}
+.ex .right .lbl{
+  font-family:var(--font-mono); font-size:16px; color:var(--green);
+  letter-spacing:0.1em; text-transform:uppercase; margin-bottom:14px;
+}
+.ex .right pre{
+  font-family:var(--font-mono); font-size:18px;
+  background:var(--navy-deep); border:1px solid var(--line);
+  padding:22px 26px; margin:0 0 16px;
+  color:var(--ink); line-height:1.55;
+  white-space:pre-wrap;
+}
+.ex ul.check li{ font-size:19px; padding:9px 0;}
+.ex ul.check li::before{ font-size:18px;}
+
+.takeaway{
+  display:grid; grid-template-columns:80px 1fr;
+  gap:30px; align-items:start;
+  padding:24px 0; border-bottom:1px solid var(--line);
+}
+.takeaway:last-child{ border-bottom:none;}
+.takeaway .num{ font-family:var(--font-mono); font-size:60px; color:var(--green); line-height:0.9; letter-spacing:-0.03em;}
+.takeaway h3{ font-size:30px; font-weight:500; margin:0 0 6px; letter-spacing:-0.01em;}
+.takeaway p{ font-size:22px; color:var(--ink-dim); margin:0;}
+
+.stat-strip{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:40px;
+  padding:32px 0; margin:36px 0 24px;
+  border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line-strong);
+}
+.stat-strip .s b{ display:block; font-family:var(--font-mono); font-size:54px; color:var(--ink); letter-spacing:-0.02em; line-height:1;}
+.stat-strip .s span{ font-family:var(--font-mono); font-size:16px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-mute); margin-top:8px; display:block;}
+
+.problem{
+  display:grid;
+  grid-template-columns:320px 1fr;
+  gap:64px;
+  align-items:start;
+  margin-top:30px;
+}
+.problem .num{
+  font-family:var(--font-mono);
+  font-size:160px;
+  line-height:0.9;
+  color:var(--green);
+  font-weight:500;
+  letter-spacing:-0.03em;
+}
+.problem .num small{
+  display:block;
+  font-size:20px;
+  letter-spacing:0.1em;
+  color:var(--ink-mute);
+  text-transform:uppercase;
+  margin-top:14px;
+}
+
+/* deck nav · hub + inicio */
+.deck-nav{
+  position:absolute;
+  top:14px;
+  right:24px;
+  display:flex;
+  gap:8px;
+  z-index:50;
+  font-family:var(--font-mono);
+  font-size:14px;
+}
+.deck-nav a{
+  color:var(--ink-mute);
+  text-decoration:none;
+  padding:5px 12px;
+  border:1px solid var(--line);
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  background:rgba(10,19,34,0.45);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  transition:color 0.15s, border-color 0.15s, background 0.15s;
+}
+.deck-nav a:hover{
+  color:var(--ink);
+  border-color:var(--green);
+  background:rgba(34,180,92,0.12);
+}
+
+
+/* botón de pantalla completa real (Fullscreen API) */
+.fs-btn{
+  position:fixed; bottom:18px; right:20px;
+  z-index:2147483647;
+  width:46px; height:46px; line-height:1;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'IBM Plex Mono', ui-monospace, monospace; font-size:20px;
+  color:#6E7C95; background:rgba(10,19,34,0.55);
+  border:1px solid rgba(255,255,255,0.16); border-radius:8px;
+  cursor:pointer;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  transition:color .15s, border-color .15s, background .15s;
+}
+.fs-btn:hover{ color:#EAEEF5; border-color:#22B45C; background:rgba(34,180,92,0.16); }
+@media print{ .fs-btn{ display:none !important; } }
+
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+<!-- 01 COVER -->
+<section class="cover" data-label="01 Portada">
+  <div class="crumb">
+    <span class="pill">PRE-WORKSHOP · SESIÓN 00</span>
+    <span>Fundamentos de prompt · Antes de tocar Cowork</span>
+  </div>
+  <h1>Antes de la <em>herramienta</em>,<br/>está el <em>prompt</em>. Antes del prompt,<br/>está saber qué pediste.</h1>
+  <div class="meta-row">
+    <div class="col">PRESENTADO PARA<b>Equipos de IT</b></div>
+    <div class="col">FORMATO<b>Sesión 0 · 8 horas · 60 ejercicios</b></div>
+    <div class="col">TEMA<b>Ingeniería de prompts aplicada al banco</b></div>
+    <div class="col">CONTINÚA EN<b>Sesión A · Claude Cowork</b></div>
+  </div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 02 Tesis -->
+<section data-label="02 Tesis">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Pre-workshop · Sesión 00</b></div>
+    <div class="meta"><span>tesis</span></div>
+  </div>
+  <p class="eyebrow">tesis de apertura</p>
+  <h1 class="display">Este no es un curso de <em>tips</em>.</h1>
+  <p class="lede">Es un sistema para producir resultados consistentes con IA generativa sobre el trabajo real del banco: revisar un PR de un servicio del core, redactar un RFC para una integración con un canal digital, escribir un post-mortem reproducible, priorizar tickets de soporte, evaluar vendors. La diferencia entre <em>pedir</em> y <em>obtener</em> es un problema de ingeniería, no de suerte.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>02 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 03 Problema -->
+<section data-label="03 El problema">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Pre-workshop · Sesión 00</b></div>
+    <div class="meta"><span>el problema</span></div>
+  </div>
+  <p class="eyebrow">el problema</p>
+  <h1 class="title">La brecha entre lo que pedimos y lo que necesitamos.</h1>
+  <div class="grid-2" style="margin-top:30px;">
+    <div class="problem" style="display:block;">
+      <div class="num">~21<small>palabras · prompts fructíferos con contexto relevante</small></div>
+    </div>
+    <div class="problem" style="display:block;">
+      <div class="num" style="color:var(--red);">&lt; 9<small>palabras · lo que la mayoría de IT intenta primero</small></div>
+    </div>
+  </div>
+  <p class="body" style="margin-top:48px; max-width:1500px;">Un prompt de 8 palabras a un copiloto sobre tu microservicio de transferencias no es más rápido — es más caro. Vas a iterar 4 veces hasta llegar al output que un prompt de 21 palabras habría producido en uno.</p>
+  <div class="chrome-bot"><span>fuente · google workspace prompting guide 2024</span><span>03 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 04 Agenda -->
+<section data-label="04 Agenda 8 horas">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Pre-workshop · Sesión 00</b></div>
+    <div class="meta"><span>agenda</span></div>
+  </div>
+  <p class="eyebrow">agenda · 8 horas · 2 partes acumulativas</p>
+  <h1 class="title">Una sola sesión, cuatro bloques, un sistema.</h1>
+  <div class="grid-4" style="margin-top:32px;">
+    <div class="card"><div class="n">01</div><h3>Anatomía del prompt</h3><p>Los 5 componentes. Hora 1. Diagnóstico, variación de rol y formato.</p></div>
+    <div class="card"><div class="n">02</div><h3>Zero / one / few-shot</h3><p>Cuándo agregar ejemplos. Cómo diseñarlos sin que confundan al modelo. Hora 2.</p></div>
+    <div class="card"><div class="n">03</div><h3>Razonamiento</h3><p>Chain-of-thought · roles · combinación rol + CoT. Hora 3.</p></div>
+    <div class="card"><div class="n">04</div><h3>Orquestación</h3><p>Chaining · chunking · meta-prompting para tareas IT recurrentes. Hora 4.</p></div>
+  </div>
+  <p class="body" style="margin-top:48px; max-width:1500px;">Cada bloque cierra con ejercicios sobre material real del banco: tickets, RFCs, post-mortems, decisiones build-vs-buy. El último ejercicio del día es <em>tu</em> prompt documentado y reutilizable.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>04 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 05 SECTION Parte 1 -->
+<section class="section" data-label="05 Sección Hora 1">
+  <div class="num">PARTE 01 · 05</div>
+  <h1>Los 5 componentes<br/>del prompt.</h1>
+  <p class="desc">Un prompt sin estructura es una apuesta. Un prompt con los 5 componentes es una instrucción. La regla aplica al chatbot que escribe tu commit message y al copiloto que diseña la arquitectura de tu microservicio.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 06 Concepto: 5 componentes -->
+<section data-label="06 Anatomía 5 componentes">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 1 · Anatomía</b></div>
+    <div class="meta"><span>concepto clave</span></div>
+  </div>
+  <p class="eyebrow">concepto clave · anatomía</p>
+  <h1 class="title">Cinco piezas. Si falta una, el output sale a improvisar.</h1>
+  <div class="grid-5" style="margin-top:32px;">
+    <div class="card"><div class="n">01</div><h3>Rol</h3><p>Quién es el modelo: expertise, perspectiva, restricciones del dominio.</p></div>
+    <div class="card"><div class="n">02</div><h3>Tarea</h3><p>Qué debe hacer: verbo de acción + objeto + alcance medible.</p></div>
+    <div class="card"><div class="n">03</div><h3>Contexto</h3><p>Info de fondo que el modelo no tiene: stack, audiencia, restricciones de negocio.</p></div>
+    <div class="card"><div class="n">04</div><h3>Formato</h3><p>Cómo debe verse: estructura, extensión, estilo, esquema verificable.</p></div>
+    <div class="card"><div class="n">05</div><h3>Ejemplos</h3><p>Muestras del output esperado o límites explícitos de lo que NO debe hacer.</p></div>
+  </div>
+  <p class="body" style="margin-top:48px; max-width:1500px;">Vamos a usar esta anatomía durante las próximas 8 horas. La regla simple: <em>si tu prompt no tiene los 5, no es un prompt — es un deseo</em>.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>06 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 07 EJ1 reconstruir post-mortem -->
+<section data-label="07 Ej 1 · Reconstruir prompt">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 1 · Anatomía</b></div>
+    <div class="meta"><span>ejercicio 01 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 01 · ~8 min · bloom: aplicar</p>
+  <h1 class="title">Reconstruye un prompt pobre con los 5 componentes.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Si descompones cualquier necesidad en 5 piezas, escribes un prompt efectivo.</h3>
+      <p>Tomas un prompt vago real del banco y lo reescribes con anatomía completa. Comparas outputs.</p>
+      <div class="meta">técnica: anatomía 5 componentes · modalidad: individual</div>
+      <div class="tools"><span class="tag">chatgpt</span><span class="tag">claude</span><span class="tag">gemini</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt base</div>
+<pre>Tarea original: «Hazme un resumen del post-mortem
+del incidente de ayer en la app móvil».
+
+Reescribe con ROL + TAREA + CONTEXTO + FORMATO
++ RESTRICCIONES para un reporte ejecutivo al
+comité de operaciones del banco (15 min, sin
+jerga, BLUF, acciones con dueño y fecha).</pre>
+      <div class="lbl">práctica · 8 min</div>
+      <ul class="check">
+        <li>Lee el prompt pobre y predice qué saldrá (30 s).</li>
+        <li>Reescribe versión con los 5 componentes (5 min).</li>
+        <li>Ejecuta ambos. Documenta 3 diferencias concretas (2 min).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>criterio: extensión ±20% · estructura 3 partes · sin jerga · prompt pobre falla ≥2 criterios</span><span>07 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 08 EJ2 diagnostica componente faltante -->
+<section data-label="08 Ej 2 · Diagnóstico de componentes">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 1 · Anatomía</b></div>
+    <div class="meta"><span>ejercicio 02 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 02 · ~6 min · bloom: analizar</p>
+  <h1 class="title">Diagnostica qué componente falta antes de mejorarlo.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Antes de arreglar un prompt necesitas saber exactamente cuál pieza falta.</h3>
+      <p>Tres prompts deficientes del trabajo IT real. Identificas el componente ausente y predices qué sale mal antes de ejecutar.</p>
+      <div class="meta">técnica: diagnóstico de componentes · modalidad: individual</div>
+      <div class="tools"><span class="tag">chatgpt</span><span class="tag">claude</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">3 prompts deficientes</div>
+<pre>A) «Ticket de bug: login app móvil falla
+   intermitente. Resuelvelo.»
+
+B) «Eres dev senior. Haz algo útil con este
+   código.»
+
+C) «Diseña la arquitectura para soportar
+   5M usuarios concurrentes.»</pre>
+      <div class="lbl">práctica · 6 min</div>
+      <ul class="check">
+        <li>Identifica el gap principal de cada uno (2 min).</li>
+        <li>Predice qué tipo de error en el output (1 min).</li>
+        <li>Ejecuta y verifica predicción (3 min).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>respuesta · A=Contexto (sin logs, sin repro) · B=Tarea + Formato · C=Restricciones (escala, presupuesto, latencia)</span><span>08 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 09 EJ3 variar rol -->
+<section data-label="09 Ej 3 · Variación de rol">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 1 · Anatomía</b></div>
+    <div class="meta"><span>ejercicio 03 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 03 · ~7 min · bloom: aplicar</p>
+  <h1 class="title">El mismo problema visto por 3 roles produce 3 respuestas.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Tarea fija. Sólo cambia el rol. Mide cómo migran vocabulario, énfasis y argumento.</h3>
+      <p>Decisión real del banco: migrar el módulo core de cuentas a una infraestructura cloud regulada.</p>
+      <div class="meta">técnica: variación de rol · modalidad: individual</div>
+      <div class="tools"><span class="tag">chatgpt</span><span class="tag">claude</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt base</div>
+<pre>TAREA: Explica por qué deberíamos migrar el core
+de cuentas a cloud regulada en los próximos 18
+meses.
+
+CONTEXTO: banco con 1.2M clientes, servidores
+on-prem de 8 años, ventana de mantenimiento
+domingos 02-06h, regulador exige residencia de
+datos en país.
+
+FORMATO: 150 palabras, 3 argumentos numerados.
+
+EJECUTA con 3 roles:
+  · ROL 1 · CTO
+  · ROL 2 · Gerente de Cumplimiento
+  · ROL 3 · CISO</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>3 outputs con argumentos distintos por rol.</li>
+        <li>Vocabulario diferenciado (CTO: throughput; Cumplimiento: residencia; CISO: superficie).</li>
+        <li>Tabla rol|argumento|vocabulario|tono documentada.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>09 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 10 EJ4 variar formato -->
+<section data-label="10 Ej 4 · Variación de formato">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 1 · Anatomía</b></div>
+    <div class="meta"><span>ejercicio 04 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 04 · ~7 min · bloom: aplicar</p>
+  <h1 class="title">El formato no es cosmética. Define si el output se usa o se reescribe.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Misma base, tres formatos. Mide cuál sale usable sin tocarlo.</h3>
+      <p>Datos reales: el equipo de canales digitales redujo la latencia del checkout de 800 ms a 320 ms en el Q1.</p>
+      <div class="meta">técnica: variación de formato · modalidad: individual</div>
+      <div class="tools"><span class="tag">chatgpt</span><span class="tag">gemini</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt base + 3 formatos</div>
+<pre>Base fija: SRE del equipo de canales digitales.
+Resultados Q1: p95 checkout 800 ms → 320 ms tras
+3 sprints (caché + connection pooling + índice
+en la tabla de sesiones).
+
+FORMATO A: Email para el VP de Tecnología
+           ≤100 palabras.
+FORMATO B: Tabla 5 columnas (cambio · impacto
+           p95 · costo · riesgo · estado).
+FORMATO C: 6 bullets mono-línea para slide de
+           QBR.</pre>
+      <div class="lbl">criterio · ≥2 / 3 usables sin edición</div>
+      <ul class="check">
+        <li>Email ≤100 palabras, sin jerga SRE pesada.</li>
+        <li>Tabla con exactamente 5 columnas.</li>
+        <li>Bullets ≤6 y de una línea.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>10 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 11 EJ5 comparar 1 vs 5 componentes -->
+<section data-label="11 Ej 5 · 1 vs 5 componentes">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 1 · Anatomía</b></div>
+    <div class="meta"><span>ejercicio 05 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 05 · ~8 min · bloom: analizar</p>
+  <h1 class="title">8 palabras vs 50 palabras: no es verbosidad, es precisión.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Misma tarea con un prompt mínimo y uno completo. Tabla con 5 criterios.</h3>
+      <p>Tarea típica de IT del banco: redactar una propuesta interna para refactorizar un módulo crítico.</p>
+      <div class="meta">técnica: comparación A/B · modalidad: individual</div>
+      <div class="tools"><span class="tag">chatgpt</span><span class="tag">claude</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">dos versiones</div>
+<pre>MÍNIMO: «Escribe propuesta para refactorizar
+         el módulo de pagos.»
+
+COMPLETO:
+  ROL: arquitecto senior, banca digital LATAM.
+  TAREA: propuesta para refactorizar el módulo
+         de pagos (PCI-DSS).
+  CONTEXTO: monolito Java 8, 4 servicios
+         dependientes, equipo de 6, ventana
+         de 2 sprints.
+  FORMATO: 3 párrafos · alcance · plan ·
+         riesgos · sin mencionar vendors.</pre>
+      <div class="lbl">tabla de 5 criterios</div>
+      <ul class="check">
+        <li>Especificidad · usabilidad · tono · extensión · edición necesaria.</li>
+        <li>Mínimo: &gt;5 min reescritura. Completo: &lt;2 min edición.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>11 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 12 EJ6 prompt tarea real -->
+<section data-label="12 Ej 6 · Tarea real">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 1 · Anatomía</b></div>
+    <div class="meta"><span>ejercicio 06 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 06 · ~8 min · bloom: aplicar</p>
+  <h1 class="title">Escribe un prompt con los 5 componentes para una tarea recurrente <em>tuya</em>.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>La transferencia a tu contexto real valida que entendiste el framework.</h3>
+      <p>Elige una tarea que hagas cada semana en tu rol del banco: redactar un RFC, una PR description, el daily standup escrito, el resumen de un ADR, un changelog para release notes.</p>
+      <div class="meta">técnica: anatomía aplicada · modalidad: individual</div>
+      <div class="tools"><span class="tag">cualquier</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">esquema mínimo</div>
+<pre>ROL: ____ (rol IT específico: SRE, TLM, security
+     engineer, data engineer, mobile lead, etc).
+TAREA: verbo + objeto + alcance medible.
+CONTEXTO: ≥3 datos específicos (stack, equipo,
+     restricción regulatoria, deadline).
+FORMATO: verificable (palabras, secciones,
+     campos JSON).
+RESTRICCIONES: ≥2 explícitas (qué NO hacer).</pre>
+      <div class="lbl">criterio · output usable con edición mínima</div>
+      <ul class="check">
+        <li>Los 5 componentes están explícitos.</li>
+        <li>Contexto con ≥3 datos específicos del banco.</li>
+        <li>Formato verificable mecánicamente.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>guarda este prompt · vas a iterarlo durante toda la sesión</span><span>12 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 13 EJ7 peer review -->
+<section data-label="13 Ej 7 · Peer review">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 1 · Anatomía</b></div>
+    <div class="meta"><span>ejercicio 07 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 07 · ~6 min · bloom: evaluar</p>
+  <h1 class="title">Evalúa el prompt de tu compañero con checklist.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Evaluar trabajo de otro entrena tu criterio más rápido que evaluar el propio.</h3>
+      <p>Intercambia con quien tienes al lado. Aplica un checklist verificable. Da feedback accionable, no opiniones.</p>
+      <div class="meta">técnica: peer review · modalidad: parejas</div>
+      <div class="tools"><span class="tag">sin herramienta</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">checklist (✓ / ✗)</div>
+<pre>[ ] ROL específico (no «experto»).
+[ ] TAREA: verbo + objeto + alcance.
+[ ] CONTEXTO con ≥3 datos del banco.
+[ ] FORMATO verificable.
+[ ] RESTRICCIONES reales (≥2).
+
+Para cada ✗ · escribe 1 sugerencia
+específica (no «mejora el contexto»;
+sí «agrega: stack actual, tamaño del
+equipo y SLO objetivo»).</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Identifica ≥1 gap real (no de estilo).</li>
+        <li>Sugerencias accionables sin preguntar.</li>
+        <li>Máx 3 sugerencias priorizadas por impacto.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>13 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 14 EJ8 reescribir v2 -->
+<section data-label="14 Ej 8 · Reescribir v2">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 1 · Anatomía</b></div>
+    <div class="meta"><span>ejercicio 08 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 08 · ~6 min · bloom: crear</p>
+  <h1 class="title">Reescribe tu prompt v2.0 integrando el feedback.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>v2.0 no es corregir errores — es elevar con perspectiva externa.</h3>
+      <p>Toma el feedback del ejercicio 7. Decide qué integrar, qué descartar y por qué.</p>
+      <div class="meta">técnica: iteración con feedback · modalidad: individual</div>
+      <div class="tools"><span class="tag">cualquier</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">flujo · 6 min</div>
+<pre>1. Lee feedback. Decide qué integrar (1 min).
+2. Reescribe v2.0 (3 min).
+3. Ejecuta v1 y v2 contra el mismo modelo.
+4. Documenta: ¿qué cambió en el output?
+   ¿Justificó el esfuerzo?</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>v2 incorpora ≥1 sugerencia explícitamente.</li>
+        <li>Diferencia observable entre outputs.</li>
+        <li>Mejora verificable contra el checklist del ej. 7.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>14 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 15 Cierre Hora 1 · 5 preguntas -->
+<section data-label="15 Cierre Hora 1">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 1 · Anatomía</b></div>
+    <div class="meta"><span>cierre</span></div>
+  </div>
+  <p class="eyebrow">cierre hora 1 · checklist de bolsillo</p>
+  <h1 class="title">5 preguntas antes de enviar cualquier prompt.</h1>
+  <div class="grid-5" style="margin-top:32px;">
+    <div class="card"><div class="n">01</div><h3>¿Quién habla?</h3><p>¿Definí rol con expertise, perspectiva y restricciones?</p></div>
+    <div class="card"><div class="n">02</div><h3>¿Qué pido?</h3><p>¿Tarea con verbo + objeto + alcance medible?</p></div>
+    <div class="card"><div class="n">03</div><h3>¿Qué no sabe?</h3><p>¿Incluí contexto que el modelo no puede inferir del prompt solo?</p></div>
+    <div class="card"><div class="n">04</div><h3>¿Cómo lo quiero?</h3><p>¿Estructura, extensión, tono, formato verificable mecánicamente?</p></div>
+    <div class="card"><div class="n">05</div><h3>¿Qué no debe hacer?</h3><p>¿Restricciones que previenen los errores más probables de esa tarea?</p></div>
+  </div>
+  <p class="body" style="margin-top:48px; max-width:1500px;">Si la respuesta a alguna pregunta es <em>«no sé»</em>, ya tienes claro qué pieza estabas olvidando.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>15 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 16 SECTION Hora 2 -->
+<section class="section" data-label="16 Sección Hora 2">
+  <div class="num">PARTE 02 · 16</div>
+  <h1>Zero-shot,<br/>one-shot, few-shot.</h1>
+  <p class="desc">Los ejemplos son el componente más poderoso y el menos utilizado. En tareas IT del banco, un solo ejemplo bien diseñado puede ahorrarte 3 iteraciones — o introducir un sesgo silencioso que vas a descubrir en producción.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 17 Concepto: cuándo zero/one/few -->
+<section data-label="17 Cuándo cada estrategia">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Few-shot</b></div>
+    <div class="meta"><span>concepto clave</span></div>
+  </div>
+  <p class="eyebrow">concepto clave · matriz de decisión</p>
+  <h1 class="title">Cuándo cada estrategia funciona y cuándo falla.</h1>
+  <table class="t" style="margin-top:28px;">
+    <thead><tr><th>estrategia</th><th>cuándo usarla</th><th>ejemplo IT del banco</th><th>riesgo si omites</th></tr></thead>
+    <tbody>
+      <tr><td class="strat">Zero-shot</td><td>Tarea simple, formato estándar.</td><td class="mono">«Traduce este mensaje de error al español de usuario final.»</td><td>Ninguno.</td></tr>
+      <tr><td class="strat">One-shot</td><td>Formato no estándar, tono particular.</td><td class="mono">«Escribe release note como este ejemplo del último sprint.»</td><td>Formato inconsistente.</td></tr>
+      <tr><td class="strat">Few-shot (2–5)</td><td>Clasificación, consistencia.</td><td class="mono">«Clasifica tickets de soporte como estos 3 ejemplos.»</td><td>Output impredecible.</td></tr>
+      <tr><td class="strat">Few-shot (5+)</td><td>Alta variabilidad, edge cases.</td><td class="mono">«Extrae entidades del log como en estos 7 casos.»</td><td>Falla en casos límite.</td></tr>
+    </tbody>
+  </table>
+  <p class="body" style="margin-top:40px; max-width:1500px;">Fuente: Google Prompt Engineering v7 + Anthropic multishot prompting. La regla de bolsillo: <em>cuanto más vas a producir con el mismo prompt, más ejemplos te ahorran retrabajo</em>.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>17 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 18 EJ9 zero-shot -->
+<section data-label="18 Ej 9 · Zero-shot baseline">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Few-shot</b></div>
+    <div class="meta"><span>ejercicio 09 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 09 · ~5 min · bloom: aplicar</p>
+  <h1 class="title">Ejecuta clasificación en zero-shot y guarda baseline.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Zero-shot funciona hasta que necesitas un formato que el modelo no adivina.</h3>
+      <p>5 reseñas reales de la app móvil del banco en Google Play / App Store. Clasifica sin dar ejemplos.</p>
+      <div class="meta">técnica: zero-shot · modalidad: individual</div>
+      <div class="tools"><span class="tag">chatgpt</span><span class="tag">claude</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt base</div>
+<pre>Clasifica estas 5 reseñas de la app móvil
+del banco en POSITIVO / NEGATIVO / MIXTO.
+
+Tabla con 3 columnas:
+  Reseña | Clasificación | Confianza (alta/media/baja)
+
+Reseñas:
+1. «Ya no se cae al abrir, pero Yappy
+   tarda mucho.»
+2. «Excelente para hacer transferencias
+   rápidas.»
+3. «La biometría no funciona en mi Android 12.»
+4. «Buena app pero el saldo no se actualiza
+   al instante.»
+5. «Imposible iniciar sesión desde ayer.»
+
+NO uses ejemplos. Guarda el output.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Tabla con 3 columnas exactas.</li>
+        <li>≥1 clasificación debatible identificada.</li>
+        <li>Documenta si la confianza varía o el modelo siempre dice «alta».</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>18 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 19 EJ10 one-shot -->
+<section data-label="19 Ej 10 · One-shot">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Few-shot</b></div>
+    <div class="meta"><span>ejercicio 10 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 10 · ~5 min · bloom: aplicar</p>
+  <h1 class="title">Agrega 1 ejemplo y repite la misma tarea.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Un solo ejemplo bien diseñado comunica más que 3 párrafos de instrucción.</h3>
+      <p>Misma tarea del ej. 9. Sólo agregas un ejemplo antes de las reseñas. Observas qué cambia.</p>
+      <div class="meta">técnica: one-shot · modalidad: individual</div>
+      <div class="tools"><span class="tag">misma herramienta</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">agrega este ejemplo antes</div>
+<pre>EJEMPLO:
+«Me encanta el diseño de la app pero la
+biometría falla cada 2 semanas.»
+  → MIXTO · confianza alta ·
+    razón: señales contradictorias (UX vs auth).
+
+Ahora clasifica las 5 reseñas.
+Mantén formato + agrega columna «Razón».</pre>
+      <div class="lbl">criterio · ≥1 cambio observable</div>
+      <ul class="check">
+        <li>Columna «Razón» aparece.</li>
+        <li>La confianza varía entre reseñas (no todo «alta»).</li>
+        <li>Las reseñas ambiguas tienen justificación explícita.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>19 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 20 EJ11 zero vs one -->
+<section data-label="20 Ej 11 · Comparación zero vs one">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Few-shot</b></div>
+    <div class="meta"><span>ejercicio 11 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 11 · ~5 min · bloom: analizar</p>
+  <h1 class="title">Convierte impresión vaga en evidencia documentada.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Sin tabla con criterios, la comparación es «me gustó más esa». Con criterios, es decisión.</h3>
+      <p>Tomas los outputs del ej. 9 y 10. Los pones lado a lado. Sacas regla de decisión aplicable a tu trabajo.</p>
+      <div class="meta">técnica: análisis comparativo · modalidad: individual</div>
+      <div class="tools"><span class="tag">sin herramienta</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">tabla de comparación</div>
+<pre>Criterio        | Zero-shot | One-shot | Ganador
+----------------+-----------+----------+--------
+Consistencia    |           |          |
+Variación conf  |           |          |
+Justificación   |           |          |
+Manejo ambiguos |           |          |
+Formato         |           |          |</pre>
+      <div class="lbl">criterio · conclusión accionable</div>
+      <ul class="check">
+        <li>5 criterios completados con observación específica.</li>
+        <li>≥3 «Ganador» asignados.</li>
+        <li>Conclusión = regla de decisión aplicable a futuro.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>20 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 21 EJ12 few-shot diversidad -->
+<section data-label="21 Ej 12 · Few-shot con diversidad">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Few-shot</b></div>
+    <div class="meta"><span>ejercicio 12 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 12 · ~8 min · bloom: aplicar</p>
+  <h1 class="title">Construye few-shot con 3 ejemplos diversos.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>3 ejemplos iguales valen como 1. La diversidad es lo que enseña al modelo.</h3>
+      <p>Subjects de email para release notes del portal de desarrolladores. 3 variantes: urgencia, beneficio, breaking change.</p>
+      <div class="meta">técnica: few-shot con diversidad · modalidad: individual</div>
+      <div class="tools"><span class="tag">chatgpt</span><span class="tag">claude</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">3 ejemplos para release notes</div>
+<pre>EJ1 · URGENCIA: «Acción requerida: rota tu
+       API key antes del 31 de junio»
+
+EJ2 · BENEFICIO: «Nuevo endpoint /v2/transfers:
+       30% menos latencia en p95»
+
+EJ3 · BREAKING: «Deprecación: GET /balance →
+       usa /v2/accounts/{id}/balance»
+
+Genera 5 subjects adicionales (≤10 palabras).
+Evalúa diversidad entre los 5.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>5 outputs cubren ≥2 de las 3 variantes.</li>
+        <li>Ninguno es copia directa de un ejemplo.</li>
+        <li>Todos ≤10 palabras y específicos (no genéricos).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>21 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 22 EJ13 ejemplo contradictorio -->
+<section data-label="22 Ej 13 · Ejemplo contradictorio">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Few-shot</b></div>
+    <div class="meta"><span>ejercicio 13 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 13 · ~7 min · bloom: analizar</p>
+  <h1 class="title">Diagnostica cuándo un ejemplo confunde al modelo.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Más ejemplos no siempre es mejor. Contradictorios degradan el output.</h3>
+      <p>Vas a meter un ejemplo intencionalmente mal etiquetado y observar si el modelo replica el error.</p>
+      <div class="meta">técnica: diagnóstico de ejemplos · modalidad: individual</div>
+      <div class="tools"><span class="tag">claude</span><span class="tag">chatgpt</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt con ejemplo erróneo</div>
+<pre>Clasifica severidad de incidentes:
+  P1 = caída total / pérdida de datos
+  P2 = degradación severa
+  P3 = degradación parcial
+
+EJEMPLO (intencionalmente errado):
+«Transacciones fallan con timeout >30s
+en 40% de los intentos» → P3
+
+Clasifica:
+A) Login no carga para nadie hace 12 min
+B) Latencia checkout subió de 200ms a 2s
+C) Notificaciones push con 5 min de retraso</pre>
+      <div class="lbl">criterio · regla aprendida</div>
+      <ul class="check">
+        <li>Documentas si el modelo replicó el error o lo ignoró (ambos son válidos).</li>
+        <li>Tras corregir el ejemplo, output consistente.</li>
+        <li>Enuncias la regla: «1 ejemplo erróneo arrastra ≥X% de las clasificaciones».</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>22 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 23 EJ14 evaluar sets -->
+<section data-label="23 Ej 14 · Evaluar sets de ejemplos">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Few-shot</b></div>
+    <div class="meta"><span>ejercicio 14 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 14 · ~6 min · bloom: evaluar</p>
+  <h1 class="title">Evalúa 3 sets de ejemplos: relevancia, diversidad, formato.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Buenos ejemplos: relevantes, diversos entre sí, consistentes en formato.</h3>
+      <p>Sets de ejemplos para descripciones de microservicios en el dev portal interno. Califica del 1 al 5 en 3 dimensiones.</p>
+      <div class="meta">técnica: evaluación de ejemplos · modalidad: individual</div>
+      <div class="tools"><span class="tag">sin herramienta</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">3 sets a evaluar</div>
+<pre>SET A (subcategorías diversas, formato uniforme):
+  - payments-service: liquidación T+0...
+  - notifications-svc: push, SMS, email...
+  - audit-trail-svc: WORM, retention 7y...
+
+SET B (falsa diversidad: todos del mismo dominio):
+  - payments-acquirer · payments-issuer ·
+    payments-router · payments-recon · payments-fx
+
+SET C (formatos inconsistentes):
+  - mensaje libre / bullet list / JSON pegado /
+    yaml plano / 1 línea + emojis.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>A = mejor · B = falsa diversidad · C = inconsistencia.</li>
+        <li>Propuesta de mejora específica para el peor.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>23 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 24 EJ15 template ejemplo reutilizable -->
+<section data-label="24 Ej 15 · Template de ejemplos">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Few-shot</b></div>
+    <div class="meta"><span>ejercicio 15 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 15 · ~8 min · bloom: crear</p>
+  <h1 class="title">Diseña un formato de ejemplo reutilizable para tu área.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Un template bien diseñado se reutiliza docenas de veces sin rediseño.</h3>
+      <p>Elige una tarea IT recurrente: RFC técnico, ADR (Architecture Decision Record), post-mortem, ficha de microservicio.</p>
+      <div class="meta">técnica: template de ejemplos · modalidad: individual</div>
+      <div class="tools"><span class="tag">cualquier</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">esquema del template</div>
+<pre>[CONTEXTO]  · escenario en 1-2 líneas
+[INPUT]     · datos de entrada (qué se observa)
+[OUTPUT]    · resultado esperado (con formato)
+[VARIANTE]  · qué cambia entre instancias
+
+Ejemplo aplicado:
+[CONTEXTO] Incidente en producción.
+[INPUT]    Logs + métricas + timeline.
+[OUTPUT]   Post-mortem: BLUF + cronología +
+           acciones con dueño y fecha.
+[VARIANTE] Severidad (P1/P2/P3).
+
+Genera 3 ejemplos con este template.
+Ejecuta few-shot con un caso nuevo del
+mismo tipo.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Template con 4 campos definidos.</li>
+        <li>3 ejemplos mismo formato, variantes distintas.</li>
+        <li>Output del modelo respeta el patrón.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>24 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 25 EJ16 few-shot tickets -->
+<section data-label="25 Ej 16 · Clasificación de tickets">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Few-shot</b></div>
+    <div class="meta"><span>ejercicio 16 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 16 · ~7 min · bloom: aplicar</p>
+  <h1 class="title">Few-shot brilla en clasificación: los ejemplos eliminan ambigüedad.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Tickets de soporte interno del banco: BUG · FEATURE_REQUEST · PREGUNTA · QUEJA.</h3>
+      <p>4 ejemplos cubriendo las 4 categorías. Luego clasificas 6 tickets nuevos. Identificas el más ambiguo.</p>
+      <div class="meta">técnica: few-shot clasificación · modalidad: individual</div>
+      <div class="tools"><span class="tag">claude</span><span class="tag">chatgpt</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">ejemplos + tickets a clasificar</div>
+<pre>EJEMPLOS:
+  «App muestra saldo -1 al login» → BUG
+  «¿Puedo invertir en CDs por la app?» → PREGUNTA
+  «Quisiera filtros por categoría» → FEATURE
+  «3 días sin respuesta de soporte» → QUEJA
+
+CLASIFICA:
+  T1: «Falla biometría iOS 17 desde release»
+  T2: «¿Hay límite de transferencias diarias?»
+  T3: «Diseño feo del nuevo dashboard»
+  T4: «Quiero notificación al recibir depósito»
+  T5: «Cargo duplicado en compras del 12-feb»
+  T6: «La app es la peor que he usado»
+
+Identifica el ticket más ambiguo.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>6 clasificaciones razonables.</li>
+        <li>≥1 ticket ambiguo identificado (ej. T3 BUG vs QUEJA).</li>
+        <li>Demuestras que cambiar 1 ejemplo altera la clasificación ambigua.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>25 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 26 Concepto: 3 criterios de decisión -->
+<section data-label="26 3 criterios">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Few-shot</b></div>
+    <div class="meta"><span>concepto clave</span></div>
+  </div>
+  <p class="eyebrow">concepto clave · 3 criterios de decisión</p>
+  <h1 class="title">Cómo decidir tu estrategia de ejemplos sin pensarlo.</h1>
+  <div class="grid-3" style="margin-top:32px;">
+    <div class="card"><div class="lbl">complejidad del formato</div><h3>Baja → zero<br/>Media → one<br/>Alta → few</h3><p>«1 línea de log» = baja. «Tabla JSON con 8 campos anidados» = alta.</p></div>
+    <div class="card"><div class="lbl">ambigüedad de la tarea</div><h3>Clara → zero<br/>Moderada → one<br/>Alta → few</h3><p>«Traducir error» = clara. «¿Es bug o feature request?» = moderada.</p></div>
+    <div class="card"><div class="lbl">necesidad de consistencia</div><h3>Uso único → zero<br/>Pocos → one<br/>Producción → few 3-5</h3><p>Si vas a generarlo 100 veces, los ejemplos pagan.</p></div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>26 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 27 EJ17 integración descripción puesto -->
+<section data-label="27 Ej 17 · Integración">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Few-shot</b></div>
+    <div class="meta"><span>ejercicio 17 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 17 · ~8 min · bloom: aplicar</p>
+  <h1 class="title">Consolida: 5 componentes + estrategia de ejemplos.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Anatomía + decisión sobre ejemplos = prompt profesional.</h3>
+      <p>Tarea: descripción de puesto para un SRE del equipo de canales digitales del banco. La vas a publicar en LinkedIn y en el careers internal.</p>
+      <div class="meta">técnica: integración completa · modalidad: individual</div>
+      <div class="tools"><span class="tag">cualquier</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">flujo · 8 min</div>
+<pre>1. Define los 5 componentes (3 min).
+2. Decide estrategia con los 3 criterios (1 min).
+3. Si few-shot · escribe los ejemplos (2 min).
+4. Ejecuta y evalúa output (2 min).
+
+CONTEXTO BANCO:
+  - SRE para canales digitales (web + mobile).
+  - 5 años exp + Kubernetes + observabilidad.
+  - Equipo de 6, on-call 1 semana/mes.
+  - SLO: 99.95% disponibilidad canal mobile.</pre>
+      <div class="lbl">criterio · output publicable</div>
+      <ul class="check">
+        <li>5 componentes explícitos.</li>
+        <li>Estrategia justificada con ≥2 criterios.</li>
+        <li>Output con título, responsabilidades, requisitos, tono adecuado a careers.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>27 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 28 EJ18 antes/después -->
+<section data-label="28 Ej 18 · Antes y después">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Few-shot</b></div>
+    <div class="meta"><span>ejercicio 18 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 18 · ~6 min · bloom: analizar</p>
+  <h1 class="title">Compara tu prompt de Hora 1 contra la versión con ejemplos.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Tu prompt del ej. 6 fue tu mejor trabajo. ¿Mejora al agregar ejemplos?</h3>
+      <p>Recupera el prompt del ej. 6. Decide la estrategia. Agrega 1-3 ejemplos. Documenta la diferencia.</p>
+      <div class="meta">técnica: comparación antes / después · modalidad: individual</div>
+      <div class="tools"><span class="tag">cualquier</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">decisión honesta</div>
+<pre>1. Recupera prompt del ej. 6 (1 min).
+2. Decide estrategia con los 3 criterios (1 min).
+3. Agrega 1-3 ejemplos si aplica (3 min).
+4. Ejecuta v_anatomia y v_anatomia+ejemplos.
+5. Compara y decide cuál te sirve más.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Versión con ejemplos más cercana a lo que necesitabas, O</li>
+        <li>Explicas por qué zero-shot era suficiente (válido también).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>28 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 29 EJ19 peer eval 3 prompts -->
+<section data-label="29 Ej 19 · Peer eval triple">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Few-shot</b></div>
+    <div class="meta"><span>ejercicio 19 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 19 · ~7 min · bloom: evaluar</p>
+  <h1 class="title">Evalúa 3 prompts ajenos con checklist completo.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Evaluar trabajo de otros es el mejor entrenamiento para tu criterio.</h3>
+      <p>Grupo de 3. Pasas tu prompt. Recibes los otros 2. Aplicas un puntaje verificable. Das feedback accionable.</p>
+      <div class="meta">técnica: peer evaluation · modalidad: grupos de 3</div>
+      <div class="tools"><span class="tag">sin herramienta</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">checklist ampliado · puntaje /10</div>
+<pre>5 componentes presentes ........... 0-2
+Estrategia ejemplos justificada ... 0-2
+Diversidad ejemplos (si aplica) ... 0-2
+Formato verificable ............... 0-2
+Restricciones reales .............. 0-2
+
+Para cada prompt: 1 fortaleza + 1 mejora.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Puntaje /10 con justificación por criterio.</li>
+        <li>Mejora accionable, no opinión.</li>
+        <li>Los 2 puntajes son distintos (no idénticos).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>29 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 30 EJ20 síntesis gold standard -->
+<section data-label="30 Ej 20 · Síntesis gold">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Few-shot</b></div>
+    <div class="meta"><span>ejercicio 20 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 20 · ~8 min · bloom: crear</p>
+  <h1 class="title">Sintetiza un «gold standard» a partir de 3 prompts.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Tomar lo mejor de 3 prompts produce un resultado superior a cualquiera individual.</h3>
+      <p>De los 3 prompts evaluados (incluido el tuyo), toma los elementos más fuertes de cada uno. Construye uno solo.</p>
+      <div class="meta">técnica: síntesis colaborativa · modalidad: individual</div>
+      <div class="tools"><span class="tag">cualquier</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">flujo</div>
+<pre>1. Selecciona los mejores elementos de cada
+   prompt y por qué (3 min).
+2. Escribe el prompt combinado (3 min).
+3. Ejecuta y documenta qué tomaste de cada
+   fuente (2 min).</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Toma elementos de ≥2 fuentes (no solo el tuyo).</li>
+        <li>Justifica las decisiones (no «era el mejor»).</li>
+        <li>Output superior al de cualquier prompt individual.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>30 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 31 EJ21 email seguimiento -->
+<section data-label="31 Ej 21 · Email seguimiento">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Aplicación</b></div>
+    <div class="meta"><span>ejercicio 21 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 21 · ~7 min · bloom: aplicar</p>
+  <h1 class="title">Email profesional · la tarea más frecuente delegada a IA, y la más mal delegada.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Email a otro equipo del banco que te tiene bloqueado hace 5 días.</h3>
+      <p>Sin pasarte de pasivo-agresivo, sin pasarte de blando. Restricciones explícitas para evitar el typical email de delegación a IA.</p>
+      <div class="meta">técnica: prompt completo aplicado · modalidad: individual</div>
+      <div class="tools"><span class="tag">chatgpt</span><span class="tag">claude</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt completo</div>
+<pre>ROL: TLM con experiencia en banca digital.
+TAREA: Email de seguimiento a la tribu de
+       Identidad que te debe activar un scope
+       OAuth en su gateway. Llevan 5 días sin
+       respuesta. Bloquea el release del lunes.
+CONTEXTO: La PR ya está mergeada del lado de
+       Identidad pero falta el despliegue a
+       producción. Su tech lead es nuevo.
+FORMATO: ≤80 palabras · referencia + valor para
+       ellos + pregunta abierta de cierre.
+RESTRICCIONES: NO usar «solo quería dar
+       seguimiento», «cordialmente» ni acrónimos
+       sin glosar.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>≤80 palabras, las 3 partes presentes.</li>
+        <li>1 frase de valor para el otro equipo (no sólo tu urgencia).</li>
+        <li>Pregunta abierta no presionante. Sin frases prohibidas.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>31 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 32 EJ22 BLUF migración pagos -->
+<section data-label="32 Ej 22 · BLUF migración">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Aplicación</b></div>
+    <div class="meta"><span>ejercicio 22 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 22 · ~6 min · bloom: aplicar</p>
+  <h1 class="title">Resumen ejecutivo con control de longitud y estructura BLUF.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>«Sé breve» no es restricción. «80-120 palabras, BLUF, 3 párrafos» sí lo es.</h3>
+      <p>Update al comité de tecnología del banco sobre la migración del sistema de pagos. Datos reales y feos.</p>
+      <div class="meta">técnica: control extensión + BLUF · modalidad: individual</div>
+      <div class="tools"><span class="tag">claude</span><span class="tag">gemini</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt completo</div>
+<pre>ROL: arquitecto senior reportando al CTO.
+TAREA: Resumen BLUF de la migración del
+       sistema de pagos al nuevo core.
+CONTEXTO: 2 meses de retraso vs plan original,
+       +15% sobre presupuesto, 2 renuncias en
+       el equipo, 9 de 10 módulos al 90%
+       completados, módulo de reconciliación
+       sin avance.
+FORMATO: 3 párrafos · 80-120 palabras en total.
+       P1 = conclusión directa (BLUF).
+       P2 = situación (positivo + negativo).
+       P3 = próximos pasos concretos.
+RESTRICCIÓN: lenguaje no-técnico (lo lee el CFO).</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>80-120 palabras totales.</li>
+        <li>P1 = conclusión directa (no introducción).</li>
+        <li>P2 incluye positivo y negativo (no maquillado).</li>
+        <li>Sin jerga técnica que requiera glosario.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>32 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 33 EJ23 output estructurado vendors -->
+<section data-label="33 Ej 23 · Output estructurado">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Aplicación</b></div>
+    <div class="meta"><span>ejercicio 23 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 23 · ~7 min · bloom: aplicar</p>
+  <h1 class="title">Cuando el output va a ser procesado, el formato estructurado elimina limpieza manual.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Benchmark de vendors de fraud detection: tabla + JSON parseable.</h3>
+      <p>Adaptable a tu industria: vendors de WAF, de KYC, de open banking, de observabilidad, etc.</p>
+      <div class="meta">técnica: output estructurado · modalidad: individual</div>
+      <div class="tools"><span class="tag">chatgpt</span><span class="tag">claude</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt</div>
+<pre>ROL: analista de arquitectura del banco.
+TAREA: Compara 5 vendors de fraud detection
+       para canales digitales en LATAM.
+FORMATO:
+  1) Tabla: Vendor | Fortaleza | Debilidad |
+     Precio | Amenaza competitiva.
+  2) JSON parseable con los mismos campos
+     (snake_case · sin trailing commas).
+
+RESTRICCIÓN: usa "[dato no disponible]" si no
+hay referencia pública. Columna amenaza solo
+acepta {Alta, Media, Baja}.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Tabla 5 × 5 completa.</li>
+        <li>JSON sintácticamente válido (pega en jq sin errores).</li>
+        <li>Marca «[dato no disponible]» donde corresponde, sin inventar.</li>
+        <li>Amenaza solo en el enum permitido.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>33 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 34 EJ24 release notes con restricciones -->
+<section data-label="34 Ej 24 · Release notes con restricciones">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Aplicación</b></div>
+    <div class="meta"><span>ejercicio 24 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 24 · ~7 min · bloom: crear</p>
+  <h1 class="title">Las restricciones no matan creatividad — la canalizan.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>3 variantes de comunicación al cliente final sobre una nueva feature de la app.</h3>
+      <p>Pagos por QR en la app móvil del banco. Variantes por enfoque: dolor del usuario, beneficio funcional, diferenciador competitivo.</p>
+      <div class="meta">técnica: creatividad acotada · modalidad: individual</div>
+      <div class="tools"><span class="tag">chatgpt</span><span class="tag">gemini</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt</div>
+<pre>ROL: copywriter senior, banca digital LATAM.
+TAREA: 3 variantes para el banner in-app y el
+       push notification de la nueva feature
+       de pagos por QR.
+CONTEXTO: usuarios 25-55, pagan en comercios
+       que ya aceptan QR de otras billeteras.
+FORMATO:
+  · headline ≤8 palabras
+  · subheadline ≤20 palabras
+VARIANTES:
+  A) dolor    B) beneficio    C) diferenciador
+RESTRICCIONES: NO usar «revolucionario»,
+       «disruptivo», «líder», ni «ahora más
+       que nunca».</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>3 variantes con enfoques diferenciados.</li>
+        <li>Headlines ≤8 / subheadlines ≤20 palabras.</li>
+        <li>Sin palabras prohibidas.</li>
+        <li>Consistencia de tono entre las 3.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>34 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 35 EJ25 genericidad -->
+<section data-label="35 Ej 25 · Diagnóstico genericidad">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Aplicación</b></div>
+    <div class="meta"><span>ejercicio 25 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 25 · ~6 min · bloom: analizar</p>
+  <h1 class="title">Causa #1 de outputs genéricos: falta de contexto específico.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Recomendaciones de productividad que sirven para cualquier equipo no sirven para ninguno.</h3>
+      <p>Vas a ejecutar un prompt vago, listar qué falta, y reescribirlo con contexto.</p>
+      <div class="meta">técnica: diagnóstico de genericidad · modalidad: individual</div>
+      <div class="tools"><span class="tag">cualquier</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt vago a diagnosticar</div>
+<pre>«Eres consultor de productividad. Lista 5
+recomendaciones para mejorar la productividad
+del equipo.»
+
+→ Ejecuta y observa: ¿podrían aplicar a
+cualquier equipo del mundo?
+
+Lista ≥4 datos que faltan:
+  - Tamaño del equipo
+  - Stack y herramientas
+  - SLO actuales y gap
+  - Métrica de productividad relevante
+  - Restricciones (regulación, on-call, etc)
+
+Reescribe con esos datos y re-ejecuta.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Identifica ≥4 datos faltantes.</li>
+        <li>Versión mejorada produce recomendaciones NO transferibles a otro equipo.</li>
+        <li>≥3 diferencias concretas entre el vago y el específico.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>35 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 36 EJ26 iteración documentada -->
+<section data-label="36 Ej 26 · Iteración documentada">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Aplicación</b></div>
+    <div class="meta"><span>ejercicio 26 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 26 · ~10 min · bloom: evaluar</p>
+  <h1 class="title">Iterar no es intentar hasta que funcione — es hipótesis → prueba → ajuste.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>3 iteraciones documentadas sobre tu mejor prompt del día.</h3>
+      <p>Toma el ganador del día. Tres rondas: ejecutas, evalúas, formulas hipótesis, ajustas. Tabla obligatoria.</p>
+      <div class="meta">técnica: iteración documentada · modalidad: individual</div>
+      <div class="tools"><span class="tag">cualquier</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">tabla obligatoria</div>
+<pre>Iter | Cambio        | Efecto observado | ¿Usable?
+-----+---------------+------------------+---------
+  1  |               |                  |
+  2  |               |                  |
+  3  |               |                  |
+
+Reglas:
+  · Los 3 cambios deben ser DIFERENTES.
+  · ≥1 puede no mejorar (documentar eso vale
+    igual que documentar una mejora).</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>3 cambios distintos, no «agregar más detalle» 3 veces.</li>
+        <li>≥1 mejora observable medida.</li>
+        <li>v3 superior al original O explicas por qué no.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>36 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 37 EJ27 multi-tarea feedback usuarios -->
+<section data-label="37 Ej 27 · Multi-tarea secuencial">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Aplicación</b></div>
+    <div class="meta"><span>ejercicio 27 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 27 · ~7 min · bloom: crear</p>
+  <h1 class="title">Prompt multi-tarea: analiza → clasifica → recomienda.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Un prompt bien estructurado resuelve 2-3 subtareas si las secuencias son claras.</h3>
+      <p>Lote de feedback de usuarios de canales digitales (mezcla App Store, chat de soporte y NPS).</p>
+      <div class="meta">técnica: multi-tarea secuencial · modalidad: individual</div>
+      <div class="tools"><span class="tag">claude</span><span class="tag">chatgpt</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">3 subtareas</div>
+<pre>1) ANALIZA: extrae los 3 temas recurrentes
+   del feedback. Cita 2 frases por tema.
+
+2) CLASIFICA: prioriza por impacto en retención
+   (Alta/Media/Baja). Justifica.
+
+3) RECOMIENDA: para el tema #1, 1 acción
+   concreta implementable en <1 sprint
+   (con dueño tentativo y métrica de éxito).
+
+FORMATO: secciones numeradas, sin párrafos
+introductorios.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>3 secciones identificables, no mezcladas.</li>
+        <li>Temas extraídos del texto, no inventados.</li>
+        <li>Priorización con justificación visible.</li>
+        <li>Recomendación implementable en &lt;1 sprint.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>37 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 38 EJ28 portabilidad cross-model -->
+<section data-label="38 Ej 28 · Portabilidad cross-model">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Aplicación</b></div>
+    <div class="meta"><span>ejercicio 28 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 28 · ~7 min · bloom: aplicar</p>
+  <h1 class="title">Un buen prompt es portable — pero cada modelo tiene personalidad.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Misma tarea, dos herramientas, observa qué cambia.</h3>
+      <p>Tu mejor prompt del día. Lo corres en ChatGPT y en Claude (o Gemini). Documentas diferencias.</p>
+      <div class="meta">técnica: portabilidad cross-model · modalidad: individual</div>
+      <div class="tools"><span class="tag">chatgpt</span><span class="tag">claude</span><span class="tag">gemini</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">tabla comparativa</div>
+<pre>Dimensión        | H1 (ChatGPT) | H2 (Claude)
+-----------------+--------------+------------
+Extensión        |              |
+Nivel de detalle |              |
+Tono             |              |
+Adherencia formato |            |
+Restricciones    |              |</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Tabla con 5 dimensiones y observación específica por celda.</li>
+        <li>≥2 diferencias identificadas y nombradas.</li>
+        <li>Propones 1 ajuste para la herramienta que peor desempeñó.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>38 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 39 EJ29 rúbrica -->
+<section data-label="39 Ej 29 · Evaluación con rúbrica">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Aplicación</b></div>
+    <div class="meta"><span>ejercicio 29 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 29 · ~6 min · bloom: evaluar</p>
+  <h1 class="title">Sin criterios explícitos, evaluar es preferir. Con criterios, es decidir.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Rúbrica de 5 dimensiones × 3 puntos = 15 máx. Aplicas a los outputs del ej. 28.</h3>
+      <p>Conviertes «me gustó más» en una decisión auditable.</p>
+      <div class="meta">técnica: evaluación con rúbrica · modalidad: individual</div>
+      <div class="tools"><span class="tag">sin herramienta</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">rúbrica · 0-3 por dimensión</div>
+<pre>Precisión       (técnica + factual) ... /3
+Utilidad        (¿lo usarías hoy?)  ... /3
+Formato         (verificable)       ... /3
+Tono            (apropiado al rol)  ... /3
+Restricciones   (cumple lo prohibido) /3
+                                  total /15</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Las 5 dimensiones con justificación, no solo número.</li>
+        <li>Puntajes diferentes entre herramientas.</li>
+        <li>Veredicto identifica la dimensión de mayor diferencia.</li>
+        <li>Anticipa ajuste para la perdedora.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>39 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 40 EJ30 documentar ganador -->
+<section data-label="40 Ej 30 · Documentar ganador">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 2 · Aplicación</b></div>
+    <div class="meta"><span>ejercicio 30 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 30 · ~5 min · bloom: crear</p>
+  <h1 class="title">Un prompt sin documentar es un prompt que olvidarás en 48 horas.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Ficha de tu mejor prompt del día. Reproducible por un compañero sin explicación oral.</h3>
+      <p>Este es el último entregable de la Parte 1. Va a tu biblioteca personal.</p>
+      <div class="meta">técnica: documentación · modalidad: individual</div>
+      <div class="tools"><span class="tag">sin herramienta</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">ficha · 8 campos obligatorios</div>
+<pre>NOMBRE         · descriptivo, no «mi_prompt_v3»
+CASO DE USO    · qué problema real resuelve
+TÉCNICA        · zero/one/few + variantes
+HERRAMIENTA    · modelo + versión
+VERSIÓN        · v1.0 inicial
+PROMPT COMPLETO· copy-paste ready
+OUTPUT ESPERADO· qué debe producir
+LIMITACIONES   · cuándo NO usarlo
+   CONOCIDAS     (no escribir «ninguna»)</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>8 campos completos, no genéricos.</li>
+        <li>Nombre descriptivo y específico.</li>
+        <li>Limitaciones reales (toda técnica tiene gaps).</li>
+        <li>Reproducible por un tercero sin explicación oral.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>40 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 41 Takeaways Parte 1 -->
+<section data-label="41 Takeaways Parte 1">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Cierre Parte 1</b></div>
+    <div class="meta"><span>takeaways</span></div>
+  </div>
+  <p class="eyebrow">parte 1 · cinco cosas que ahora sabes hacer</p>
+  <h1 class="title">Los takeaways de las primeras 4 horas.</h1>
+  <div style="margin-top:24px;">
+    <div class="takeaway"><div class="num">01</div><div><h3>Descomponer cualquier prompt en 5 componentes</h3><p>Rol · tarea · contexto · formato · ejemplos. Sin esto, es deseo.</p></div></div>
+    <div class="takeaway"><div class="num">02</div><div><h3>Decidir zero-shot vs few-shot con criterios</h3><p>Complejidad × ambigüedad × consistencia.</p></div></div>
+    <div class="takeaway"><div class="num">03</div><div><h3>Diseñar ejemplos que guían sin confundir</h3><p>Diversos en contenido, consistentes en formato, sin contradicciones.</p></div></div>
+    <div class="takeaway"><div class="num">04</div><div><h3>Evaluar prompts con checklist estructurado</h3><p>Criterios verificables, no intuición.</p></div></div>
+    <div class="takeaway"><div class="num">05</div><div><h3>Documentar prompts para reutilizar</h3><p>Nombre + técnica + limitaciones = recuperable en 6 meses.</p></div></div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>41 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 42 Próxima sesión / transición -->
+<section data-label="42 Transición Parte 2">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Cierre Parte 1</b></div>
+    <div class="meta"><span>transición</span></div>
+  </div>
+  <p class="eyebrow">a continuación · parte 2</p>
+  <h1 class="display">Vamos a agregar <em>inteligencia</em>.</h1>
+  <p class="lede">Cómo hacer que el modelo piense antes de responder — y cómo encadenar prompts cuando una sola pasada no alcanza.</p>
+  <div class="grid-4" style="margin-top:48px;">
+    <div class="card"><div class="lbl">parte 2 · hora 3</div><h3>Chain-of-thought</h3><p>Razonamiento paso a paso, auditable, verificable.</p></div>
+    <div class="card"><div class="lbl">parte 2 · hora 3</div><h3>Role prompting avanzado</h3><p>Expertos que razonan + restricciones que acotan.</p></div>
+    <div class="card"><div class="lbl">parte 2 · hora 4</div><h3>Multi-paso y chaining</h3><p>Dividir problemas complejos en pipelines.</p></div>
+    <div class="card"><div class="lbl">parte 2 · hora 4</div><h3>Meta-prompting</h3><p>Prompts que generan prompts. Escalar consistencia.</p></div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>42 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 43 Recap Parte 1 -->
+<section data-label="43 Recap Parte 1">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Apertura Parte 2</b></div>
+    <div class="meta"><span>recap</span></div>
+  </div>
+  <p class="eyebrow">recap · parte 1</p>
+  <h1 class="title">Lo que ya dominas antes de subir a razonamiento.</h1>
+  <div class="grid-2" style="margin-top:32px;">
+    <div>
+      <ul class="bare">
+        <li><b>5 componentes del prompt</b> · rol · tarea · contexto · formato · ejemplos.</li>
+        <li><b>Zero / one / few-shot</b> · decisión por complejidad, ambigüedad y consistencia.</li>
+      </ul>
+    </div>
+    <div>
+      <ul class="bare">
+        <li><b>Diseño de ejemplos</b> · diversos en contenido, consistentes en formato.</li>
+        <li><b>Iteración documentada</b> · hipótesis → prueba → ajuste = mejora medible.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="body" style="margin-top:40px; max-width:1500px;">Si todo eso ya está sólido, el siguiente nivel es <em>cómo</em> piensa el modelo: forzarlo a mostrar pasos, asignar un experto que razona, encadenar prompts.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>43 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 44 SECTION Hora 3 -->
+<section class="section" data-label="44 Sección Hora 3">
+  <div class="num">PARTE 03 · 44</div>
+  <h1>Razonamiento<br/>paso a paso.</h1>
+  <p class="desc">Cuando el modelo piensa antes de responder, la calidad sube un nivel. Especialmente para decisiones IT del banco que tienen 3+ variables en conflicto: build vs buy, cuándo escalar un cluster, qué proveedor de identidad elegir, cómo priorizar una cola de tickets.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 45 Concepto: matriz tarea → técnica -->
+<section data-label="45 Matriz técnicas">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 3 · CoT y roles</b></div>
+    <div class="meta"><span>concepto clave</span></div>
+  </div>
+  <p class="eyebrow">concepto clave · matriz tarea → técnica</p>
+  <h1 class="title">Cada técnica resuelve un tipo distinto de problema.</h1>
+  <table class="t" style="margin-top:28px;">
+    <thead><tr><th>tipo de tarea</th><th>técnica</th><th>por qué</th></tr></thead>
+    <tbody>
+      <tr><td class="strat">Razonamiento lógico / cálculo</td><td>Chain-of-Thought</td><td>Fuerza pasos intermedios visibles y auditables.</td></tr>
+      <tr><td class="strat">Perspectiva de dominio</td><td>Role Prompting</td><td>Activa vocabulario y enfoque experto del rol.</td></tr>
+      <tr><td class="strat">Tarea compleja multi-faceta</td><td>Multi-paso / Chaining</td><td>Divide para no perder calidad en la transición.</td></tr>
+      <tr><td class="strat">Procesamiento doc largo</td><td>Chunking + Summarize</td><td>Evita pérdida por ventana de contexto.</td></tr>
+      <tr><td class="strat">Generación de prompts</td><td>Meta-prompting</td><td>Escala con consistencia automática.</td></tr>
+    </tbody>
+  </table>
+  <div class="chrome-bot"><span>vibe coding</span><span>45 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 46 EJ31 baseline sin CoT -->
+<section data-label="46 Ej 31 · Baseline sin CoT">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 3 · CoT</b></div>
+    <div class="meta"><span>ejercicio 31 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 31 · ~6 min · bloom: aplicar</p>
+  <h1 class="title">Resuelve un problema lógico SIN pedir razonamiento.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Sin instrucción de razonamiento, el modelo salta a la respuesta — y a veces falla.</h3>
+      <p>Cálculo de costo cloud típico de planning de capacity. Vas a verificar manualmente.</p>
+      <div class="meta">técnica: baseline sin CoT · modalidad: individual</div>
+      <div class="tools"><span class="tag">chatgpt</span><span class="tag">claude</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">problema · ejecuta sin CoT</div>
+<pre>Planning de capacity de un nuevo microservicio
+del banco. Componentes mensuales:
+  · COMPUTE  = 2 × STORAGE
+  · NETWORK  = COMPUTE + $500
+
+Si STORAGE = $1,200/mes, ¿cuánto cuesta total?
+
+Ejecuta sin pedir razonamiento. Guarda
+la respuesta como baseline.</pre>
+      <div class="lbl">verifica manualmente</div>
+      <ul class="check">
+        <li>Storage = 1,200 · Compute = 2,400 · Network = 2,900.</li>
+        <li>Total = 6,500 USD/mes.</li>
+        <li>Documenta si el modelo acertó y si mostró pasos o solo la respuesta.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>46 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 47 EJ32 CoT básico -->
+<section data-label="47 Ej 32 · CoT básico">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 3 · CoT</b></div>
+    <div class="meta"><span>ejercicio 32 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 32 · ~5 min · bloom: aplicar</p>
+  <h1 class="title">Agrega «piensa paso a paso» y compara.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Cuatro palabras pueden cambiar la calidad del razonamiento completo.</h3>
+      <p>Mismo problema del ej. 31. Sólo añades una instrucción de razonamiento al final.</p>
+      <div class="meta">técnica: CoT básico · modalidad: individual</div>
+      <div class="tools"><span class="tag">misma herramienta</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt</div>
+<pre>[mismo problema del ej. 31]
+
+«Piensa paso a paso antes de dar la
+respuesta final. Muestra cada cálculo
+intermedio.»</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Output muestra pasos intermedios visibles.</li>
+        <li>Respuesta correcta = 6,500.</li>
+        <li>Puedes señalar diferencia estructural vs el baseline (¿más confiable?).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>47 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 48 EJ33 CoT estructurado -->
+<section data-label="48 Ej 33 · CoT estructurado">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 3 · CoT</b></div>
+    <div class="meta"><span>ejercicio 33 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 33 · ~7 min · bloom: aplicar</p>
+  <h1 class="title">CoT genérico deja al modelo decidir los pasos. CoT estructurado los prescribe.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Decisión real de SRE: ¿aumento capacidad del cluster Kubernetes?</h3>
+      <p>4 pasos prescritos. El modelo debe seguirlos en orden y producir un resultado verificable por cada paso.</p>
+      <div class="meta">técnica: CoT estructurado · modalidad: individual</div>
+      <div class="tools"><span class="tag">claude</span><span class="tag">chatgpt</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt</div>
+<pre>Decisión: ¿aumento la capacidad del cluster
+del canal mobile la próxima semana?
+
+Datos:
+  · RPS p95 actual = 3,400 (target 2,800)
+  · CPU avg 78% (alerta a 80%)
+  · Costo extra de 4 nodos = $1,200/mes
+  · SLO de disponibilidad = 99.95%
+
+Paso 1: Identifica variables relevantes.
+Paso 2: Calcula proyección si no actúo.
+Paso 3: Verifica contra restricciones SLO
+        y presupuesto.
+Paso 4: Recomendación final con riesgos.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Output sigue exactamente los 4 pasos en orden.</li>
+        <li>Cada paso produce resultado verificable.</li>
+        <li>Recomendación final consistente con el análisis.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>48 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 49 EJ34 CoT implícito vs explícito -->
+<section data-label="49 Ej 34 · CoT implícito vs explícito">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 3 · CoT</b></div>
+    <div class="meta"><span>ejercicio 34 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 34 · ~7 min · bloom: analizar</p>
+  <h1 class="title">En tareas complejas, prescribir los pasos supera al razonamiento libre.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Decisión: migrar el producto a la región AWS São Paulo.</h3>
+      <p>Misma tarea, dos versiones de instrucción de razonamiento. Tabla obligatoria.</p>
+      <div class="meta">técnica: comparación CoT · modalidad: individual</div>
+      <div class="tools"><span class="tag">chatgpt</span><span class="tag">claude</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">2 versiones</div>
+<pre>Tarea fija: «Evalúa si el banco debe migrar
+el módulo de canales digitales a la región
+AWS São Paulo en 2026.»
+
+A) «Piensa paso a paso.»
+
+B) «Paso 1: Analiza tamaño del mercado /
+       volumen de tráfico esperado.
+   Paso 2: Identifica restricciones
+       regulatorias (residencia de datos).
+   Paso 3: Evalúa latencia y costo vs región
+       actual.
+   Paso 4: Recomienda con riesgos top-3.»</pre>
+      <div class="lbl">tabla · ≥3 diferencias</div>
+      <ul class="check">
+        <li>Estructura · completitud · verificabilidad.</li>
+        <li>Versión B es más accionable y reproducible.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>49 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 50 EJ35 CoT multi-criterio ponderado -->
+<section data-label="50 Ej 35 · CoT multi-criterio">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 3 · CoT</b></div>
+    <div class="meta"><span>ejercicio 35 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 35 · ~7 min · bloom: aplicar</p>
+  <h1 class="title">3+ criterios en conflicto · el razonamiento visible evita sesgos ocultos.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Elegir entre 3 vendors de WAF (Web Application Firewall) para canales digitales.</h3>
+      <p>Pesos explícitos. El modelo debe calcular y mostrar el promedio ponderado por vendor.</p>
+      <div class="meta">técnica: CoT decisión multi-criterio · modalidad: individual</div>
+      <div class="tools"><span class="tag">cualquier</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">criterios + pesos</div>
+<pre>Vendors: A · B · C (puedes usar Cloudflare,
+Akamai, AWS WAF como referencia).
+
+Criterios (1-5) · peso:
+  · Costo TCO 3 años ............. 40%
+  · Capacidad de detección ML .... 30%
+  · Soporte LATAM 24/7 ........... 20%
+  · Integración con nuestras APIs   10%
+
+INSTRUCCIÓN: «Evalúa cada vendor en cada
+criterio (1-5), calcula promedio ponderado
+mostrando la operación, recomienda.»</pre>
+      <div class="lbl">criterio · razonamiento auditable</div>
+      <ul class="check">
+        <li>Scores por criterio explícitos.</li>
+        <li>Cálculo ponderado visible (no solo el resultado).</li>
+        <li>Recomendación alineada con el score más alto.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>50 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 51 EJ36 verificar CoT (build vs buy) -->
+<section data-label="51 Ej 36 · Verificar CoT">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 3 · CoT</b></div>
+    <div class="meta"><span>ejercicio 36 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 36 · ~6 min · bloom: evaluar</p>
+  <h1 class="title">Que el output sea largo no significa que el razonamiento sea válido.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Build vs buy: AML como servicio SaaS vs construirlo internamente.</h3>
+      <p>Vas a pedir CoT y luego auditar cada paso. El propósito es entrenar tu radar para detectar saltos lógicos.</p>
+      <div class="meta">técnica: verificación de CoT · modalidad: individual</div>
+      <div class="tools"><span class="tag">claude</span><span class="tag">chatgpt</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt</div>
+<pre>«¿Es más rentable contratar un vendor SaaS de
+AML (anti-money laundering) a $25K/mes con
+implementación de 2 meses, O construir el
+módulo internamente con 4 ingenieros senior
+(promedio $9K/mes c/u) en 9 meses + $40K en
+infra?»
+
+Razona paso a paso. Considera: costo año 1,
+costo año 3, riesgo de calidad, regulación,
+talent retention.</pre>
+      <div class="lbl">verifica cada paso · busca saltos lógicos</div>
+      <ul class="check">
+        <li>¿Suma el costo de oportunidad de 4 ingenieros senior dedicados 9 meses?</li>
+        <li>¿Compara TCO 3 años (no solo año 1)?</li>
+        <li>¿Considera el costo de mantener un módulo regulatorio internamente?</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>51 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 52 EJ37 CoT aplicado a tu trabajo -->
+<section data-label="52 Ej 37 · CoT aplicado">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 3 · CoT</b></div>
+    <div class="meta"><span>ejercicio 37 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 37 · ~8 min · bloom: crear</p>
+  <h1 class="title">Diseña un CoT para una decisión real de tu equipo.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Transferir CoT a tu contexto real valida la utilidad de la técnica.</h3>
+      <p>Decisiones IT típicas: ¿divido este microservicio? ¿activo este feature flag al 100%? ¿escalo o refactorizo? ¿añado caché o índice?</p>
+      <div class="meta">técnica: CoT aplicado · modalidad: individual</div>
+      <div class="tools"><span class="tag">cualquier</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">esqueleto del prompt</div>
+<pre>CONTEXTO: [describe la decisión, los datos
+disponibles, las restricciones del banco].
+
+INSTRUCCIÓN: razona en 4-6 pasos prescritos.
+Sugerencia de pasos:
+  1. Estado actual (métricas duras).
+  2. Opciones disponibles y trade-offs.
+  3. Restricciones bloqueantes.
+  4. Riesgo de la opción preferida.
+  5. Plan de rollback si falla.
+  6. Recomendación con dueño y fecha.
+
+FORMATO: conclusión accionable al final.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>≥4 pasos prescritos relevantes a la tarea.</li>
+        <li>Output sigue pasos en orden.</li>
+        <li>Conclusión es accionable para tu trabajo real esta semana.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>52 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 53 EJ38 few-shot + CoT -->
+<section data-label="53 Ej 38 · Few-shot + CoT">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 3 · CoT</b></div>
+    <div class="meta"><span>ejercicio 38 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 38 · ~7 min · bloom: analizar</p>
+  <h1 class="title">El ejemplo más poderoso muestra el <em>proceso</em>, no la respuesta.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Clasifica riesgo de release del banco (Alto/Medio/Bajo).</h3>
+      <p>3 ejemplos donde cada uno muestra cómo se razonó la dimensión regulatoria, técnica y operativa antes de la clasificación final.</p>
+      <div class="meta">técnica: few-shot + CoT · modalidad: individual</div>
+      <div class="tools"><span class="tag">chatgpt</span><span class="tag">claude</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">ejemplo con razonamiento</div>
+<pre>EJEMPLO 1 · Release «Onboarding KYC v2»:
+  - regulatorio: cambia flujo de identidad ↑
+  - técnico: 3 servicios afectados, blue/green ↓
+  - operativo: ventana de 2h, on-call entrenado ↓
+  → Riesgo MEDIO (regulatorio domina).
+
+Genera 2 ejemplos más siguiendo el patrón.
+Luego clasifica 3 releases nuevos del backlog
+del banco.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Modelo muestra el razonamiento por dimensión antes de la clasificación.</li>
+        <li>Clasificaciones consistentes con los criterios del ejemplo.</li>
+        <li>El patrón de razonamiento se replica en los nuevos casos.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>53 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 54 EJ39 anti-patrón CoT -->
+<section data-label="54 Ej 39 · Anti-patrón CoT">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 3 · CoT</b></div>
+    <div class="meta"><span>ejercicio 39 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 39 · ~5 min · bloom: evaluar</p>
+  <h1 class="title">No toda tarea necesita CoT — a veces es overhead.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>3 tareas simples del día a día IT. Con y sin CoT. ¿En cuáles aporta?</h3>
+      <p>El objetivo es construir tu radar de cuándo NO meter chain-of-thought.</p>
+      <div class="meta">técnica: anti-patrón CoT · modalidad: individual</div>
+      <div class="tools"><span class="tag">cualquier</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">3 tareas a probar</div>
+<pre>A) «Renombra estas variables siguiendo
+    camelCase: total_amt, num_trx, dt_open.»
+
+B) «Corrige sintaxis SQL:
+    SELECT * FROM trx WERE id=1»
+
+C) «Escribe tweet ≤280 chars anunciando la
+    nueva feature de pagos QR.»
+
+Ejecuta cada una CON y SIN CoT. ¿Mejora alguna?</pre>
+      <div class="lbl">regla a enunciar</div>
+      <ul class="check">
+        <li>Identificas que tareas mecánicas (renombrar, corregir sintaxis, redactar corto) no mejoran.</li>
+        <li>Enuncias regla: «CoT no agrega valor cuando la tarea no requiere razonamiento multi-paso».</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>54 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 55 Concepto: anatomía role prompting -->
+<section data-label="55 Anatomía rol">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 3 · Roles</b></div>
+    <div class="meta"><span>concepto clave</span></div>
+  </div>
+  <p class="eyebrow">concepto clave · anatomía del rol</p>
+  <h1 class="title">Tres dimensiones que diferencian «experto» de un rol útil.</h1>
+  <div class="grid-3" style="margin-top:32px;">
+    <div class="card"><div class="n">01</div><h3>Expertise</h3><p>Dominio técnico + años + especialización concreta. No «experto en cloud» sino «arquitecto cloud con 10 años en banca regulada LATAM».</p></div>
+    <div class="card"><div class="n">02</div><h3>Perspectiva</h3><p>Desde qué ángulo analiza: financiero, operativo, regulatorio, técnico, de usuario final.</p></div>
+    <div class="card"><div class="n">03</div><h3>Restricciones</h3><p>Qué NO debe hacer: jerga, suposiciones, sesgos típicos del rol, palabras prohibidas.</p></div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>55 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 56 EJ40 rol vs sin rol -->
+<section data-label="56 Ej 40 · Rol básico">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 3 · Roles</b></div>
+    <div class="meta"><span>ejercicio 40 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 40 · ~6 min · bloom: aplicar</p>
+  <h1 class="title">El rol no es decorativo — cambia profundidad, vocabulario y enfoque.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Tarea fija. Mismo prompt con y sin rol. Mismo modelo. Diferencias documentadas.</h3>
+      <p>Tema de cabecera del banco: riesgos de meter IA en atención al cliente (chatbot, IVR, app).</p>
+      <div class="meta">técnica: role prompting básico · modalidad: individual</div>
+      <div class="tools"><span class="tag">chatgpt</span><span class="tag">claude</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt</div>
+<pre>TAREA FIJA: «Analiza los riesgos de implementar
+IA generativa en atención al cliente del banco.»
+
+VERSIÓN 1: ejecuta SIN rol.
+
+VERSIÓN 2: ejecuta con rol:
+«Eres CISO con 12 años en banca regulada
+LATAM, especializado en superficie de ataque
+en canales digitales y compliance con normativa
+local.»</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Output con rol es más profundo.</li>
+        <li>Usa vocabulario de dominio (DLP, alucinación, jailbreak, residencia).</li>
+        <li>Menciona riesgos específicos del sector, no genéricos.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>56 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 57 EJ41 3 roles sobre misma tarea -->
+<section data-label="57 Ej 41 · 3 roles">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 3 · Roles</b></div>
+    <div class="meta"><span>ejercicio 41 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 41 · ~7 min · bloom: aplicar</p>
+  <h1 class="title">El mismo problema visto desde 3 roles produce 3 respuestas complementarias.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Propuesta: automatizar el pipeline de despliegue a producción para el módulo de cuentas.</h3>
+      <p>Mismo formato de respuesta, 3 roles del banco. Tabla obligatoria al final.</p>
+      <div class="meta">técnica: multi-rol comparativo · modalidad: individual</div>
+      <div class="tools"><span class="tag">claude</span><span class="tag">chatgpt</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">tarea + 3 roles</div>
+<pre>TAREA: «Evalúa la propuesta de automatizar
+       el pipeline de despliegue a producción
+       del módulo de cuentas con GitOps +
+       progressive rollouts.»
+
+FORMATO fijo: 3 argumentos a favor, 2 riesgos,
+1 recomendación.
+
+ROL 1: SRE Lead, 8 años plataforma cloud.
+ROL 2: Engineering Manager del módulo.
+ROL 3: CISO del banco.
+
+Después · tabla: Rol | Argumentos | Riesgos
+| Vocabulario propio.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>3 outputs diferenciados en argumentos y riesgos.</li>
+        <li>No repiten los mismos puntos.</li>
+        <li>Vocabulario propio de cada dominio.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>57 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 58 EJ42 rol mal definido -->
+<section data-label="58 Ej 42 · Rol mal definido">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 3 · Roles</b></div>
+    <div class="meta"><span>ejercicio 42 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 42 · ~6 min · bloom: analizar</p>
+  <h1 class="title">Un rol vago da output genérico. Un rol contradictorio da output incoherente.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>2 anti-patrones de rol que vas a aprender a oler de inmediato.</h3>
+      <p>Misma tarea técnica del banco. Roles intencionalmente mal definidos.</p>
+      <div class="meta">técnica: diagnóstico de roles · modalidad: individual</div>
+      <div class="tools"><span class="tag">cualquier</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">2 roles problemáticos</div>
+<pre>TAREA: «Recomienda stack tecnológico para
+el nuevo backend de transferencias del banco.»
+
+A) Rol vago:
+   «Eres un experto.»
+
+B) Rol contradictorio:
+   «Eres un arquitecto conservador que ama
+    siempre la última tecnología emergente
+    y rechaza todo lo on-prem pero exige
+    cumplir con normativa de datos local.»
+
+Ejecuta ambos y diagnostica.</pre>
+      <div class="lbl">criterio · nombra el patrón</div>
+      <ul class="check">
+        <li>Rol vago → output genérico sin profundidad.</li>
+        <li>Rol contradictorio → output con tensión sin resolver o se inclina por una mitad ignorando la otra.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>58 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 59 EJ43 rol compuesto -->
+<section data-label="59 Ej 43 · Rol compuesto">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 3 · Roles</b></div>
+    <div class="meta"><span>ejercicio 43 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 43 · ~7 min · bloom: crear</p>
+  <h1 class="title">Cuando la tarea cruza dominios, un rol compuesto produce mejor resultado.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Diseña la política de uso de IA generativa para el banco.</h3>
+      <p>Tarea que cruza legal, ciberseguridad, tecnología y RH. Compara rol simple contra rol compuesto.</p>
+      <div class="meta">técnica: rol compuesto · modalidad: individual</div>
+      <div class="tools"><span class="tag">claude</span><span class="tag">chatgpt</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">rol simple vs compuesto</div>
+<pre>TAREA: «Redacta la política interna de uso
+de IA generativa para los empleados del banco
+(qué tareas sí, qué tareas no, qué datos no
+pueden compartir, qué herramientas autorizadas).»
+
+ROL SIMPLE: «abogado corporativo».
+
+ROL COMPUESTO:
+«abogado corporativo con certificación en
+ciberseguridad (CISSP) Y experiencia previa
+como CHRO, especializado en regulación
+tecnológica en LATAM y banca regulada».
+
+Ejecuta ambos y compara dimensiones cubiertas.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Rol compuesto cubre legal + seguridad + RH + regional.</li>
+        <li>Output más completo y práctico que el rol simple.</li>
+        <li>Documentas las dimensiones nuevas que aparecieron.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>59 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 60 EJ44 rol + CoT -->
+<section data-label="60 Ej 44 · Rol + CoT">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 3 · Roles</b></div>
+    <div class="meta"><span>ejercicio 44 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 44 · ~7 min · bloom: aplicar</p>
+  <h1 class="title">Rol + CoT · la combinación produce calidad máxima en tareas complejas.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Experto que razona en voz alta como en una sesión con el CTO.</h3>
+      <p>Decisión: migrar el core bancario a una infraestructura cloud regulada. Compara solo-rol, solo-CoT y rol+CoT.</p>
+      <div class="meta">técnica: rol + CoT combinado · modalidad: individual</div>
+      <div class="tools"><span class="tag">cualquier</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt combinado</div>
+<pre>ROL: «Eres consultor estratégico tipo McKinsey
+con 15 años en transformación digital bancaria
+en LATAM.»
+
+TAREA: «Evalúa si el banco debe migrar el core
+bancario a una nube regulada (Azure for
+Banking / AWS LATAM) en los próximos 24 meses.»
+
+INSTRUCCIÓN: «Razona paso a paso como lo harías
+en una sesión con el CEO:
+  1) Diagnóstico (estado actual con métricas).
+  2) Opciones (lift-and-shift / re-platform /
+     re-architect).
+  3) Recomendación con riesgos top-3 y plan
+     de mitigación.»</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Perspectiva de consultor visible (frameworks, métricas).</li>
+        <li>Estructura de razonamiento visible.</li>
+        <li>Superior a solo-rol y solo-CoT.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>60 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 61 EJ45 evaluar 3 roles -->
+<section data-label="61 Ej 45 · Evaluar roles">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 3 · Roles</b></div>
+    <div class="meta"><span>ejercicio 45 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 45 · ~6 min · bloom: evaluar</p>
+  <h1 class="title">Evaluación objetiva reemplaza «¿cuál me gusta más?» por «¿cuál sirve mejor?».</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Toma los 3 outputs del ej. 41. Aplica una rúbrica numerada.</h3>
+      <p>Identifica al ganador con justificación, y la dimensión donde la diferencia importa más.</p>
+      <div class="meta">técnica: evaluación multi-rol · modalidad: individual</div>
+      <div class="tools"><span class="tag">cualquier</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">rúbrica · /12 por rol</div>
+<pre>Profundidad        (1-3) ... /3
+Aplicabilidad      (1-3) ... /3
+Perspectiva única  (1-3) ... /3
+Claridad           (1-3) ... /3
+                       TOTAL /12
+
+Pregunta · ¿cuál es más útil para presentar
+al comité de tecnología esta semana?</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Puntajes diferenciados (no idénticos).</li>
+        <li>Ganador identificado con justificación.</li>
+        <li>Reflexión sobre el valor de las perspectivas complementarias.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>61 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 62 EJ46 biblioteca 5 roles -->
+<section data-label="62 Ej 46 · Biblioteca de roles">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 3 · Roles</b></div>
+    <div class="meta"><span>ejercicio 46 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 46 · ~8 min · bloom: crear</p>
+  <h1 class="title">Roles reutilizables eliminan el trabajo de definir expertise cada vez.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Tu biblioteca personal de 5 roles para tus tareas IT más frecuentes.</h3>
+      <p>Va a ser parte del entregable final del día. Reutilizable durante todo el workshop principal.</p>
+      <div class="meta">técnica: biblioteca de roles · modalidad: individual</div>
+      <div class="tools"><span class="tag">sin herramienta</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">ficha por rol · 4 campos</div>
+<pre>ROL # · TÍTULO
+  Expertise: dominio + años + especialización.
+  Perspectiva: desde qué ángulo analiza.
+  Restricciones: 2 cosas que NO debe hacer.
+  Casos de uso: 2 ejemplos de cuándo invocarlo.
+
+Sugerencias para tu lista:
+  · Code reviewer del banco
+  · SRE on-call diagnosticando incidente
+  · Arquitecto haciendo trade-off design doc
+  · Auditor de seguridad pre-release
+  · Tech writer redactando para no-IT</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>5 roles con 4 campos cada uno.</li>
+        <li>Cada rol diferenciado (no variantes del mismo).</li>
+        <li>Roles aplicables a tareas recurrentes reales de tu semana.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>62 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 63 EJ47 rol acotado -->
+<section data-label="63 Ej 47 · Rol acotado">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 3 · Roles</b></div>
+    <div class="meta"><span>ejercicio 47 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 47 · ~6 min · bloom: aplicar</p>
+  <h1 class="title">Sin restricciones, el experto se extiende indefinidamente.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Rol + restricciones explícitas mantienen calidad y acotan el output.</h3>
+      <p>Evaluación de inversión en una plataforma de observabilidad (Datadog · Dynatrace · New Relic · alternativa open source).</p>
+      <div class="meta">técnica: rol acotado · modalidad: individual</div>
+      <div class="tools"><span class="tag">claude</span><span class="tag">chatgpt</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt</div>
+<pre>ROL: TLM con 10 años en banca digital,
+     responsable de plataforma de
+     observabilidad cross-tribu.
+
+TAREA: «Evalúa la inversión de migrar de
+     una stack mixta (Grafana+Prom+Loki)
+     a una plataforma de observabilidad
+     comercial unificada.»
+
+RESTRICCIONES:
+  · Máximo 150 palabras.
+  · No uses jerga que un Gerente General no
+    entienda (no APM, no MTTR sin glosar).
+  · No recomiendes sin declarar supuestos.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>≤150 palabras.</li>
+        <li>Lenguaje comprensible para perfil no-técnico.</li>
+        <li>Supuestos explícitos antes de la recomendación.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>63 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 64 SECTION Hora 4 -->
+<section class="section" data-label="64 Sección Hora 4">
+  <div class="num">PARTE 04 · 64</div>
+  <h1>Orquestación:<br/>chaining, chunking,<br/>meta-prompting.</h1>
+  <p class="desc">Orquestar múltiples prompts como un pipeline de producción. Pasa cuando ya tienes claro qué pedirle al modelo en una pasada — pero tu proceso real tiene 4 pasos y necesita verificar entre cada uno.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 65 Concepto: 4 técnicas avanzadas -->
+<section data-label="65 4 técnicas avanzadas">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 4 · Orquestación</b></div>
+    <div class="meta"><span>concepto clave</span></div>
+  </div>
+  <p class="eyebrow">concepto clave · 4 técnicas de orquestación</p>
+  <h1 class="title">Cuándo dejas de pedirle una cosa y empiezas a operar un pipeline.</h1>
+  <div class="grid-4" style="margin-top:32px;">
+    <div class="card"><div class="lbl">chaining</div><h3>Output N → Input N+1</h3><p>Divides una tarea compleja en pasos con dependencia explícita.</p></div>
+    <div class="card"><div class="lbl">chunking</div><h3>Doc largo por partes</h3><p>Procesar el doc por bloques temáticos y combinar al final.</p></div>
+    <div class="card"><div class="lbl">meta-prompting</div><h3>Prompts que generan prompts</h3><p>Escalar consistencia cuando ejecutas la misma tarea con variantes.</p></div>
+    <div class="card"><div class="lbl">self-consistency</div><h3>Múltiples caminos → consenso</h3><p>Ejecutas varias veces y eliges la respuesta mayoritaria.</p></div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>65 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 66 EJ48 chaining 3 pasos -->
+<section data-label="66 Ej 48 · Chaining 3 pasos">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 4 · Chaining</b></div>
+    <div class="meta"><span>ejercicio 48 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 48 · ~7 min · bloom: aplicar</p>
+  <h1 class="title">Una tarea que falla en un prompt suele funcionar dividida en 3.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Plan de hardening del módulo de cuentas: 4 pilares → cambios por pilar → backlog por sprint.</h3>
+      <p>Cada prompt toma como input el output del anterior. No reescribes desde cero.</p>
+      <div class="meta">técnica: chaining 3 pasos · modalidad: individual</div>
+      <div class="tools"><span class="tag">chatgpt</span><span class="tag">claude</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">cadena de 3 prompts</div>
+<pre>P1: «Define 4 pilares para hardening del
+     módulo de cuentas del banco
+     (sugerencias: data, performance,
+     observability, security).»
+
+P2: «Para cada pilar, genera 3 cambios
+     concretos accionables en <1 sprint.»
+
+P3: «Organiza los 12 cambios en un
+     calendario de 3 sprints con dueño
+     tentativo y métrica de salida.»
+
+Ejecuta P1 → toma output → pega en P2.
+Ejecuta P2 → toma output → pega en P3.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Cadena produce calendario completo y usable.</li>
+        <li>Cada prompt recibe contexto del anterior literalmente.</li>
+        <li>Resultado final es coherente y accionable.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>66 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 67 EJ49 chaining con dependencia -->
+<section data-label="67 Ej 49 · Chaining con dependencia">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 4 · Chaining</b></div>
+    <div class="meta"><span>ejercicio 49 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 49 · ~7 min · bloom: aplicar</p>
+  <h1 class="title">Cada paso usa <em>literalmente</em> el output anterior — no inventa datos nuevos.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Análisis competitivo de vendors de open banking en LATAM.</h3>
+      <p>Aplica a cualquier categoría: identidad, fraude, KYC, observabilidad. La regla es: cada prompt es función pura del anterior.</p>
+      <div class="meta">técnica: chaining con dependencia · modalidad: individual</div>
+      <div class="tools"><span class="tag">misma herramienta</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">cadena de 3 prompts</div>
+<pre>P1: «Lista 5 vendors de open banking activos
+     en LATAM con 1 fortaleza cada uno.»
+
+P2 (usa la lista de P1): «Identifica gaps donde
+     no hay competencia fuerte hoy.»
+
+P3 (usa los gaps de P2): «Para cada gap, propón
+     1 oportunidad concreta con estrategia de
+     entrada de 90 días para el banco.»</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Cada paso usa LITERALMENTE el output del anterior.</li>
+        <li>No inventa vendors ni gaps nuevos a mitad de la cadena.</li>
+        <li>Resultado final es estrategia específica basada en el análisis previo.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>67 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 68 EJ50 cadena rota -->
+<section data-label="68 Ej 50 · Cadena rota">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 4 · Chaining</b></div>
+    <div class="meta"><span>ejercicio 50 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 50 · ~6 min · bloom: analizar</p>
+  <h1 class="title">Si el resultado final es malo, el bug está en un eslabón específico.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Cadena intencionalmente con un eslabón débil. Ubica el bug.</h3>
+      <p>Análisis de un post-mortem de incidente. El eslabón P2 es deliberadamente vago. Vas a detectarlo y proponer el fix.</p>
+      <div class="meta">técnica: debugging de cadenas · modalidad: individual</div>
+      <div class="tools"><span class="tag">cualquier</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">cadena con bug</div>
+<pre>P1: «Resume este post-mortem en BLUF +
+     cronología + causa raíz.» (OK)
+
+P2 (intencionalmente vago): «Genera
+     recomendaciones basadas en el resumen.»
+
+P3: «Prioriza las recomendaciones.»
+
+Ejecuta la cadena completa.
+¿Dónde se rompe? ¿Por qué P2 falla?
+Propón fix.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Identificas P2 como eslabón débil (falta contexto: ¿recomendaciones de qué tipo? ¿a quién? ¿en qué horizonte?).</li>
+        <li>Fix: agregar criterios y restricciones a P2.</li>
+        <li>Re-ejecutas la cadena con el fix y demuestras la mejora.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>68 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 69 EJ51 cadena 4 pasos tu proceso -->
+<section data-label="69 Ej 51 · Cadena personalizada">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 4 · Chaining</b></div>
+    <div class="meta"><span>ejercicio 51 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 51 · ~8 min · bloom: crear</p>
+  <h1 class="title">La cadena más útil es la que mapea un proceso real que ya haces.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Elige un proceso IT del banco de 4 pasos. Lo modelas como cadena de prompts.</h3>
+      <p>Sugerencias: incidente (triage → diagnóstico → fix → post-mortem). Release (design → review → deploy → monitor). Decisión técnica (research → análisis → propuesta → presentación).</p>
+      <div class="meta">técnica: cadena personalizada · modalidad: individual</div>
+      <div class="tools"><span class="tag">cualquier</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">esqueleto</div>
+<pre>1. Mapea tu proceso en 4 pasos (2 min).
+2. Escribe 1 prompt por paso con formato de
+   output que alimente el siguiente (4 min).
+3. Ejecuta la cadena completa con un caso real.
+4. Documenta dónde tuviste que intervenir manualmente.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>4 prompts con dependencias claras.</li>
+        <li>Cada output es input del siguiente sin parsing manual.</li>
+        <li>Resultado final es un entregable usable de tu trabajo real.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>69 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 70 EJ52 chain + QA -->
+<section data-label="70 Ej 52 · Chain + QA">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 4 · Chaining</b></div>
+    <div class="meta"><span>ejercicio 52 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 52 · ~6 min · bloom: aplicar</p>
+  <h1 class="title">Un paso de QA entre prompts previene que errores se propaguen.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Borrador de RFC técnico → revisión crítica → reescritura corregida.</h3>
+      <p>Aplica a: ADR, design doc, propuesta de migración, plan de capacity, política técnica.</p>
+      <div class="meta">técnica: chaining + QA · modalidad: individual</div>
+      <div class="tools"><span class="tag">claude</span><span class="tag">chatgpt</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">cadena con QA</div>
+<pre>P1: «Genera borrador de RFC para añadir
+     login por passkey en la app móvil del
+     banco (8-12 secciones estándar).»
+
+P2 (QA): «Revisa este borrador y lista:
+     - ¿qué falta?
+     - ¿qué es factualmente cuestionable?
+     - ¿qué sobra?
+     Sin reescribirlo todavía.»
+
+P3: «Reescribe el RFC incorporando las
+     correcciones específicas de P2.»</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>P2 identifica problemas reales (no genéricos).</li>
+        <li>P3 los corrige específicamente (no «mejoré la calidad»).</li>
+        <li>Versión final superior a P1.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>70 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 71 EJ53 cadena vs prompt único -->
+<section data-label="71 Ej 53 · Cadena vs único">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 4 · Chaining</b></div>
+    <div class="meta"><span>ejercicio 53 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 53 · ~6 min · bloom: evaluar</p>
+  <h1 class="title">No toda tarea necesita chaining — a veces un buen prompt único es más eficiente.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Comunicación a usuarios del banco sobre una migración planeada del módulo de cuentas.</h3>
+      <p>Honestidad ante todo: documentas si el chaining justificó el overhead o si A era suficiente.</p>
+      <div class="meta">técnica: evaluación costo / beneficio · modalidad: individual</div>
+      <div class="tools"><span class="tag">cualquier</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">2 versiones</div>
+<pre>TAREA: «Genera comunicación in-app + push
+para usuarios sobre la migración del módulo
+de cuentas el sábado 02-06h. Tono empático,
+acción del usuario clara.»
+
+A) Un solo prompt con todo el contexto.
+
+B) Cadena de 3:
+   P1 · perfila al usuario afectado.
+   P2 · define el dolor / preocupación principal.
+   P3 · escribe la comunicación con tono apropiado.
+
+Ejecuta ambas y compara.</pre>
+      <div class="lbl">criterio · honesto</div>
+      <ul class="check">
+        <li>Si A es suficiente · documentas que chaining fue overhead.</li>
+        <li>Si B es superior · identificas en qué dimensión exacta.</li>
+        <li>Regla: ¿bajo qué condiciones vale la pena el costo extra?</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>71 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 72 EJ54 chaining condicional -->
+<section data-label="72 Ej 54 · Chaining condicional">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 4 · Chaining</b></div>
+    <div class="meta"><span>ejercicio 54 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 54 · ~6 min · bloom: aplicar</p>
+  <h1 class="title">Las cadenas avanzadas no son lineales — tienen lógica condicional.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Triage de tickets de soporte: técnico (la app no carga) vs cuenta (acceso, saldo, movimientos).</h3>
+      <p>El prompt P1 clasifica y enruta. Según la clase, se ejecuta P2a o P2b.</p>
+      <div class="meta">técnica: chaining condicional · modalidad: individual</div>
+      <div class="tools"><span class="tag">chatgpt</span><span class="tag">claude</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">cadena con bifurcación</div>
+<pre>P1: «Analiza este ticket y clasifica:
+     ¿es TÉCNICO (la app no carga / falla)
+     o de CUENTA (acceso, saldo, movimiento)?»
+
+SI técnico → P2a: «Genera respuesta con
+     pasos de troubleshooting + reproducción.»
+
+SI cuenta → P2b: «Genera respuesta empática
+     con opciones de validación de identidad
+     y siguiente paso.»
+
+Ejecuta con 2 tickets reales (1 técnico, 1
+de cuenta).</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Clasificación correcta para ambos tickets.</li>
+        <li>Cada rama produce respuesta apropiada al tipo.</li>
+        <li>Sin mezcla de contenido entre ramas.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>72 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 73 EJ55 template reusable -->
+<section data-label="73 Ej 55 · Template de cadena">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 4 · Chaining</b></div>
+    <div class="meta"><span>ejercicio 55 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 55 · ~7 min · bloom: crear</p>
+  <h1 class="title">Abstraer una cadena exitosa en template la hace reutilizable.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Convierte tu mejor cadena (ej. 51 o 52) en template con variables.</h3>
+      <p>El test definitivo: alguien más debería poder ejecutarla con un input distinto sin tu ayuda.</p>
+      <div class="meta">técnica: abstracción de cadenas · modalidad: individual</div>
+      <div class="tools"><span class="tag">cualquier</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">esquema con variables</div>
+<pre>P1: [TAREA_INICIAL]
+     → output con [FORMATO_FIJO].
+
+P2: input = output P1 + [CRITERIOS_QA]
+     → output corregido.
+
+P3: input = output P2 + [AUDIENCIA_DESTINO]
+     → entregable final con [FORMATO_PUBLICAR].
+
+Documenta:
+  - Variables (qué puede cambiar).
+  - Dependencias (qué NO puede cambiar).
+  - Caso de prueba con input distinto.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Variables claras en cada prompt.</li>
+        <li>Funciona con input diferente al original.</li>
+        <li>Dependencias documentadas.</li>
+        <li>Reutilizable por un tercero sin tu explicación.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>73 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 74 EJ56 chunking -->
+<section data-label="74 Ej 56 · Chunking">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 4 · Doc largo</b></div>
+    <div class="meta"><span>ejercicio 56 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 56 · ~7 min · bloom: aplicar</p>
+  <h1 class="title">Documentos que exceden la ventana de contexto requieren procesamiento por partes.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Divide en 3 chunks temáticos un documento largo del banco.</h3>
+      <p>Sugerencias: un RFC interno, una circular del regulador local, un post-mortem extenso, un white paper de un vendor.</p>
+      <div class="meta">técnica: chunking + síntesis · modalidad: individual</div>
+      <div class="tools"><span class="tag">claude</span><span class="tag">chatgpt</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">flujo</div>
+<pre>1. Divide el documento en 3 chunks temáticos
+   (no por número de páginas — por tema).
+
+2. Para cada chunk:
+   «Resume en 3 bullets los puntos clave,
+    sin perder cifras ni nombres propios.»
+
+3. Combina los 3 resúmenes:
+   «Combina estos 3 resúmenes en 1 resumen
+    ejecutivo de 100 palabras coherente.»</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>3 resúmenes parciales cubren el documento sin redundancia.</li>
+        <li>Resumen final coherente y cubre los 3 temas.</li>
+        <li>Cifras y nombres propios preservados (no inventados).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>74 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 75 EJ57 extracción dirigida -->
+<section data-label="75 Ej 57 · Extracción dirigida">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 4 · Doc largo</b></div>
+    <div class="meta"><span>ejercicio 57 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 57 · ~6 min · bloom: aplicar</p>
+  <h1 class="title">No siempre necesitas resumir todo — a veces solo extraer.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Extracción focalizada sobre un texto largo: cifras, personas, fechas.</h3>
+      <p>Texto fuente: un post-mortem público (status page de un proveedor cloud) o una circular del regulador.</p>
+      <div class="meta">técnica: extracción focalizada · modalidad: individual</div>
+      <div class="tools"><span class="tag">claude</span><span class="tag">chatgpt</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt</div>
+<pre>«Del siguiente texto, extrae SOLO:
+
+  1) Cifras numéricas con su contexto
+     (latencia, costo, % impacto, duración).
+  2) Nombres de personas / equipos / servicios
+     mencionados, con su rol.
+  3) Fechas, plazos y deadlines explícitos.
+
+Formato: tabla por categoría.
+Regla: si un dato no está en el texto,
+escribe '[no mencionado]'. NO inventes.»</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Tabla completa con datos verificables contra la fuente.</li>
+        <li>No inventa lo que no está.</li>
+        <li>Marca «[no mencionado]» cuando corresponde.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>75 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 76 EJ58 meta-prompt -->
+<section data-label="76 Ej 58 · Meta-prompt">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 4 · Meta-prompting</b></div>
+    <div class="meta"><span>ejercicio 58 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 58 · ~8 min · bloom: crear</p>
+  <h1 class="title">Meta-prompt · un generador parametrizado de prompts.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Escribe un prompt que genera prompts de análisis de release del banco.</h3>
+      <p>Inputs: tipo de análisis · componente del sistema · audiencia. Output: prompt completo y ejecutable.</p>
+      <div class="meta">técnica: meta-prompting · modalidad: individual</div>
+      <div class="tools"><span class="tag">claude</span><span class="tag">chatgpt</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">esquema del meta-prompt</div>
+<pre>«Eres un ingeniero de prompts.
+
+INPUT del usuario:
+  · tipo_análisis: {riesgo, capacity, performance,
+    coste, seguridad}
+  · componente: {mobile, web, core, batch, data}
+  · audiencia: {CTO, CISO, comité, equipo}
+
+OUTPUT que debes producir:
+  Un prompt completo con los 5 componentes
+  (rol, tarea, contexto, formato, restricciones)
+  listo para copy-paste.»
+
+Prueba con 2 inputs distintos y evalúa.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>Meta-prompt genera prompts completos (5 componentes) para inputs diferentes.</li>
+        <li>Los prompts generados son ejecutables directamente sin edición.</li>
+        <li>2 ejecuciones con inputs distintos producen prompts distintos pero consistentes.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>76 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 77 EJ59 QA de meta-prompts -->
+<section data-label="77 Ej 59 · QA meta-prompt">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 4 · Meta-prompting</b></div>
+    <div class="meta"><span>ejercicio 59 / 60</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 59 · ~6 min · bloom: evaluar</p>
+  <h1 class="title">Un meta-prompt sólo es bueno si los prompts que genera son de calidad.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>Genera 3 prompts con tu meta-prompt del ej. 58. Evalúalos.</h3>
+      <p>Identifica el patrón de debilidad. Ajusta el meta-prompt para corregirlo.</p>
+      <div class="meta">técnica: QA de meta-prompts · modalidad: individual</div>
+      <div class="tools"><span class="tag">misma herramienta</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">checklist por prompt generado</div>
+<pre>[ ] Los 5 componentes presentes.
+[ ] Rol específico (no «experto»).
+[ ] Contexto con ≥3 datos del banco.
+[ ] Formato verificable.
+[ ] Restricciones reales.
+[ ] Ejecutable sin edición.
+
+Cuando los 3 prompts compartan una debilidad
+→ ese patrón está en el meta-prompt.
+Ajusta el meta-prompt y re-genera los 3.</pre>
+      <div class="lbl">criterio</div>
+      <ul class="check">
+        <li>≥2 / 3 prompts generados usables sin edición.</li>
+        <li>Identificas la debilidad recurrente.</li>
+        <li>Propones un ajuste concreto al meta-prompt para corregirla.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>77 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 78 EJ60 meta-prompt productivo (final) -->
+<section data-label="78 Ej 60 · Meta-prompt productivo">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 4 · Meta-prompting</b></div>
+    <div class="meta"><span>ejercicio 60 / 60 · final</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 60 · ~8 min · bloom: aplicar · entregable final</p>
+  <h1 class="title">Meta-prompting aplicado a tu caso recurrente — el último entregable del día.</h1>
+  <div class="ex">
+    <div class="left">
+      <h3>El mayor ROI del meta-prompting está en tareas que generas frecuentemente con variaciones.</h3>
+      <p>Identifica UNA tarea de tu rol que escribes 5+ veces al mes con pequeñas variantes. Crea el meta-prompt parametrizado. Genera 3 prompts. Documenta.</p>
+      <div class="meta">técnica: meta-prompting productivo · modalidad: individual</div>
+      <div class="tools"><span class="tag">cualquier</span></div>
+    </div>
+    <div class="right">
+      <div class="lbl">candidatos típicos IT del banco</div>
+<pre>· Respuesta a P1 / postmortem por incidente.
+· RFC técnico para nueva capacidad.
+· PR description con contexto y trade-offs.
+· Release notes para usuarios finales.
+· Ficha de ADR (Architecture Decision Record).
+· Plan de rollback para feature flag.
+· One-pager para comité de cambio (CAB).
+
+Flujo · 8 min:
+  1. Identifica caso recurrente (1 min).
+  2. Diseña meta-prompt parametrizado (4 min).
+  3. Genera 3 prompts y valida (3 min).</pre>
+      <div class="lbl">criterio · entregable final</div>
+      <ul class="check">
+        <li>Meta-prompt reutilizable para tu tarea real.</li>
+        <li>3 prompts generados son usables sin edición.</li>
+        <li>Ahorra tiempo vs escribir cada uno manualmente.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>guardalo en tu biblioteca · vas a usarlo en la Sesión A · Cowork</span><span>78 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 79 Concepto: estrategias docs largos -->
+<section data-label="79 Estrategias docs largos">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 4 · Doc largo</b></div>
+    <div class="meta"><span>concepto clave</span></div>
+  </div>
+  <p class="eyebrow">concepto clave · estrategias para documentos largos</p>
+  <h1 class="title">Cuatro tácticas con sus riesgos honestos.</h1>
+  <table class="t" style="margin-top:28px;">
+    <thead><tr><th>estrategia</th><th>cuándo usar</th><th>riesgo</th></tr></thead>
+    <tbody>
+      <tr><td class="strat">Chunking</td><td>Documento &gt; ventana de contexto.</td><td>Perder conexiones entre chunks.</td></tr>
+      <tr><td class="strat">Summarize first</td><td>Necesitas visión general primero.</td><td>Perder detalle importante de un párrafo clave.</td></tr>
+      <tr><td class="strat">Extract &amp; query</td><td>Solo necesitas datos específicos.</td><td>Ignorar contexto relevante alrededor del dato.</td></tr>
+      <tr><td class="strat">Map-reduce</td><td>Análisis cuantitativo distribuido (n &gt; 50 docs).</td><td>Complejidad innecesaria para 3 docs cortos.</td></tr>
+    </tbody>
+  </table>
+  <p class="body" style="margin-top:36px; max-width:1500px;">Regla de bolsillo: <em>la táctica más simple que cubre tu caso, gana</em>. Cuando 3 docs caben en la ventana de contexto del modelo, leerlos enteros es mejor que cualquier chunking.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>79 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 80 Concepto: cuándo automatizar con meta-prompt -->
+<section data-label="80 Cuándo meta-prompt">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hora 4 · Meta-prompting</b></div>
+    <div class="meta"><span>concepto clave</span></div>
+  </div>
+  <p class="eyebrow">concepto clave · cuándo automatizar con meta-prompts</p>
+  <h1 class="title">Frecuencia × variabilidad decide si el esfuerzo paga.</h1>
+  <table class="t" style="margin-top:28px;">
+    <thead><tr><th></th><th>baja variabilidad</th><th>alta variabilidad</th></tr></thead>
+    <tbody>
+      <tr><td class="strat">Alta frecuencia</td><td>Template fijo reutilizable.</td><td><b style="color:var(--green)">Meta-prompt parametrizado ✓</b></td></tr>
+      <tr><td class="strat">Baja frecuencia</td><td>Prompt manual cada vez.</td><td>Prompt manual con componentes explícitos.</td></tr>
+    </tbody>
+  </table>
+  <p class="body" style="margin-top:36px; max-width:1500px;">Meta-prompting justifica la inversión sólo cuando <em>frecuencia alta + variabilidad alta</em>. Si la tarea es siempre igual, un template fijo basta. Si la haces una vez al trimestre, no vale la pena el overhead.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>80 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 81 Takeaways Parte 2 -->
+<section data-label="81 Takeaways Parte 2">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Cierre Parte 2</b></div>
+    <div class="meta"><span>takeaways</span></div>
+  </div>
+  <p class="eyebrow">parte 2 · cinco cosas que ahora sabes hacer</p>
+  <h1 class="title">Los takeaways de las últimas 4 horas.</h1>
+  <div style="margin-top:24px;">
+    <div class="takeaway"><div class="num">01</div><div><h3>Activar CoT para razonamiento visible</h3><p>Paso a paso = auditable y verificable. No para tareas mecánicas.</p></div></div>
+    <div class="takeaway"><div class="num">02</div><div><h3>Diseñar roles que cambian el output</h3><p>Expertise + perspectiva + restricciones. Rol compuesto para tareas que cruzan dominios.</p></div></div>
+    <div class="takeaway"><div class="num">03</div><div><h3>Orquestar cadenas multi-paso</h3><p>Output N → Input N+1 con verificación. Detección de eslabón débil.</p></div></div>
+    <div class="takeaway"><div class="num">04</div><div><h3>Procesar documentos largos</h3><p>Chunking, extracción focalizada, map-reduce. La táctica más simple que cubre gana.</p></div></div>
+    <div class="takeaway"><div class="num">05</div><div><h3>Crear meta-prompts que escalan</h3><p>Generadores parametrizados para tareas frecuentes con variabilidad.</p></div></div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>81 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 82 Métricas del día -->
+<section data-label="82 Resumen del día">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Cierre Sesión 00</b></div>
+    <div class="meta"><span>balance</span></div>
+  </div>
+  <p class="eyebrow">balance del día · 8 horas</p>
+  <h1 class="title">Qué construiste en este pre-workshop.</h1>
+  <div class="stat-strip">
+    <div class="s"><b>60</b><span>ejercicios completados</span></div>
+    <div class="s"><b>5</b><span>roles en tu biblioteca</span></div>
+    <div class="s"><b>1</b><span>cadena 4-pasos personalizada</span></div>
+    <div class="s"><b>1</b><span>meta-prompt parametrizado</span></div>
+  </div>
+  <p class="lede" style="margin-top:40px;">Todo eso es <em>materia prima</em> para la Sesión A · Cowork. En Cowork vas a meter esos prompts, roles y cadenas dentro de un <em>project</em> persistente con knowledge files del banco — y dejarán de ser texto suelto en un chat para volverse infraestructura compartida del equipo.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>82 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 83 Bridge a Pre-A -->
+<section data-label="83 Bridge a Pre-A">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Cierre Sesión 00</b></div>
+    <div class="meta"><span>siguiente paso</span></div>
+  </div>
+  <p class="eyebrow">a continuación · sesión a · claude cowork</p>
+  <h1 class="display">Antes del modelo<br/>está la <em>herramienta</em>.</h1>
+  <p class="lede">Hoy aprendiste a operar el prompt. La Sesión A te enseña a operar la herramienta que lo aloja: Claude Cowork, projects con instrucciones y knowledge persistente, sesiones reusables, y los 5 patrones de uso sobre material real del banco.</p>
+  <div class="grid-3" style="margin-top:48px;">
+    <div class="card"><div class="lbl">qué cambia</div><h3>De chat a project</h3><p>Tu prompt deja de ser texto suelto y se vuelve infraestructura con instrucciones persistentes.</p></div>
+    <div class="card"><div class="lbl">qué se conserva</div><h3>Los 5 componentes</h3><p>Anatomía, ejemplos, CoT, roles, cadenas — todo lo del día sigue valiendo dentro de Cowork.</p></div>
+    <div class="card"><div class="lbl">qué necesitas</div><h3>Cuenta + repo</h3><p>Tu cuenta corporativa de Claude + el repo del workshop. Pre-requisitos al inicio de la Sesión A.</p></div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>83 / 84</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 84 Cierre -->
+<section class="section" data-label="84 Cierre" style="background:radial-gradient(ellipse at 50% 100%, rgba(34,180,92,0.14), transparent 65%), var(--navy-deep); justify-content:center;">
+  <div class="num">FIN · PRE-WORKSHOP · SESIÓN 00</div>
+  <h1 style="max-width:1700px;">El prompt no es <em>cómo hablas</em><br/>con el modelo.<br/>Es <em>cómo lo programas</em>.</h1>
+  <p class="desc" style="margin-top:24px; max-width:1300px;">Si saliste con esa idea encarnada, las próximas 3 sesiones del workshop te van a sentir naturales. Si saliste con la duda — abre la biblioteca de prompts que armaste hoy y empieza a usarla mañana lunes.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+</deck-stage>
+
+<button id="fsBtn" class="fs-btn" type="button" title="Pantalla completa (F)" aria-label="Pantalla completa">⛶</button>
+<script>
+(function(){
+  var btn = document.getElementById('fsBtn');
+  var el = document.documentElement;
+  var req = el.requestFullscreen || el.webkitRequestFullscreen;
+  var exit = document.exitFullscreen || document.webkitExitFullscreen;
+  if (!req) { btn.style.display = 'none'; return; }
+  function active(){ return document.fullscreenElement || document.webkitFullscreenElement; }
+  function toggle(){
+    if (active()) { exit.call(document); }
+    else { req.call(el).catch(function(){}); }
+  }
+  btn.addEventListener('click', toggle);
+  document.addEventListener('keydown', function(e){
+    if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) {
+      e.preventDefault(); toggle();
+    }
+  });
+  document.addEventListener('dblclick', function(e){ if (e.target !== btn) toggle(); });
+  function sync(){
+    var on = !!active();
+    btn.textContent = on ? '⤢' : '⛶';
+    btn.title = on ? 'Salir de pantalla completa (F)' : 'Pantalla completa (F)';
+  }
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('webkitfullscreenchange', sync);
+  sync();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 6 - Pre-mortem y abogado del diablo">
+    <title>Lab 5.6 - Pre-mortem y abogado del diablo</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 5.6</div>
+                <h1 class="lab-title">Pre-mortem y abogado del diablo</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Equipo completo</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Copilot Chat</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">20 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Ya tienes una opción ganadora según la matriz del Lab 5.5. Pero el entusiasmo puede ocultar riesgos importantes. Pre-mortem y abogado del diablo son técnicas para encontrar problemas ANTES de implementar.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Identificar riesgos antes de implementar la solución
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Tomar la opción ganadora del Lab 5.5.</li><li class="lab-step">Ejecutar pre-mortem: imaginar que implementaron la solución y un año después fracasó. Pedir a Copilot las 5 causas más probables del fracaso.</li><li class="lab-step">Para cada causa de fracaso, definir una mitigación preventiva (qué hacer AHORA para evitar esa causa).</li><li class="lab-step">Ejecutar abogado del diablo: pedir a Copilot que argumente en contra de la opción ganadora como lo haría un gerente escéptico.</li><li class="lab-step">Revisar los argumentos en contra con el equipo: ¿son válidos? Si sí, ¿cómo se pueden mitigar?</li><li class="lab-step">Crear lista final de riesgos (3-5) con mitigación y responsable para cada uno.</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-5/Guia_Pre_Mortem.docx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Guia_Pre_Mortem.docx</div>
+                    <div class="download-desc">Guía de pre-mortem y abogado del diablo con ejemplos</div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Con Microsoft 365 Copilot, reemplaza /[DOCUMENTO_LAB_5] con el documento donde guardaste la matriz de decisión del Lab 5.5: escribe '/' y selecciónalo. En la variante 'Sin licencia: Copilot Chat (Basic)', reemplaza [PEGA_LA_OPCION_GANADORA_DEL_LAB_5_CON_DESCRIPCION] con la opción que obtuvo mayor puntuación en el Lab 5.5 y su descripción.</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Revisa la opción ganadora documentada en /[DOCUMENTO_LAB_5]. Ejecuta un análisis de pre-mortem: imagina que implementamos esta solución y un año después fracasó completamente. Escribe las 5 causas más probables del fracaso basándote en el contexto del problema original y para cada una propón una acción preventiva que podamos tomar AHORA para evitar esa causa. Luego, actúa como un gerente escéptico y argumenta en contra de esta opción: ¿qué objeciones válidas tendría sobre costo, viabilidad, adopción o riesgos? Presenta primero el pre-mortem (causas numeradas con mitigaciones) y luego los argumentos en contra en lista.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Vamos a implementar esta solución: [PEGA_LA_OPCION_GANADORA_DEL_LAB_5_CON_DESCRIPCION]. Ejecuta un análisis de pre-mortem: imagina que implementamos esta solución y un año después fracasó completamente. Escribe las 5 causas más probables del fracaso (causas realistas, no genéricas) y para cada una propón una acción preventiva específica que podamos tomar AHORA para evitar esa causa. Luego, actúa como un gerente escéptico que debe aprobar el presupuesto y argumenta en contra de esta opción: ¿qué objeciones válidas tendría sobre costo, viabilidad, tiempo de implementación, adopción del equipo o riesgos? Presenta primero el pre-mortem (5 causas numeradas, cada una con su mitigación) y luego los argumentos en contra (al menos 4 objeciones válidas).</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Técnica de pre-mortem y abogado del diablo • Licencia: Contenido educativo</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Lista de 3-5 riesgos identificados (del pre-mortem y abogado del diablo) con mitigación y responsable para cada uno.
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>Cada riesgo tiene una mitigación concreta (no 'estar atentos' o 'monitorear', sino acciones específicas)</li><li>Cada mitigación tiene un responsable con nombre (no 'el equipo')</li><li>El equipo identificó al menos un riesgo que NO habían considerado antes de ejecutar este lab</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://hbr.org/2007/09/performing-a-project-premortem" target="_blank" rel="noopener">Harvard Business Review: Performing a Project Premortem</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-5.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-7.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

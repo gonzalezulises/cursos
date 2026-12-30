@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atribuciones y Créditos</title>
+    <link rel="icon" href="static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="static/css/lab.css?v=22543c2048">
+    <style>
+        .creditos-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: var(--papel-fondo);
+            color: var(--papel-texto);
+        }
+        
+        .creditos-header {
+            border-bottom: 2px solid var(--marca-cyan);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .creditos-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 0 0.5rem 0;
+        }
+        
+        .creditos-intro {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+        
+        .credito-seccion {
+            margin: 2rem 0;
+        }
+        
+        .credito-seccion h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--marca-cyan);
+            margin: 0 0 1rem 0;
+            border-left: 4px solid var(--marca-cyan);
+            padding-left: 1rem;
+        }
+        
+        .credito-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .credito-item h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+        }
+        
+        .credito-item .licencia {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+        
+        .credito-item .descripcion {
+            margin: 0.75rem 0;
+            line-height: 1.6;
+        }
+        
+        .credito-item .enlaces {
+            margin-top: 0.75rem;
+        }
+        
+        .credito-item .enlaces a {
+            color: var(--marca-cyan);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .credito-item .enlaces a:hover {
+            text-decoration: underline;
+        }
+        
+        .copyright-notice {
+            background: #f5f5f5;
+            border-left: 4px solid #757575;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: var(--fuente-mono);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        
+        .nav-volver {
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .nav-volver a {
+            display: inline-block;
+            background: var(--marca-cyan);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        .nav-volver a:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="creditos-container">
+        <div class="creditos-header">
+            <h1>Atribuciones y Créditos</h1>
+        </div>
+        
+        <div class="creditos-intro">
+            <p>Este curso reutiliza y adapta contenidos de fuentes abiertas de acuerdo con sus licencias. A continuación se detallan todas las atribuciones requeridas.</p>
+        </div>
+        
+        <div class="credito-seccion"><h2>Prompts y instrucciones de agente</h2><p>Prompts traducidos y adaptados al español desde repositorios de la comunidad Microsoft 365 & Power Platform.</p>
+                    <div class="credito-item">
+                        <h3>pnp/copilot-prompts</h3>
+                        <span class="licencia">MIT</span>
+                        <p class="descripcion">Repositorio comunitario con más de 100 prompts para Microsoft 365 Copilot. Se reutilizaron los siguientes prompts (traducidos al español y adaptados al contexto de Panamá):</p>
+                        <ul><li>m365-detect-hidden-automation-business (Sesión 1, Lab 1.8 y Demo 1.4)</li><li>m365-generate-mermaid-diagram (Sesión 1, Lab 1.6 y Demo 1.3)</li><li>m365-understanding-mode (Sesión 2, Lab 2.7 y Demo 2.5)</li><li>m365-top10_bullet_points_in_document (Sesión 3, Lab 3.2)</li><li>m365-copilot-compare-proposals-on-defined-criteria (Sesión 3, Lab 3.4 y Demo 3.2)</li><li>m365-risk-analysis (Sesión 5, Demo 5.4)</li><li>m365-information-format-pppp-prompt (Sesión 5, Demo 5.6)</li><li>critical-thinking (agent instruction, Sesión 5, Lab 5.7 y Demo 5.5)</li><li>strategic-mind-agent (agent instruction, Sesión 5, Lab 5.7 y Demo 5.5)</li><li>ai-use-case-qualifier (agent instruction, Sesión 5, Lab 5.5)</li></ul>
+                        
+                        <p><strong>Cambios realizados:</strong> Traducción al español, adaptación de ejemplos al contexto institucional de Panamá, simplificación de terminología técnica para usuarios de negocio.</p>
+                        <div class="copyright-notice">Copyright (c) 2024 Microsoft 365 & Power Platform Community</div>
+                        <div class="enlaces">
+                            <a href="https://github.com/pnp/copilot-prompts" target="_blank">Repositorio</a> •
+                            <a href="https://github.com/pnp/copilot-prompts/blob/main/LICENSE" target="_blank">Licencia</a>
+                        </div>
+                        
+                    </div>
+                </div><div class="credito-seccion"><h2>Laboratorios y archivos de muestra</h2><p>Estructura de laboratorios y archivos de ejemplo adaptados desde cursos oficiales de Microsoft Learning.</p>
+                    <div class="credito-item">
+                        <h3>microsoft/copilot-camp</h3>
+                        <span class="licencia">MIT</span>
+                        <p class="descripcion">Repositorio oficial de Microsoft con laboratorios de Copilot. Se usó como base para la estructura de los laboratorios de agentes documentales (Sesión 3, Lab 3.8 y Demo 3.5), especialmente el laboratorio E1A (First Agent with Agent Builder) y MSA1/MSA2 (SharePoint Agents).</p>
+                        <ul><li>docs/pages/extend-m365-copilot/01-first-agent-builder.md (estructura de pasos, criterios esperados, matriz de pruebas)</li><li>docs/pages/sharepoint/sharepoint-agents/01-first-agent.md (agente sobre biblioteca de SharePoint)</li><li>docs/pages/sharepoint/sharepoint-agents/02-sharing-agents.md (compartir agentes)</li></ul>
+                        
+                        <p><strong>Cambios realizados:</strong> Traducción al español, reemplazo de archivos de muestra en inglés por archivos ficticios en español, adaptación de la interfaz de usuario a la versión en español de Microsoft 365.</p>
+                        <div class="copyright-notice">Copyright Microsoft Corporation</div>
+                        <div class="enlaces">
+                            <a href="https://github.com/microsoft/copilot-camp" target="_blank">Repositorio</a> •
+                            <a href="https://github.com/microsoft/copilot-camp/blob/main/LICENSE" target="_blank">Licencia</a>
+                        </div>
+                        
+                    </div>
+                
+                    <div class="credito-item">
+                        <h3>microsoft/generative-ai-for-beginners</h3>
+                        <span class="licencia">MIT</span>
+                        <p class="descripcion">Curso de introducción a IA generativa de Microsoft. Se reutilizaron las lecciones 04 y 05 (ya traducidas al español) como base conceptual para las técnicas de prompting de la Sesión 2.</p>
+                        <ul><li>translations/es/04-prompt-engineering-fundamentals/README.md (Sesión 2, Labs 2.2, 2.3, 2.4)</li><li>translations/es/05-advanced-prompts/README.md (Sesión 2, Labs 2.6, Demo 2.2, Demo 2.3, Demo 2.4)</li><li>translations/es/03-using-generative-ai-responsibly/README.md (Sesión 1, concepto de alucinaciones)</li></ul>
+                        
+                        <p><strong>Cambios realizados:</strong> Extracción de secciones relevantes, adaptación de ejemplos de Azure OpenAI a Microsoft 365 Copilot, simplificación de código Python (no usado en el curso), revisión de traducción automática.</p>
+                        <div class="copyright-notice">Copyright Microsoft Corporation</div>
+                        <div class="enlaces">
+                            <a href="https://github.com/microsoft/generative-ai-for-beginners" target="_blank">Repositorio</a> •
+                            <a href="https://github.com/microsoft/generative-ai-for-beginners/blob/main/LICENSE" target="_blank">Licencia</a>
+                        </div>
+                        <p><em>Nota:</em> Las lecciones originales en español fueron traducidas automáticamente con Co-op Translator. Se revisó la traducción y se corrigió terminología específica de Microsoft 365.</p>
+                    </div>
+                </div><div class="credito-seccion"><h2>Bibliotecas y herramientas de código abierto</h2><p>Bibliotecas JavaScript y CSS incluidas localmente en el sitio para funcionar sin conexión.</p>
+                    <div class="credito-item">
+                        <h3>Mermaid</h3>
+                        <span class="licencia">MIT</span>
+                        <p class="descripcion">Biblioteca JavaScript para renderizar diagramas desde texto. Se usa en la Sesión 1 (Lab 1.6 y Demo 1.3) para mostrar diagramas de flujo generados por Copilot.</p>
+                        
+                        <p><strong>Versión:</strong> 11.3.0</p>
+                        <p><strong>Cambios realizados:</strong> Incluida localmente sin modificaciones para funcionamiento offline.</p>
+                        <div class="copyright-notice">Copyright (c) Knut Sveidqvist</div>
+                        <div class="enlaces">
+                            <a href="https://mermaid.js.org/" target="_blank">Repositorio</a> •
+                            <a href="https://github.com/mermaid-js/mermaid/blob/develop/LICENSE" target="_blank">Licencia</a>
+                        </div>
+                        
+                    </div>
+                
+                    <div class="credito-item">
+                        <h3>Inter (tipografía)</h3>
+                        <span class="licencia">SIL Open Font License 1.1</span>
+                        <p class="descripcion">Tipografía sans-serif optimizada para interfaces de usuario. Se usa en todo el sitio.</p>
+                        
+                        <p><strong>Versión:</strong> 4.0</p>
+                        <p><strong>Cambios realizados:</strong> Subconjunto de caracteres latinos para reducir tamaño de archivo.</p>
+                        <div class="copyright-notice">Copyright (c) 2016-2020 The Inter Project Authors</div>
+                        <div class="enlaces">
+                            <a href="https://rsms.me/inter/" target="_blank">Repositorio</a> •
+                            <a href="https://github.com/rsms/inter/blob/master/LICENSE.txt" target="_blank">Licencia</a>
+                        </div>
+                        
+                    </div>
+                
+                    <div class="credito-item">
+                        <h3>JetBrains Mono (tipografía)</h3>
+                        <span class="licencia">SIL Open Font License 1.1</span>
+                        <p class="descripcion">Tipografía monoespaciada para código. Se usa para mostrar prompts y código de ejemplo.</p>
+                        
+                        <p><strong>Versión:</strong> 2.304</p>
+                        <p><strong>Cambios realizados:</strong> Subconjunto de caracteres latinos y símbolos de programación.</p>
+                        <div class="copyright-notice">Copyright 2020 The JetBrains Mono Project Authors</div>
+                        <div class="enlaces">
+                            <a href="https://www.jetbrains.com/lp/mono/" target="_blank">Repositorio</a> •
+                            <a href="https://github.com/JetBrains/JetBrainsMono/blob/master/OFL.txt" target="_blank">Licencia</a>
+                        </div>
+                        
+                    </div>
+                </div><div class="credito-seccion"><h2>Fuentes de referencia (solo enlace, no copiadas)</h2><p>Páginas oficiales de Microsoft que se enlazan desde el sitio pero cuyo contenido no se copió, respetando los términos de uso de Microsoft Learn y Microsoft Support.</p>
+                    <div class="credito-item">
+                        <h3>Microsoft Learn: Purview y etiquetas de sensibilidad</h3>
+                        <p class="descripcion">Documentación oficial de Microsoft Purview. Se enlaza desde la Sesión 6 para guías de administración de etiquetas de sensibilidad.</p>
+                        <p><strong>Uso:</strong> Enlaces directos a páginas específicas (no se copió texto)</p>
+                        <div class="enlaces">
+                            <a href="https://learn.microsoft.com/es-es/purview/" target="_blank">Ver página</a>
+                        </div>
+                    </div>
+                
+                    <div class="credito-item">
+                        <h3>Microsoft Support: Copilot en Office</h3>
+                        <p class="descripcion">Guías de usuario final para Copilot en Word, Excel, PowerPoint y Outlook. Se enlaza desde múltiples laboratorios.</p>
+                        <p><strong>Uso:</strong> Enlaces directos a artículos específicos (no se copió texto)</p>
+                        <div class="enlaces">
+                            <a href="https://support.microsoft.com/es-es/" target="_blank">Ver página</a>
+                        </div>
+                    </div>
+                
+                    <div class="credito-item">
+                        <h3>Microsoft Word Blog</h3>
+                        <p class="descripcion">Artículo sobre procedimientos operativos estándar con IA. Se usa como referencia en la Sesión 1, Lab 1.7.</p>
+                        <p><strong>Uso:</strong> Enlace y cita del concepto (no se copió texto)</p>
+                        <div class="enlaces">
+                            <a href="https://word.cloud.microsoft/create/es/blog/standard-operating-procedure-templates-ai/" target="_blank">Ver página</a>
+                        </div>
+                    </div>
+                
+                    <div class="credito-item">
+                        <h3>Microsoft Inside Track</h3>
+                        <p class="descripcion">Caso de uso de Copilot para proyectos Six Sigma, menciona SIPOC. Se enlaza desde la Sesión 1.</p>
+                        <p><strong>Uso:</strong> Enlace como caso de estudio (no se copió texto)</p>
+                        <div class="enlaces">
+                            <a href="https://www.microsoft.com/insidetrack/blog/using-microsoft-copilot-as-a-trusted-advisor-for-your-six-sigma-projects/" target="_blank">Ver página</a>
+                        </div>
+                    </div>
+                </div><div class="credito-seccion"><h2>Herramientas de Microsoft mencionadas (no copiadas)</h2><p>Productos y servicios de Microsoft mencionados en el curso. Este curso es independiente y no está oficialmente patrocinado ni certificado por Microsoft.</p>
+                <div class="credito-item">
+                    <p>Microsoft 365 Copilot, Microsoft Copilot Chat, Microsoft Word, Microsoft Excel, Microsoft PowerPoint, Microsoft Outlook, Microsoft Teams, Microsoft OneDrive, Microsoft SharePoint, Microsoft Whiteboard, Microsoft Purview, Copilot Agent Builder</p>
+                    <div class="alert">
+                        <div class="alert-titulo">Aviso Legal</div>
+                        <p>Microsoft, Microsoft 365, Copilot, Word, Excel, PowerPoint, Outlook, Teams, OneDrive, SharePoint, Whiteboard y Purview son marcas comerciales de Microsoft Corporation. Este curso no está afiliado, patrocinado ni certificado por Microsoft Corporation.</p>
+                    </div>
+                </div>
+            </div><div class="credito-seccion"><h2>Contenido propio de este curso</h2><p>Elementos creados específicamente para este curso, sin fuentes externas.</p>
+                <div class="credito-item">
+                    <ul><li>Transcripción ficticia de levantamiento de proceso (Sesión 1, Demos y Labs)</li><li>Plantilla de procedimiento institucional en español (Sesión 1, Lab 1.7)</li><li>Archivos de muestra con datos ficticios de instituciones panameñas (todas las sesiones)</li><li>Rúbrica de 10 puntos para evaluar prompts (Sesión 2, Lab 2.1)</li><li>Excel con errores sembrados para limpieza de datos (Sesión 4, Demos y Labs)</li><li>Taxonomía de ejemplo de etiquetas de sensibilidad (Sesión 6)</li><li>10 casos de clasificación de información con clave de respuestas (Sesión 6, Lab 6.2)</li><li>Estructura del sitio web estático y código JavaScript personalizado</li><li>Todos los prompts originales no derivados de repositorios externos</li></ul>
+                    <p><strong>El contenido propio de este curso es de Ulises González. Se puede consultar y usar para estudiar; la redistribución o el uso comercial requieren su autorización.</strong></p>
+                </div>
+            </div>
+        <div class="credito-seccion">
+            <h2>Aviso Legal</h2>
+            <div class="credito-item">
+                <p>Este curso se preparó con diligencia para respetar las licencias de código abierto y los términos de uso de Microsoft. Si encuentra algún error de atribución o tiene preguntas sobre el uso de algún contenido, contacte a Ulises González.</p>
+                <p><em>Última revisión: 2026-10-11</em></p>
+            </div>
+        </div>
+    
+        
+        <div class="nav-volver">
+            <a href="index.html">← Volver al inicio</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+/* Jornada por áreas: archivos y botón al laboratorio dentro de las láminas del bloque.
+   deck.css usa --color-primary sin definirla y `.slide a` subraya todo enlace: aquí van colores
+   explícitos de la marca (cian #4FBF8B sobre fondo #030303) con especificidad suficiente. */
+.slide .demo-downloads strong { color: #4FBF8B; }
+.slide .demo-downloads .download-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.slide .demo-downloads .download-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 8px;
+    background: #4FBF8B;
+    color: #07140E;
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+.slide .demo-downloads .download-button .download-text,
+.slide .demo-downloads .download-button .download-icon { font-size: inherit; color: inherit; }
+.slide .demo-downloads .download-button:hover { background: #5CC8F2; color: #07140E; }
+.slide .demo-downloads .download-list.compacta { gap: 0.45rem; }
+.slide .demo-downloads .download-list.compacta .download-button { font-size: 1.02rem; padding: 0.28rem 0.7rem; }
+.slide .slide-ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; }
+.slide .slide-ctas .slide-cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    border: 2px solid #4FBF8B;
+    color: #4FBF8B;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+.slide .slide-ctas .slide-cta:first-child { background: #4FBF8B; color: #07140E; }
+.slide .slide-ctas .slide-cta:hover { filter: brightness(1.12); }
+.slide .download-button:focus-visible, .slide .slide-cta:focus-visible { outline: 3px solid #F4F1EA; outline-offset: 3px; }

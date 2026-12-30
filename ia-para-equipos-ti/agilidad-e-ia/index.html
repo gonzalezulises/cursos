@@ -1,0 +1,1514 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sensibilización estratégica · Agilismo + IA</title>
+<meta name="description" content="Lecciones aprendidas y recomendaciones clave de agilidad de negocio en banca para VPs y ejecutivos: cómo apoyar a los equipos ya entrenados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="deck-stage.js"></script>
+<style>
+:root{
+  --bg:#0A1322;
+  --bg-2:#0E1A30;
+  --surface:#13243F;
+  --surface-2:#1A2F50;
+  --line:rgba(255,255,255,0.08);
+  --line-strong:rgba(255,255,255,0.16);
+  --ink:#EAEEF5;
+  --ink-dim:#A6B2C7;
+  --ink-mute:#6E7C95;
+  --green:#22B45C;
+  --green-soft:#2DD37A;
+  --green-deep:#0F6B36;
+  --gold:#E8B842;
+  --red:#E0573F;
+  --navy-deep:#06101F;
+
+  --type-display: 96px;
+  --type-title: 64px;
+  --type-subtitle: 44px;
+  --type-body: 30px;
+  --type-mono: 26px;
+  --type-small: 24px;
+  --type-eyebrow: 22px;
+
+  --pad-top:90px;
+  --pad-bottom:80px;
+  --pad-x:110px;
+  --gap-title:40px;
+  --gap-item:24px;
+
+  --font-sans:'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, monospace;
+  --font-serif:'IBM Plex Serif', Georgia, serif;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--ink);font-family:var(--font-sans);}
+deck-stage{background:#000;}
+section{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:var(--type-body);
+  line-height:1.45;
+  padding:var(--pad-top) var(--pad-x) var(--pad-bottom);
+  overflow:hidden;
+  position:relative;
+}
+
+/* common chrome */
+.chrome-top{
+  position:absolute; top:36px; left:var(--pad-x); right:var(--pad-x);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--font-mono); font-size:18px; color:var(--ink-mute);
+  letter-spacing:0.04em;
+}
+.chrome-top .mark{display:flex;align-items:center;gap:14px;}
+.chrome-top .mark .dot{width:10px;height:10px;background:var(--green);display:inline-block;}
+.chrome-top .mark b{color:var(--ink-dim);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;}
+.chrome-top .meta{display:flex;gap:28px;}
+.chrome-top .meta span::before{content:"//";color:var(--ink-mute);margin-right:8px;}
+.chrome-bot{
+  position:absolute; bottom:32px; left:var(--pad-x); right:var(--pad-x);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--font-mono); font-size:16px; color:var(--ink-mute);
+  letter-spacing:0.06em; text-transform:uppercase;
+}
+
+/* type system */
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:var(--type-eyebrow);
+  color:var(--green);
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  margin:0 0 var(--gap-title);
+  display:flex; align-items:center; gap:18px;
+}
+.eyebrow::before{content:"";width:48px;height:2px;background:var(--green);}
+h1.title{
+  font-size:var(--type-title);
+  line-height:1.05;
+  font-weight:600;
+  letter-spacing:-0.02em;
+  margin:0 0 var(--gap-title);
+  color:var(--ink);
+  max-width:1500px;
+  text-wrap:balance;
+}
+h1.display{
+  font-size:var(--type-display);
+  line-height:1.0;
+  font-weight:600;
+  letter-spacing:-0.035em;
+  margin:0 0 var(--gap-title);
+}
+h2.subtitle{
+  font-size:var(--type-subtitle);
+  line-height:1.15;
+  font-weight:400;
+  margin:0 0 var(--gap-item);
+  color:var(--ink);
+  letter-spacing:-0.01em;
+}
+.lede{ font-size:36px; line-height:1.4; color:var(--ink-dim); max-width:1400px; }
+.body{ font-size:var(--type-body); color:var(--ink-dim); }
+.mono{ font-family:var(--font-mono); }
+.green{ color:var(--green); }
+.gold{ color:var(--gold); }
+.dim{ color:var(--ink-mute); }
+em{ font-family:var(--font-serif); font-style:italic; color:var(--ink); font-weight:500;}
+
+/* utility blocks */
+.tag{
+  display:inline-block;
+  font-family:var(--font-mono);
+  font-size:18px;
+  letter-spacing:0.06em;
+  padding:6px 12px;
+  border:1px solid var(--green);
+  color:var(--green);
+  text-transform:uppercase;
+}
+
+.num-big{
+  font-family:var(--font-mono);
+  font-size:240px;
+  line-height:0.9;
+  font-weight:500;
+  color:var(--green);
+  letter-spacing:-0.04em;
+}
+
+/* layout helpers */
+.grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;}
+.grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+.grid-4{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+
+.card{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  padding:32px 36px;
+}
+.card .lbl{
+  font-family:var(--font-mono); font-size:18px;
+  color:var(--green); letter-spacing:0.08em; text-transform:uppercase;
+  margin-bottom:14px;
+}
+.card h3{
+  font-size:32px; font-weight:500; margin:0 0 12px;
+  letter-spacing:-0.01em;
+}
+.card p{ font-size:24px; color:var(--ink-dim); margin:0; line-height:1.4;}
+
+ul.bare{ list-style:none; padding:0; margin:0;}
+ul.bare li{ padding:14px 0; border-bottom:1px solid var(--line); display:flex; gap:20px; align-items:baseline;}
+ul.bare li:last-child{ border-bottom:none;}
+ul.bare li::before{
+  content:">";
+  color:var(--green);
+  font-family:var(--font-mono);
+  font-weight:600;
+}
+
+ul.check{ list-style:none; padding:0; margin:0; }
+ul.check li{
+  padding:18px 0; border-bottom:1px solid var(--line);
+  display:grid; grid-template-columns:56px 1fr; gap:18px; align-items:baseline;
+  font-size:30px;
+}
+ul.check li:last-child{ border-bottom:none;}
+ul.check li::before{
+  content:"[\00a0\00a0]";
+  font-family:var(--font-mono);
+  color:var(--green);
+  font-size:22px;
+  white-space:nowrap;
+}
+
+table.t{
+  width:100%; border-collapse:collapse;
+  font-size:24px;
+}
+table.t th, table.t td{
+  text-align:left; padding:9px 18px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+}
+table.t th{
+  font-family:var(--font-mono);
+  font-size:18px; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--green); font-weight:500;
+  border-bottom:1px solid var(--green);
+}
+table.t td.idx{ font-family:var(--font-mono); color:var(--ink-mute); width:80px;}
+table.t td.strat{ color:var(--ink); }
+
+/* problem / lesson slide spec */
+.problem{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:64px;
+  align-items:start;
+  margin-top:30px;
+}
+.problem .num{
+  font-family:var(--font-mono);
+  font-size:160px;
+  line-height:0.9;
+  color:var(--green);
+  font-weight:500;
+  letter-spacing:-0.03em;
+}
+.problem .num small{
+  display:block;
+  font-size:20px;
+  letter-spacing:0.1em;
+  color:var(--ink-mute);
+  text-transform:uppercase;
+  margin-top:14px;
+}
+
+/* qué hace el C-level · acciones concretas */
+.cdo{
+  margin-top:28px;
+  border:1px solid rgba(232,184,66,0.45);
+  border-left:3px solid var(--gold);
+  background:rgba(232,184,66,0.05);
+  padding:22px 28px 24px;
+}
+.cdo .h{
+  font-family:var(--font-mono); font-size:18px;
+  letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:16px;
+}
+.cdo ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:12px;}
+.cdo li{
+  font-size:23px; line-height:1.32; color:var(--ink);
+  padding-left:28px; position:relative;
+}
+.cdo li::before{ content:"▸"; position:absolute; left:0; color:var(--gold); font-family:var(--font-mono);}
+.cdo li b{ color:var(--gold); font-weight:600;}
+
+/* stats en fila compacta dentro de lección */
+.stat-row{ display:flex; gap:48px; margin-top:8px; }
+.stat-row .stat b{ font-size:48px; }
+
+/* section title slide */
+section.section{
+  background:
+    radial-gradient(ellipse at 30% 70%, rgba(34,180,92,0.12), transparent 60%),
+    var(--navy-deep);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+section.section .num{
+  font-family:var(--font-mono);
+  font-size:28px;
+  color:var(--green);
+  letter-spacing:0.2em;
+  margin-bottom:48px;
+}
+section.section h1{
+  font-size:120px;
+  font-weight:600;
+  letter-spacing:-0.03em;
+  line-height:0.95;
+  max-width:1500px;
+  margin:0 0 40px;
+}
+section.section .desc{
+  font-size:32px;
+  color:var(--ink-dim);
+  max-width:1100px;
+  line-height:1.4;
+}
+
+/* cover */
+section.cover{
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(34,180,92,0.18), transparent 55%),
+    radial-gradient(ellipse at 10% 100%, rgba(34,180,92,0.10), transparent 55%),
+    var(--navy-deep);
+  display:flex; flex-direction:column; justify-content:flex-end;
+}
+section.cover h1{
+  font-size:140px;
+  line-height:0.95;
+  font-weight:600;
+  letter-spacing:-0.04em;
+  margin:0 0 48px;
+  max-width:1600px;
+}
+section.cover h1 em{
+  font-family:var(--font-serif);
+  font-style:italic;
+  color:var(--green-soft);
+  font-weight:400;
+}
+section.cover .crumb{
+  font-family:var(--font-mono); font-size:22px;
+  color:var(--ink-dim); letter-spacing:0.12em; text-transform:uppercase;
+  display:flex; gap:24px; align-items:center;
+  margin-bottom:60px;
+}
+section.cover .crumb .pill{ background:var(--green); color:#001008; padding:8px 14px; font-weight:500;}
+section.cover .meta-row{
+  display:flex; justify-content:space-between; align-items:flex-end;
+  border-top:1px solid var(--line-strong);
+  padding-top:32px;
+}
+section.cover .meta-row .col{ font-family:var(--font-mono); font-size:18px; color:var(--ink-mute); letter-spacing:0.06em;}
+section.cover .meta-row .col b{ display:block; color:var(--ink); font-weight:500; font-size:22px; margin-top:6px; letter-spacing:0;}
+
+/* labelled stat */
+.stat{
+  border-left:2px solid var(--green); padding-left:24px;
+}
+.stat b{ display:block; font-family:var(--font-mono); font-size:64px; color:var(--ink); letter-spacing:-0.02em;}
+.stat span{ font-family:var(--font-mono); font-size:18px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-mute);}
+
+/* before / after · causa raíz / antídoto */
+.ba{ display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+.ba .col{
+  border:1px solid var(--line);
+  padding:30px 32px;
+  background:var(--bg-2);
+}
+.ba .col.bad{ border-color:rgba(224,87,63,0.5);}
+.ba .col.good{ border-color:rgba(34,180,92,0.7);}
+.ba .col .head{
+  font-family:var(--font-mono); font-size:18px;
+  letter-spacing:0.1em; text-transform:uppercase;
+  margin-bottom:16px;
+}
+.ba .col.bad .head{ color:var(--red);}
+.ba .col.good .head{ color:var(--green);}
+.ba .col p{ font-size:24px; color:var(--ink-dim); margin:0; line-height:1.4;}
+
+/* flow / secuencia */
+.flow{
+  display:flex; align-items:stretch; gap:12px; flex-wrap:wrap;
+  margin-top:36px;
+}
+.flow .step{
+  background:var(--bg-2); border:1px solid var(--line);
+  padding:22px 24px; flex:1 1 0; min-width:180px;
+  display:flex; flex-direction:column; gap:12px;
+}
+.flow .step .n{ font-family:var(--font-mono); font-size:20px; color:var(--green); }
+.flow .step .ln{ font-size:23px; line-height:1.25; color:var(--ink);}
+
+/* closing */
+section.close{
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(34,180,92,0.14), transparent 65%),
+    var(--navy-deep);
+  display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+}
+section.close blockquote{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-weight:400;
+  font-size:88px;
+  line-height:1.05;
+  color:var(--ink);
+  margin:0 0 48px;
+  max-width:1500px;
+  letter-spacing:-0.02em;
+}
+section.close blockquote em{ color:var(--green-soft); font-family:var(--font-serif); font-style:italic;}
+section.close cite{
+  font-family:var(--font-mono); font-size:22px;
+  color:var(--ink-mute); font-style:normal;
+  letter-spacing:0.1em; text-transform:uppercase;
+}
+section.close cite::before{ content:"— "; color:var(--green);}
+
+/* deck nav · navegación entre slides y hub */
+.deck-nav{
+  position:absolute;
+  top:14px;
+  right:24px;
+  display:flex;
+  gap:8px;
+  z-index:50;
+  font-family:var(--font-mono);
+  font-size:14px;
+}
+.deck-nav a{
+  color:var(--ink-mute);
+  text-decoration:none;
+  padding:5px 12px;
+  border:1px solid var(--line);
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  background:rgba(10,19,34,0.45);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  transition:color 0.15s, border-color 0.15s, background 0.15s;
+}
+.deck-nav a:hover{
+  color:var(--ink);
+  border-color:var(--green);
+  background:rgba(34,180,92,0.12);
+}
+
+/* botón de pantalla completa real (Fullscreen API) */
+.fs-btn{
+  position:fixed; bottom:18px; right:20px;
+  z-index:2147483647;
+  width:46px; height:46px; line-height:1;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-mono); font-size:20px;
+  color:var(--ink-mute); background:rgba(10,19,34,0.55);
+  border:1px solid var(--line-strong); border-radius:8px;
+  cursor:pointer;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  transition:color .15s, border-color .15s, background .15s;
+}
+.fs-btn:hover{ color:var(--ink); border-color:var(--green); background:rgba(34,180,92,0.16); }
+@media print{ .fs-btn{ display:none !important; } }
+
+/* señales de alerta por error */
+.signals{
+  margin-top:24px;
+  border:1px solid rgba(232,184,66,0.30);
+  border-left:3px solid var(--ink-mute);
+  background:rgba(255,255,255,0.02);
+  padding:20px 26px;
+}
+.signals .sig-h{
+  font-family:var(--font-mono); font-size:17px;
+  letter-spacing:0.06em; text-transform:uppercase;
+  color:var(--ink-dim); margin-bottom:14px;
+}
+.signals ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
+.signals li{ font-size:20px; line-height:1.3; color:var(--ink-dim); padding-left:26px; position:relative; }
+.signals li::before{ content:"\2691"; position:absolute; left:0; color:var(--gold); }
+
+/* revelado progresivo por clic / flecha */
+.frag{ opacity:0; transform:translateY(10px); transition:opacity .35s ease, transform .35s ease; }
+.frag.revealed{ opacity:1; transform:none; }
+@media print{ .frag{ opacity:1 !important; transform:none !important; } }
+deck-stage[noscale] .frag{ opacity:1 !important; transform:none !important; }
+
+/* pista de "hay más por revelar" */
+.frag-hint{
+  position:fixed; bottom:20px; left:22px; z-index:2147483646;
+  font-family:var(--font-mono); font-size:13px; letter-spacing:0.06em; text-transform:uppercase;
+  color:#6E7C95; background:rgba(10,19,34,0.55);
+  border:1px solid rgba(255,255,255,0.16); border-radius:999px;
+  padding:6px 14px; opacity:0; transition:opacity .25s ease; pointer-events:none;
+}
+body.has-frags .frag-hint{ opacity:1; }
+@media print{ .frag-hint{ display:none !important; } }
+
+
+/* slides de práctica · centrar verticalmente y llenar el alto */
+section.practice{ display:flex; flex-direction:column; justify-content:center; }
+section.practice .problem{ margin-top:0; gap:80px; }
+section.practice .problem > .num{ font-size:210px; }
+section.practice .grid-2{ gap:44px; }
+section.practice .card{ padding:44px 48px; min-height:420px; display:flex; flex-direction:column; }
+section.practice .card .lbl{ font-size:21px; margin-bottom:26px; }
+section.practice .card > p{ font-size:33px; line-height:1.45; color:var(--ink); }
+section.practice .card ul.meas{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:20px; }
+section.practice .card ul.meas li{ font-size:28px; line-height:1.3; color:var(--ink); padding-left:34px; position:relative; }
+section.practice .card ul.meas li::before{ content:"\25B8"; position:absolute; left:0; color:var(--green); font-family:var(--font-mono); }
+
+
+/* slides de error · centrar verticalmente y agrandar tipografía */
+section.errslide{ display:flex; flex-direction:column; justify-content:center; }
+section.errslide .problem{ margin-top:0; gap:80px; }
+section.errslide .problem > .num{ font-size:210px; }
+section.errslide .ba{ gap:40px; }
+section.errslide .ba .col{ padding:40px 44px; min-height:230px; }
+section.errslide .ba .col .head{ font-size:21px; margin-bottom:22px; }
+section.errslide .ba .col p{ font-size:31px; line-height:1.45; color:var(--ink); }
+section.errslide .signals{ margin-top:40px; padding:34px 44px; }
+section.errslide .signals .sig-h{ font-size:20px; margin-bottom:22px; }
+section.errslide .signals li{ font-size:26px; line-height:1.35; padding-left:34px; }
+
+
+/* slides de lección · centrar verticalmente y agrandar tipografía */
+section.lesson{ display:flex; flex-direction:column; justify-content:center; }
+section.lesson .problem{ margin-top:0; gap:80px; }
+section.lesson .problem > .num{ font-size:210px; }
+section.lesson .body{ font-size:32px; line-height:1.5; }
+section.lesson .stat-row{ margin-top:18px; }
+section.lesson .stat-row .stat b{ font-size:54px; }
+section.lesson .stat-row .stat span{ font-size:19px; }
+section.lesson .cdo{ padding:26px 34px 28px; }
+section.lesson .cdo .h{ font-size:19px; margin-bottom:18px; }
+section.lesson .cdo ul{ gap:14px; }
+section.lesson .cdo li{ font-size:25px; line-height:1.35; padding-left:30px; }
+
+
+/* centrado vertical para slides de texto/contenido suelto */
+section.vcenter{ display:flex; flex-direction:column; justify-content:center; }
+
+
+/* tipografía mayor en las slides centradas (tesis, mapa, síntesis, scorecard) */
+section.vcenter h1.title{ font-size:78px; }
+section.vcenter .lede{ font-size:42px; line-height:1.4; }
+section.vcenter .body{ font-size:34px; line-height:1.5; }
+section.vcenter ul.bare li{ font-size:33px; padding:18px 0; }
+section.vcenter .card{ padding:38px 40px; }
+section.vcenter .card .lbl{ font-size:20px; margin-bottom:18px; }
+section.vcenter .card h3{ font-size:38px; }
+section.vcenter .card p{ font-size:28px; line-height:1.45; }
+
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+<!-- 01 COVER -->
+<section class="cover" data-label="01 Portada">
+  <div class="crumb">
+    <span class="pill">SENSIBILIZACIÓN</span>
+    <span>Agilismo + IA aplicada · Sesión ejecutiva</span>
+  </div>
+  <h1>Tus equipos ya saben hacerlo.<br/>La pregunta ahora es <em>cómo los sostienes</em>.</h1>
+  <div class="meta-row">
+    <div class="col">PRESENTADO PARA<b>VPs y ejecutivos</b></div>
+    <div class="col">FORMATO<b>Sesión de cierre · lecciones + recomendaciones</b></div>
+    <div class="col">TEMA<b>Agilidad de negocio en banca</b></div>
+    <div class="col">PROGRAMA<b>Agilismo + IA aplicada</b></div>
+  </div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 02 Contexto -->
+<section data-label="02 Por qué esta sesión">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Agilismo + IA</b></div>
+    <div class="meta"><span>contexto · 01</span></div>
+  </div>
+  <p class="eyebrow">por qué esta sesión</p>
+  <h1 class="display">El cuello de botella<br/>ya <em>no es el equipo</em>.</h1>
+  <p class="lede">Tus equipos fueron entrenados en agilidad e inteligencia artificial aplicada. A partir de aquí, la velocidad que entreguen no depende de su técnica: depende de las decisiones que tomas tú sobre estructura, presupuesto, prioridad y gobierno. Esta sesión es sobre tu palanca, no la de ellos.</p>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>02 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 03 Tesis -->
+<section class="vcenter" data-label="03 Tesis">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Agilismo + IA</b></div>
+    <div class="meta"><span>tesis</span></div>
+  </div>
+  <p class="eyebrow">la tesis de toda la sesión</p>
+  <h1 class="title">La agilidad que funciona en banca es agilidad de <em>modelo operativo</em>, no solo de equipos.</h1>
+  <div class="grid-2" style="margin-top:32px;">
+    <div>
+      <p class="lede" style="margin-top:0">Adoptar reuniones y eventos ágiles no mueve la aguja si el negocio sigue operando por áreas separadas y presupuestos anuales fijos. La velocidad del equipo se diluye en las entregas de un área a otra.</p>
+    </div>
+    <div>
+      <ul class="bare">
+        <li>Equipos rápidos sobre un sistema lento producen frustración, no resultados</li>
+        <li>El dinero y la gente deben seguir al valor, no al organigrama</li>
+        <li>Riesgo y cumplimiento dentro del trabajo, no como un permiso al final</li>
+        <li>Sin reducir la complejidad, ser ágil solo acelera el caos</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>03 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 04 Mapa de la sesión -->
+<section class="vcenter" data-label="04 Mapa">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Agilismo + IA</b></div>
+    <div class="meta"><span>mapa</span></div>
+  </div>
+  <p class="eyebrow">qué cubre esta sesión</p>
+  <h1 class="title">Cuatro bloques. Todo orientado a tu decisión.</h1>
+  <div class="grid-4" style="margin-top:40px;">
+    <div class="card"><div class="lbl">bloque 01</div><h3>10 lecciones</h3><p>Lo que sabemos que distingue agilidad real de "proyectos ágiles".</p></div>
+    <div class="card"><div class="lbl">bloque 02</div><h3>6 errores</h3><p>Los fallos recurrentes, su causa de fondo y el antídoto.</p></div>
+    <div class="card"><div class="lbl">bloque 03</div><h3>Prácticas + métricas</h3><p>La secuencia que sí acelera y qué medir en cada paso.</p></div>
+    <div class="card"><div class="lbl">bloque 04</div><h3>Lista ejecutiva</h3><p>Doce preguntas para auditar tu propia transformación.</p></div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>04 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 05 SECTION: 10 lecciones -->
+<section class="section" data-label="05 Sección Lecciones">
+  <div class="num">BLOQUE 01 · 10 LECCIONES</div>
+  <h1>Las diez lecciones<br/>con evidencia.</h1>
+  <p class="desc">Lo que la práctica acumulada de transformaciones bancarias nos enseña sobre qué separa la agilidad que entrega valor de la que solo agrega reuniones. Cada lección es una palanca que controlas desde tu rol.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 06 L01 -->
+<section class="lesson" data-label="06 Lección 01">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>10 lecciones</b></div>
+    <div class="meta"><span>lección 01</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">01<small>modelo operativo</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:18px;">Agilidad es de modelo operativo, no solo de equipos.</h1>
+      <p class="body">Las transformaciones que funcionan no se limitan a hacer reuniones ágiles: reorganizan el negocio alrededor de equipos conectados al cliente. Mientras coexistan áreas separadas y presupuestos fijos, la velocidad del equipo se pierde en las entregas entre áreas.</p>
+      <div class="cdo frag">
+        <div class="h">El C-level, en concreto</div>
+        <ul>
+          <li>Aprueba en el próximo comité reorganizar <b>al menos un área completa</b> (negocio + operaciones + riesgo + tecnología) bajo un solo responsable de resultados — no más equipos aislados en tecnología.</li>
+          <li>Presenta resultados al directorio <b>por recorrido del cliente, no por área funcional</b>; cambia la plantilla del reporte ejecutivo este trimestre.</li>
+          <li>Por cada equipo de punta a punta que se crea, <b>elimina un comité de aprobación</b>: no suma gobierno, lo sustituye.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>06 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 07 L02 -->
+<section class="lesson" data-label="07 Lección 02">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>10 lecciones</b></div>
+    <div class="meta"><span>lección 02</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">02<small>recorrido del cliente</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:18px;">El diseño correcto empieza por el recorrido del cliente y el valor de punta a punta.</h1>
+      <p class="body">El banco gana velocidad cuando organiza equipos alrededor de misiones conectadas al cliente, no de funciones. Los equipos pequeños, multifuncionales y autoorganizados son la unidad de entrega más efectiva para problemas complejos.</p>
+      <div class="cdo frag">
+        <div class="h">El C-level, en concreto</div>
+        <ul>
+          <li>Nombra un <b>responsable único por recorrido del cliente</b>, con autoridad real sobre presupuesto y plan — un dueño, no un "coordinador" sin mando.</li>
+          <li>Sienta a riesgo, operaciones y tecnología <b>en el mismo equipo desde el día 1</b> y los evalúa por impacto en el cliente, no por entregables de su área.</li>
+          <li><b>Frena toda iniciativa</b> que no diga a qué recorrido del cliente pertenece ni con qué medida de cliente se evaluará.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>07 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 08 L03 -->
+<section class="lesson" data-label="08 Lección 03">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>10 lecciones</b></div>
+    <div class="meta"><span>lección 03</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">03<small>presupuesto dinámico</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:18px;">Priorizar cada trimestre y mover el presupuesto vale más que cualquier metodología.</h1>
+      <p class="body">Cambiar el presupuesto anual por una sola agenda de trabajo, revisada cada trimestre, es la diferencia más grande entre agilidad real y "proyectos ágiles": el dinero y la gente siguen al valor, no al organigrama.</p>
+      <div class="cdo frag">
+        <div class="h">El C-level, en concreto</div>
+        <ul>
+          <li><b>Preside personalmente una revisión trimestral</b> de prioridades y capacidad, y deja de aprobar presupuestos anuales cerrados por área.</li>
+          <li>En cada revisión <b>mueve gente entre equipos</b> según el valor demostrado y <b>cancela al menos una iniciativa</b> sin caso de valor claro.</li>
+          <li>Financia <b>equipos estables, no proyectos</b>: defiende esa decisión ante el directorio en lugar de pedir justificaciones proyecto por proyecto.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>08 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 09 L04 -->
+<section class="lesson" data-label="09 Lección 04">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>10 lecciones</b></div>
+    <div class="meta"><span>lección 04</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">04<small>simplificar</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:14px;">Simplificar y limpiar lo viejo no es opcional: es el requisito previo de la velocidad.</h1>
+      <p class="body">La mayor parte del gasto de tecnología se va en "mantener el banco", restando capacidad a "cambiar el banco". Sin reducir la complejidad, ser ágil solo acelera el caos.</p>
+      <div class="stat-row">
+        <div class="stat"><b>50–80%</b><span>ahorro posible al simplificar el alta de clientes</span></div>
+        <div class="stat"><b>~15%</b><span>más productividad en dos años al simplificar a escala</span></div>
+      </div>
+      <div class="cdo frag">
+        <div class="h">El C-level, en concreto</div>
+        <ul>
+          <li>Asigna y <b>protege una parte del presupuesto (15–20%)</b> para simplificar y limpiar lo viejo, y se niega a recortarla cuando llega la presión por nuevas funciones.</li>
+          <li>Exige como <b>primer entregable el mapa de complejidad y de sistemas heredados</b> — antes que el plan de producto.</li>
+          <li><b>Reconoce y premia eliminar</b> sistemas, procesos y pasos, no solo lanzar cosas nuevas.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>09 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 10 L05 -->
+<section class="lesson" data-label="10 Lección 05">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>10 lecciones</b></div>
+    <div class="meta"><span>lección 05</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">05<small>cumplimiento integrado</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:18px;">La agilidad solo escala si riesgo, seguridad y cumplimiento están dentro del trabajo.</h1>
+      <p class="body">Gestión de riesgos de tecnología, resiliencia operativa y límites de tolerancia son exigibles. Los casos exitosos estandarizan entornos seguros listos para usar: el cumplimiento no es un permiso al final, es una capacidad integrada desde el diseño.</p>
+      <div class="cdo frag">
+        <div class="h">El C-level, en concreto</div>
+        <ul>
+          <li><b>Firma con el responsable de riesgo y de seguridad un estándar de "entorno seguro listo para usar"</b>, con controles y plantillas ya aprobadas, y exige medir qué porcentaje de los cambios pasa por controles automáticos.</li>
+          <li><b>Elimina la aprobación manual caso por caso</b> para cambios de bajo riesgo; reserva la revisión humana solo para lo que de verdad la necesita.</li>
+          <li>Sienta a <b>riesgo y cumplimiento dentro del equipo de producto</b>, no en un comité que revisa al final.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>10 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 11 L06 -->
+<section class="lesson" data-label="11 Lección 06">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>10 lecciones</b></div>
+    <div class="meta"><span>lección 06</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">06<small>talento interno</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:14px;">El talento propio importa más que el tamaño de la oficina de proyectos.</h1>
+      <p class="body">El riesgo sube cuando la mayor parte de la capacidad está tercerizada. La agilidad bancaria necesita conocimiento y capacidad de ejecución propios: hay que separar lo que es genérico de lo que es estratégico, y poner adentro lo estratégico.</p>
+      <div class="stat-row">
+        <div class="stat"><b>≥50%</b><span>del equipo de transformación, interno</span></div>
+        <div class="stat"><b>~75%</b><span>de quienes construyen, no solo coordinan</span></div>
+      </div>
+      <div class="cdo frag">
+        <div class="h">El C-level, en concreto</div>
+        <ul>
+          <li><b>Fija y reporta en comité la proporción interno/externo</b> (meta: 50% o más interno) como una medida más de la transformación.</li>
+          <li><b>Pon adentro producto, arquitectura, datos y plataforma</b>: pasa este año los roles estratégicos de proveedor a planilla propia.</li>
+          <li><b>Frena nuevos contratos con terceros</b> en cualquier capacidad declarada estratégica.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>11 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 12 L07 -->
+<section class="lesson" data-label="12 Lección 07">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>10 lecciones</b></div>
+    <div class="meta"><span>lección 07</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">07<small>medir lo correcto</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:18px;">No se gobierna la agilidad con medidas de actividad: mide flujo, estabilidad y valor.</h1>
+      <p class="body">El patrón correcto combina tres familias: <b>entrega</b> (tiempo de ciclo, frecuencia con que se publica, fallos al cambiar, tiempo de recuperación), <b>cliente</b> (satisfacción, adopción, conversión, costo de servir) y <b>economía</b> (valor capturado). Las tres, o ninguna gobierna.</p>
+      <div class="cdo frag">
+        <div class="h">El C-level, en concreto</div>
+        <ul>
+          <li><b>Saca del tablero ejecutivo los "puntos de historia" y el "número de equipos"</b> y los reemplaza por las tres familias de medidas.</li>
+          <li><b>Exige punto de partida y meta por recorrido del cliente</b> como condición para aprobar cualquier inversión.</li>
+          <li><b>Abre cada revisión preguntando por tiempo de ciclo, satisfacción del cliente y valor capturado</b> — no por el avance porcentual del plan.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>12 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 13 L08 -->
+<section class="lesson" data-label="13 Lección 08">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>10 lecciones</b></div>
+    <div class="meta"><span>lección 08</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">08<small>coordinación</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:18px;">Los pilotos enseñan, pero no escalan sin coordinación explícita entre equipos.</h1>
+      <p class="body">Al crecer reaparecen los mismos problemas: dependencias entre áreas, falta de visión compartida y la tensión entre más velocidad y más reuniones. La coordinación se diseña como una capacidad de primer orden; no se improvisa cuando aparece el dolor.</p>
+      <div class="cdo frag">
+        <div class="h">El C-level, en concreto</div>
+        <ul>
+          <li><b>Financia y nombra roles de coordinación permanentes</b> (líderes de equipo, de disciplina y arquitectos) como estructura, no como esfuerzo temporal.</li>
+          <li><b>Preside el foro de dependencias entre equipos</b> y fija un plazo de resolución (por ejemplo, menos de 5 días) que se mide y se reporta.</li>
+          <li><b>Toma personalmente las decisiones de desempate</b> entre equipos en lugar de dejar que suban sin dueño.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>13 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 14 L09 -->
+<section class="lesson" data-label="14 Lección 09">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>10 lecciones</b></div>
+    <div class="meta"><span>lección 09</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">09<small>plataforma</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:18px;">La ingeniería moderna acelera solo cuando se vuelve una plataforma lista para usar.</h1>
+      <p class="body">Acelerar de verdad es pasar de publicar una vez al mes a varias veces al día, y de preparar entornos en semanas a hacerlo en minutos. No basta automatizar: hay que volver el "camino seguro" el camino más fácil para todo equipo.</p>
+      <div class="cdo frag">
+        <div class="h">El C-level, en concreto</div>
+        <ul>
+          <li><b>Financia un equipo de plataforma como un producto interno</b>, con los demás equipos como clientes y compromisos de servicio claros — no como un grupo de soporte.</li>
+          <li>Pon como <b>meta de negocio el tiempo de preparar un entorno</b> (de semanas a minutos) y el <b>porcentaje de tareas que el equipo resuelve solo</b>, y revísalos en comité.</li>
+          <li><b>Ordena eliminar los pedidos manuales</b> para tareas estándar y exige medir cuánto ya está automatizado.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>14 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 15 L10 -->
+<section class="lesson" data-label="15 Lección 10">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>10 lecciones</b></div>
+    <div class="meta"><span>lección 10</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">10<small>cultura</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:14px;">La cultura cambia cuando cambian las decisiones, los roles, los eventos y el aprendizaje.</h1>
+      <p class="body">La cultura no es una campaña de comunicación: es gobierno, acompañamiento, formación, transparencia y refuerzo de conductas. Tu conducta visible como ejecutivo es parte del diseño cultural.</p>
+      <div class="stat-row">
+        <div class="stat"><b>92%</b><span>subestima el esfuerzo de gestionar el cambio</span></div>
+        <div class="stat"><b>82%</b><span>cita el apoyo de la gerencia como crítico</span></div>
+      </div>
+      <div class="cdo frag">
+        <div class="h">El C-level, en concreto</div>
+        <ul>
+          <li><b>Aparece en las demostraciones y reuniones de equipo</b> de forma recurrente y <b>admite en público</b> una decisión propia que salió mal.</li>
+          <li><b>Presupuesta formación y acompañamiento</b> y <b>protege en agenda el tiempo para aprender</b>; reporta qué porcentaje de los roles clave ya está formado.</li>
+          <li><b>Reconoce en comité los experimentos que fallaron bien hechos</b>, no solo las entregas exitosas.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>15 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 16 Síntesis lecciones -->
+<section class="vcenter" data-label="16 Síntesis">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>10 lecciones</b></div>
+    <div class="meta"><span>síntesis</span></div>
+  </div>
+  <p class="eyebrow">la idea que une las diez</p>
+  <h1 class="title">La agilidad de negocio opera como <em>sistema</em>, no como serie de eventos.</h1>
+  <p class="lede" style="margin-top:8px;">La secuencia que aparece en los casos exitosos siempre es la misma: prioridad estratégica clara → presupuesto que se mueve → equipos de punta a punta → plataforma de ingeniería y controles integrados → entregas pequeñas y frecuentes → información de retorno medida → reasignación de gente cada trimestre.</p>
+  <p class="body" style="margin-top:32px;">Tres capas se sostienen entre sí: la capa <span class="green">operativa</span> (equipos y prioridades), la capa de <span class="green">ingeniería</span> (plataforma y publicación) y la capa de <span class="green">control</span> (riesgo y cumplimiento) — que ya no puede estar fuera del trabajo.</p>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>16 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 17 SECTION: errores -->
+<section class="section" data-label="17 Sección Errores">
+  <div class="num">BLOQUE 02 · 6 ERRORES RECURRENTES</div>
+  <h1>Errores recurrentes<br/>y causas de fondo.</h1>
+  <p class="desc">Los seis patrones de fallo que más veces hemos visto descarrilar transformaciones bancarias. Para cada uno: la causa de fondo que lo produce y el antídoto concreto que lo previene.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 18 Error 01 -->
+<section class="errslide" data-label="18 Error 01">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>6 errores recurrentes</b></div>
+    <div class="meta"><span>error 01 / 06</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">01<small>error</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:18px;">Confundir adoptar eventos con rediseñar el banco.</h1>
+      <div class="ba">
+        <div class="col bad frag">
+          <div class="head">causa de fondo</div>
+          <p>Mantener áreas separadas, responsabilidad fragmentada y presupuesto anual mientras solo se rebautizan los equipos.</p>
+        </div>
+        <div class="col good frag">
+          <div class="head">antídoto</div>
+          <p>El primer entregable no es el manual ágil, sino el mapa de flujos de valor, responsables, dependencias y medidas.</p>
+        </div>
+      </div>
+      <div class="signals frag">
+        <div class="sig-h">Señales para identificar o anticipar este error</div>
+        <ul>
+          <li>Hay dailies y retrospectivas en todas partes, pero el presupuesto se sigue aprobando una vez al año.</li>
+          <li>Los equipos cambiaron de nombre, pero los jefes y las rutas de aprobación son los mismos de antes.</li>
+          <li>Nadie sabe decir qué flujo de valor del cliente mejora cada equipo.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>18 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 19 Error 02 -->
+<section class="errslide" data-label="19 Error 02">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>6 errores recurrentes</b></div>
+    <div class="meta"><span>error 02 / 06</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">02<small>error</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:18px;">Tratar la limpieza de lo viejo como una "fase posterior".</h1>
+      <div class="ba">
+        <div class="col bad frag">
+          <div class="head">causa de fondo</div>
+          <p>Presión por victorias rápidas de pantalla sin tocar el núcleo, las integraciones, los datos ni los procesos.</p>
+        </div>
+        <div class="col good frag">
+          <div class="head">antídoto</div>
+          <p>Reservar capacidad explícita para simplificar, estandarizar y reutilizar desde el día uno.</p>
+        </div>
+      </div>
+      <div class="signals frag">
+        <div class="sig-h">Señales para identificar o anticipar este error</div>
+        <ul>
+          <li>El plan solo tiene funciones nuevas; “simplificar” o “limpiar lo viejo” no aparece como partida.</li>
+          <li>Las demos lucen bien en pantalla, pero cada cambio en el núcleo tarda más que el anterior.</li>
+          <li>Se repite “eso lo vemos en una fase posterior” sobre integraciones, datos o procesos.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>19 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 20 Error 03 -->
+<section class="errslide" data-label="20 Error 03">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>6 errores recurrentes</b></div>
+    <div class="meta"><span>error 03 / 06</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">03<small>error</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:18px;">Dejar cumplimiento, riesgo y seguridad fuera de los equipos.</h1>
+      <div class="ba">
+        <div class="col bad frag">
+          <div class="head">causa de fondo</div>
+          <p>Control en cadena, con revisiones tardías y aprobaciones manuales al final del proceso.</p>
+        </div>
+        <div class="col good frag">
+          <div class="head">antídoto</div>
+          <p>Seguridad integrada al desarrollo, con controles automáticos, plantillas ya aprobadas y roles de riesgo y cumplimiento cerca del producto.</p>
+        </div>
+      </div>
+      <div class="signals frag">
+        <div class="sig-h">Señales para identificar o anticipar este error</div>
+        <ul>
+          <li>Riesgo y cumplimiento se enteran al final, en un comité de aprobación.</li>
+          <li>El tiempo de espera por aprobaciones manuales crece de una entrega a la siguiente.</li>
+          <li>Los mismos controles se rehacen a mano en cada proyecto.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>20 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 21 Error 04 -->
+<section class="errslide" data-label="21 Error 04">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>6 errores recurrentes</b></div>
+    <div class="meta"><span>error 04 / 06</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">04<small>error</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:18px;">Depender de terceros para capacidades estratégicas.</h1>
+      <div class="ba">
+        <div class="col bad frag">
+          <div class="head">causa de fondo</div>
+          <p>Responder a la falta de talento digital con tercerización masiva y responsabilidad difusa.</p>
+        </div>
+        <div class="col good frag">
+          <div class="head">antídoto</div>
+          <p>Separar lo genérico de lo estratégico y poner adentro la ejecución y el conocimiento clave.</p>
+        </div>
+      </div>
+      <div class="signals frag">
+        <div class="sig-h">Señales para identificar o anticipar este error</div>
+        <ul>
+          <li>Las decisiones de arquitectura dependen de un proveedor que podría irse mañana.</li>
+          <li>Nadie de planta propia puede explicar cómo funciona el sistema central.</li>
+          <li>En los roles clave hay más externos que internos.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>21 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 22 Error 05 -->
+<section class="errslide" data-label="22 Error 05">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>6 errores recurrentes</b></div>
+    <div class="meta"><span>error 05 / 06</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">05<small>error</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:18px;">Muchos pilotos, ningún escalado.</h1>
+      <div class="ba">
+        <div class="col bad frag">
+          <div class="head">causa de fondo</div>
+          <p>Lanzar pilotos prometedores sin un mecanismo para llevarlos a escala en prioridades, arquitectura y talento.</p>
+        </div>
+        <div class="col good frag">
+          <div class="head">antídoto</div>
+          <p>Pasar del piloto a un modelo que se replica: componentes reutilizables, revisión trimestral y criterios claros de réplica.</p>
+        </div>
+      </div>
+      <div class="signals frag">
+        <div class="sig-h">Señales para identificar o anticipar este error</div>
+        <ul>
+          <li>Hay varios pilotos “exitosos” que llevan meses sin pasar a producción ni replicarse.</li>
+          <li>Cada equipo resuelve lo mismo desde cero; no hay componentes reutilizables.</li>
+          <li>No existe un criterio escrito para decidir qué piloto se escala y cuál se descarta.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>22 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 23 Error 06 -->
+<section class="errslide" data-label="23 Error 06">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>6 errores recurrentes</b></div>
+    <div class="meta"><span>error 06 / 06</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">06<small>error</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:18px;">Medir puntos de historia, número de equipos o eventos en vez de resultados.</h1>
+      <div class="ba">
+        <div class="col bad frag">
+          <div class="head">causa de fondo</div>
+          <p>Es fácil medir la actividad interna y difícil conectar el producto con los resultados, el cliente y la resiliencia.</p>
+        </div>
+        <div class="col good frag">
+          <div class="head">antídoto</div>
+          <p>Un tablero mínimo común para toda iniciativa crítica, con punto de partida y revisión trimestral.</p>
+        </div>
+      </div>
+      <div class="signals frag">
+        <div class="sig-h">Señales para identificar o anticipar este error</div>
+        <ul>
+          <li>El reporte al comité muestra puntos de historia y número de equipos, no impacto en cliente o negocio.</li>
+          <li>Nadie conecta una iniciativa con su efecto en ingresos, costo o satisfacción.</li>
+          <li>Se afirma “vamos rápido” sin un punto de partida ni una meta por recorrido.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>23 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 24 SECTION: prácticas -->
+<section class="section" data-label="24 Sección Prácticas">
+  <div class="num">BLOQUE 03 · PRÁCTICAS + MÉTRICAS</div>
+  <h1>Lo que sí<br/>acelera resultados.</h1>
+  <p class="desc">No es elegir una metodología: es construir una columna vertebral de ejecución. La secuencia, las prácticas con evidencia y las medidas que conectan la entrega con el negocio.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 25 Secuencia -->
+<section data-label="25 Secuencia">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Prácticas + métricas</b></div>
+    <div class="meta"><span>la columna vertebral</span></div>
+  </div>
+  <p class="eyebrow">la secuencia que se repite en los casos exitosos</p>
+  <h1 class="title">Primero el sistema. La metodología viene después.</h1>
+  <div class="flow">
+    <div class="step"><span class="n">01</span><span class="ln">Estrategia y nivel de riesgo aceptado</span></div>
+    <div class="step"><span class="n">02</span><span class="ln">Prioridades trimestrales y presupuesto que se mueve</span></div>
+    <div class="step"><span class="n">03</span><span class="ln">Flujos de valor y equipos de producto de punta a punta</span></div>
+    <div class="step"><span class="n">04</span><span class="ln">Plataforma de ingeniería con seguridad integrada</span></div>
+    <div class="step"><span class="n">05</span><span class="ln">Controles de riesgo y cumplimiento dentro del trabajo</span></div>
+    <div class="step"><span class="n">06</span><span class="ln">Entregas pequeñas y frecuentes</span></div>
+    <div class="step"><span class="n">07</span><span class="ln">Medidas de flujo, cliente, resiliencia y costo</span></div>
+  </div>
+  <p class="body" style="margin-top:40px;">Empieza por los recorridos del cliente y los flujos de valor; reordena prioridades y presupuesto; fija estándares de ingeniería y control; y solo entonces haz crecer la organización.</p>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>25 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 26 Práctica 01 -->
+<section class="practice" data-label="26 Práctica 01">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Prácticas + métricas</b></div>
+    <div class="meta"><span>práctica 01 / 08</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">01<small>práctica</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:36px;">Equipos multifuncionales con una medida compartida</h1>
+      <div class="grid-2">
+        <div class="card frag"><div class="lbl">qué ha demostrado</div><p>Reducen las entregas entre áreas y mejoran la colaboración, la prioridad y la velocidad.</p></div>
+        <div class="card frag">
+          <div class="lbl">medidas recomendadas</div>
+          <ul class="meas">
+            <li>Tiempo de ciclo por recorrido</li>
+            <li>entregas entre áreas por iniciativa</li>
+            <li>cumplimiento de lo prometido</li>
+            <li>satisfacción del cliente</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>26 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 27 Práctica 02 -->
+<section class="practice" data-label="27 Práctica 02">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Prácticas + métricas</b></div>
+    <div class="meta"><span>práctica 02 / 08</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">02<small>práctica</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:36px;">Prioridades trimestrales y presupuesto que se mueve</h1>
+      <div class="grid-2">
+        <div class="card frag"><div class="lbl">qué ha demostrado</div><p>Hace visible la capacidad, reduce duplicidades y lleva los recursos hacia el valor.</p></div>
+        <div class="card frag">
+          <div class="lbl">medidas recomendadas</div>
+          <ul class="meas">
+            <li>% de gente reasignada por trimestre</li>
+            <li>tiempo de aprobación</li>
+            <li>% de iniciativas sin caso de valor</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>27 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 28 Práctica 03 -->
+<section class="practice" data-label="28 Práctica 03">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Prácticas + métricas</b></div>
+    <div class="meta"><span>práctica 03 / 08</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">03<small>práctica</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:36px;">Simplificar recorridos, plataformas y procesos</h1>
+      <div class="grid-2">
+        <div class="card frag"><div class="lbl">qué ha demostrado</div><p>Libera capacidad y baja el costo estructural.</p></div>
+        <div class="card frag">
+          <div class="lbl">medidas recomendadas</div>
+          <ul class="meas">
+            <li>Pasos por recorrido</li>
+            <li>costo de servir</li>
+            <li>tiempo hasta el “sí”</li>
+            <li>retrabajo</li>
+            <li>errores operativos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>28 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 29 Práctica 04 -->
+<section class="practice" data-label="29 Práctica 04">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Prácticas + métricas</b></div>
+    <div class="meta"><span>práctica 04 / 08</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">04<small>práctica</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:36px;">Automatización de pruebas y despliegues, con entregas pequeñas</h1>
+      <div class="grid-2">
+        <div class="card frag"><div class="lbl">qué ha demostrado</div><p>Aceleran sin deteriorar la estabilidad cuando hay disciplina.</p></div>
+        <div class="card frag">
+          <div class="lbl">medidas recomendadas</div>
+          <ul class="meas">
+            <li>Frecuencia con que se publica</li>
+            <li>tiempo de ciclo</li>
+            <li>fallos al cambiar</li>
+            <li>tiempo de recuperación</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>29 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 30 Práctica 05 -->
+<section class="practice" data-label="30 Práctica 05">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Prácticas + métricas</b></div>
+    <div class="meta"><span>práctica 05 / 08</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">05<small>práctica</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:36px;">Plataformas internas listas para usar y seguras</h1>
+      <div class="grid-2">
+        <div class="card frag"><div class="lbl">qué ha demostrado</div><p>Reducen los tiempos muertos de preparar entornos y poner en marcha, de semanas a horas o minutos.</p></div>
+        <div class="card frag">
+          <div class="lbl">medidas recomendadas</div>
+          <ul class="meas">
+            <li>Tiempo de preparar un entorno</li>
+            <li>% de entornos que el equipo crea solo</li>
+            <li>% de plantillas ya aprobadas</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>30 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 31 Práctica 06 -->
+<section class="practice" data-label="31 Práctica 06">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Prácticas + métricas</b></div>
+    <div class="meta"><span>práctica 06 / 08</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">06<small>práctica</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:36px;">Reutilizar con servicios y plataformas comunes</h1>
+      <div class="grid-2">
+        <div class="card frag"><div class="lbl">qué ha demostrado</div><p>Acelera el crecimiento y reduce la duplicación.</p></div>
+        <div class="card frag">
+          <div class="lbl">medidas recomendadas</div>
+          <ul class="meas">
+            <li>% de servicios reutilizables</li>
+            <li>% de componentes compartidos</li>
+            <li>tiempo de integración con terceros</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>31 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 32 Práctica 07 -->
+<section class="practice" data-label="32 Práctica 07">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Prácticas + métricas</b></div>
+    <div class="meta"><span>práctica 07 / 08</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">07<small>práctica</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:36px;">Escuchar al cliente de forma continua y experimentar</h1>
+      <div class="grid-2">
+        <div class="card frag"><div class="lbl">qué ha demostrado</div><p>Mueve los indicadores de alta de clientes, adopción y conversión.</p></div>
+        <div class="card frag">
+          <div class="lbl">medidas recomendadas</div>
+          <ul class="meas">
+            <li>Abandono</li>
+            <li>adopción digital</li>
+            <li>conversión</li>
+            <li>satisfacción del cliente</li>
+            <li>aumento de ingresos por experimento</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>32 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 33 Práctica 08 -->
+<section class="practice" data-label="33 Práctica 08">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Prácticas + métricas</b></div>
+    <div class="meta"><span>práctica 08 / 08</span></div>
+  </div>
+  <div class="problem">
+    <div class="num">08<small>práctica</small></div>
+    <div>
+      <h1 class="title" style="margin-bottom:36px;">Acompañamiento, formación y cambio de conducta</h1>
+      <div class="grid-2">
+        <div class="card frag"><div class="lbl">qué ha demostrado</div><p>La formación y el apoyo de la gerencia son factores críticos repetidos.</p></div>
+        <div class="card frag">
+          <div class="lbl">medidas recomendadas</div>
+          <ul class="meas">
+            <li>% de roles clave formados</li>
+            <li>tiempo hasta que el equipo es productivo</li>
+            <li>compromiso del equipo</li>
+            <li>rotación</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>33 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 34 Scorecard -->
+<section class="vcenter" data-label="34 Tablero">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Prácticas + métricas</b></div>
+    <div class="meta"><span>tablero ejecutivo</span></div>
+  </div>
+  <p class="eyebrow">tablero mínimo para el comité ejecutivo</p>
+  <h1 class="title" style="margin-bottom:24px;">Para cada recorrido crítico, revisa esto cada trimestre.</h1>
+  <div class="grid-3" style="margin-top:8px;">
+    <div class="card frag"><div class="lbl">flujo + estabilidad</div><p>Tiempo de ciclo · frecuencia con que se publica · fallos al cambiar · tiempo de recuperación</p></div>
+    <div class="card frag"><div class="lbl">cliente</div><p>Abandono y conversión del recorrido · satisfacción del cliente · adopción digital</p></div>
+    <div class="card frag"><div class="lbl">economía + control</div><p>Costo de servir · valor económico capturado · incidentes de control y cumplimiento · productividad del equipo</p></div>
+  </div>
+  <p class="body" style="margin-top:40px;">Esta combinación está más alineada con la evidencia que medir "velocidad ágil" por puntos de historia o número de equipos. Una vista integrada por recorrido, con punto de partida y revisión trimestral.</p>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>34 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 35 SECTION: lista ejecutiva -->
+<section class="section" data-label="35 Sección Lista">
+  <div class="num">BLOQUE 04 · LISTA EJECUTIVA</div>
+  <h1>Doce preguntas<br/>para auditarte.</h1>
+  <p class="desc">No para puntuar a los equipos: para puntuar las condiciones que tú controlas. Si una respuesta es "no", ahí está tu próxima decisión.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 36 Lista 1-6 -->
+<section data-label="36 Lista 1-6">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Lista ejecutiva</b></div>
+    <div class="meta"><span>preguntas 01–06</span></div>
+  </div>
+  <p class="eyebrow">lista ejecutiva · parte 1</p>
+  <ul class="check" style="margin-top:8px; font-size:26px;">
+    <li class="frag">¿Tenemos definidos y priorizados los recorridos del cliente que más mueven ingresos, costo, riesgo o satisfacción?</li>
+    <li class="frag">¿Cada recorrido tiene un responsable único que rinde cuentas junto con negocio, operaciones, riesgo y tecnología?</li>
+    <li class="frag">¿Revisamos prioridades y capacidad cada trimestre, o seguimos gobernando por presupuesto anual y proyectos fijos?</li>
+    <li class="frag">¿Existe una parte explícita del presupuesto para simplificar y limpiar lo viejo, con medidas de reducción de complejidad?</li>
+    <li class="frag">¿Riesgo, seguridad, arquitectura y cumplimiento están dentro del trabajo, con controles automáticos y plantillas ya aprobadas?</li>
+    <li class="frag">¿Las capacidades estratégicas de producto, arquitectura, datos y plataforma son en su mayoría internas?</li>
+  </ul>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>36 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 37 Lista 7-12 -->
+<section data-label="37 Lista 7-12">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Lista ejecutiva</b></div>
+    <div class="meta"><span>preguntas 07–12</span></div>
+  </div>
+  <p class="eyebrow">lista ejecutiva · parte 2</p>
+  <ul class="check" style="margin-top:8px; font-size:26px;">
+    <li class="frag">¿Los equipos resuelven solos entornos, despliegues y componentes estándar, o cada uno depende de pedidos manuales?</li>
+    <li class="frag">¿El comité recibe una vista integrada de flujo + estabilidad + cliente + costo + cumplimiento por recorrido?</li>
+    <li class="frag">¿Contamos con acompañamiento, formación y roles claros para los responsables de producto, los líderes de equipo y de disciplina?</li>
+    <li class="frag">¿Los pilotos tienen un plan para escalar, con coordinación entre equipos, componentes reutilizables y criterios de réplica?</li>
+    <li class="frag">¿Medimos reducción de entregas entre áreas, tiempos de aprobación, defectos e incidencias, no solo cantidad de trabajo?</li>
+    <li class="frag">¿La transformación cumple resiliencia operativa y control de proveedores de tecnología desde el diseño, no como arreglo posterior?</li>
+  </ul>
+  <div class="chrome-bot"><span>sensibilización estratégica</span><span>37 / 38</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 38 CLOSE -->
+<section class="close" data-label="38 Cierre">
+  <blockquote>La agilidad real no es <em>ir más rápido</em>.<br/>Es que el dinero, la gente y el control<br/>sigan al valor — y eso lo decides <em>tú</em>.</blockquote>
+  <cite>Sensibilización estratégica · Agilismo + IA aplicada</cite>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+</deck-stage>
+
+<button id="fsBtn" class="fs-btn" type="button" title="Pantalla completa (F)" aria-label="Pantalla completa">⛶</button>
+<script>
+(function(){
+  var btn = document.getElementById('fsBtn');
+  var el = document.documentElement;
+  var req = el.requestFullscreen || el.webkitRequestFullscreen;
+  var exit = document.exitFullscreen || document.webkitExitFullscreen;
+  if (!req) { btn.style.display = 'none'; return; }
+  function active(){ return document.fullscreenElement || document.webkitFullscreenElement; }
+  function toggle(){
+    if (active()) { exit.call(document); }
+    else { req.call(el).catch(function(){}); }
+  }
+  btn.addEventListener('click', toggle);
+  document.addEventListener('keydown', function(e){
+    if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) {
+      e.preventDefault(); toggle();
+    }
+  });
+  document.addEventListener('dblclick', function(e){ if (e.target !== btn) toggle(); });
+  function sync(){
+    var on = !!active();
+    btn.textContent = on ? '⤢' : '⛶';
+    btn.title = on ? 'Salir de pantalla completa (F)' : 'Pantalla completa (F)';
+  }
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('webkitfullscreenchange', sync);
+  sync();
+})();
+</script>
+
+<div class="frag-hint">clic / → para continuar</div>
+<script>
+/* Revelado progresivo coordinado con deck-stage (sin modificar el componente).
+   Intercepta avance hacia adelante (→ / Espacio / PageDown / clic) en fase de
+   captura: si la slide activa tiene un .frag oculto, lo revela y detiene el
+   evento; si no, deja que deck-stage cambie de slide. Al retroceder, la slide
+   se muestra completa. */
+(function(){
+  var deck = document.querySelector('deck-stage');
+  if (!deck) return;
+  function activeSlide(){ return document.querySelector('section[data-deck-active]'); }
+  function sections(){ return Array.prototype.slice.call(document.querySelectorAll('deck-stage > section')); }
+  function frags(s){ return s ? Array.prototype.slice.call(s.querySelectorAll('.frag')) : []; }
+  function nextHidden(s){
+    var fs = frags(s);
+    for (var i = 0; i < fs.length; i++) { if (!fs[i].classList.contains('revealed')) return fs[i]; }
+    return null;
+  }
+  function setAll(s, on){ frags(s).forEach(function(f){ f.classList.toggle('revealed', on); }); }
+  function updateHint(){
+    var s = activeSlide();
+    document.body.classList.toggle('has-frags', !!(s && nextHidden(s)));
+  }
+  function reveal(){
+    var s = activeSlide(); if (!s) return false;
+    var f = nextHidden(s);
+    if (f) { f.classList.add('revealed'); updateHint(); return true; }
+    return false;
+  }
+  var last = -1;
+  function onChange(){
+    var ss = sections(), s = activeSlide();
+    var idx = s ? ss.indexOf(s) : 0;
+    if (s) { if (last < 0 || idx >= last) setAll(s, false); else setAll(s, true); }
+    last = idx; updateHint();
+  }
+  deck.addEventListener('slidechange', onChange);
+  var t = setInterval(function(){ if (activeSlide()) { clearInterval(t); onChange(); } }, 50);
+
+  window.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var el = e.target;
+    if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Spacebar') {
+      if (reveal()) { e.preventDefault(); e.stopImmediatePropagation(); }
+    }
+  }, true);
+
+  window.addEventListener('click', function(e){
+    var el = e.target;
+    if (el && el.closest && el.closest('a,button,.fs-btn,.deck-nav,.frag-hint')) return;
+    if (e.clientX < window.innerWidth * 0.22) return; // zona izquierda reservada para retroceder
+    if (reveal()) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+})();
+</script>
+</body>
+</html>

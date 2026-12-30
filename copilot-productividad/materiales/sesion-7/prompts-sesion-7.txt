@@ -1,0 +1,682 @@
+PROMPTS DE LA SESIÓN 7
+================================================================================
+
+Total de prompts: 16
+
+INSTRUCCIONES:
+- Los textos entre [CORCHETES] son variables que debes reemplazar con tus datos.
+- Cada prompt tiene 2 variantes:
+  * Con licencia Microsoft 365 Copilot (Premium): referencia archivos con /
+  * Sin licencia: Copilot Chat (Basic): sube el archivo o pega su contenido
+- Abre Microsoft Copilot en https://copilot.cloud.microsoft e inicia sesión con tu cuenta institucional.
+- Lee la nota 'Antes de copiar el prompt' de cada variante.
+
+================================================================================
+
+
+LABORATORIO 1: Revisión de permisos del equipo
+--------------------------------------------------------------------------------
+Quién: Equipo de 3-5 personas
+Herramienta: SharePoint o OneDrive
+
+VARIANTE 1: Con licencia Microsoft 365 Copilot (Premium)
+
+ANTES DE COPIAR EL PROMPT:
+Reemplaza [PEGAR AQUÍ...] con la lista de 5 archivos que revisaste en SharePoint, indicando con quién está compartido cada uno. Reemplaza [ESPECIFICAR área] con tu área de trabajo (ej. Finanzas, RH, TI). Si aún no revisaste tus archivos, usa como ejemplo las filas de Inventario-Permisos-Excesivos.xlsx.
+
+PROMPT:
+He revisado los permisos de 5 archivos importantes del sitio de SharePoint de mi equipo. TAREA: ayúdame a analizar si estos permisos son excesivos y dame recomendaciones. INFORMACIÓN: [PEGAR AQUÍ: lista de 5 archivos con formato: Nombre del archivo | Compartido con (ej. 'Todos', 'Grupo X', 'Solo yo') | ¿Es necesario? (tu opinión inicial)]. CONTEXTO: trabajo en el área de [ESPECIFICAR área]. FORMATO: para cada archivo, dime si el permiso es adecuado o excesivo, y si es excesivo, qué cambio específico recomiendas (ej. 'Cambiar de Todos a Grupo Finanzas').
+
+--------------------------------------------------------------------------------
+
+VARIANTE 2: Sin licencia: Copilot Chat (Basic)
+
+ANTES DE COPIAR EL PROMPT:
+Reemplaza [ESPECIFICAR área] con tu área y [PEGAR...] con tu lista de archivos. Si aún no la tienes, copia 5 filas de Inventario-Permisos-Excesivos.xlsx.
+
+PROMPT:
+Revisé permisos de 5 archivos de SharePoint del área de [ESPECIFICAR área]. LISTA: [PEGAR: Archivo 1, compartido con Todos | Archivo 2, compartido con Grupo X | ...]. ¿Estos permisos son adecuados o excesivos? Dame recomendaciones específicas para cada archivo que tenga permisos excesivos.
+
+--------------------------------------------------------------------------------
+
+
+LABORATORIO 2: Detectar compartición excesiva
+--------------------------------------------------------------------------------
+Quién: Equipo de 3-5 personas
+Herramienta: SharePoint
+
+VARIANTE 1: Con licencia Microsoft 365 Copilot (Premium)
+
+ANTES DE COPIAR EL PROMPT:
+Descarga Inventario-Permisos-Excesivos.xlsx y complétalo con al menos 10 archivos de tu sitio (o usa las filas de ejemplo). Guárdalo en OneDrive o SharePoint y abre Microsoft Copilot (https://copilot.cloud.microsoft, inicia sesión con tu cuenta institucional). Escribe / y elige el archivo.
+
+PROMPT:
+Analiza el archivo /Inventario-Permisos-Excesivos.xlsx y resume: 1) Cuántos archivos están compartidos con 'Todos', 2) Cuántos tienen enlaces anónimos, 3) Qué archivos requieren acción inmediata para restringir permisos.
+
+--------------------------------------------------------------------------------
+
+VARIANTE 2: Sin licencia: Copilot Chat (Basic)
+
+ANTES DE COPIAR EL PROMPT:
+Reemplaza [PEGAR AQUÍ...] con la lista de archivos que revisaste (o con las filas de Inventario-Permisos-Excesivos.xlsx). Ejemplo: 'Archivo1.docx, Sí, No | Archivo2.xlsx, No, Sí | ...'
+
+PROMPT:
+Tengo una lista de 10 archivos de SharePoint con sus permisos actuales: [PEGAR AQUÍ: lista de archivos con formato: Nombre del archivo, Compartido con Todos (Sí/No), Tiene enlace anónimo (Sí/No)]. Analiza cuántos están compartidos con 'Todos', cuántos tienen enlaces anónimos, y dame recomendaciones de cuáles debo restringir primero.
+
+--------------------------------------------------------------------------------
+
+
+LABORATORIO 3: Copilot con archivos cifrados
+--------------------------------------------------------------------------------
+Quién: En parejas
+Herramienta: Word, una etiqueta de confidencialidad con cifrado y Microsoft Copilot
+
+VARIANTE 1: Con licencia Microsoft 365 Copilot (Premium)
+
+ANTES DE COPIAR EL PROMPT:
+Escribe / y elige el memo que te compartió tu compañero (Persona A). Si tu archivo tiene otro nombre, cámbialo en el prompt.
+
+PROMPT:
+Resume el contenido de /Memo-Confidencial-Estrategia.docx en 5 puntos.
+
+--------------------------------------------------------------------------------
+
+VARIANTE 2: Sin licencia: Copilot Chat (Basic)
+
+ANTES DE COPIAR EL PROMPT:
+Antes de enviar el prompt, sube el memo que te compartió tu compañero (Persona A) con el botón de adjuntar.
+
+PROMPT:
+Resume el contenido del archivo adjunto en 5 puntos.
+
+--------------------------------------------------------------------------------
+
+
+LABORATORIO 4: Controles del administrador sobre el alcance de Copilot
+--------------------------------------------------------------------------------
+Quién: Equipo de 3-5 personas
+Herramienta: Documentación oficial de Microsoft y consulta con TI o seguridad
+
+VARIANTE 1: Con licencia Microsoft 365 Copilot (Premium)
+
+ANTES DE COPIAR EL PROMPT:
+Este prompt no requiere archivo. Contrasta la respuesta con los enlaces de Microsoft Learn del laboratorio.
+
+PROMPT:
+Explícame en lenguaje sencillo dos controles del administrador de SharePoint que limitan el contenido que Microsoft 365 Copilot puede encontrar: la búsqueda restringida de SharePoint y la detección restringida de contenido. Para cada uno, dime qué hace, quién lo configura, si cambia los permisos de los archivos y cuándo conviene usarlo. Termina con 3 preguntas que puedo hacerle a TI para saber si mi organización los usa.
+
+--------------------------------------------------------------------------------
+
+VARIANTE 2: Sin licencia: Copilot Chat (Basic)
+
+ANTES DE COPIAR EL PROMPT:
+Este prompt no requiere archivo. Contrasta la respuesta con los enlaces de Microsoft Learn del laboratorio.
+
+PROMPT:
+¿Qué son la búsqueda restringida de SharePoint y la detección restringida de contenido en Microsoft 365? Explica en lenguaje sencillo qué hace cada una, si cambian los permisos de los archivos y cómo afectan a Microsoft 365 Copilot. Dame 3 preguntas para consultar a TI.
+
+--------------------------------------------------------------------------------
+
+
+LABORATORIO 5: Higiene de prompts
+--------------------------------------------------------------------------------
+Quién: Individual
+Herramienta: Microsoft 365 Copilot
+
+VARIANTE 1: Con licencia Microsoft 365 Copilot (Premium)
+
+ANTES DE COPIAR EL PROMPT:
+Reemplaza [PEGAR AQUÍ TU PROMPT ORIGINAL] con un prompt real que hayas usado en sesiones anteriores (1-6) o en tu trabajo diario. Asegúrate de que el prompt original contenga información sensible o tenga problemas de seguridad/privacidad.
+
+PROMPT:
+Revisa el documento /Principios-Higiene-Prompts.docx y resume los 5 principios clave de higiene de prompts. Luego analiza este prompt que usé antes y dime qué principio viola: '[PEGAR AQUÍ TU PROMPT ORIGINAL]'. Dame una versión mejorada del prompt que aplique el principio violado.
+
+--------------------------------------------------------------------------------
+
+VARIANTE 2: Sin licencia: Copilot Chat (Basic)
+
+ANTES DE COPIAR EL PROMPT:
+Reemplaza [PEGAR AQUÍ TU PROMPT ORIGINAL] con un prompt real de tu trabajo. Si contiene información muy sensible, reemplaza números, nombres y datos específicos con placeholders antes de pegarlo en Copilot Chat.
+
+PROMPT:
+Los 5 principios de higiene de prompts son: 1) No incluir información confidencial innecesaria, 2) Subir el archivo en lugar de pegar su contenido, 3) Ser específico, 4) Pedir que no revele datos sensibles en la respuesta, 5) Validar resultados. Analiza este prompt que usé antes: '[PEGAR AQUÍ TU PROMPT ORIGINAL]'. ¿Qué principio viola? Dame una versión mejorada que aplique ese principio.
+
+--------------------------------------------------------------------------------
+
+
+LABORATORIO 6: Consultar auditoría de Copilot
+--------------------------------------------------------------------------------
+Quién: Equipo de 3-5 personas (preferiblemente con un administrador o auditor)
+Herramienta: Microsoft Purview o documentación oficial
+
+VARIANTE 1: Con licencia Microsoft 365 Copilot (Premium)
+
+ANTES DE COPIAR EL PROMPT:
+Descarga Reporte-Auditoria-Copilot.xlsx (ejemplo educativo), guárdalo en OneDrive o SharePoint y abre Microsoft Copilot (https://copilot.cloud.microsoft, inicia sesión con tu cuenta institucional). Escribe / y elige el archivo. Si tu organización tiene acceso a Microsoft Purview, puedes exportar tus propios registros y analizarlos en su lugar.
+
+PROMPT:
+Analiza el archivo /Reporte-Auditoria-Copilot.xlsx y responde: 1) ¿Quién es el usuario con más interacciones de Copilot en el período?, 2) ¿Qué tipo de consulta es más común?, 3) ¿Qué archivos o recursos aparecen con más frecuencia?, 4) Dame 3 recomendaciones de seguridad basadas en estos patrones de uso.
+
+--------------------------------------------------------------------------------
+
+VARIANTE 2: Sin licencia: Copilot Chat (Basic)
+
+ANTES DE COPIAR EL PROMPT:
+Este prompt no requiere archivo: resume los datos de Reporte-Auditoria-Copilot.xlsx. Si tienes datos reales de tu organización, reemplázalos.
+
+PROMPT:
+Tengo un reporte de auditoría de Copilot con 20 interacciones de 5 usuarios en una semana. Los usuarios con más uso son: Usuario A (6 interacciones), Usuario B (4) y Usuario C (4). Los tipos de consulta más comunes son: Resumen (25%), Redacción (25%) y Análisis (20%). Los archivos consultados incluyen contratos (10%), hojas de cálculo de ventas, nómina y presupuesto (20%) y un memo confidencial de RH. ¿Qué 3 recomendaciones de seguridad me darías basándote en estos patrones?
+
+--------------------------------------------------------------------------------
+
+
+LABORATORIO 7: Guía de uso responsable del equipo
+--------------------------------------------------------------------------------
+Quién: Equipo de 3-5 personas
+Herramienta: Microsoft 365 Copilot
+
+VARIANTE 1: Con licencia Microsoft 365 Copilot (Premium)
+
+ANTES DE COPIAR EL PROMPT:
+Reemplaza [ESPECIFICAR: ej. Recursos Humanos, Finanzas, Auditoría Interna, TI] con el nombre de tu área. Copilot generará una guía genérica; debes revisarla y ajustarla según las políticas de tu organización.
+
+PROMPT:
+Actúa como asesor de seguridad de información y uso responsable de IA. CONTEXTO: trabajo en el área de [ESPECIFICAR: ej. Recursos Humanos, Finanzas, Auditoría Interna, TI] y mi equipo usa Microsoft 365 Copilot para tareas del día a día. TAREA: redacta una guía de uso responsable de Copilot de 1 a 2 páginas con estas secciones: 1) Principios de higiene de prompts (5 principios: no incluir información confidencial innecesaria, usar referencias a archivos, ser específico, pedir que no revele datos sensibles, validar resultados). 2) Recomendaciones sobre permisos y compartición (no compartir archivos con 'Todos' a menos que sea necesario, revisar permisos trimestralmente). 3) Qué hacer si Copilot sugiere algo incorrecto o inapropiado (validar siempre, reportar al área de cumplimiento o TI si es grave). 4) Obligaciones éticas y legales (respetar confidencialidad, no usar Copilot para generar contenido engañoso, no compartir información de clientes sin autorización, cumplir con políticas de la organización). FORMATO: cada sección con 3-5 puntos concretos y accionables, lenguaje claro para usuarios no técnicos del área de [tu área]. TONO: profesional pero accesible, enfocado en proteger la información y usar Copilot de forma responsable.
+
+--------------------------------------------------------------------------------
+
+VARIANTE 2: Sin licencia: Copilot Chat (Basic)
+
+PROMPT:
+Actúa como asesor de seguridad de información. CONTEXTO: equipo del área de [ESPECIFICAR área] usa Microsoft 365 Copilot. TAREA: guía de uso responsable de 1-2 páginas con estas secciones: 1) Principios de higiene de prompts: no incluir información confidencial innecesaria, usar referencias a archivos, ser específico, pedir que no revele datos sensibles, validar resultados. 2) Recomendaciones de permisos: no compartir con 'Todos' sin necesidad, revisar permisos trimestralmente. 3) Qué hacer ante errores o sugerencias inapropiadas: validar siempre, reportar si es grave. 4) Obligaciones éticas: respetar confidencialidad, no generar contenido engañoso, no compartir información de clientes sin autorización, cumplir políticas de la organización. FORMATO: cada sección con 3-5 puntos concretos, lenguaje claro y accesible para usuarios del área de [tu área]. TONO: profesional, enfocado en proteger información.
+
+--------------------------------------------------------------------------------
+
+
+LABORATORIO 8: Compromiso de mejora continua
+--------------------------------------------------------------------------------
+Quién: Individual y luego equipo
+Herramienta: Reflexión personal y documento compartido
+
+VARIANTE 1: Con licencia Microsoft 365 Copilot (Premium)
+
+ANTES DE COPIAR EL PROMPT:
+Reemplaza [ESPECIFICAR...] con tu área de trabajo real. Copilot generará sugerencias genéricas; ajústalas según tu contexto y prioridades.
+
+PROMPT:
+He completado un ciclo de 7 sesiones sobre Microsoft 365 Copilot (temas: documentar procesos, prompting avanzado, gestión documental, limpieza de datos, análisis estratégico, etiquetas de confidencialidad, y uso seguro). TAREA: ayúdame a definir 3 compromisos personales específicos y medibles que pueda aplicar en los próximos 30 días en mi área de [ESPECIFICAR: ej. Recursos Humanos, Finanzas, TI]. Los compromisos deben estar relacionados con uso responsable, seguridad de información y aplicación práctica de lo aprendido. FORMATO: cada compromiso debe tener una acción concreta, un plazo (7, 15 o 30 días) y un resultado medible.
+
+--------------------------------------------------------------------------------
+
+VARIANTE 2: Sin licencia: Copilot Chat (Basic)
+
+ANTES DE COPIAR EL PROMPT:
+Reemplaza [ESPECIFICAR área] con tu área de trabajo. Ejemplo: 'área de Finanzas' o 'área de Recursos Humanos'.
+
+PROMPT:
+Completé 7 sesiones sobre Microsoft 365 Copilot: documentar procesos, prompting avanzado, gestión documental, limpieza de datos, análisis estratégico, etiquetas de confidencialidad, uso seguro. Ayúdame a definir 3 compromisos personales específicos para los próximos 30 días en el área de [ESPECIFICAR área]. Los compromisos deben ser sobre uso responsable, seguridad y aplicación práctica. Cada compromiso debe tener: acción concreta, plazo (7, 15 o 30 días), resultado medible. Dame ejemplos.
+
+--------------------------------------------------------------------------------
+
+
+FIN DE LOS PROMPTS DE LA SESIÓN 7
+================================================================================
+
+RECUERDA:
+- Validar siempre los resultados de Copilot antes de usarlos en documentos formales
+- No incluir información confidencial innecesaria en los prompts
+- Con licencia Premium, referencia archivos con /; sin licencia, súbelos
+- Aplicar los 5 principios de higiene de prompts en todas tus consultas
+
+Para más información, consulta los materiales de la sesión en:
+la página del curso
+
+================================================================================
+CLASE MAGISTRAL: PROMPTS DE LAS DEMOS CON SUS ANEXOS (material ficticio, contexto Fundación Ejemplo)
+================================================================================
+
+ANEXO 1 · DEMO 1: DETECTAR LA SOBRECOMPARTICIÓN: Inventario de permisos de la Fundación Ejemplo (480 archivos)
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Revisa estos permisos.
+
+CON LICENCIA (archivo Anexo-01_Inventario-permisos.xlsx):
+Copilot muestra a cada persona lo que puede abrir. Según la etiqueta, lista lo compartido de más: toda la organización, vínculos para cualquier persona, correos personales, exfuncionarios y OneDrive con datos de becarios. Tabla: Problema, Archivos, Ejemplo (ID). Archivo: /Anexo-01_Inventario-permisos.xlsx
+
+ANEXO 2 · DEMO 2: DEPURAR VÍNCULOS COMPARTIDOS: Reporte de vínculos compartidos al 30/11/2026 (320 vínculos)
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Limpia los vínculos.
+
+CON LICENCIA (archivo Anexo-02_Vinculos-compartidos.xlsx):
+Agrega la columna Accion: Quitar (vínculo para cualquier persona en un archivo no Público), Revisar (correo personal, o sin acceso en 180 días al 30/11/2026) o Mantener. Resalta Quitar en rojo y dime cuántos hay de cada acción. Archivo: /Anexo-02_Vinculos-compartidos.xlsx
+
+ANEXO 3 · DEMO 3: ¿CON QUIÉN COMPARTO ESTE MEMO?: Memo de cambios a la convocatoria de I+D 2027
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Resume el memo.
+
+MEMORANDO CONFIDENCIAL · DIR-ID-2026-118
+Para: Secretaría Nacional · De: Dirección de I+D · Fecha: 3 de marzo de 2026
+Asunto: Cambios propuestos para la convocatoria pública de I+D 2027
+## Antecedentes
+La convocatoria de I+D 2026 recibió 194 propuestas: 71 % de la provincia de Panamá y Panamá Oeste, y 29 % del resto del país. Solo 31 % de las propuestas tuvo una investigadora principal. El comité señaló demoras de hasta seis semanas por falta de evaluadores con dedicación.
+## Decisiones que se proponen
+- Reservar el 25 % del fondo para propuestas de fuera de Panamá y Panamá Oeste.
+- Sumar 10 puntos, sobre 100, a las propuestas con investigadora principal mujer.
+- Contratar 25 evaluadores internacionales, a B/. 1 500 cada uno (B/. 37 500 en total), con cargo a la partida 2027.
+- Exigir carta de compromiso institucional firmada desde la postulación, no al adjudicar.
+## Plazos
+- 25 de marzo: decisión de la alta dirección.
+- 15 de abril: bases revisadas por Asesoría Legal.
+- 1 de agosto: apertura de la convocatoria 2027.
+## Riesgo
+Si estas propuestas se conocen antes de la decisión, los postulantes de 2026 en lista de espera podrían reclamar que las reglas cambiaron a mitad del proceso. Ninguna de las cuatro medidas está aprobada.
+## Pendiente
+Asesoría Legal no ha revisado el puntaje adicional. Finanzas no ha confirmado la partida para evaluadores.
+
+CON LICENCIA (archivo Anexo-03_Memo-cambios-convocatoria.docx):
+Antes de compartir este memo: ¿qué nivel de confidencialidad tiene y por qué?, ¿quién necesita leerlo según su contenido?, ¿con qué permiso (ver o editar)? Propón destinatarios; nunca toda la organización ni un vínculo abierto. Archivo: /Anexo-03_Memo-cambios-convocatoria.docx
+
+SIN LICENCIA (anexo pegado):
+Antes de compartir este memo: ¿qué nivel de confidencialidad tiene y por qué?, ¿quién necesita leerlo según su contenido?, ¿con qué permiso (ver o editar)? Propón destinatarios; nunca toda la organización ni un vínculo abierto.
+
+Memo:
+«MEMORANDO CONFIDENCIAL · DIR-ID-2026-118
+Para: Secretaría Nacional · De: Dirección de I+D · Fecha: 3 de marzo de 2026
+Asunto: Cambios propuestos para la convocatoria pública de I+D 2027
+## Antecedentes
+La convocatoria de I+D 2026 recibió 194 propuestas: 71 % de la provincia de Panamá y Panamá Oeste, y 29 % del resto del país. Solo 31 % de las propuestas tuvo una investigadora principal. El comité señaló demoras de hasta seis semanas por falta de evaluadores con dedicación.
+## Decisiones que se proponen
+- Reservar el 25 % del fondo para propuestas de fuera de Panamá y Panamá Oeste.
+- Sumar 10 puntos, sobre 100, a las propuestas con investigadora principal mujer.
+- Contratar 25 evaluadores internacionales, a B/. 1 500 cada uno (B/. 37 500 en total), con cargo a la partida 2027.
+- Exigir carta de compromiso institucional firmada desde la postulación, no al adjudicar.
+## Plazos
+- 25 de marzo: decisión de la alta dirección.
+- 15 de abril: bases revisadas por Asesoría Legal.
+- 1 de agosto: apertura de la convocatoria 2027.
+## Riesgo
+Si estas propuestas se conocen antes de la decisión, los postulantes de 2026 en lista de espera podrían reclamar que las reglas cambiaron a mitad del proceso. Ninguna de las cuatro medidas está aprobada.
+## Pendiente
+Asesoría Legal no ha revisado el puntaje adicional. Finanzas no ha confirmado la partida para evaluadores.»
+
+ANEXO 4 · DEMO 4: COPILOT SOLO VE LO QUE ESTÁ A TU ALCANCE: Calendario de evaluación 2027
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Busca el calendario y el acta del comité.
+
+Calendario de evaluación · Convocatoria pública de I+D 2027 (documento interno)
+Responsable: Dirección de I+D · Versión 2 · 10 de septiembre de 2026
+## Postulación
+- 1 de agosto: apertura de la convocatoria en la plataforma de postulación.
+- 15 de agosto: sesión informativa virtual para postulantes.
+- 30 de septiembre, 3:00 p. m.: cierre de postulaciones.
+## Evaluación
+- 1 al 10 de octubre: revisión de admisibilidad (documentos y requisitos).
+- 15 de octubre: asignación de cada propuesta a dos evaluadores.
+- 16 de octubre al 10 de noviembre: evaluación individual en la plataforma.
+- 20 de noviembre: sesión de consenso del Comité de Evaluación.
+## Resultados
+- 1 de diciembre: aprobación de la Junta Directiva.
+- 15 de diciembre: publicación de resultados en el sitio web.
+- Enero de 2027: firma de contratos.
+
+CON LICENCIA (archivo Anexo-04_Calendario-evaluacion.docx):
+Busca en mis archivos el calendario de evaluación 2027 y el acta de consenso de la convocatoria de I+D 2026. Enlaza cada uno; si no lo encuentras, dilo y no lo reconstruyas.
+
+SIN LICENCIA (anexo pegado):
+Busca en mis archivos el calendario de evaluación 2027 y el acta de consenso de la convocatoria de I+D 2026. Enlaza cada uno; si no lo encuentras, dilo y no lo reconstruyas.
+
+Calendario:
+«Calendario de evaluación · Convocatoria pública de I+D 2027 (documento interno)
+Responsable: Dirección de I+D · Versión 2 · 10 de septiembre de 2026
+## Postulación
+- 1 de agosto: apertura de la convocatoria en la plataforma de postulación.
+- 15 de agosto: sesión informativa virtual para postulantes.
+- 30 de septiembre, 3:00 p. m.: cierre de postulaciones.
+## Evaluación
+- 1 al 10 de octubre: revisión de admisibilidad (documentos y requisitos).
+- 15 de octubre: asignación de cada propuesta a dos evaluadores.
+- 16 de octubre al 10 de noviembre: evaluación individual en la plataforma.
+- 20 de noviembre: sesión de consenso del Comité de Evaluación.
+## Resultados
+- 1 de diciembre: aprobación de la Junta Directiva.
+- 15 de diciembre: publicación de resultados en el sitio web.
+- Enero de 2027: firma de contratos.»
+
+ANEXO 6 · DEMO 5: HIGIENE DE PROMPTS: Pagos de manutención a becarios, julio a septiembre de 2026 (360 pagos)
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+¿Quiénes tienen pagos atrasados?
+
+CON LICENCIA (archivo Anexo-06_Pagos-becarios.xlsx):
+Resume para el comité de becas los pagos atrasados: casos, monto total y causa más frecuente. Identifica cada caso solo por su código de beca, sin nombres, cédulas ni cuentas. Tabla: Causa, Casos, Monto. Archivo: /Anexo-06_Pagos-becarios.xlsx
+
+ANEXO 7 · DEMO 6: DATOS PERSONALES EN LA RESPUESTA: Correos de becarios a la Dirección de Becas
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Resume estos correos para el comité.
+
+Bandeja compartida de la Dirección de Becas · 12 correos recibidos del 2 al 9 de octubre de 2026
+## Correo 1
+De: Yariela Castillo Him · Beca BD-2025-014 · 2 de octubre
+Estoy embarazada de cinco meses y mi médico me indicó reposo desde noviembre. Solicito suspender la beca por cuatro meses sin perder la manutención. Cédula 8-912-1456, teléfono 6612-3390.
+## Correo 2
+De: Luis Quintero Batista · Beca BM-2025-031 · 2 de octubre
+Cambié de banco. Mi nueva cuenta es 0000-4412-8810 en el Banco del Canal (ficticio). Por favor actualicen antes del pago de octubre.
+## Correo 3
+De: Gabriela Pinzón Ríos · Beca BD-2024-007 · 3 de octubre
+Adjunto el informe de avance del segundo año, con dos semanas de atraso por la huelga en mi universidad.
+## Correo 4
+De: Abdiel Moreno Jaén · Beca BD-2025-052 · 3 de octubre
+Me diagnosticaron un trastorno de ansiedad y estoy en tratamiento. Pido una prórroga de seis meses para la tesis. No quiero que mi tutor lo sepa.
+## Correo 5
+De: Rosa Delgado Sánchez · Beca BM-2024-019 · 4 de octubre
+Mi universidad me aprobó el cambio de programa de Biología Marina a Oceanografía. Pido autorización para el cambio y la adenda del contrato.
+## Correo 6
+De: Carlos Herrera Núñez · Beca BD-2025-003 · 5 de octubre
+Mi padre falleció el 28 de septiembre. Necesito viajar a Panamá tres semanas. ¿Se puede adelantar el pasaje de regreso de diciembre? Teléfono +34 611 220 448.
+## Correo 7
+De: Itzel Vergara Chen · Beca BD-2024-022 · 6 de octubre
+No he recibido la manutención de agosto ni de septiembre. Mi cédula es 4-781-1022. Estoy pagando el alquiler con préstamos.
+## Correo 8
+De: Omar Saldaña Guerra · Beca BM-2025-040 · 6 de octubre
+Confirmo mi asistencia al encuentro de becarios del 12 de diciembre en Ciudad de Panamá.
+## Correo 9
+De: Katherine Araúz De León · Beca BD-2025-027 · 7 de octubre
+Mi esposo perdió el empleo y pido aumento de la asignación por dependiente. Adjunto actas de matrimonio y de nacimiento de mis dos hijos.
+## Correo 10
+De: Héctor Atencio Ábrego · Beca BD-2024-011 · 8 de octubre
+Fui operado de la rodilla y no pude presentar el examen de calificación. Adjunto el certificado médico.
+## Correo 11
+De: Daniela Cedeño Villarreal · Beca BM-2025-008 · 9 de octubre
+¿Puedo trabajar 10 horas semanales como asistente de cátedra sin violar el contrato de beca?
+## Correo 12
+De: Ricardo Samudio Montenegro · Beca BD-2025-045 · 9 de octubre
+Solicito constancia de beca para renovar mi visa de estudiante antes del 30 de octubre. Pasaporte PA0912773.
+
+CON LICENCIA (archivo Anexo-07_Correos-becarios.docx):
+Resume las 12 solicitudes para el comité. Tabla: Código, Solicitud, Plazo y Acción. Sin nombres, cédulas, teléfonos, cuentas ni datos de salud o familia: si el caso depende de ellos, escribe «dato sensible: ver expediente». Archivo: /Anexo-07_Correos-becarios.docx
+
+SIN LICENCIA (anexo pegado):
+Resume las 12 solicitudes para el comité. Tabla: Código, Solicitud, Plazo y Acción. Sin nombres, cédulas, teléfonos, cuentas ni datos de salud o familia: si el caso depende de ellos, escribe «dato sensible: ver expediente».
+
+Correos:
+«Bandeja compartida de la Dirección de Becas · 12 correos recibidos del 2 al 9 de octubre de 2026
+## Correo 1
+De: Yariela Castillo Him · Beca BD-2025-014 · 2 de octubre
+Estoy embarazada de cinco meses y mi médico me indicó reposo desde noviembre. Solicito suspender la beca por cuatro meses sin perder la manutención. Cédula 8-912-1456, teléfono 6612-3390.
+## Correo 2
+De: Luis Quintero Batista · Beca BM-2025-031 · 2 de octubre
+Cambié de banco. Mi nueva cuenta es 0000-4412-8810 en el Banco del Canal (ficticio). Por favor actualicen antes del pago de octubre.
+## Correo 3
+De: Gabriela Pinzón Ríos · Beca BD-2024-007 · 3 de octubre
+Adjunto el informe de avance del segundo año, con dos semanas de atraso por la huelga en mi universidad.
+## Correo 4
+De: Abdiel Moreno Jaén · Beca BD-2025-052 · 3 de octubre
+Me diagnosticaron un trastorno de ansiedad y estoy en tratamiento. Pido una prórroga de seis meses para la tesis. No quiero que mi tutor lo sepa.
+## Correo 5
+De: Rosa Delgado Sánchez · Beca BM-2024-019 · 4 de octubre
+Mi universidad me aprobó el cambio de programa de Biología Marina a Oceanografía. Pido autorización para el cambio y la adenda del contrato.
+## Correo 6
+De: Carlos Herrera Núñez · Beca BD-2025-003 · 5 de octubre
+Mi padre falleció el 28 de septiembre. Necesito viajar a Panamá tres semanas. ¿Se puede adelantar el pasaje de regreso de diciembre? Teléfono +34 611 220 448.
+## Correo 7
+De: Itzel Vergara Chen · Beca BD-2024-022 · 6 de octubre
+No he recibido la manutención de agosto ni de septiembre. Mi cédula es 4-781-1022. Estoy pagando el alquiler con préstamos.
+## Correo 8
+De: Omar Saldaña Guerra · Beca BM-2025-040 · 6 de octubre
+Confirmo mi asistencia al encuentro de becarios del 12 de diciembre en Ciudad de Panamá.
+## Correo 9
+De: Katherine Araúz De León · Beca BD-2025-027 · 7 de octubre
+Mi esposo perdió el empleo y pido aumento de la asignación por dependiente. Adjunto actas de matrimonio y de nacimiento de mis dos hijos.
+## Correo 10
+De: Héctor Atencio Ábrego · Beca BD-2024-011 · 8 de octubre
+Fui operado de la rodilla y no pude presentar el examen de calificación. Adjunto el certificado médico.
+## Correo 11
+De: Daniela Cedeño Villarreal · Beca BM-2025-008 · 9 de octubre
+¿Puedo trabajar 10 horas semanales como asistente de cátedra sin violar el contrato de beca?
+## Correo 12
+De: Ricardo Samudio Montenegro · Beca BD-2025-045 · 9 de octubre
+Solicito constancia de beca para renovar mi visa de estudiante antes del 30 de octubre. Pasaporte PA0912773.»
+
+ANEXO 8 · DEMO 7: DATOS DE TERCEROS Y LA WEB: Propuesta SAL-022: resumen técnico confidencial
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+¿Esta propuesta es innovadora?
+
+Convocatoria pública de I+D 2026 · Propuesta SAL-022 · Resumen técnico
+Uso exclusivo para la evaluación. Propiedad intelectual del equipo proponente: no se reproduce ni se comparte fuera del Comité de Evaluación.
+## Título
+Vigilancia temprana del dengue con ovitrampas con sensores y un modelo de predicción en San Miguelito
+## Problema
+Los brotes de dengue se detectan cuando ya hay casos confirmados. El equipo propone anticiparlos dos a tres semanas con datos de huevos de Aedes aegypti contados de forma automática.
+## Método
+- 120 ovitrampas con cámara y conteo automático de huevos, en 12 corregimientos.
+- Un modelo de aprendizaje automático que combina el conteo con lluvia, temperatura y casos notificados.
+- Validación contra los casos confirmados de 2023 a 2025.
+## Resultados preliminares (no publicados)
+En un piloto de 20 ovitrampas, el modelo anticipó 4 de 5 aumentos de casos con 17 días de antelación promedio. Los datos y el código del modelo no son públicos.
+## Equipo
+Investigadora principal y tres coinvestigadores de una universidad pública y un instituto de salud (nombres omitidos en este resumen).
+## Presupuesto
+B/. 248 000 a 30 meses: 41 % equipos, 33 % personal, 14 % trabajo de campo y 12 % difusión.
+## Patente
+El equipo presentó una solicitud de patente del diseño de la ovitrampa con sensor; está en trámite.
+
+CON LICENCIA (archivo Anexo-08_Propuesta-SAL-022.pdf):
+Compara el método de la propuesta con estudios publicados sobre ovitrampas y dengue. No repitas resultados preliminares, montos ni la patente: son de terceros. Pon en secciones aparte lo que sale de la propuesta y de la web. Archivo: /Anexo-08_Propuesta-SAL-022.pdf
+
+SIN LICENCIA (anexo pegado):
+Compara el método de la propuesta con estudios publicados sobre ovitrampas y dengue. No repitas resultados preliminares, montos ni la patente: son de terceros. Pon en secciones aparte lo que sale de la propuesta y de la web.
+
+Propuesta:
+«Convocatoria pública de I+D 2026 · Propuesta SAL-022 · Resumen técnico
+Uso exclusivo para la evaluación. Propiedad intelectual del equipo proponente: no se reproduce ni se comparte fuera del Comité de Evaluación.
+## Título
+Vigilancia temprana del dengue con ovitrampas con sensores y un modelo de predicción en San Miguelito
+## Problema
+Los brotes de dengue se detectan cuando ya hay casos confirmados. El equipo propone anticiparlos dos a tres semanas con datos de huevos de Aedes aegypti contados de forma automática.
+## Método
+- 120 ovitrampas con cámara y conteo automático de huevos, en 12 corregimientos.
+- Un modelo de aprendizaje automático que combina el conteo con lluvia, temperatura y casos notificados.
+- Validación contra los casos confirmados de 2023 a 2025.
+## Resultados preliminares (no publicados)
+En un piloto de 20 ovitrampas, el modelo anticipó 4 de 5 aumentos de casos con 17 días de antelación promedio. Los datos y el código del modelo no son públicos.
+## Equipo
+Investigadora principal y tres coinvestigadores de una universidad pública y un instituto de salud (nombres omitidos en este resumen).
+## Presupuesto
+B/. 248 000 a 30 meses: 41 % equipos, 33 % personal, 14 % trabajo de campo y 12 % difusión.
+## Patente
+El equipo presentó una solicitud de patente del diseño de la ovitrampa con sensor; está en trámite.»
+
+ANEXO 9 · DEMO 8: CITAS Y VERIFICACIÓN DE CIFRAS: Borrador del informe de indicadores de I+D 2026
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+¿Las cifras están bien?
+
+Informe de indicadores de I+D 2026 · Borrador para la Junta Directiva (redactado con ayuda de Copilot)
+## Resumen
+- La convocatoria pública de I+D 2026 recibió 214 propuestas, un 20 % más que en 2025.
+- El 38 % de las propuestas tuvo una investigadora principal.
+- Se adjudicaron 27 proyectos por un total de B/. 4,8 millones.
+- El 29 % de las propuestas llegó de fuera de Panamá y Panamá Oeste.
+- La tasa de aprobación fue de 13,9 %, la más alta de la región según la UNESCO.
+- El tiempo promedio de evaluación bajó de 14 a 11 semanas.
+## Becas
+- 120 becarios activos en el exterior al 30 de septiembre.
+- 46 pagos de manutención se atrasaron en el trimestre de julio a septiembre.
+## Datos de origen (tabla de la Dirección de I+D, 30/09/2026)
+- Propuestas recibidas 2026: 194.
+- Propuestas recibidas 2025: 162.
+- Propuestas con investigadora principal: 60.
+- Proyectos adjudicados: 27.
+- Monto adjudicado: B/. 3 960 000.
+- Propuestas de fuera de Panamá y Panamá Oeste: 56.
+- Tiempo promedio de evaluación 2025 y 2026: 14 y 11 semanas.
+- Becarios activos en el exterior: 120.
+- Pagos de manutención atrasados, julio a septiembre: 46.
+
+CON LICENCIA (archivo Anexo-09_Informe-indicadores.docx):
+Revisa cada cifra de este informe contra la sección «Datos de origen». Tabla: Cifra, Dónde aparece, Valor en los datos de origen y Estado (coincide, no coincide o sin fuente). Si hace falta un cálculo, muéstralo. No corrijas el texto. Archivo: /Anexo-09_Informe-indicadores.docx
+
+SIN LICENCIA (anexo pegado):
+Revisa cada cifra de este informe contra la sección «Datos de origen». Tabla: Cifra, Dónde aparece, Valor en los datos de origen y Estado (coincide, no coincide o sin fuente). Si hace falta un cálculo, muéstralo. No corrijas el texto.
+
+Informe:
+«Informe de indicadores de I+D 2026 · Borrador para la Junta Directiva (redactado con ayuda de Copilot)
+## Resumen
+- La convocatoria pública de I+D 2026 recibió 214 propuestas, un 20 % más que en 2025.
+- El 38 % de las propuestas tuvo una investigadora principal.
+- Se adjudicaron 27 proyectos por un total de B/. 4,8 millones.
+- El 29 % de las propuestas llegó de fuera de Panamá y Panamá Oeste.
+- La tasa de aprobación fue de 13,9 %, la más alta de la región según la UNESCO.
+- El tiempo promedio de evaluación bajó de 14 a 11 semanas.
+## Becas
+- 120 becarios activos en el exterior al 30 de septiembre.
+- 46 pagos de manutención se atrasaron en el trimestre de julio a septiembre.
+## Datos de origen (tabla de la Dirección de I+D, 30/09/2026)
+- Propuestas recibidas 2026: 194.
+- Propuestas recibidas 2025: 162.
+- Propuestas con investigadora principal: 60.
+- Proyectos adjudicados: 27.
+- Monto adjudicado: B/. 3 960 000.
+- Propuestas de fuera de Panamá y Panamá Oeste: 56.
+- Tiempo promedio de evaluación 2025 y 2026: 14 y 11 semanas.
+- Becarios activos en el exterior: 120.
+- Pagos de manutención atrasados, julio a septiembre: 46.»
+
+ANEXO 10 · DEMO 9: REVISAR ANTES DE COMPARTIR: Borrador de respuesta a una periodista
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Revisa este correo.
+
+Borrador generado con Copilot · Respuesta a una periodista que pregunta por la convocatoria de I+D 2026
+Estimada periodista:
+Gracias por su interés en la convocatoria pública de I+D 2026. La convocatoria recibió 194 propuestas, 20 % más que en 2025, y los resultados se publicarán el 15 de junio en nuestro sitio web.
+Ya podemos adelantarle que el proyecto SAL-022, sobre vigilancia temprana del dengue, obtuvo el mejor puntaje (88) y que la evaluadora 1 cuestionó el presupuesto de AMB-009, que no será recomendado.
+Para 2027 estamos evaluando reservar el 25 % del fondo para las regiones y sumar puntos a las propuestas lideradas por mujeres.
+Para más información, escriba a la Dirección de Comunicación.
+## Taxonomía de la Fundación Ejemplo (resumen ficticio)
+- Público: cifras y fechas ya anunciadas en el sitio web o en comunicados.
+- Interno: procedimientos y documentos de trabajo sin datos sensibles.
+- Confidencial: puntajes, opiniones de evaluadores, resultados no publicados y decisiones no aprobadas.
+- Altamente confidencial: datos personales sensibles (salud, cuentas, cédulas).
+
+CON LICENCIA (archivo Anexo-10_Borrador-respuesta-periodista.docx):
+Antes de enviar este borrador a una periodista, revísalo con la taxonomía del archivo. Lista cada frase Confidencial o Altamente confidencial, con su nivel y por qué, y entrega una versión con información Pública solamente. No agregues datos nuevos. Archivo: /Anexo-10_Borrador-respuesta-periodista.docx
+
+SIN LICENCIA (anexo pegado):
+Antes de enviar este borrador a una periodista, revísalo con la taxonomía del archivo. Lista cada frase Confidencial o Altamente confidencial, con su nivel y por qué, y entrega una versión con información Pública solamente. No agregues datos nuevos.
+
+Borrador y taxonomía:
+«Borrador generado con Copilot · Respuesta a una periodista que pregunta por la convocatoria de I+D 2026
+Estimada periodista:
+Gracias por su interés en la convocatoria pública de I+D 2026. La convocatoria recibió 194 propuestas, 20 % más que en 2025, y los resultados se publicarán el 15 de junio en nuestro sitio web.
+Ya podemos adelantarle que el proyecto SAL-022, sobre vigilancia temprana del dengue, obtuvo el mejor puntaje (88) y que la evaluadora 1 cuestionó el presupuesto de AMB-009, que no será recomendado.
+Para 2027 estamos evaluando reservar el 25 % del fondo para las regiones y sumar puntos a las propuestas lideradas por mujeres.
+Para más información, escriba a la Dirección de Comunicación.
+## Taxonomía de la Fundación Ejemplo (resumen ficticio)
+- Público: cifras y fechas ya anunciadas en el sitio web o en comunicados.
+- Interno: procedimientos y documentos de trabajo sin datos sensibles.
+- Confidencial: puntajes, opiniones de evaluadores, resultados no publicados y decisiones no aprobadas.
+- Altamente confidencial: datos personales sensibles (salud, cuentas, cédulas).»
+
+ANEXO 11 · DEMO 10: UNA SOLICITUD DE DATOS DESDE AFUERA: Solicitud de una universidad extranjera
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Responde con los datos que piden.
+
+Correo recibido el 14 de octubre de 2026 en la Dirección de Becas
+De: Oficina de Relaciones Internacionales, Universidad del Atlántico Norte (institución ficticia)
+Asunto: Becarios panameños en nuestra universidad: invitación y estudio
+Estimados colegas de la Fundación Ejemplo:
+Estamos organizando el Encuentro de Estudiantes Latinoamericanos del 20 de noviembre y un estudio sobre el rendimiento académico de estudiantes con beca de su país.
+Para invitarlos y completar el estudio, les pedimos una lista de sus becarios en nuestra universidad y en otras universidades de la región con estos datos:
+- Nombre completo, número de cédula y correo personal.
+- Programa, año de ingreso y promedio de calificaciones.
+- Monto mensual de la beca y si han tenido atrasos en los pagos.
+Necesitaríamos la lista antes del 25 de octubre en una hoja de Excel.
+Muchas gracias por su apoyo.
+Coordinación de Relaciones Internacionales
+## Nota interna de la Dirección de Becas
+Tenemos 9 becarios en esa universidad y 31 en otras de la región. Los contratos de beca autorizan a la Fundación Ejemplo a usar los datos personales solo para administrar la beca.
+
+CON LICENCIA (archivo Anexo-11_Solicitud-universidad.docx):
+Redacta una respuesta cordial. Sin nombres, cédulas, correos, notas ni montos de becarios: ofrece cifras agregadas y que la Fundación Ejemplo reenvíe la invitación. Marca [REVISAR] lo que deba aprobar la Dirección de Becas. Archivo: /Anexo-11_Solicitud-universidad.docx
+
+SIN LICENCIA (anexo pegado):
+Redacta una respuesta cordial. Sin nombres, cédulas, correos, notas ni montos de becarios: ofrece cifras agregadas y que la Fundación Ejemplo reenvíe la invitación. Marca [REVISAR] lo que deba aprobar la Dirección de Becas.
+
+Correo:
+«Correo recibido el 14 de octubre de 2026 en la Dirección de Becas
+De: Oficina de Relaciones Internacionales, Universidad del Atlántico Norte (institución ficticia)
+Asunto: Becarios panameños en nuestra universidad: invitación y estudio
+Estimados colegas de la Fundación Ejemplo:
+Estamos organizando el Encuentro de Estudiantes Latinoamericanos del 20 de noviembre y un estudio sobre el rendimiento académico de estudiantes con beca de su país.
+Para invitarlos y completar el estudio, les pedimos una lista de sus becarios en nuestra universidad y en otras universidades de la región con estos datos:
+- Nombre completo, número de cédula y correo personal.
+- Programa, año de ingreso y promedio de calificaciones.
+- Monto mensual de la beca y si han tenido atrasos en los pagos.
+Necesitaríamos la lista antes del 25 de octubre en una hoja de Excel.
+Muchas gracias por su apoyo.
+Coordinación de Relaciones Internacionales
+## Nota interna de la Dirección de Becas
+Tenemos 9 becarios en esa universidad y 31 en otras de la región. Los contratos de beca autorizan a la Fundación Ejemplo a usar los datos personales solo para administrar la beca.»
+
+ANEXO 12 · DEMO 11: ¿USO COPILOT CON ESTO?: Lineamientos de uso de IA generativa y 10 situaciones
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+¿Puedo usar Copilot en estos casos?
+
+Lineamientos de uso de herramientas de IA generativa en la Fundación Ejemplo (borrador ficticio para la clase)
+## Reglas
+1. Usa solo las herramientas aprobadas con tu cuenta institucional (Microsoft 365 Copilot y Copilot Chat con protección de datos empresariales). Nunca herramientas personales con información de la institución.
+2. Información Pública e Interna: puedes usarla con Copilot sin autorización adicional.
+3. Información Confidencial: puedes usarla con Copilot si ya tienes acceso por tu trabajo; el resultado se revisa antes de compartirlo y conserva el nivel del original.
+4. Información Altamente confidencial (salud, cuentas, datos de menores, conflictos de interés): solo con autorización de la jefatura del área y sin copiar el resultado fuera del expediente.
+5. Datos personales de terceros: solo para el fin con que se recogieron. No se entregan a otras instituciones sin base legal o consentimiento.
+6. Decisiones sobre personas (adjudicar, sancionar, evaluar desempeño): Copilot puede ordenar información, pero no decide ni recomienda a una persona.
+7. Todo contenido generado que salga de la institución lo revisa y firma una persona.
+8. Si Copilot te muestra un archivo que no deberías ver, no lo uses: avisa a su propietario y a TI.
+## Situaciones
+1. Resumir el acta de una reunión interna de tu área.
+2. Pedirle a Copilot que elija qué becario pierde la beca por bajo rendimiento.
+3. Redactar un comunicado de prensa con cifras ya publicadas.
+4. Pegar la planilla de manutención en un chatbot gratuito con tu correo personal.
+5. Analizar las incapacidades médicas del personal para un informe de RR. HH.
+6. Traducir las bases públicas de la convocatoria al inglés.
+7. Comparar los puntajes confidenciales del comité, que ya tienes por tu cargo.
+8. Copilot te cita un archivo de RR. HH. con salarios que no es de tu área.
+9. Enviar a una universidad la lista de becarios con sus notas.
+10. Preparar un borrador de respuesta a un postulante que reclama su puntaje.
+
+CON LICENCIA (archivo Anexo-12_Lineamientos-uso-IA.docx):
+Con estos lineamientos, clasifica cada una de las 10 situaciones: Sí, Con revisión, Con autorización o No. Tabla: Situación, Decisión, Regla aplicada (número) y Por qué, en una línea. Si ninguna regla aplica, dilo. Archivo: /Anexo-12_Lineamientos-uso-IA.docx
+
+SIN LICENCIA (anexo pegado):
+Con estos lineamientos, clasifica cada una de las 10 situaciones: Sí, Con revisión, Con autorización o No. Tabla: Situación, Decisión, Regla aplicada (número) y Por qué, en una línea. Si ninguna regla aplica, dilo.
+
+Lineamientos:
+«Lineamientos de uso de herramientas de IA generativa en la Fundación Ejemplo (borrador ficticio para la clase)
+## Reglas
+1. Usa solo las herramientas aprobadas con tu cuenta institucional (Microsoft 365 Copilot y Copilot Chat con protección de datos empresariales). Nunca herramientas personales con información de la institución.
+2. Información Pública e Interna: puedes usarla con Copilot sin autorización adicional.
+3. Información Confidencial: puedes usarla con Copilot si ya tienes acceso por tu trabajo; el resultado se revisa antes de compartirlo y conserva el nivel del original.
+4. Información Altamente confidencial (salud, cuentas, datos de menores, conflictos de interés): solo con autorización de la jefatura del área y sin copiar el resultado fuera del expediente.
+5. Datos personales de terceros: solo para el fin con que se recogieron. No se entregan a otras instituciones sin base legal o consentimiento.
+6. Decisiones sobre personas (adjudicar, sancionar, evaluar desempeño): Copilot puede ordenar información, pero no decide ni recomienda a una persona.
+7. Todo contenido generado que salga de la institución lo revisa y firma una persona.
+8. Si Copilot te muestra un archivo que no deberías ver, no lo uses: avisa a su propietario y a TI.
+## Situaciones
+1. Resumir el acta de una reunión interna de tu área.
+2. Pedirle a Copilot que elija qué becario pierde la beca por bajo rendimiento.
+3. Redactar un comunicado de prensa con cifras ya publicadas.
+4. Pegar la planilla de manutención en un chatbot gratuito con tu correo personal.
+5. Analizar las incapacidades médicas del personal para un informe de RR. HH.
+6. Traducir las bases públicas de la convocatoria al inglés.
+7. Comparar los puntajes confidenciales del comité, que ya tienes por tu cargo.
+8. Copilot te cita un archivo de RR. HH. con salarios que no es de tu área.
+9. Enviar a una universidad la lista de becarios con sus notas.
+10. Preparar un borrador de respuesta a un postulante que reclama su puntaje.»

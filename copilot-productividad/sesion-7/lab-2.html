@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 2 - Detectar compartición excesiva">
+    <title>Lab 7.2 - Detectar compartición excesiva</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 7.2</div>
+                <h1 class="lab-title">Detectar compartición excesiva</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Equipo de 3-5 personas</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">SharePoint</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">20 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            La compartición excesiva (archivos compartidos con 'Todos' o enlaces anónimos) amplifica el riesgo: Copilot puede leer esos archivos para cualquier usuario de la organización, aunque no hayan abierto los archivos directamente. Vas a detectar cuántos archivos están en esa situación y proponer cómo corregirlo.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Usar las herramientas de SharePoint para encontrar archivos compartidos con 'Todos' o enlaces anónimos
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">En SharePoint, revisar si tu sitio ofrece un informe de uso compartido (si no está disponible, sigue con el paso 2)</li><li class="lab-step">Si no está disponible, revisar manualmente 10 archivos del sitio del equipo: para cada uno, ver '...' → 'Administrar acceso'</li><li class="lab-step">Contar cuántos archivos están compartidos con 'Todos en la organización' o tienen enlaces anónimos ('Cualquier persona con el vínculo')</li><li class="lab-step">Discutir en equipo: ¿por qué se comparten así? ¿Es necesario? ¿Qué alternativa hay? (ejemplo: usar grupos de Microsoft 365 en lugar de 'Todos', o permisos específicos a personas)</li><li class="lab-step">Registrar en una tabla: Total de archivos revisados, Número compartido con 'Todos', Número con enlaces anónimos, Número con permisos adecuados</li><li class="lab-step">Proponer al menos 2 acciones concretas para reducir la compartición excesiva (ejemplo: 'Cambiar permisos de carpeta X de Todos a grupo Y', 'Eliminar enlaces anónimos de archivos Z')</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-7/Inventario-Permisos-Excesivos.xlsx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Inventario-Permisos-Excesivos.xlsx</div>
+                    <div class="download-desc"></div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Descarga Inventario-Permisos-Excesivos.xlsx y complétalo con al menos 10 archivos de tu sitio (o usa las filas de ejemplo). Guárdalo en OneDrive o SharePoint y abre Microsoft Copilot (https://copilot.cloud.microsoft, inicia sesión con tu cuenta institucional). Escribe / y elige el archivo.</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Analiza el archivo /Inventario-Permisos-Excesivos.xlsx y resume: 1) Cuántos archivos están compartidos con 'Todos', 2) Cuántos tienen enlaces anónimos, 3) Qué archivos requieren acción inmediata para restringir permisos.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Tengo una lista de 10 archivos de SharePoint con sus permisos actuales: [PEGAR AQUÍ: lista de archivos con formato: Nombre del archivo, Compartido con Todos (Sí/No), Tiene enlace anónimo (Sí/No)]. Analiza cuántos están compartidos con 'Todos', cuántos tienen enlaces anónimos, y dame recomendaciones de cuáles debo restringir primero.</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Archivos reales del equipo en SharePoint • Licencia: Contenido educativo bajo CC BY 4.0</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Reporte de compartición excesiva con número de archivos afectados y propuesta de corrección
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>El equipo revisó al menos 10 archivos del sitio de SharePoint</li><li>Se contó cuántos están compartidos con 'Todos' o tienen enlaces anónimos</li><li>Se propusieron al menos 2 acciones concretas para reducir la compartición excesiva</li></ul></div>
+        </div>
+        
+        <details class="lab-collapsible lab-respuestas">
+            <summary style="color: #00603A; font-size: 1rem;">Ver alternativas a la compartición excesiva</summary>
+            <div class="lab-collapsible-content"><p>Si un archivo está compartido con 'Todos' o tiene un enlace anónimo, pero no es información pública, usa estas alternativas:</p><ol class="verificacion-lista"><li><strong>En lugar de 'Todos':</strong> crear un grupo de Microsoft 365 con las personas que necesitan acceso (ejemplo: 'Equipo Finanzas') y compartir con ese grupo. Cuando alguien más lo necesite, agregarlo al grupo.</li><li><strong>En lugar de enlaces anónimos:</strong> compartir con personas específicas (correos) o un grupo. Si es para colaboración externa temporal, usar enlace con contraseña y fecha de expiración.</li><li><strong>Para información pública:</strong> si realmente es información que toda la organización debe conocer (ejemplo: políticas generales, organigramas), mantener 'Todos' pero etiquetar el archivo como 'Público' (sesión 6).</li><li><strong>Revisar permisos heredados:</strong> a veces un archivo hereda permisos de la carpeta o sitio padre. Revisar permisos de la carpeta también.</li><li><strong>Principio básico:</strong> compartir solo con quien necesita acceso para su trabajo. No compartir 'por las dudas'.</li></ol></div>
+        </details>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/es-es/copilot/microsoft-365/microsoft-365-copilot-blueprint-oversharing" target="_blank" rel="noopener">Compartición excesiva: guía de Microsoft para Copilot</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://support.microsoft.com/es-es/office/compartir-archivos-o-carpetas-de-sharepoint-1fe37332-0f9a-4719-970e-d2578da4941c" target="_blank" rel="noopener">Uso compartido de archivos o carpetas de SharePoint</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-1.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-3.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

@@ -1,0 +1,640 @@
+PROMPTS DE LA SESIÓN 1
+================================================================================
+
+Total de prompts: 8
+
+INSTRUCCIONES:
+- Los textos entre [CORCHETES] son variables que debes reemplazar con tus datos.
+- Copia cada prompt y pégalo en Copilot (copilot.microsoft.com o en Word/Excel).
+- Adapta el prompt a tu situación específica.
+
+================================================================================
+
+
+LABORATORIO 1: Mapa de procesos del equipo
+--------------------------------------------------------------------------------
+Quién: Equipo de 3-5 personas de una misma área
+Herramienta: Copilot Chat (Trabajo)
+
+PROMPT:
+Lista 10 procesos típicos del área de [ÁREA] de una institución, con su inicio, salidas principales y frecuencia estimada (diaria, semanal, mensual). Presenta la lista sin explicaciones adicionales.
+
+--------------------------------------------------------------------------------
+
+
+LABORATORIO 2: Entrevista de levantamiento asistida
+--------------------------------------------------------------------------------
+Quién: Equipo (en parejas: entrevistador y experto del proceso)
+Herramienta: Copilot Chat y Word (o Teams con transcripción si está habilitada)
+
+PROMPT:
+Genera 10 preguntas de entrevista para documentar completamente el proceso de [PROCESO]. Las preguntas deben cubrir: disparador o inicio, pasos principales, responsables por paso, sistemas o herramientas usadas, excepciones o casos especiales, y qué pasa si algo falla. Presenta las preguntas numeradas sin texto adicional.
+
+--------------------------------------------------------------------------------
+
+
+LABORATORIO 3: De notas a borrador estructurado
+--------------------------------------------------------------------------------
+Quién: Equipo completo (revisan juntos)
+Herramienta: Copilot en Word
+
+PROMPT:
+Resume esta entrevista como un proceso: lista numerada de pasos principales, responsable de cada paso, entradas que necesita, salidas que produce y sistemas o herramientas usados. Marca con [VERIFICAR] lo que no quede claro en las notas o que debas suponer.
+
+--------------------------------------------------------------------------------
+
+
+LABORATORIO 4: SIPOC del proceso
+--------------------------------------------------------------------------------
+Quién: Equipo completo
+Herramienta: Copilot Chat (Trabajo) y Excel o Word
+
+PROMPT:
+Con base en el documento /[BORRADOR_PROCESO], construye una tabla SIPOC con estas columnas: Suppliers (proveedores, quiénes entregan información o insumos al proceso), Inputs (entradas, qué información o insumos necesita el proceso), Process (resumen del proceso en 3 a 5 pasos de alto nivel), Outputs (salidas, qué produce el proceso), Customers (clientes, quiénes reciben o usan las salidas). No inventes roles o áreas que no aparezcan en el documento. Presenta solo la tabla.
+
+--------------------------------------------------------------------------------
+
+
+LABORATORIO 5: RACI y puntos de control
+--------------------------------------------------------------------------------
+Quién: Equipo completo
+Herramienta: Copilot Chat y Excel
+
+PROMPT:
+Con base en el documento /[BORRADOR_PROCESO], construye una matriz RACI con estas columnas: Paso (número y nombre del paso), Responsable (R, quién ejecuta), Aprobador (A, quién aprueba o decide), Consultado (C, a quién se consulta antes de ejecutar), Informado (I, a quién se informa después). Cada paso debe tener exactamente un R y un A. Luego sugiere para cada paso un punto de control (qué se revisa) y un registro (qué se documenta). Presenta la matriz y los controles en tablas separadas.
+
+--------------------------------------------------------------------------------
+
+
+LABORATORIO 6: Diagrama de flujo del proceso
+--------------------------------------------------------------------------------
+Quién: Equipo completo
+Herramienta: Copilot Chat y Visio, PowerPoint o visor de Mermaid
+
+PROMPT:
+Con base en el documento /[BORRADOR_PROCESO], genera el código Mermaid de tipo flowchart TD (diagrama de flujo de arriba hacia abajo) del proceso. Usa rectángulos para pasos, rombos para decisiones y flechas para el flujo. Incluye al menos una decisión si el proceso tiene excepciones o caminos alternativos. Presenta solo el código Mermaid, sin explicaciones.
+
+--------------------------------------------------------------------------------
+
+
+LABORATORIO 7: Procedimiento institucional en Word
+--------------------------------------------------------------------------------
+Quién: Equipo completo
+Herramienta: Copilot en Word
+
+PROMPT:
+Redacta la sección [SECCIÓN] de este procedimiento usando como referencia el documento /[BORRADOR_PROCESO]. Usa un tono formal pero claro, en español de Panamá, sin jerga innecesaria. Respeta los títulos y la estructura de esta plantilla.
+
+--------------------------------------------------------------------------------
+
+
+LABORATORIO 8: Oportunidades de mejora y automatización
+--------------------------------------------------------------------------------
+Quién: Equipo completo
+Herramienta: Copilot Chat
+
+PROMPT:
+Analiza el procedimiento en /[PROCEDIMIENTO] e identifica oportunidades de automatización o mejora. Para cada paso del proceso, indica: 1) Si se puede automatizar (total o parcialmente) y con qué herramienta (Power Automate, formulario de SharePoint, macros de Excel, etc.); 2) Si se puede consolidar con otro paso para ahorrar tiempo; 3) Si hay riesgo de error manual que una automatización reduciría. Presenta las oportunidades en una tabla con columnas: Paso, Oportunidad, Tipo de automatización, Impacto estimado, Riesgo de no automatizar.
+
+--------------------------------------------------------------------------------
+
+
+================================================================================
+PROMPTS DE LAS DEMOS (los que se ven en la presentación)
+================================================================================
+
+DEMO 1: TRANSCRIPCIÓN A BORRADOR
+--------------------------------------------------------------------------------
+Resume esta reunión como un proceso: lista numerada de pasos, responsable de cada paso, entradas, salidas y sistemas usados. Marca con [VERIFICAR] lo que no quede claro.
+
+DEMO 2: SIPOC Y RACI
+--------------------------------------------------------------------------------
+Con base en /Borrador_proceso_compras, construye una tabla SIPOC (Suppliers, Inputs, Process, Outputs, Customers) y una matriz RACI (Responsible, Accountable, Consulted, Informed). No inventes roles que no aparezcan en el documento. Presenta cada tabla por separado.
+
+DEMO 3: DIAGRAMA DE FLUJO
+--------------------------------------------------------------------------------
+Con base en /Borrador_proceso_compras, genera el código Mermaid de tipo flowchart TD (diagrama de flujo de arriba hacia abajo) del proceso. Usa rectángulos para pasos, rombos para decisiones y flechas para el flujo. Incluye al menos una decisión (por ejemplo, si hay presupuesto). Presenta solo el código Mermaid sin explicaciones.
+
+DEMO 4 PARTE 1: PROCEDIMIENTO FORMAL
+--------------------------------------------------------------------------------
+Redacta la sección Objetivo de este procedimiento usando como referencia el documento /Borrador_proceso_compras. El objetivo debe explicar el propósito del procedimiento y qué se busca lograr. Usa un tono formal pero claro, en español de Panamá, sin jerga innecesaria. Máximo 3 oraciones.
+
+DEMO 4 PARTE 2: OPORTUNIDADES DE AUTOMATIZACIÓN
+--------------------------------------------------------------------------------
+Analiza el procedimiento en /Borrador_proceso_compras e identifica oportunidades de automatización o mejora. Para cada paso del proceso, indica: 1) Si se puede automatizar (total o parcialmente) y con qué herramienta (Power Automate, formulario de SharePoint, plantilla de Excel, etc.); 2) Si se puede consolidar con otro paso para ahorrar tiempo; 3) Si hay riesgo de error manual que una automatización reduciría. Presenta las oportunidades en una tabla con columnas: Paso, Oportunidad, Tipo de automatización, Impacto estimado (alto/medio/bajo), Riesgo de no automatizar.
+
+DEMO 5: VALIDACIÓN Y SUPUESTOS
+--------------------------------------------------------------------------------
+Analiza el procedimiento en /Borrador_proceso_compras y lista: 1) Los supuestos que hiciste al redactar el documento (qué diste por sentado que puede no ser cierto); 2) Las contradicciones que encontraste entre las fuentes o dentro del mismo documento; 3) Cinco preguntas que debo hacer al dueño del proceso antes de aprobar este documento como oficial. Sé específico y honesto sobre las limitaciones.
+
+================================================================================
+FIN DEL BUNDLE DE PROMPTS
+
+Este archivo fue generado automáticamente para el curso Transforma tu productividad con IA.
+2026
+
+================================================================================
+CLASE MAGISTRAL: PROMPTS DE LAS DEMOS CON SUS ANEXOS (material ficticio, contexto Fundación Ejemplo)
+================================================================================
+
+ANEXO 1 · DEMO 1: ¿QUÉ PROCESO DOCUMENTAR PRIMERO?: Bitácora de actividades del equipo de Becas (650 filas)
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+¿Qué procesos hay aquí?
+
+CON LICENCIA (archivo Anexo-01_Bitacora-equipo-becas.xlsx):
+Agrega una columna Proceso que agrupe cada actividad en un proceso de la Dirección de Becas. En una hoja nueva, suma las horas y las horas con retrabajo por proceso. ¿Cuál conviene documentar primero y por qué? Archivo: /Anexo-01_Bitacora-equipo-becas.xlsx
+
+ANEXO 2 · DEMO 2: EL PROCESO ESCONDIDO EN LOS CORREOS: Correos de la inscripción a la Feria Científica Juvenil, etapa regional de Veraguas
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Resume estos correos.
+
+Hilo de correos sobre la inscripción de proyectos a la Feria Científica Juvenil 2026, etapa regional de Veraguas (ficticio). Nadie ha escrito el procedimiento: el proceso vive en estos correos.
+## Correo 1
+Lunes 2 de febrero. De: Marisol Quintero, Coordinación Regional de la Feria (Fundación Ejemplo). Para: docentes asesores de Veraguas. Asunto: Abre la inscripción a la Feria 2026.
+Estimados docentes: la inscripción abre hoy y cierra el viernes 27 de febrero. Cada proyecto se inscribe con el formulario en línea, el resumen del proyecto (máximo 250 palabras) y la autorización firmada por el acudiente de cada estudiante. Un docente asesor puede inscribir hasta tres proyectos.
+## Correo 2
+Martes 3 de febrero. De: Prof. Abdiel Ríos, Colegio San Vicente. Para: Marisol Quintero.
+¿La autorización del acudiente va escaneada en el formulario o se entrega en físico? Tengo dos estudiantes cuyos acudientes trabajan fuera de Santiago.
+## Correo 3
+Martes 3 de febrero. De: Marisol Quintero. Para: Prof. Abdiel Ríos.
+Escaneada, en el mismo formulario. Si no puede escanearla, envíela por correo y yo la adjunto, pero eso retrasa la revisión.
+## Correo 4
+Miércoles 11 de febrero. De: Marisol Quintero. Para: Comité Científico Regional.
+Les envío los primeros 18 proyectos con el formulario completo. Les pido revisar que el resumen sea pertinente para su categoría y que no supere 250 palabras. Los que usen animales, plantas protegidas o encuestas a personas necesitan además el formulario de bioética.
+## Correo 5
+Lunes 16 de febrero. De: Dra. Nathalie Chen, Comité Científico Regional. Para: Marisol Quintero.
+Revisamos los 18. Aceptamos 14. Devolvemos 3 porque el resumen pasa de 250 palabras y 1 porque usa ratones de laboratorio y no trae el formulario de bioética. ¿Quién avisa a los docentes, ustedes o nosotros?
+## Correo 6
+Lunes 16 de febrero. De: Marisol Quintero. Para: Dra. Nathalie Chen.
+Nosotros avisamos. Los devueltos tienen 5 días hábiles para corregir; si no corrigen, quedan fuera.
+## Correo 7
+Jueves 26 de febrero. De: Lic. Rubén Solís, Supervisión Regional de Educación de Veraguas (MEDUCA). Para: Marisol Quintero.
+El Instituto Urracá pide inscribir dos proyectos después del cierre porque su docente asesor estuvo incapacitado. ¿Se puede?
+## Correo 8
+Viernes 27 de febrero. De: Marisol Quintero. Para: Lic. Rubén Solís.
+Sí, con la nota de la dirección del colegio que explique el motivo, hasta el 4 de marzo. No es la primera vez; habría que dejarlo por escrito.
+## Correo 9
+Miércoles 4 de marzo. De: Marisol Quintero. Para: Comité Científico Regional; Logística de la Feria.
+Cerramos con 46 proyectos inscritos, 41 aceptados. Logística: necesitamos 41 mesas con toma de corriente para 12 de ellos. Comité: asignen tres jurados por proyecto, de su misma categoría.
+## Correo 10
+Lunes 9 de marzo. De: Edwin Castrellón, Logística de la Feria. Para: Marisol Quintero.
+El gimnasio de Santiago tiene 36 mesas con corriente cerca de 10. Para las otras 5 mesas necesitamos alquilar o pedir prestado. ¿Quién aprueba el gasto?
+## Correo 11
+Martes 10 de marzo. De: Dra. Nathalie Chen. Para: Marisol Quintero.
+Jurados asignados: 123 asignaciones, 41 proyectos por 3 jurados. Dos jurados de Tecnología declararon conflicto de interés con el Colegio Abel Bravo; los cambiamos.
+## Correo 12
+Viernes 13 de marzo. De: Marisol Quintero. Para: docentes asesores de Veraguas.
+Ya pueden ver en el formulario la mesa asignada a cada proyecto. El montaje es el 15 de mayo a las 7:00 a. m. Recuerden traer la autorización original del acudiente el día de la feria.
+
+CON LICENCIA (archivo Anexo-02_Correos-inscripcion-feria.docx):
+Con estos correos, reconstruye el proceso real de inscripción a la Feria: pasos en orden, quién hace cada uno, qué entra y qué sale. Lista aparte las excepciones y las preguntas que los correos no responden. Archivo: /Anexo-02_Correos-inscripcion-feria.docx
+
+SIN LICENCIA (anexo pegado):
+Con estos correos, reconstruye el proceso real de inscripción a la Feria: pasos en orden, quién hace cada uno, qué entra y qué sale. Lista aparte las excepciones y las preguntas que los correos no responden.
+
+Correos:
+«Hilo de correos sobre la inscripción de proyectos a la Feria Científica Juvenil 2026, etapa regional de Veraguas (ficticio). Nadie ha escrito el procedimiento: el proceso vive en estos correos.
+## Correo 1
+Lunes 2 de febrero. De: Marisol Quintero, Coordinación Regional de la Feria (Fundación Ejemplo). Para: docentes asesores de Veraguas. Asunto: Abre la inscripción a la Feria 2026.
+Estimados docentes: la inscripción abre hoy y cierra el viernes 27 de febrero. Cada proyecto se inscribe con el formulario en línea, el resumen del proyecto (máximo 250 palabras) y la autorización firmada por el acudiente de cada estudiante. Un docente asesor puede inscribir hasta tres proyectos.
+## Correo 2
+Martes 3 de febrero. De: Prof. Abdiel Ríos, Colegio San Vicente. Para: Marisol Quintero.
+¿La autorización del acudiente va escaneada en el formulario o se entrega en físico? Tengo dos estudiantes cuyos acudientes trabajan fuera de Santiago.
+## Correo 3
+Martes 3 de febrero. De: Marisol Quintero. Para: Prof. Abdiel Ríos.
+Escaneada, en el mismo formulario. Si no puede escanearla, envíela por correo y yo la adjunto, pero eso retrasa la revisión.
+## Correo 4
+Miércoles 11 de febrero. De: Marisol Quintero. Para: Comité Científico Regional.
+Les envío los primeros 18 proyectos con el formulario completo. Les pido revisar que el resumen sea pertinente para su categoría y que no supere 250 palabras. Los que usen animales, plantas protegidas o encuestas a personas necesitan además el formulario de bioética.
+## Correo 5
+Lunes 16 de febrero. De: Dra. Nathalie Chen, Comité Científico Regional. Para: Marisol Quintero.
+Revisamos los 18. Aceptamos 14. Devolvemos 3 porque el resumen pasa de 250 palabras y 1 porque usa ratones de laboratorio y no trae el formulario de bioética. ¿Quién avisa a los docentes, ustedes o nosotros?
+## Correo 6
+Lunes 16 de febrero. De: Marisol Quintero. Para: Dra. Nathalie Chen.
+Nosotros avisamos. Los devueltos tienen 5 días hábiles para corregir; si no corrigen, quedan fuera.
+## Correo 7
+Jueves 26 de febrero. De: Lic. Rubén Solís, Supervisión Regional de Educación de Veraguas (MEDUCA). Para: Marisol Quintero.
+El Instituto Urracá pide inscribir dos proyectos después del cierre porque su docente asesor estuvo incapacitado. ¿Se puede?
+## Correo 8
+Viernes 27 de febrero. De: Marisol Quintero. Para: Lic. Rubén Solís.
+Sí, con la nota de la dirección del colegio que explique el motivo, hasta el 4 de marzo. No es la primera vez; habría que dejarlo por escrito.
+## Correo 9
+Miércoles 4 de marzo. De: Marisol Quintero. Para: Comité Científico Regional; Logística de la Feria.
+Cerramos con 46 proyectos inscritos, 41 aceptados. Logística: necesitamos 41 mesas con toma de corriente para 12 de ellos. Comité: asignen tres jurados por proyecto, de su misma categoría.
+## Correo 10
+Lunes 9 de marzo. De: Edwin Castrellón, Logística de la Feria. Para: Marisol Quintero.
+El gimnasio de Santiago tiene 36 mesas con corriente cerca de 10. Para las otras 5 mesas necesitamos alquilar o pedir prestado. ¿Quién aprueba el gasto?
+## Correo 11
+Martes 10 de marzo. De: Dra. Nathalie Chen. Para: Marisol Quintero.
+Jurados asignados: 123 asignaciones, 41 proyectos por 3 jurados. Dos jurados de Tecnología declararon conflicto de interés con el Colegio Abel Bravo; los cambiamos.
+## Correo 12
+Viernes 13 de marzo. De: Marisol Quintero. Para: docentes asesores de Veraguas.
+Ya pueden ver en el formulario la mesa asignada a cada proyecto. El montaje es el 15 de mayo a las 7:00 a. m. Recuerden traer la autorización original del acudiente el día de la feria.»
+
+ANEXO 3 · DEMO 3: DE LAS NOTAS AL BORRADOR: Notas de la entrevista con la Dirección de Becas
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Resume esta reunión.
+
+Entrevista sobre el pago de manutención a becarios en el exterior (notas ficticias). Martes 4 de marzo, sala de reuniones de la Dirección de Becas, 9:00 a 10:15 a. m.
+Participan: Rosa Villarreal (Coordinación de Seguimiento de Becarios), Andrés Pinzón (Análisis de Becas) y Carmen Solís (Dirección de Finanzas). Toma notas: Itzel Samudio.
+## Cómo empieza
+Rosa: Todo arranca cuando el becario sube a la plataforma de becas su constancia de matrícula del trimestre. Sin constancia no se paga. Hoy tenemos 212 becarios en el exterior. A veces la mandan por correo y no por la plataforma, y ahí se nos pierde: la buscamos a mano en el buzón.
+Andrés: Yo reviso la constancia y el informe académico del trimestre anterior. Si falta algo, le escribo al becario. Le doy cinco días hábiles; si no contesta, lo dejo para el siguiente pago.
+## La planilla
+Andrés: Después lleno la planilla de pagos en Excel, una fila por becario, con el monto del contrato. El monto lo copio del contrato en PDF; a veces me equivoco con las adendas.
+Rosa: La planilla la aprueba la coordinadora, o sea yo, y si el total pasa de cierto monto también la firma la directora de Becas. No recuerdo el monto exacto; creo que eran 150 000.
+Andrés: La planilla es una sola por trimestre. Si un becario está atrasado con la constancia, a veces esperamos para no hacer dos planillas.
+## Finanzas y Tesorería
+Carmen: Finanzas recibe la planilla aprobada por correo, verifica la partida presupuestaria y registra el compromiso en el sistema financiero. Luego Tesorería hace las transferencias internacionales. Eso toma unos días, depende del banco.
+Carmen: En enero todo se atrasa por el cierre fiscal: el sistema no deja registrar compromisos nuevos la primera semana.
+Andrés: Cuando Tesorería confirma, yo le aviso al becario por correo y archivo el comprobante en la carpeta del becario en SharePoint.
+## Casos especiales
+Carmen: Si el becario está en prórroga, el pago necesita la resolución de prórroga; eso lo revisa alguien de Becas, no sé quién.
+Andrés: Si el banco rechaza la transferencia, casi siempre es porque el becario cambió de cuenta y no avisó.
+## Plazo
+Rosa: Los pagos son trimestrales. El becario debería recibirlo antes del día 15 del primer mes del trimestre. En el último trimestre llegamos tarde con la mayoría.
+## Pendientes de la reunión
+- Confirmar el monto que exige la firma de la directora.
+- Confirmar quién revisa las prórrogas.
+
+CON LICENCIA (archivo Anexo-03_Notas-entrevista-becas.docx):
+Convierte estas notas en el borrador del proceso de pago de manutención. Usa solo lo que dicen las notas. Lista numerada: paso, responsable, entrada, salida y sistema. Marca [VERIFICAR] lo que no quede claro. Archivo: /Anexo-03_Notas-entrevista-becas.docx
+
+SIN LICENCIA (anexo pegado):
+Convierte estas notas en el borrador del proceso de pago de manutención. Usa solo lo que dicen las notas. Lista numerada: paso, responsable, entrada, salida y sistema. Marca [VERIFICAR] lo que no quede claro.
+
+Notas de la entrevista:
+«Entrevista sobre el pago de manutención a becarios en el exterior (notas ficticias). Martes 4 de marzo, sala de reuniones de la Dirección de Becas, 9:00 a 10:15 a. m.
+Participan: Rosa Villarreal (Coordinación de Seguimiento de Becarios), Andrés Pinzón (Análisis de Becas) y Carmen Solís (Dirección de Finanzas). Toma notas: Itzel Samudio.
+## Cómo empieza
+Rosa: Todo arranca cuando el becario sube a la plataforma de becas su constancia de matrícula del trimestre. Sin constancia no se paga. Hoy tenemos 212 becarios en el exterior. A veces la mandan por correo y no por la plataforma, y ahí se nos pierde: la buscamos a mano en el buzón.
+Andrés: Yo reviso la constancia y el informe académico del trimestre anterior. Si falta algo, le escribo al becario. Le doy cinco días hábiles; si no contesta, lo dejo para el siguiente pago.
+## La planilla
+Andrés: Después lleno la planilla de pagos en Excel, una fila por becario, con el monto del contrato. El monto lo copio del contrato en PDF; a veces me equivoco con las adendas.
+Rosa: La planilla la aprueba la coordinadora, o sea yo, y si el total pasa de cierto monto también la firma la directora de Becas. No recuerdo el monto exacto; creo que eran 150 000.
+Andrés: La planilla es una sola por trimestre. Si un becario está atrasado con la constancia, a veces esperamos para no hacer dos planillas.
+## Finanzas y Tesorería
+Carmen: Finanzas recibe la planilla aprobada por correo, verifica la partida presupuestaria y registra el compromiso en el sistema financiero. Luego Tesorería hace las transferencias internacionales. Eso toma unos días, depende del banco.
+Carmen: En enero todo se atrasa por el cierre fiscal: el sistema no deja registrar compromisos nuevos la primera semana.
+Andrés: Cuando Tesorería confirma, yo le aviso al becario por correo y archivo el comprobante en la carpeta del becario en SharePoint.
+## Casos especiales
+Carmen: Si el becario está en prórroga, el pago necesita la resolución de prórroga; eso lo revisa alguien de Becas, no sé quién.
+Andrés: Si el banco rechaza la transferencia, casi siempre es porque el becario cambió de cuenta y no avisó.
+## Plazo
+Rosa: Los pagos son trimestrales. El becario debería recibirlo antes del día 15 del primer mes del trimestre. En el último trimestre llegamos tarde con la mayoría.
+## Pendientes de la reunión
+- Confirmar el monto que exige la firma de la directora.
+- Confirmar quién revisa las prórrogas.»
+
+ANEXO 4 · DEMO 4: SIPOC Y RACI: Borrador del proceso de pago de manutención
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Haz un SIPOC de este proceso.
+
+## Proceso: pago trimestral de manutención a becarios en el exterior
+Dueña del proceso: Coordinación de Seguimiento de Becarios. Versión borrador 0.3, preparada a partir de la entrevista del 4 de marzo.
+## Alcance
+Aplica a los 212 becarios con contrato vigente que estudian fuera de Panamá. No incluye el pago de matrícula ni de pasajes, que siguen otro trámite.
+## Pasos
+- 1. El becario sube la constancia de matrícula del trimestre a la plataforma de becas. Responsable: Becario. Sistema: plataforma de becas.
+- 2. El analista de becas revisa la constancia y el informe académico del trimestre anterior. Responsable: Analista de becas. Sistema: plataforma de becas.
+- 3. Si falta un documento, el analista lo solicita al becario por correo y espera hasta 5 días hábiles. Responsable: Analista de becas. Sistema: correo.
+- 4. Si el becario está en prórroga, se verifica la resolución de prórroga. Responsable: [VERIFICAR]. Sistema: plataforma de becas.
+- 5. El analista registra al becario en la planilla de pagos con el monto del contrato. Responsable: Analista de becas. Sistema: Excel.
+- 6. La coordinadora de seguimiento aprueba la planilla. Responsable: Coordinadora de seguimiento. Sistema: correo.
+- 7. Si el total de la planilla supera B/. 150 000, la directora de Becas también la aprueba. Responsable: Directora de Becas. Sistema: correo.
+- 8. Becas envía la planilla aprobada a Finanzas. Responsable: Coordinadora de seguimiento. Sistema: correo.
+- 9. Finanzas verifica la partida presupuestaria y registra el compromiso. Responsable: Dirección de Finanzas. Sistema: sistema financiero.
+- 10. Tesorería ejecuta las transferencias internacionales. Responsable: Tesorería. Sistema: banca en línea.
+- 11. Tesorería confirma los pagos a Becas. Responsable: Tesorería. Sistema: correo.
+- 12. El analista avisa al becario y archiva el comprobante en su carpeta. Responsable: Analista de becas. Sistema: correo y SharePoint.
+## Plazo objetivo
+El becario recibe la manutención antes del día 15 del primer mes del trimestre. Tiempo total estimado del proceso: 10 días hábiles.
+
+CON LICENCIA (archivo Anexo-04_Borrador-pago-manutencion.docx):
+Con este borrador, arma un SIPOC y una matriz RACI del pago de manutención. Usa solo los roles del borrador, con un solo R y un solo A por paso. Dos tablas separadas. Archivo: /Anexo-04_Borrador-pago-manutencion.docx
+
+SIN LICENCIA (anexo pegado):
+Con este borrador, arma un SIPOC y una matriz RACI del pago de manutención. Usa solo los roles del borrador, con un solo R y un solo A por paso. Dos tablas separadas.
+
+Borrador del proceso:
+«## Proceso: pago trimestral de manutención a becarios en el exterior
+Dueña del proceso: Coordinación de Seguimiento de Becarios. Versión borrador 0.3, preparada a partir de la entrevista del 4 de marzo.
+## Alcance
+Aplica a los 212 becarios con contrato vigente que estudian fuera de Panamá. No incluye el pago de matrícula ni de pasajes, que siguen otro trámite.
+## Pasos
+- 1. El becario sube la constancia de matrícula del trimestre a la plataforma de becas. Responsable: Becario. Sistema: plataforma de becas.
+- 2. El analista de becas revisa la constancia y el informe académico del trimestre anterior. Responsable: Analista de becas. Sistema: plataforma de becas.
+- 3. Si falta un documento, el analista lo solicita al becario por correo y espera hasta 5 días hábiles. Responsable: Analista de becas. Sistema: correo.
+- 4. Si el becario está en prórroga, se verifica la resolución de prórroga. Responsable: [VERIFICAR]. Sistema: plataforma de becas.
+- 5. El analista registra al becario en la planilla de pagos con el monto del contrato. Responsable: Analista de becas. Sistema: Excel.
+- 6. La coordinadora de seguimiento aprueba la planilla. Responsable: Coordinadora de seguimiento. Sistema: correo.
+- 7. Si el total de la planilla supera B/. 150 000, la directora de Becas también la aprueba. Responsable: Directora de Becas. Sistema: correo.
+- 8. Becas envía la planilla aprobada a Finanzas. Responsable: Coordinadora de seguimiento. Sistema: correo.
+- 9. Finanzas verifica la partida presupuestaria y registra el compromiso. Responsable: Dirección de Finanzas. Sistema: sistema financiero.
+- 10. Tesorería ejecuta las transferencias internacionales. Responsable: Tesorería. Sistema: banca en línea.
+- 11. Tesorería confirma los pagos a Becas. Responsable: Tesorería. Sistema: correo.
+- 12. El analista avisa al becario y archiva el comprobante en su carpeta. Responsable: Analista de becas. Sistema: correo y SharePoint.
+## Plazo objetivo
+El becario recibe la manutención antes del día 15 del primer mes del trimestre. Tiempo total estimado del proceso: 10 días hábiles.»
+
+ANEXO 5 · DEMO 5: DIAGRAMA DE FLUJO: Reglas de decisión del proceso de pago
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Haz un diagrama del proceso.
+
+Reglas de decisión del pago de manutención (complementan el borrador del proceso del anexo 4; ficticias):
+- Si la constancia de matrícula no está en la plataforma, no se registra al becario en la planilla.
+- Si falta el informe académico, se pide al becario; si no llega en 5 días hábiles, el pago pasa al siguiente ciclo.
+- Si el becario está en prórroga, se necesita la resolución de prórroga vigente antes de pagar.
+- Si el total de la planilla supera B/. 150 000, la aprueba también la directora de Becas.
+- Si Finanzas no encuentra partida presupuestaria suficiente, devuelve la planilla a Becas con una nota.
+- Si una transferencia es rechazada por el banco, Tesorería avisa a Becas y el analista pide al becario que confirme sus datos bancarios.
+
+CON LICENCIA (archivo Anexo-05_Reglas-decision-pago.docx):
+Genera el código Mermaid flowchart TD del proceso de /Anexo-04_Borrador-pago-manutencion.docx. Pon cada regla de decisión de este archivo como un rombo con salidas Sí y No. Etiquetas en español. Entrega solo el código. Archivo: /Anexo-05_Reglas-decision-pago.docx
+
+SIN LICENCIA (anexo pegado):
+Genera el código Mermaid flowchart TD del proceso de /Anexo-04_Borrador-pago-manutencion.docx. Pon cada regla de decisión de este archivo como un rombo con salidas Sí y No. Etiquetas en español. Entrega solo el código.
+
+Reglas de decisión:
+«Reglas de decisión del pago de manutención (complementan el borrador del proceso del anexo 4; ficticias):
+- Si la constancia de matrícula no está en la plataforma, no se registra al becario en la planilla.
+- Si falta el informe académico, se pide al becario; si no llega en 5 días hábiles, el pago pasa al siguiente ciclo.
+- Si el becario está en prórroga, se necesita la resolución de prórroga vigente antes de pagar.
+- Si el total de la planilla supera B/. 150 000, la aprueba también la directora de Becas.
+- Si Finanzas no encuentra partida presupuestaria suficiente, devuelve la planilla a Becas con una nota.
+- Si una transferencia es rechazada por el banco, Tesorería avisa a Becas y el analista pide al becario que confirme sus datos bancarios.»
+
+ANEXO 6 · DEMO 6: DÓNDE SE ATASCA EL PAGO: Expedientes del pago de manutención de 2025 (848 filas)
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+¿Por qué se atrasan los pagos?
+
+CON LICENCIA (archivo Anexo-06_Expedientes-pago-2025.xlsx):
+Agrega días hábiles entre fechas seguidas y la columna A_tiempo (Sí si Fecha_pago es hasta el día 15 del primer mes del trimestre). Mediana por etapa y trimestre en otra hoja. ¿Dónde se atasca? Archivo: /Anexo-06_Expedientes-pago-2025.xlsx
+
+PASO 2 (mismo chat):
+Con estos resultados, propón tres mejoras para que el pago llegue antes del día 15. Para cada una: etapa, dato de la tabla que la justifica, herramienta (Forms, Power Automate o Excel) y riesgo. Usa solo datos de esta tabla.
+
+ANEXO 7 · DEMO 7: PROCEDIMIENTO FORMAL: Plantilla institucional de procedimiento
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Escribe el procedimiento.
+
+## Procedimiento [CÓDIGO]: [NOMBRE DEL PROCEDIMIENTO]
+Versión: [N.º] · Fecha de aprobación: [FECHA] · Dueño: [UNIDAD]
+## 1. Objetivo
+[Para qué existe el procedimiento, en máximo 3 oraciones.]
+## 2. Alcance
+[A quién y a qué casos aplica; qué queda fuera.]
+## 3. Definiciones
+[Términos que un lector nuevo necesita.]
+## 4. Responsables
+[Rol y responsabilidad de cada participante.]
+## 5. Descripción del procedimiento
+[Pasos numerados, con responsable, sistema y plazo de cada uno.]
+## 6. Excepciones
+[Casos especiales y cómo se resuelven.]
+## 7. Registros
+[Documentos que se generan y dónde se archivan.]
+
+CON LICENCIA (archivo Anexo-07_Plantilla-procedimiento.docx):
+Redacta el procedimiento de pago de manutención con /Anexo-04_Borrador-pago-manutencion.docx, siguiendo las secciones y el orden de esta plantilla. Tono formal y claro. Deja entre corchetes lo que el borrador no diga. Archivo: /Anexo-07_Plantilla-procedimiento.docx
+
+SIN LICENCIA (anexo pegado):
+Redacta el procedimiento de pago de manutención con /Anexo-04_Borrador-pago-manutencion.docx, siguiendo las secciones y el orden de esta plantilla. Tono formal y claro. Deja entre corchetes lo que el borrador no diga.
+
+Plantilla:
+«## Procedimiento [CÓDIGO]: [NOMBRE DEL PROCEDIMIENTO]
+Versión: [N.º] · Fecha de aprobación: [FECHA] · Dueño: [UNIDAD]
+## 1. Objetivo
+[Para qué existe el procedimiento, en máximo 3 oraciones.]
+## 2. Alcance
+[A quién y a qué casos aplica; qué queda fuera.]
+## 3. Definiciones
+[Términos que un lector nuevo necesita.]
+## 4. Responsables
+[Rol y responsabilidad de cada participante.]
+## 5. Descripción del procedimiento
+[Pasos numerados, con responsable, sistema y plazo de cada uno.]
+## 6. Excepciones
+[Casos especiales y cómo se resuelven.]
+## 7. Registros
+[Documentos que se generan y dónde se archivan.]»
+
+ANEXO 8 · DEMO 8: VALIDAR ANTES DE APROBAR: Correo de Finanzas con observaciones al borrador
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+¿Está bien este proceso?
+
+De: Carmen Solís, Dirección de Finanzas
+Para: Rosa Villarreal, Coordinación de Seguimiento de Becarios
+Asunto: Observaciones al borrador del proceso de pago
+Fecha: lunes 10 de marzo (ficticio)
+Rosa, revisé el borrador 0.3. Te dejo tres observaciones:
+- La firma adicional de la Dirección de Becas aplica desde B/. 100 000 por planilla, no desde B/. 150 000; así quedó en la circular de enero.
+- Finanzas necesita la planilla aprobada al menos 7 días hábiles antes del día 15; con menos tiempo no garantizamos la transferencia.
+- Tesorería no confirma por correo: la confirmación queda en el sistema financiero y Becas debe consultarla ahí.
+Sobre las prórrogas, entiendo que las revisa la Asesoría Legal de Becas, pero confírmalo con ellos.
+Saludos, Carmen
+
+CON LICENCIA (archivo Anexo-08_Correo-Finanzas.docx):
+Compara /Anexo-04_Borrador-pago-manutencion.docx con este correo de Finanzas antes de aprobar el procedimiento. Lista: 1) contradicciones, citando ambas fuentes; 2) supuestos del borrador sin respaldo; 3) cinco preguntas para la dueña del proceso. No resuelvas las contradicciones. Archivo: /Anexo-08_Correo-Finanzas.docx
+
+SIN LICENCIA (anexo pegado):
+Compara /Anexo-04_Borrador-pago-manutencion.docx con este correo de Finanzas antes de aprobar el procedimiento. Lista: 1) contradicciones, citando ambas fuentes; 2) supuestos del borrador sin respaldo; 3) cinco preguntas para la dueña del proceso. No resuelvas las contradicciones.
+
+Correo de Finanzas:
+«De: Carmen Solís, Dirección de Finanzas
+Para: Rosa Villarreal, Coordinación de Seguimiento de Becarios
+Asunto: Observaciones al borrador del proceso de pago
+Fecha: lunes 10 de marzo (ficticio)
+Rosa, revisé el borrador 0.3. Te dejo tres observaciones:
+- La firma adicional de la Dirección de Becas aplica desde B/. 100 000 por planilla, no desde B/. 150 000; así quedó en la circular de enero.
+- Finanzas necesita la planilla aprobada al menos 7 días hábiles antes del día 15; con menos tiempo no garantizamos la transferencia.
+- Tesorería no confirma por correo: la confirmación queda en el sistema financiero y Becas debe consultarla ahí.
+Sobre las prórrogas, entiendo que las revisa la Asesoría Legal de Becas, pero confírmalo con ellos.
+Saludos, Carmen»
+
+ANEXO 9 · DEMO 9: PRESENTAR EL PROCEDIMIENTO: Procedimiento PR-BEC-004, versión aprobada
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Haz una presentación.
+
+## Procedimiento PR-BEC-004: Pago trimestral de manutención a becarios en el exterior
+Versión: 1.0 · Fecha de aprobación: 31 de marzo de 2026 · Dueño: Coordinación de Seguimiento de Becarios, Dirección de Becas. Documento ficticio preparado para la clase.
+## 1. Objetivo
+Garantizar que cada becario en el exterior reciba su manutención a más tardar el día 15 del primer mes de cada trimestre, con un registro verificable de cada pago.
+## 2. Alcance
+Aplica a los becarios con contrato de beca vigente que estudian fuera de Panamá. No incluye el pago de matrícula, seguro médico ni pasajes, que siguen el procedimiento PR-BEC-005.
+## 3. Definiciones
+- Constancia de matrícula: documento de la universidad que certifica que el becario está inscrito en el trimestre que se paga.
+- Planilla de pagos: archivo único por trimestre con un renglón por becario, generado desde la plataforma de becas.
+- Compromiso: registro presupuestario que hace la Dirección de Finanzas en el sistema financiero antes de transferir.
+- Fecha límite de constancias: día 10 del mes anterior al inicio del trimestre (por ejemplo, 10 de marzo para el pago de abril).
+## 4. Responsables
+- Becario: sube la constancia y mantiene actualizados sus datos bancarios en la plataforma.
+- Analista de becas: revisa documentos, genera la planilla y avisa al becario.
+- Coordinadora de Seguimiento de Becarios: aprueba la planilla y la envía a Finanzas.
+- Directora de Becas: aprueba además la planilla cuando el total es de B/. 100 000 o más.
+- Asesoría Legal de Becas: revisa las resoluciones de prórroga.
+- Dirección de Finanzas: verifica la partida y registra el compromiso.
+- Tesorería: ejecuta las transferencias y registra la confirmación en el sistema financiero.
+## 5. Descripción del procedimiento
+- 5.1 El becario sube la constancia de matrícula a la plataforma de becas a más tardar en la fecha límite. No se aceptan constancias por correo. Plazo: fecha límite.
+- 5.2 El analista revisa la constancia y el informe académico del trimestre anterior. Plazo: 3 días hábiles desde la fecha límite.
+- 5.3 Si falta un documento, la plataforma notifica al becario, que tiene 5 días hábiles para completarlo.
+- 5.4 Si el becario está en prórroga, Asesoría Legal de Becas confirma que la resolución está vigente. Plazo: 3 días hábiles.
+- 5.5 El analista genera la planilla desde la plataforma, que toma el monto de la ficha del contrato; no se copian montos a mano. Plazo: 1 día hábil.
+- 5.6 La coordinadora aprueba la planilla; si el total es de B/. 100 000 o más, también la aprueba la directora de Becas. Plazo: 2 días hábiles.
+- 5.7 La coordinadora envía la planilla aprobada a Finanzas al menos 7 días hábiles antes del día 15.
+- 5.8 Finanzas verifica la partida presupuestaria y registra el compromiso. Plazo: 3 días hábiles.
+- 5.9 Tesorería ejecuta las transferencias y registra la confirmación en el sistema financiero. Plazo: 3 días hábiles.
+- 5.10 El analista consulta la confirmación en el sistema financiero, avisa al becario desde la plataforma y archiva el comprobante en el expediente.
+## 6. Excepciones
+- Constancia recibida después de la fecha límite: el pago pasa a una planilla complementaria al final del mes, salvo autorización escrita de la coordinadora para incluirla en la planilla regular.
+- Prórroga sin resolución vigente: no se paga hasta que Asesoría Legal de Becas confirme la resolución.
+- Partida insuficiente: Finanzas devuelve la planilla con una nota y la coordinadora informa a la directora de Becas el mismo día.
+- Transferencia rechazada: Tesorería lo registra en el sistema financiero; el analista pide al becario confirmar sus datos bancarios y el pago se repite en la planilla complementaria.
+- Enero: por el cierre fiscal, Finanzas recibe la planilla a más tardar el 19 de diciembre.
+## 7. Registros
+- Constancias e informes: plataforma de becas, expediente del becario.
+- Planilla aprobada: biblioteca «Planillas de manutención» en SharePoint, una carpeta por trimestre.
+- Confirmaciones de pago: sistema financiero.
+- Avisos al becario: historial de notificaciones de la plataforma.
+## Cambios respecto a la práctica anterior
+- La constancia solo se recibe por la plataforma y tiene fecha límite.
+- El monto sale de la ficha del contrato, no del PDF.
+- La firma de la directora aplica desde B/. 100 000.
+- Los atrasados van a una planilla complementaria: ya no detienen la planilla de todos.
+- Cada becario confirma sus datos bancarios una vez al año, en febrero.
+
+CON LICENCIA (archivo Anexo-09_Procedimiento-PR-BEC-004.docx):
+Crea una presentación de 7 diapositivas para la Dirección General a partir de este procedimiento: qué cambia, pasos y responsables, plazos, excepciones y qué se pide aprobar. Detalle en las notas del orador. Archivo: /Anexo-09_Procedimiento-PR-BEC-004.docx
+
+SIN LICENCIA (anexo pegado):
+Crea una presentación de 7 diapositivas para la Dirección General a partir de este procedimiento: qué cambia, pasos y responsables, plazos, excepciones y qué se pide aprobar. Detalle en las notas del orador.
+
+Procedimiento:
+«## Procedimiento PR-BEC-004: Pago trimestral de manutención a becarios en el exterior
+Versión: 1.0 · Fecha de aprobación: 31 de marzo de 2026 · Dueño: Coordinación de Seguimiento de Becarios, Dirección de Becas. Documento ficticio preparado para la clase.
+## 1. Objetivo
+Garantizar que cada becario en el exterior reciba su manutención a más tardar el día 15 del primer mes de cada trimestre, con un registro verificable de cada pago.
+## 2. Alcance
+Aplica a los becarios con contrato de beca vigente que estudian fuera de Panamá. No incluye el pago de matrícula, seguro médico ni pasajes, que siguen el procedimiento PR-BEC-005.
+## 3. Definiciones
+- Constancia de matrícula: documento de la universidad que certifica que el becario está inscrito en el trimestre que se paga.
+- Planilla de pagos: archivo único por trimestre con un renglón por becario, generado desde la plataforma de becas.
+- Compromiso: registro presupuestario que hace la Dirección de Finanzas en el sistema financiero antes de transferir.
+- Fecha límite de constancias: día 10 del mes anterior al inicio del trimestre (por ejemplo, 10 de marzo para el pago de abril).
+## 4. Responsables
+- Becario: sube la constancia y mantiene actualizados sus datos bancarios en la plataforma.
+- Analista de becas: revisa documentos, genera la planilla y avisa al becario.
+- Coordinadora de Seguimiento de Becarios: aprueba la planilla y la envía a Finanzas.
+- Directora de Becas: aprueba además la planilla cuando el total es de B/. 100 000 o más.
+- Asesoría Legal de Becas: revisa las resoluciones de prórroga.
+- Dirección de Finanzas: verifica la partida y registra el compromiso.
+- Tesorería: ejecuta las transferencias y registra la confirmación en el sistema financiero.
+## 5. Descripción del procedimiento
+- 5.1 El becario sube la constancia de matrícula a la plataforma de becas a más tardar en la fecha límite. No se aceptan constancias por correo. Plazo: fecha límite.
+- 5.2 El analista revisa la constancia y el informe académico del trimestre anterior. Plazo: 3 días hábiles desde la fecha límite.
+- 5.3 Si falta un documento, la plataforma notifica al becario, que tiene 5 días hábiles para completarlo.
+- 5.4 Si el becario está en prórroga, Asesoría Legal de Becas confirma que la resolución está vigente. Plazo: 3 días hábiles.
+- 5.5 El analista genera la planilla desde la plataforma, que toma el monto de la ficha del contrato; no se copian montos a mano. Plazo: 1 día hábil.
+- 5.6 La coordinadora aprueba la planilla; si el total es de B/. 100 000 o más, también la aprueba la directora de Becas. Plazo: 2 días hábiles.
+- 5.7 La coordinadora envía la planilla aprobada a Finanzas al menos 7 días hábiles antes del día 15.
+- 5.8 Finanzas verifica la partida presupuestaria y registra el compromiso. Plazo: 3 días hábiles.
+- 5.9 Tesorería ejecuta las transferencias y registra la confirmación en el sistema financiero. Plazo: 3 días hábiles.
+- 5.10 El analista consulta la confirmación en el sistema financiero, avisa al becario desde la plataforma y archiva el comprobante en el expediente.
+## 6. Excepciones
+- Constancia recibida después de la fecha límite: el pago pasa a una planilla complementaria al final del mes, salvo autorización escrita de la coordinadora para incluirla en la planilla regular.
+- Prórroga sin resolución vigente: no se paga hasta que Asesoría Legal de Becas confirme la resolución.
+- Partida insuficiente: Finanzas devuelve la planilla con una nota y la coordinadora informa a la directora de Becas el mismo día.
+- Transferencia rechazada: Tesorería lo registra en el sistema financiero; el analista pide al becario confirmar sus datos bancarios y el pago se repite en la planilla complementaria.
+- Enero: por el cierre fiscal, Finanzas recibe la planilla a más tardar el 19 de diciembre.
+## 7. Registros
+- Constancias e informes: plataforma de becas, expediente del becario.
+- Planilla aprobada: biblioteca «Planillas de manutención» en SharePoint, una carpeta por trimestre.
+- Confirmaciones de pago: sistema financiero.
+- Avisos al becario: historial de notificaciones de la plataforma.
+## Cambios respecto a la práctica anterior
+- La constancia solo se recibe por la plataforma y tiene fecha límite.
+- El monto sale de la ficha del contrato, no del PDF.
+- La firma de la directora aplica desde B/. 100 000.
+- Los atrasados van a una planilla complementaria: ya no detienen la planilla de todos.
+- Cada becario confirma sus datos bancarios una vez al año, en febrero.»
+
+ANEXO 10 · DEMO 10: COMUNICAR EL CAMBIO: Memorando con los cambios que afectan a los becarios
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Escribe un correo sobre el nuevo procedimiento.
+
+CON LICENCIA (archivo Anexo-10_Memo-cambios-becarios.docx):
+Redacta un correo cordial a los becarios, de menos de 150 palabras: desde julio la constancia solo se recibe por la plataforma, vence el día 10 del mes anterior al trimestre y en febrero confirman sus datos bancarios.
+
+SIN LICENCIA (anexo pegado):
+Redacta un correo cordial a los becarios, de menos de 150 palabras: desde julio la constancia solo se recibe por la plataforma, vence el día 10 del mes anterior al trimestre y en febrero confirman sus datos bancarios.
+
+Memorando:
+«Memorando interno DB-CS-031-2026 (ficticio)
+De: Rosa Villarreal, Coordinación de Seguimiento de Becarios
+Para: Equipo de Análisis de Becas y Atención al Becario
+Fecha: 1 de abril de 2026
+Asunto: Qué hay que comunicar a los becarios sobre el procedimiento PR-BEC-004
+## Contexto
+El procedimiento PR-BEC-004 se aprobó el 31 de marzo. Rige desde el pago del tercer trimestre (julio de 2026). En 2025, más de la mitad de los pagos llegó después del día 15, sobre todo por constancias enviadas por correo y una sola planilla que esperaba a los atrasados.
+## Lo que cambia para el becario
+- La constancia de matrícula solo se recibe por la plataforma de becas. Las que lleguen por correo no se procesan.
+- La constancia vence el día 10 del mes anterior a cada trimestre: 10 de junio para el pago de julio.
+- Quien la suba tarde cobra en la planilla complementaria, al final del mes.
+- En febrero de cada año, el becario confirma sus datos bancarios en la plataforma.
+## Lo que no cambia
+El monto, la frecuencia trimestral y el día 15 como fecha objetivo de pago.
+## Canal y tono
+Un correo a todos los becarios en el exterior, desde el buzón de la Coordinación, cordial y breve, con el enlace a la plataforma. Las preguntas se responden por el buzón de la plataforma.»
+
+ANEXO 11 · DEMO 11: UN AGENTE QUE RESPONDE CON EL PROCEDIMIENTO: Configuración del agente «Guía del pago de manutención»
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Crea un agente sobre becas.
+
+CON LICENCIA (archivo Anexo-11_Configuracion-agente.docx):
+Crea el agente «Guía del pago de manutención» para el equipo de Becas. Responde solo con el procedimiento PR-BEC-004 que adjunto, cita la sección y, si la respuesta no está ahí, dilo y sugiere a quién consultar.
+
+SIN LICENCIA (anexo pegado):
+Crea el agente «Guía del pago de manutención» para el equipo de Becas. Responde solo con el procedimiento PR-BEC-004 que adjunto, cita la sección y, si la respuesta no está ahí, dilo y sugiere a quién consultar.
+
+Configuración del agente:
+«Configuración del agente «Guía del pago de manutención» (ficticia, para la clase)
+## Para qué sirve
+Atención al Becario recibe cada semana las mismas preguntas sobre fechas, constancias y prórrogas. El agente responde al equipo interno con el procedimiento PR-BEC-004, sin inventar reglas.
+## Nombre
+Guía del pago de manutención
+## Descripción
+Responde preguntas del equipo de la Dirección de Becas sobre el pago trimestral de manutención, citando la sección del procedimiento PR-BEC-004.
+## Instrucciones
+- Responde solo con el contenido del procedimiento PR-BEC-004 (Anexo-09_Procedimiento-PR-BEC-004.docx).
+- Cita siempre el número de sección, por ejemplo «sección 6».
+- Si la respuesta no está en el procedimiento, dilo con esas palabras y sugiere consultar a la Coordinación de Seguimiento de Becarios.
+- No calcules montos ni prometas fechas de pago a un becario concreto.
+- Responde en español, en tono formal y en menos de 120 palabras.
+## Conocimiento
+Anexo-09_Procedimiento-PR-BEC-004.docx, guardado en OneDrive.
+## Preguntas de inicio
+- ¿Hasta cuándo se recibe la constancia para el pago de julio?
+- ¿Qué pasa si el banco rechaza una transferencia?
+- ¿Quién revisa las prórrogas?
+## Preguntas de prueba y respuesta esperada
+- «Un becario subió la constancia el 12 de junio. ¿Cobra el 15 de julio?» Esperado: va a la planilla complementaria, salvo autorización escrita de la coordinadora (sección 6).
+- «¿Desde qué monto firma la directora?» Esperado: desde B/. 100 000 por planilla (secciones 4 y 5.6).
+- «¿Cuánto cobra un becario en Madrid?» Esperado: el procedimiento no lo dice; consultar a la Coordinación.»
+
+PASO 2 (mismo chat):
+Un becario subió la constancia el 12 de junio. ¿Cobra el 15 de julio? ¿Qué sección del procedimiento lo dice?
+
+SI NO TIENES UN AGENTE (Copilot Chat):
+En este chat, responde solo con /Anexo-09_Procedimiento-PR-BEC-004.docx: cita la sección y, si la respuesta no está ahí, dilo y sugiere a quién consultar. Responde «Listo» y espera mi pregunta.

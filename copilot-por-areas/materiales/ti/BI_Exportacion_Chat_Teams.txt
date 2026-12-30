@@ -1,0 +1,6 @@
+Canal: #Modernización-de-Red Fecha: 2 al 5 de septiembre
+
+[Pio Milanesi]: Necesitamos confirmar qué centros de datos tienen los mayores problemas de latencia.
+[Elvira Cano]: La sede de Chicago todavía pierde paquetes en las horas pico; los conmutadores nuevos deberían ayudar.
+[Bibi Lulu]: Además, el equipo de seguridad pidió que incluyamos pruebas de penetración en el plan final.
+[Pio Milanesi]: Lo documentaré como entregable.

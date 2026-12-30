@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 1 - Estructura básica de prompts">
+    <title>Lab 2.1 - Estructura básica de prompts</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 2.1</div>
+                <h1 class="lab-title">Estructura básica de prompts</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Todos los participantes</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Microsoft 365 Copilot</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">10 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Necesitas redactar un comunicado interno sobre el cambio de horario de atención al público. Tu primer intento («Escribe un comunicado sobre el nuevo horario») dio un texto genérico.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Escribir un prompt con las cuatro partes del marco de Microsoft: objetivo, contexto, fuente y expectativas
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Abre Word con Copilot (o Copilot Chat si no tienes licencia).</li><li class="lab-step">Escribe el objetivo: qué necesitas que haga Copilot (un comunicado sobre el cambio de horario).</li><li class="lab-step">Añade el contexto: por qué cambia el horario, quién firma y quién lo leerá.</li><li class="lab-step">Indica la fuente: escribe «/» y elige plantilla-comunicado-interno.docx. En Copilot Chat sin licencia no hay «/»: describe la estructura en el prompt.</li><li class="lab-step">Cierra con las expectativas: extensión, tono y lo que no puede faltar.</li><li class="lab-step">Compara el resultado con tu primer intento genérico.</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-2/plantilla-comunicado-interno.docx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">plantilla-comunicado-interno.docx</div>
+                    <div class="download-desc"></div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Objetivo: redacta un comunicado interno que anuncie el cambio de horario de atención al público, de 8:00 a. m.–4:00 p. m. a 7:00 a. m.–3:00 p. m., a partir del 1 de marzo.
+
+Contexto: el cambio busca dar mejor servicio en la mañana. Lo firma la Jefatura de Atención Ciudadana y lo leerá el equipo de ventanilla (15 personas).
+
+Fuente: usa la estructura de /plantilla-comunicado-interno.docx.
+
+Expectativas: una página, tono claro y positivo. Incluye la razón del cambio, la fecha efectiva y los beneficios para la ciudadanía (atención más temprano) y para el equipo (salida más temprano).</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Objetivo: redacta un comunicado interno que anuncie el cambio de horario de atención al público, de 8:00 a. m.–4:00 p. m. a 7:00 a. m.–3:00 p. m., a partir del 1 de marzo.
+
+Contexto: el cambio busca dar mejor servicio en la mañana. Lo firma la Jefatura de Atención Ciudadana y lo leerá el equipo de ventanilla (15 personas).
+
+Fuente: usa esta estructura: Para, De, Fecha, Asunto, Introducción, Información principal, Acción requerida y Contacto.
+
+Expectativas: una página, tono claro y positivo. Incluye la razón del cambio, la fecha efectiva y los beneficios para la ciudadanía (atención más temprano) y para el equipo (salida más temprano).</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Marco de Microsoft para escribir prompts en Microsoft 365 Copilot • Licencia: Contenido educativo bajo CC BY 4.0</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Comunicado de cambio de horario escrito con un prompt de cuatro partes
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>Tu prompt tiene las cuatro partes: objetivo, contexto, fuente y expectativas</li><li>El comunicado sigue la estructura de la plantilla</li><li>Incluye la fecha efectiva y beneficios concretos para la ciudadanía y para el equipo</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://support.microsoft.com/es-es/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot" target="_blank" rel="noopener">Microsoft: Introducción a la escritura de indicaciones en Copilot</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    
+                    <a href="lab-2.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

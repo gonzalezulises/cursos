@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 2 - Añadir contexto y restricciones efectivas">
+    <title>Lab 2.2 - Añadir contexto y restricciones efectivas</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 2.2</div>
+                <h1 class="lab-title">Añadir contexto y restricciones efectivas</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Todos los participantes</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Microsoft 365 Copilot</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">10 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Debes elaborar un oficio para solicitar material de oficina, y tiene que cumplir los lineamientos institucionales de extensión, estructura y tono.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Usar el contexto y las expectativas para controlar extensión, estructura y tono
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Abre plantilla-oficio-solicitud.docx en Word con Copilot (o Copilot Chat si no tienes licencia).</li><li class="lab-step">Escribe el objetivo: un oficio que solicite autorización de compra.</li><li class="lab-step">Añade el contexto: inventario agotado, presupuesto de $8,000, cierre en 3 semanas, quién firma y a quién va dirigido.</li><li class="lab-step">Indica la fuente: escribe «/» y elige plantilla-oficio-solicitud.docx. Sin licencia, describe el formato en el prompt.</li><li class="lab-step">Define las expectativas: máximo una página, las cuatro secciones obligatorias y el tono.</li><li class="lab-step">Revisa que el oficio cumpla cada restricción; si falta algo, pídele que lo corrija.</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-2/plantilla-oficio-solicitud.docx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">plantilla-oficio-solicitud.docx</div>
+                    <div class="download-desc"></div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Objetivo: redacta un oficio formal que solicite autorización para comprar material de oficina (papel, tóner y folders).
+
+Contexto: el inventario está agotado, hay un presupuesto aprobado de $8,000 y el cierre fiscal es en 3 semanas, así que es urgente. Lo firma la Coordinación Administrativa y va dirigido al Jefe de Administración.
+
+Fuente: usa el formato de /plantilla-oficio-solicitud.docx.
+
+Expectativas: máximo una página, con cuatro secciones: antecedentes, justificación, desglose de costos estimados y solicitud concreta. Tono institucional formal, sin jerga.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Objetivo: redacta un oficio formal que solicite autorización para comprar material de oficina (papel, tóner y folders).
+
+Contexto: el inventario está agotado, hay un presupuesto aprobado de $8,000 y el cierre fiscal es en 3 semanas, así que es urgente. Lo firma la Coordinación Administrativa y va dirigido al Jefe de Administración.
+
+Fuente: usa el formato de oficio institucional: número de oficio, destinatario, «Presente», apertura «Por medio del presente…», cuerpo, cierre «Sin otro particular, quedo de usted» y firma.
+
+Expectativas: máximo una página, con cuatro secciones: antecedentes, justificación, desglose de costos estimados y solicitud concreta. Tono institucional formal, sin jerga.</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Marco de Microsoft para escribir prompts en Microsoft 365 Copilot • Licencia: Contenido educativo bajo CC BY 4.0</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Oficio de solicitud que cumple la extensión, las secciones y el tono pedidos
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>Tu prompt tiene objetivo, contexto, fuente y expectativas</li><li>El oficio no pasa de una página e incluye las cuatro secciones</li><li>El tono es formal e institucional y el monto coincide con el presupuesto</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/basic_business_letters/index.html" target="_blank" rel="noopener">Business Writing Tips - Purdue OWL</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-1.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-3.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

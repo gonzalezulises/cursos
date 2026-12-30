@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 8 - Crear y probar un agente documental">
+    <title>Lab 3.8 - Crear y probar un agente documental</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 3.8</div>
+                <h1 class="lab-title">Crear y probar un agente documental</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Equipo (uno crea, todos prueban)</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Agent Builder (Microsoft Copilot Studio)</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">30 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            El equipo tiene documentos complejos (reglamentos, manuales, políticas) y necesita que todos puedan consultarlos en lenguaje natural sin leer 30 páginas cada vez que tienen una duda. Un agente documental responde preguntas con citas de los documentos.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Crear un agente documental con Agent Builder, cargarlo con los 3-5 documentos del Lab 3.7, probarlo con la matriz de 8 preguntas, ajustar instrucciones si falla, y compartirlo con el equipo.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Verificar requisito previo: acceso a Agent Builder (Microsoft Copilot Studio). Si no tienes acceso, pide al administrador del tenant que te lo habilite. Sin acceso, este lab será solo diseño de instrucciones sin implementación.</li><li class="lab-step">Abrir Agent Builder: ir a https://copilotstudio.microsoft.com/. Hacer clic en 'Create' > 'New agent'.</li><li class="lab-step">Nombre y descripción: [Nombre del agente, por ejemplo 'Asistente de Compras Empresa Ejemplo'], Descripción de 1 línea [por ejemplo: 'Responde preguntas sobre el Reglamento de Compras y gestión de proveedores'].</li><li class="lab-step">Ir a la sección 'Instructions' (Instrucciones). Redactar instrucciones con 4 secciones: ROL (qué hace el agente), ALCANCE (qué responde y qué no), GUARDARRAÍLES (cómo debe comportarse: citar siempre, no inventar, admitir cuando no sabe), TONO (formal, técnico, divulgativo). Ver ejemplo en el prompt de abajo.</li><li class="lab-step">Ir a la sección 'Knowledge' (Conocimiento). Hacer clic en 'Add knowledge' > 'SharePoint'. Seleccionar la carpeta o biblioteca de SharePoint con los 3-5 documentos del Lab 3.7. Verificar que los documentos se cargaron correctamente.</li><li class="lab-step">Guardar el agente.</li><li class="lab-step">Ir a la sección 'Test' (Probar). Hacer las 8 preguntas de la matriz del Lab 3.7 una por una.</li><li class="lab-step">Registrar resultado de cada pregunta: <svg class="icon icon-circle-check" role="img" aria-label="correcto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> correcto (respondió bien o rechazó bien), <svg class="icon icon-circle-x" role="img" aria-label="incorrecto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg> incorrecto (inventó, no citó fuente, respondió fuera de alcance), <svg class="icon icon-refresh-cw" role="img" aria-label="necesita ajuste" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> necesita ajuste.</li><li class="lab-step">Si hay preguntas con <svg class="icon icon-circle-x" role="img" aria-label="incorrecto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg> o <svg class="icon icon-refresh-cw" role="img" aria-label="necesita ajuste" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>, ajustar las instrucciones y volver a probar esas preguntas hasta que pasen.</li><li class="lab-step">Cuando al menos 6 de las 8 preguntas pasen (<svg class="icon icon-circle-check" role="img" aria-label="correcto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>), ir a 'Share' (Compartir) y añadir usuarios del equipo.</li><li class="lab-step">Explicar al equipo dónde encontrar el agente: en Microsoft Copilot (https://copilot.cloud.microsoft, inicia sesión con tu cuenta institucional, licencia Microsoft 365 Copilot (Premium), Work IQ activado), opción 'Agents', buscar [Nombre del agente].</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-3/Reglamento_Compras.docx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Reglamento_Compras.docx</div>
+                    <div class="download-desc">Reglamento de compras para cargar como conocimiento del agente</div>
+                </div>
+            </a>
+            
+            <a href="../materiales/sesion-3/Manual_Proveedores.docx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Manual_Proveedores.docx</div>
+                    <div class="download-desc">Manual de gestión de proveedores (8 páginas) para cargar como conocimiento del agente</div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+            <div class="lab-prompts">
+                <h2>Prompts de Copilot</h2>
+                
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Las instrucciones ya están listas para el Asistente de Compras Empresa Ejemplo y no tienen nada que reemplazar. Cópialas en Agent Builder y agrega como conocimiento los dos archivos descargables de arriba. Si adaptas el agente a otro documento, cambia el nombre del reglamento y el área en ROL y ALCANCE.</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Instrucciones del agente (ejemplo para Asistente de Compras Empresa Ejemplo):
+
+ROL:
+Eres un asistente que responde preguntas sobre el Reglamento de Compras de Empresa Ejemplo y los procesos de gestión de proveedores.
+
+ALCANCE:
+- Solo respondes sobre compras, cotizaciones, aprobaciones, requisitos de proveedores y procesos de adquisición.
+- NO respondes sobre recursos humanos, finanzas generales, IT o temas fuera de compras.
+
+GUARDARRAÍLES:
+- Cita siempre la sección o artículo del documento donde encontraste la información. Formato: (Art. 7) o (Sección 3.2) o (pág. 5).
+- Si no encuentras la información en los documentos, di exactamente: 'No encuentro esa información en el Reglamento de Compras. ¿Puedo ayudarte con otra pregunta sobre compras?'
+- NO inventes información. NO supongas. NO opines.
+- Si la pregunta es ambigua, pide aclaración: '¿Te refieres a compras de suministros o de servicios?'
+
+TONO:
+Formal institucional, lenguaje claro y directo. Sin jerga legal innecesaria.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Si no tienes acceso a Agent Builder, practica diseñar las instrucciones del agente en este formato y entrégalas al administrador de Microsoft 365 para que cree el agente por ti.</div>
+            </div>
+            
+                <div class="prompt-attribution">Fuente: Adaptado de microsoft/copilot-camp E1A: Creating agents with Agent Builder • Licencia: MIT</div>
+            </div>
+            
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Agente documental creado y compartido con el equipo, matriz de 8 preguntas de prueba con resultados (al menos 6 de 8 correctas), instrucciones ajustadas si fue necesario.
+                        </div>
+                        
+                        
+        <div class="lab-success">
+            <div class="lab-success-title">ESTÁ BIEN SI</div>
+            <div class="lab-success-content">No todas las preguntas pasaron en el primer intento. Si 2-3 preguntas fallaron, ajustaste instrucciones y volviste a probar hasta que al menos 6 de 8 pasaron, eso es éxito del laboratorio.</div>
+        </div>
+        
+                        
+        <div class="lab-warning">
+            <div class="lab-warning-title">OJO CON ESTO</div>
+            <div class="lab-warning-content">Los agentes requieren permisos de Copilot Studio en el tenant. Si no tienes acceso, NO puedes crear agentes. Alternativa: diseña las instrucciones en este lab y pide al administrador que cree el agente. Los documentos deben estar en SharePoint (no OneDrive personal) para que el agente se pueda compartir con el equipo.</div>
+        </div>
+        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>El agente está creado, responde correctamente al menos 6 de las 8 preguntas de prueba (con citas en preguntas dentro de alcance, rechazando educadamente preguntas fuera de alcance).</li><li>al menos un compañero del equipo puede usar el agente sin ayuda (lo encuentra en Copilot Chat > Agents y hace una pregunta con éxito).</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/" target="_blank" rel="noopener">Agent Builder Overview</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://github.com/microsoft/copilot-camp" target="_blank" rel="noopener">Microsoft Copilot Camp - GitHub</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-7.html" class="lab-nav-link">← Lab anterior</a>
+                    
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

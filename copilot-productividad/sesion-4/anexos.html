@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anexos de la clase magistral - Sesión 4</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container anexos">
+            <div class="lab-header">
+                <div class="lab-label">SESIÓN 4 · CLASE MAGISTRAL</div>
+                <h1 class="lab-title">Anexos de la clase magistral</h1>
+                <p class="anexo-intro">Material de trabajo de las demos, en el contexto de la Fundación Ejemplo. Cada demo usa un registro distinto de la Fundación Ejemplo. Las personas, cédulas, correos, montos y reglas son ficticios: se inventaron para la clase y no representan datos ni normas reales de la institución. Sube cada archivo a tu OneDrive: los de Excel se abren en Excel para la Web con el panel de Copilot; los de Word se citan con «/» en Copilot Chat.</p>
+                <ol class="anexo-indice"><li><a href="#anexo-1">Anexo 1: Registro de postulaciones a becas (1000 filas)</a></li><li><a href="#anexo-2">Anexo 2: Registro de investigadores (800 filas)</a></li><li><a href="#anexo-3">Anexo 3: Asistentes a talleres de vocaciones científicas (1000 filas)</a></li><li><a href="#anexo-4">Anexo 4: Pagos a becarios en el exterior (1000 filas)</a></li><li><a href="#anexo-5">Anexo 5: Desembolsos de proyectos de I+D (300 filas)</a></li><li><a href="#anexo-6">Anexo 6: Correos de la Ventanilla de consultas</a></li><li><a href="#anexo-7">Anexo 7: Acta de calificación de la Feria Científica Juvenil</a></li><li><a href="#anexo-8">Anexo 8: Reglas de captura del registro de postulaciones</a></li></ol>
+            </div>
+            
+        <section class="anexo" id="anexo-1">
+            <div class="lab-label">ANEXO 1 · DEMOS 1, 5 Y 6: DIAGNOSTICAR Y DEPURAR</div>
+            <h2 class="anexo-titulo">Registro de postulaciones a becas (1000 filas)</h2>
+            <a class="download-button anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-01_Postulaciones-becas.xlsx" download><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Descargar Anexo-01_Postulaciones-becas.xlsx</a>
+            <pre class="anexo-texto">ID | Fecha_postulacion | Nombre | Cedula | Provincia | Correo | Area | Monto_solicitado | Estado
+P-0001 | 12 de marzo de 2026 | Alexis Manuel Montenegro Núñez | 4-730-1748 | Chiq. | alexis.montenegro@example.com | Ingeniería | 13000 | Completa
+P-0002 | 12/04/2026 | Abdiel Alberto Quintero Delgado | 12-777-1501 | Ngabe Bugle | abdiel.quintero58@example.com | Agro | 29000 | Recibida
+P-0003 | 11/04/2026 | Rolando Enrique Caballero De León | 8-923-550 | Panamá | rolando.caballero@example.com | Agricultura | 15000 | Recibida
+P-0004 | 2026-04-25 | Maria del Carmen Rios Delgado | 12-788-2432 | Comarca Ngäbe-Buglé | maria.rios@example.com | Ambiente | 12500 | En revision
+P-0005 | 12 de abril de 2026 | Julio Manuel Vergara Atencio | 7-849-1702 | Los Santos | julio.vergara@example.com | Tecnología | 21000 | Completa
+P-0006 | 20/03/2026 | Patricia Montenegro Samudio | 8-736-508 | panama | patricia.montenegro31@example.com | Educación | 32000 | Incompleta
+P-0007 | 28/03/2026 | Ángel Antonio Ábrego Montenegro | 8-989-1269 | Panamá | angel.abrego@example.com | Educ. | 21,500 | Recibida
+P-0008 | 11/04/2026 | Rolando  Ríos Ríos | 8-713-1432 | Panama | rolando.rios66@example.com | Tecnología | 36500 | Incompleta
+P-0009 | 21-4-26 | Patricia Teresa Chen Caballero | 8-835-1566 | Panamá | patricia.chen@example.com | Agricultura | 33000 | Recibida
+P-0010 | 2026-03-11 | Eduardo Antonio Barrios Castillo | 2-723-2442 | Coclé | eduardo.barrios@example.com | Ambiente | B/. 40,000 | Completa
+P-0011 | 2026-03-05 | Ana Inés Barrios Delgado | 8-719-576 | Pma Oeste | ana.barrios@example.com | TIC | 13500 | Recibida
+P-0012 | 30/03/2026 | ÓSCAR ANDRÉS HIM DOMÍNGUEZ | 8-956-669 | Panamá | oscar.him@example.com | Ciencias sociales | 9000 | Incompleta
+P-0013 | 03/04/2026 | Óscar Solís Montenegro | 4-885-1268 | Chiriquí | oscar.solis@example.com | Ciencias de la salud | 7000 | Recibida
+P-0014 | 13/03/2026 | Dayana Teresa Caballero Pérez | 3-954-1041 | COLON | dayana.caballero@example.com | Educación | 38500 | incompleta
+P-0015 | 2026-04-09 | Rosa Tejeira Quintero | 9-809-2101 | VERAGUAS | rosa.tejeira@example.com | Ingeniería | 10500 | Incompleta
+… y 985 filas más en el archivo</pre>
+            <p class="anexo-nota">Los pasos 2 y 3 son las demos 5 y 6: se escriben en el mismo panel de Copilot, con el archivo abierto en Excel.</p>
+            <div class="prompt-card">
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia: cita el archivo con /
+                    <button class="btn-copiar" aria-label="Copiar el prompt con licencia del anexo 1">COPIAR</button>
+                </div>
+                <div class="prompt-content">Revisa este registro antes del comité. Por columna: vacíos, duplicados, formatos distintos y valores fuera de regla (monto de 5 000 a 40 000; fecha del 1/3 al 30/4/2026). Tabla: Columna, Problema, Filas, Ejemplo. No cambies datos. Archivo: /Anexo-01_Postulaciones-becas.xlsx</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Prompt vago, para comparar
+                    <button class="btn-copiar" aria-label="Copiar el prompt vago del anexo 1">COPIAR</button>
+                </div>
+                <div class="prompt-content">Analiza la calidad de esta tabla.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Paso 2, en el mismo chat
+                    <button class="btn-copiar" aria-label="Copiar el paso 2 del anexo 1">COPIAR</button>
+                </div>
+                <div class="prompt-content">Resalta en naranja las filas cuya cédula se repite y en rojo las que tienen el monto fuera de 5 000 a 40 000 o vacío. Luego dime cuántas cédulas repetidas y cuántos montos fuera de regla hay, con sus ID. No borres ninguna fila.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Paso 3, en el mismo chat
+                    <button class="btn-copiar" aria-label="Copiar el paso 3 del anexo 1">COPIAR</button>
+                </div>
+                <div class="prompt-content">De las cédulas repetidas, clasifica cada par: misma persona (el nombre coincide al normalizar) o posible error de captura (nombres distintos). Para la misma persona, marca cuál conservar: la postulación más reciente. Tabla: Cédula, ID, Nombre, Fecha, Clasificación, Conservar. No borres filas.</div>
+            </div></div>
+        </section>
+        <section class="anexo" id="anexo-2">
+            <div class="lab-label">ANEXO 2 · DEMO 2: NORMALIZAR EN COLUMNAS NUEVAS</div>
+            <h2 class="anexo-titulo">Registro de investigadores (800 filas)</h2>
+            <a class="download-button anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-02_Investigadores.xlsx" download><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Descargar Anexo-02_Investigadores.xlsx</a>
+            <pre class="anexo-texto">ID | Nombre | Institucion | Grado | Area | Correo | ORCID | Categoria_SNI
+INV-0001 |  Ernesto Manuel Tejeira Atencio  | U. Santa María La Antigua | Doctorado | Salud | ernesto.tejeira28@example.com | 0000-0000-5806-9260 | Nacional I
+INV-0002 | ITZEL ISABEL SAMUDIO QUINTERO | Universidad Autónoma de Chiriquí | doctorado | Agro | itzel.samudio@example.com | 0000-0000-2728-6191 | SNI I
+INV-0003 | Aníbal Enrique De León Ábrego | Universidad de Panamá | Ph.D. | Agricultura | anibal.deleon42@example.com | 0000-0000-3583-54 | Nacional II
+INV-0004 | ABDIEL JOSÉ PINZÓN PINZÓN | Centro Regional Universitario de Azuero | Doctorado | ciencias sociales |  | 0000-0000-4935-2249 | Nacional I
+INV-0005 | Ana Inés Guerra Tejeira | Universidad de Panamá | PhD | Ciencias sociales | ana.guerra@example.com | 0000-0000-1579-4970 | Investigador Nacional I
+INV-0006 |  patricia teresa castrellón villarreal  | Instituto Smithsonian de Investigaciones Tropicales | Licenciatura | Amb. | patricia.castrellon@example.com | 0000-0000-6417-3013 | SNI II
+INV-0007 | Aníbal Tejeira Moreno | Universidad Tecnológica de Panamá | Doctorado | Educación | anibal.tejeira26@example.com | 0000000032622034 | Nacional I
+INV-0008 | Elena Atencio Castrellón | Instituto Conmemorativo Gorgas de Estudios de la Salud | Doctorado | Amb. | elena.atencio@example.com | https://orcid.org/0000-0000-6233-2738 | Nivel 2
+INV-0009 | Vielka Montenegro Montenegro | Universidad Tecnológica de Panamá | Doctorado | Tecnología | vielka.montenegro@example.com | 0000-0000-7222-7226 | candidato
+INV-0010 | sofía lucía vergara gonzález | Instituto Smithsonian de Investigaciones Tropicales | Doctorado | Agricultura | sofia.vergara@example.com | https://orcid.org/0000-0000-3768-6126 | Nacional I
+INV-0011 | julio alberto castrellón solís | Instituto Ejemplo | Doctorado | Medio ambiente | julio.castrellon83@example.com |  | SNI II
+INV-0012 | Carmen Lucía González Herrera | UNIVERSIDAD DE PANAMA | doctorado | Ciencias sociales | carmen.gonzalez@example.com | 0000-0000-1717-8516 | SNI candidato
+INV-0013 | Itzel Teresa Him Castrellon | Universidad Católica Santa María La Antigua | Maestría | Ciencias sociales | itzel.him@example.com | 0000-0000-0194-6543 | Nacional III
+INV-0014 | katherine inés gonzález chen | Universidad de Panamá | Ph.D. | Ingeniería |  | 0000000076194893 | Nacional II
+INV-0015 | Rosa Lucía Samudio Pérez | Univ. de Panama | Maestría | Agricultura | rosa.samudio@example.com | 0000-0000-0898-9780 | Investigador Nacional I
+… y 785 filas más en el archivo</pre>
+            
+            <div class="prompt-card">
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia: cita el archivo con /
+                    <button class="btn-copiar" aria-label="Copiar el prompt con licencia del anexo 2">COPIAR</button>
+                </div>
+                <div class="prompt-content">Agrega columnas nuevas sin tocar las originales: Institucion_normalizada (nombre oficial completo, sin siglas), Grado_normalizado (Licenciatura, Maestría o Doctorado), SNI_normalizado (Candidato, Nacional I, II o III, o Distinguido) y ORCID_normalizado (0000-0000-0000-0000; REVISAR si no tiene 16 dígitos). Archivo: /Anexo-02_Investigadores.xlsx</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Prompt vago, para comparar
+                    <button class="btn-copiar" aria-label="Copiar el prompt vago del anexo 2">COPIAR</button>
+                </div>
+                <div class="prompt-content">Arregla los formatos.</div>
+            </div></div>
+        </section>
+        <section class="anexo" id="anexo-3">
+            <div class="lab-label">ANEXO 3 · DEMO 3: LIMPIAR DATOS CON COPILOT</div>
+            <h2 class="anexo-titulo">Asistentes a talleres de vocaciones científicas (1000 filas)</h2>
+            <a class="download-button anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-03_Talleres-vocaciones.xlsx" download><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Descargar Anexo-03_Talleres-vocaciones.xlsx</a>
+            <pre class="anexo-texto">ID | Fecha_taller | Colegio | Provincia | Estudiante | Grado | Edad | Telefono_acudiente | Taller
+V-0001 | 2026-05-09 | Instituto Urracá | Veraguas | Yamileth Lucía Caballero Herrera | 11° | 16 |  66235041 | Programación con Python
+V-0002 | 7 de febrero de 2026 | Instituto Profesional y Técnico de Veraguas | Veraguas | Gabriela Isabel Moreno Espinosa | X | 16 | 67033900 | Biotecnología
+V-0003 | 26/05/2026 | INSTITUTO URRACÁ | Veraguas | Carlos Enrique Herrera Tejeira | 12° | 18 | 6181-2326 | Química divertida
+V-0004 | 23/05/2026 | Colegio Rubiano | Panamá | Ángel Alberto De León Solís | X |  16 | 6808-3337 | Biotecnología
+V-0005 | 2026-05-06 | Escuela Secundaria de Penonomé | Coclé | Fernando Castillo Guerra | 12° | 17 | 6847-6909 | Robótica educativa
+V-0006 | 15/04/2026 | Colegio Rubiano | Panamá | Vielka Inés Caballero Vergara | undécimo | 16 |  69353794 | Programación con Python
+V-0007 | 05/02/2026 | Instituto Profesional y Técnico de Veraguas | Veraguas | Vielka Isabel Vergara Espinosa | undécimo | 17 | 6952-8184 | Biotecnología
+V-0008 | 07/04/2026 | Escuela Secundaria de Penonomé | Coclé | Omar Manuel Mendoza De León | XII | 18 años | 6443-2858 | Robótica educativa
+V-0009 | 03/05/2026 | Instituto Urracá | Veraguas | Yamileth Isabel Ábrego Samudio | undécimo | 16 | 66171264 | Robótica educativa
+V-0010 | 05/02/2026 | Instituto Nacional | PANAMÁ | Rosa Elena Araúz Quintero | décimo | 16 | 64972045 | Química divertida
+V-0011 | 10/03/2026 | Escuela Secundaria de Penonome | Coclé | Daniela del Carmen Saldaña Him | 12° | 17 | +507 6353 8806 | Robótica educativa
+V-0012 | 2026-04-09 | Instituto Urracá | VERAGUAS |  Daniela Pinzón Guerra  | undécimo | 17 | +507 6224 7916 | Energías renovables
+V-0013 | 03/15/2026 | Centro Educativo Básico General de Changuinola | BOCAS DEL TORO | Nathalie Lucia Arauz Him | Décimo grado | 16 | 6375-5477 | Química divertida
+V-0014 | 26/02/2026 | Colegio Félix Olivares Contreras | Chiriquí |  Luis Enrique Solís Araúz  | undécimo | 17 | 6704-1190 | Robótica educativa
+V-0015 | 06/03/2026 | Instituto Urracá | Veraguas | Elena Quintero Barrios | Décimo grado | 15 | +507 6957 2445 | programación con python
+… y 985 filas más en el archivo</pre>
+            <p class="anexo-nota">Esta demo no lleva prompt: en Excel, Datos > Limpiar datos, sobre una copia de la hoja.</p>
+            <div class="prompt-card">
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Si no tienes Limpiar datos: Copilot en Excel · Editar
+                    <button class="btn-copiar" aria-label="Copiar la alternativa del anexo 3">COPIAR</button>
+                </div>
+                <div class="prompt-content">En columnas nuevas, corrige mayúsculas, tildes y espacios de más en Colegio, Provincia, Estudiante y Taller, y convierte Edad a número. Dime cuántas celdas cambiaste por columna.</div>
+            </div></div>
+        </section>
+        <section class="anexo" id="anexo-4">
+            <div class="lab-label">ANEXO 4 · DEMOS 4 Y 7: SEPARAR COLUMNAS Y RESUMIR</div>
+            <h2 class="anexo-titulo">Pagos a becarios en el exterior (1000 filas)</h2>
+            <a class="download-button anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-04_Pagos-manutencion.xlsx" download><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Descargar Anexo-04_Pagos-manutencion.xlsx</a>
+            <pre class="anexo-texto">ID_pago | Contrato | Becario | Destino | Monto | Fecha_pago | Concepto
+PG-0001 | BD-2025-097 | Luis José Vergara Atencio | Múnich, Alemania | EUR 1,350.00 | 24/03/2026 | manutencion
+PG-0002 | BD 2025 008 | Ángel Enrique Sánchez Quintero | Francia - París | 120,00 € | 10/04/2026 | Seguro medico
+PG-0003 | BD-2024-070 | Marisol Caballero Batista | Barcelona, Espana | EUR 1,300.00 | 2026-03-24 | Manutención
+PG-0004 | BD-2024-190 | Ana Teresa Jaen Rodriguez | Boston, Estados Unidos | USD2400 | 2026-03-15 | MANUTENCIÓN
+PG-0005 | BD2025-091 | rosa villarreal ríos | Toronto, Canada | CA$2,100 | 27/02/2026 | manutencion
+PG-0006 | BD-2024-175 | Carlos Alberto Núñez Delgado | CIUDAD DE MÉXICO (MÉXICO) | $800 | 17/03/2026 | Matrícula
+PG-0007 | bd-2024-116 | Joel Antonio Montenegro Ábrego | Londres, Reino Unido | £1,500 | 18/02/2026 | Manutención
+PG-0008 | bd-2024-140 | Rosa Tejeira Samudio | Boston, Estados Unidos | USD2400 | 28/03/2026 | MANUTENCIÓN
+PG-0009 | BD-2024-245 | edwin josé pérez moreno | Ciudad de México/México | 1.200,00 $ | 2026-04-17 | Manutención
+PG-0010 | BD-2024-051 | ANÍBAL JOSÉ TEJEIRA ORTEGA | Utrecht, Paises Bajos | 1400 | 13/05/2026 | Manutención
+PG-0011 | BD-2025-122 |  Joel Andrés Araúz Pinzón  | Barcelona, España | EUR900 | 06/04/2026 | Pasaje
+PG-0012 | BD 2025 203 | Aníbal Mendoza Atencio | Austin/Estados Unidos | USD2000 | 17-1-26 | Manutención
+PG-0013 | BD-2025-161 | Lucia Villarreal Herrera | Ciudad de México/México | 2.500,00 $ | 03/02/2026 | Matrícula
+PG-0014 | BD 2025 076 | ernesto  antonio de león chen | Reino Unido - Londres | 2.500,00 £ | 26/03/2026 | Matrícula
+PG-0015 | bd-2024-245 | Edwin José Pérez Moreno | Ciudad de Mexico, Mexico | 1200 | 13/05/2026 | Manutención
+… y 985 filas más en el archivo</pre>
+            <p class="anexo-nota">El paso 2 es la demo 7, en el mismo panel de Copilot.</p>
+            <div class="prompt-card">
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia: cita el archivo con /
+                    <button class="btn-copiar" aria-label="Copiar el prompt con licencia del anexo 4">COPIAR</button>
+                </div>
+                <div class="prompt-content">Separa Destino en Ciudad y País (nombre oficial) y Monto en Moneda (EUR, USD, GBP o CAD) e Importe (número). Escribe REVISAR si no puedes separarlo con certeza. Al final, dime si un botón de Excel lo habría hecho igual. Archivo: /Anexo-04_Pagos-manutencion.xlsx</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Prompt vago, para comparar
+                    <button class="btn-copiar" aria-label="Copiar el prompt vago del anexo 4">COPIAR</button>
+                </div>
+                <div class="prompt-content">Separa las columnas.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Paso 2, en el mismo chat
+                    <button class="btn-copiar" aria-label="Copiar el paso 2 del anexo 4">COPIAR</button>
+                </div>
+                <div class="prompt-content">En una hoja nueva, crea una tabla dinámica con País en filas y Moneda en columnas: suma de Importe y número de pagos. Dime qué país concentra más pagos de manutención.</div>
+            </div></div>
+        </section>
+        <section class="anexo" id="anexo-5">
+            <div class="lab-label">ANEXO 5 · DEMO 8: COLUMNAS CALCULADAS</div>
+            <h2 class="anexo-titulo">Desembolsos de proyectos de I+D (300 filas)</h2>
+            <a class="download-button anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-05_Desembolsos-proyectos.xlsx" download><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Descargar Anexo-05_Desembolsos-proyectos.xlsx</a>
+            <pre class="anexo-texto">Codigo | Proyecto | Area | Institucion | Monto_aprobado | Desembolsado | Meses_restantes | Informe_tecnico_al_dia
+ID-2024-001 | Monitoreo de manglares en Panamá Oeste | Ambiente | Universidad Tecnológica de Panamá | 40000 | 31000 | 8 | Sí
+ID-2023-002 | Arrecifes de coral en Colón | Ambiente | Instituto Ejemplo | 170000 | 62000 | 12 | Sí
+ID-2024-003 | Café de altura y clima en Coclé | Agricultura | Instituto Smithsonian de Investigaciones Tropicales | 50000 | 50000 | 19 | Sí
+ID-2023-004 | Café de altura y clima en Coclé | Agricultura | Instituto Smithsonian de Investigaciones Tropicales | 245000 | 200500 | 7 | Sí
+ID-2024-005 | Energía solar comunitaria en Colón | Ingeniería | Instituto Ejemplo | 145000 | 48500 | 21 | Sí
+ID-2023-006 | Arrecifes de coral en Coclé | Ambiente | Universidad Tecnológica de Panamá | 140000 | 94000 | 13 | No
+ID-2025-007 | Inteligencia artificial para cultivos en Azuero | Tecnología | Universidad de Panamá | 150000 | 142500 | 10 | Sí
+ID-2025-008 | Murciélagos polinizadores en Coclé | Ambiente | Universidad de Panamá | 195000 | 74000 | 8 | Sí
+ID-2025-009 | Energía solar comunitaria en Chiriquí | Ingeniería | Instituto Smithsonian de Investigaciones Tropicales | 110000 | 61500 | 14 | Sí
+ID-2025-010 | Café de altura y clima en Azuero | Agricultura | Universidad Tecnológica de Panamá | 120000 | 65500 | 12 | Sí
+ID-2024-011 | Sensores de calidad del agua en Chiriquí | Ingeniería | Universidad Tecnológica de Panamá | 110000 | 13000 | 4 | Sí
+ID-2025-012 | Inteligencia artificial para cultivos en Guna Yala | Tecnología | Instituto Conmemorativo Gorgas de Estudios de la Salud | 205000 | 112000 | 16 | Sí
+ID-2025-013 | Inteligencia artificial para cultivos en Guna Yala | Tecnología | Universidad Tecnológica de Panamá | 235000 | 182500 | 6 | Sí
+ID-2025-014 | Biofertilizante con cascarilla de arroz en Guna Yala | Agricultura | Instituto Ejemplo | 225000 | 92000 | 24 | Sí
+ID-2023-015 | Biofertilizante con cascarilla de arroz en Veraguas | Agricultura | Instituto Smithsonian de Investigaciones Tropicales | 55000 | 37500 | 18 | Sí
+… y 285 filas más en el archivo</pre>
+            
+            <div class="prompt-card">
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia: cita el archivo con /
+                    <button class="btn-copiar" aria-label="Copiar el prompt con licencia del anexo 5">COPIAR</button>
+                </div>
+                <div class="prompt-content">Para el informe a la alta dirección, agrega columnas con fórmula: Porcentaje_desembolsado, Saldo_pendiente y Alerta («Revisar» si va por debajo del 50 % con 6 meses o menos, o sin informe al día). Explica cada fórmula. Archivo: /Anexo-05_Desembolsos-proyectos.xlsx</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Prompt vago, para comparar
+                    <button class="btn-copiar" aria-label="Copiar el prompt vago del anexo 5">COPIAR</button>
+                </div>
+                <div class="prompt-content">Agrega una columna de avance.</div>
+            </div></div>
+        </section>
+        <section class="anexo" id="anexo-6">
+            <div class="lab-label">ANEXO 6 · DEMO 9: DE CORREOS A TABLA</div>
+            <h2 class="anexo-titulo">Correos de la Ventanilla de consultas</h2>
+            <a class="download-button anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-06_Correos-ventanilla.docx" download><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Descargar Anexo-06_Correos-ventanilla.docx</a>
+            <pre class="anexo-texto">Correos recibidos en la Ventanilla de consultas, semana del 6 al 10 de abril (ficticios)
+Correo 1. Lunes 6 de abril. De: Yariela Pinzón. «Buenos días, soy de Chiriquí. Postulé a la beca de maestría y la plataforma me dice que falta el certificado de notas, pero ya lo subí dos veces. La convocatoria cierra el 30. ¿Qué hago?»
+Correo 2. Lunes 6 de abril. De: Colegio San Vicente, Veraguas. «Queremos inscribir 3 proyectos en la Feria Científica Juvenil. ¿Hasta cuándo hay plazo?»
+Correo 3. Martes 7 de abril. De: Dr. Ernesto Jaén. «Investigador principal del proyecto ID-2025-009. El segundo desembolso no ha llegado y tenemos salidas de campo programadas para mayo.»
+Correo 4. Martes 7 de abril. De: Katherine Villarreal. «¿La beca de maestría cubre programas a distancia?»
+Correo 5. Miércoles 8 de abril. De: Rubén Solís, Panamá Oeste. «No puedo entrar a la plataforma: olvidé mi contraseña y el enlace de recuperación no llega. Necesito terminar hoy.»
+Correo 6. Miércoles 8 de abril. De: Universidad del Istmo Central (ficticia). «Solicitamos una charla de vocaciones científicas para 120 estudiantes en mayo.»
+Correo 7. Jueves 9 de abril. De: Nathalie Chen. «Soy becaria doctoral en Valencia. Necesito una constancia de beca para renovar mi visado antes del 20 de abril.»
+Correo 8. Jueves 9 de abril. De: Abdiel Ríos, Darién. «En mi comunidad no hay buena señal. ¿Puedo entregar la postulación en papel?»
+Correo 9. Viernes 10 de abril. De: Mónica Zapata. «¿Dónde consulto los resultados de la convocatoria de I+D 2025?»
+Correo 10. Viernes 10 de abril. De: sin firma. «La plataforma se cae cada vez que intento guardar el formulario.»</pre>
+            
+            <div class="prompt-card">
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia: cita el archivo con /
+                    <button class="btn-copiar" aria-label="Copiar el prompt con licencia del anexo 6">COPIAR</button>
+                </div>
+                <div class="prompt-content">Pasa los 10 correos a una tabla: Fecha, Remitente, Tema (Becas, Convocatorias, Feria, Vocaciones o Plataforma), Provincia, Pedido en una línea y Urgencia (Alta si el plazo venció o vence a 10 días o menos del 10 de abril). Si falta un dato, «sin dato». Archivo: /Anexo-06_Correos-ventanilla.docx</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: el anexo va pegado
+                    <button class="btn-copiar" aria-label="Copiar el prompt completo del anexo 6">COPIAR</button>
+                </div>
+                <div class="prompt-content">Pasa los 10 correos a una tabla: Fecha, Remitente, Tema (Becas, Convocatorias, Feria, Vocaciones o Plataforma), Provincia, Pedido en una línea y Urgencia (Alta si el plazo venció o vence a 10 días o menos del 10 de abril). Si falta un dato, «sin dato».
+
+Correos:
+«Correos recibidos en la Ventanilla de consultas, semana del 6 al 10 de abril (ficticios)
+Correo 1. Lunes 6 de abril. De: Yariela Pinzón. «Buenos días, soy de Chiriquí. Postulé a la beca de maestría y la plataforma me dice que falta el certificado de notas, pero ya lo subí dos veces. La convocatoria cierra el 30. ¿Qué hago?»
+Correo 2. Lunes 6 de abril. De: Colegio San Vicente, Veraguas. «Queremos inscribir 3 proyectos en la Feria Científica Juvenil. ¿Hasta cuándo hay plazo?»
+Correo 3. Martes 7 de abril. De: Dr. Ernesto Jaén. «Investigador principal del proyecto ID-2025-009. El segundo desembolso no ha llegado y tenemos salidas de campo programadas para mayo.»
+Correo 4. Martes 7 de abril. De: Katherine Villarreal. «¿La beca de maestría cubre programas a distancia?»
+Correo 5. Miércoles 8 de abril. De: Rubén Solís, Panamá Oeste. «No puedo entrar a la plataforma: olvidé mi contraseña y el enlace de recuperación no llega. Necesito terminar hoy.»
+Correo 6. Miércoles 8 de abril. De: Universidad del Istmo Central (ficticia). «Solicitamos una charla de vocaciones científicas para 120 estudiantes en mayo.»
+Correo 7. Jueves 9 de abril. De: Nathalie Chen. «Soy becaria doctoral en Valencia. Necesito una constancia de beca para renovar mi visado antes del 20 de abril.»
+Correo 8. Jueves 9 de abril. De: Abdiel Ríos, Darién. «En mi comunidad no hay buena señal. ¿Puedo entregar la postulación en papel?»
+Correo 9. Viernes 10 de abril. De: Mónica Zapata. «¿Dónde consulto los resultados de la convocatoria de I+D 2025?»
+Correo 10. Viernes 10 de abril. De: sin firma. «La plataforma se cae cada vez que intento guardar el formulario.»»</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Prompt vago, para comparar
+                    <button class="btn-copiar" aria-label="Copiar el prompt vago del anexo 6">COPIAR</button>
+                </div>
+                <div class="prompt-content">Organiza estos correos.
+
+Correos recibidos en la Ventanilla de consultas, semana del 6 al 10 de abril (ficticios)
+Correo 1. Lunes 6 de abril. De: Yariela Pinzón. «Buenos días, soy de Chiriquí. Postulé a la beca de maestría y la plataforma me dice que falta el certificado de notas, pero ya lo subí dos veces. La convocatoria cierra el 30. ¿Qué hago?»
+Correo 2. Lunes 6 de abril. De: Colegio San Vicente, Veraguas. «Queremos inscribir 3 proyectos en la Feria Científica Juvenil. ¿Hasta cuándo hay plazo?»
+Correo 3. Martes 7 de abril. De: Dr. Ernesto Jaén. «Investigador principal del proyecto ID-2025-009. El segundo desembolso no ha llegado y tenemos salidas de campo programadas para mayo.»
+Correo 4. Martes 7 de abril. De: Katherine Villarreal. «¿La beca de maestría cubre programas a distancia?»
+Correo 5. Miércoles 8 de abril. De: Rubén Solís, Panamá Oeste. «No puedo entrar a la plataforma: olvidé mi contraseña y el enlace de recuperación no llega. Necesito terminar hoy.»
+Correo 6. Miércoles 8 de abril. De: Universidad del Istmo Central (ficticia). «Solicitamos una charla de vocaciones científicas para 120 estudiantes en mayo.»
+Correo 7. Jueves 9 de abril. De: Nathalie Chen. «Soy becaria doctoral en Valencia. Necesito una constancia de beca para renovar mi visado antes del 20 de abril.»
+Correo 8. Jueves 9 de abril. De: Abdiel Ríos, Darién. «En mi comunidad no hay buena señal. ¿Puedo entregar la postulación en papel?»
+Correo 9. Viernes 10 de abril. De: Mónica Zapata. «¿Dónde consulto los resultados de la convocatoria de I+D 2025?»
+Correo 10. Viernes 10 de abril. De: sin firma. «La plataforma se cae cada vez que intento guardar el formulario.»</div>
+            </div></div>
+        </section>
+        <section class="anexo" id="anexo-7">
+            <div class="lab-label">ANEXO 7 · DEMO 10: DEL PDF A UNA TABLA</div>
+            <h2 class="anexo-titulo">Acta de calificación de la Feria Científica Juvenil</h2>
+            <a class="download-button anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-07_Acta-feria-cientifica.pdf" download><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Descargar Anexo-07_Acta-feria-cientifica.pdf</a>
+            <pre class="anexo-texto">Acta de calificación, Feria Científica Juvenil 2026, etapa regional (ficticia)
+Reunido el jurado el 15 de mayo de 2026, se califican los proyectos presentados. Puntaje sobre 100.
+## Proyectos calificados
+1. «Filtro de agua con semillas de moringa», Colegio José Daniel Crespo (Herrera), categoría Ciencias Ambientales. Puntaje: 87.
+2. Colegio Richard Neumann, de Colón, presentó «Ladrillos con plástico reciclado» en Ingeniería y obtuvo noventa y dos puntos.
+3. «App para medir ruido en el aula» (Tecnología), Instituto Profesional y Técnico de Veraguas, Veraguas: 78 pts.
+4. «Bioplástico de cáscara de yuca», Escuela Secundaria de Penonomé, Coclé. Ciencias Ambientales. Calificación final 91.5.
+5. Categoría Salud: «Repelente natural con citronela», Colegio Félix Olivares Contreras (Chiriquí), ochenta y uno.
+6. «Huerto hidropónico escolar», Centro Educativo de Chepo, provincia de Panamá, Agricultura, 84/100.
+7. «Detector de humedad para cultivos», Colegio Abel Bravo, Chiriquí, Tecnología. Puntaje: 88.
+8. «Mapas de manglares con drones», Instituto Urracá, Veraguas, Ciencias Ambientales. El jurado no consignó el puntaje en esta acta.
+9. «Compost acelerado con lombrices», Colegio de Los Santos, Agricultura: 76 puntos.
+10. Ingeniería: «Turbina de agua para comunidades», Colegio Bilingüe de Bocas del Toro (Bocas del Toro), setenta y nueve.
+## Firmas
+Jurado regional. Los puntajes se publicarán tras la revisión del comité.</pre>
+            
+            <div class="prompt-card">
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia: cita el archivo con /
+                    <button class="btn-copiar" aria-label="Copiar el prompt con licencia del anexo 7">COPIAR</button>
+                </div>
+                <div class="prompt-content">Extrae los proyectos del acta en una tabla: N.º, Proyecto, Colegio, Provincia, Categoría y Puntaje (número de 0 a 100; convierte los escritos en letras). Si falta un dato, «sin dato». Ordena por puntaje, de mayor a menor. Archivo: /Anexo-07_Acta-feria-cientifica.pdf</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: el anexo va pegado
+                    <button class="btn-copiar" aria-label="Copiar el prompt completo del anexo 7">COPIAR</button>
+                </div>
+                <div class="prompt-content">Extrae los proyectos del acta en una tabla: N.º, Proyecto, Colegio, Provincia, Categoría y Puntaje (número de 0 a 100; convierte los escritos en letras). Si falta un dato, «sin dato». Ordena por puntaje, de mayor a menor.
+
+Acta:
+«Acta de calificación, Feria Científica Juvenil 2026, etapa regional (ficticia)
+Reunido el jurado el 15 de mayo de 2026, se califican los proyectos presentados. Puntaje sobre 100.
+## Proyectos calificados
+1. «Filtro de agua con semillas de moringa», Colegio José Daniel Crespo (Herrera), categoría Ciencias Ambientales. Puntaje: 87.
+2. Colegio Richard Neumann, de Colón, presentó «Ladrillos con plástico reciclado» en Ingeniería y obtuvo noventa y dos puntos.
+3. «App para medir ruido en el aula» (Tecnología), Instituto Profesional y Técnico de Veraguas, Veraguas: 78 pts.
+4. «Bioplástico de cáscara de yuca», Escuela Secundaria de Penonomé, Coclé. Ciencias Ambientales. Calificación final 91.5.
+5. Categoría Salud: «Repelente natural con citronela», Colegio Félix Olivares Contreras (Chiriquí), ochenta y uno.
+6. «Huerto hidropónico escolar», Centro Educativo de Chepo, provincia de Panamá, Agricultura, 84/100.
+7. «Detector de humedad para cultivos», Colegio Abel Bravo, Chiriquí, Tecnología. Puntaje: 88.
+8. «Mapas de manglares con drones», Instituto Urracá, Veraguas, Ciencias Ambientales. El jurado no consignó el puntaje en esta acta.
+9. «Compost acelerado con lombrices», Colegio de Los Santos, Agricultura: 76 puntos.
+10. Ingeniería: «Turbina de agua para comunidades», Colegio Bilingüe de Bocas del Toro (Bocas del Toro), setenta y nueve.
+## Firmas
+Jurado regional. Los puntajes se publicarán tras la revisión del comité.»</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Prompt vago, para comparar
+                    <button class="btn-copiar" aria-label="Copiar el prompt vago del anexo 7">COPIAR</button>
+                </div>
+                <div class="prompt-content">Haz una tabla con esto.
+
+Acta de calificación, Feria Científica Juvenil 2026, etapa regional (ficticia)
+Reunido el jurado el 15 de mayo de 2026, se califican los proyectos presentados. Puntaje sobre 100.
+## Proyectos calificados
+1. «Filtro de agua con semillas de moringa», Colegio José Daniel Crespo (Herrera), categoría Ciencias Ambientales. Puntaje: 87.
+2. Colegio Richard Neumann, de Colón, presentó «Ladrillos con plástico reciclado» en Ingeniería y obtuvo noventa y dos puntos.
+3. «App para medir ruido en el aula» (Tecnología), Instituto Profesional y Técnico de Veraguas, Veraguas: 78 pts.
+4. «Bioplástico de cáscara de yuca», Escuela Secundaria de Penonomé, Coclé. Ciencias Ambientales. Calificación final 91.5.
+5. Categoría Salud: «Repelente natural con citronela», Colegio Félix Olivares Contreras (Chiriquí), ochenta y uno.
+6. «Huerto hidropónico escolar», Centro Educativo de Chepo, provincia de Panamá, Agricultura, 84/100.
+7. «Detector de humedad para cultivos», Colegio Abel Bravo, Chiriquí, Tecnología. Puntaje: 88.
+8. «Mapas de manglares con drones», Instituto Urracá, Veraguas, Ciencias Ambientales. El jurado no consignó el puntaje en esta acta.
+9. «Compost acelerado con lombrices», Colegio de Los Santos, Agricultura: 76 puntos.
+10. Ingeniería: «Turbina de agua para comunidades», Colegio Bilingüe de Bocas del Toro (Bocas del Toro), setenta y nueve.
+## Firmas
+Jurado regional. Los puntajes se publicarán tras la revisión del comité.</div>
+            </div></div>
+        </section>
+        <section class="anexo" id="anexo-8">
+            <div class="lab-label">ANEXO 8 · DEMOS 11 Y 12: CUIDAR EL ORIGEN Y DOCUMENTAR</div>
+            <h2 class="anexo-titulo">Reglas de captura del registro de postulaciones</h2>
+            <a class="download-button anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-08_Reglas-captura.docx" download><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Descargar Anexo-08_Reglas-captura.docx</a>
+            <pre class="anexo-texto">Reglas de captura del registro de postulaciones a becas de maestría (versión ficticia para la clase)
+## Para qué sirven
+Todo registro que entra a la base de postulaciones debe cumplir estas reglas antes de pasar al comité de becas.
+## Reglas por campo
+- ID: P- seguido de tres dígitos, único.
+- Fecha de postulación: dd/mm/aaaa, dentro de la ventana de la convocatoria (1 de marzo a 30 de abril de 2026).
+- Nombre: nombre propio (primera letra en mayúscula), sin espacios dobles ni al inicio o al final.
+- Cédula: formato provincia-tomo-asiento sin ceros a la izquierda (ejemplo 8-745-1120); una postulación por cédula.
+- Provincia: nombre oficial completo, sin abreviar: Bocas del Toro, Coclé, Colón, Chiriquí, Darién, Herrera, Los Santos, Panamá, Panamá Oeste o Veraguas.
+- Correo: obligatorio, con formato nombre@dominio.
+- Área: Salud, Agricultura, Ambiente, Ingeniería o Ciencias sociales.
+- Monto solicitado: número en balboas, sin símbolo, entre 5 000 y 40 000.
+- Estado: Recibida, En revisión, Completa o Incompleta.
+## Qué hacer con un registro que no cumple
+Se corrige en una columna nueva y se conserva el dato original. Si una cédula se repite, se mantiene la postulación más reciente y se avisa al postulante. Ningún registro se borra sin anotar el motivo.</pre>
+            <p class="anexo-nota">El paso 2 es la demo 12, en el mismo chat: cita también el anexo 1.</p>
+            <div class="prompt-card">
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia: cita el archivo con /
+                    <button class="btn-copiar" aria-label="Copiar el prompt con licencia del anexo 8">COPIAR</button>
+                </div>
+                <div class="prompt-content">Con estas reglas, diseña cómo evitar que los errores vuelvan a entrar. Por campo: Regla, Validación de datos en Excel (tipo y mensaje) y Pregunta equivalente en Microsoft Forms. Marca [REVISAR] lo que Excel no valide. Archivo: /Anexo-08_Reglas-captura.docx</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: el anexo va pegado
+                    <button class="btn-copiar" aria-label="Copiar el prompt completo del anexo 8">COPIAR</button>
+                </div>
+                <div class="prompt-content">Con estas reglas, diseña cómo evitar que los errores vuelvan a entrar. Por campo: Regla, Validación de datos en Excel (tipo y mensaje) y Pregunta equivalente en Microsoft Forms. Marca [REVISAR] lo que Excel no valide.
+
+Reglas:
+«Reglas de captura del registro de postulaciones a becas de maestría (versión ficticia para la clase)
+## Para qué sirven
+Todo registro que entra a la base de postulaciones debe cumplir estas reglas antes de pasar al comité de becas.
+## Reglas por campo
+- ID: P- seguido de tres dígitos, único.
+- Fecha de postulación: dd/mm/aaaa, dentro de la ventana de la convocatoria (1 de marzo a 30 de abril de 2026).
+- Nombre: nombre propio (primera letra en mayúscula), sin espacios dobles ni al inicio o al final.
+- Cédula: formato provincia-tomo-asiento sin ceros a la izquierda (ejemplo 8-745-1120); una postulación por cédula.
+- Provincia: nombre oficial completo, sin abreviar: Bocas del Toro, Coclé, Colón, Chiriquí, Darién, Herrera, Los Santos, Panamá, Panamá Oeste o Veraguas.
+- Correo: obligatorio, con formato nombre@dominio.
+- Área: Salud, Agricultura, Ambiente, Ingeniería o Ciencias sociales.
+- Monto solicitado: número en balboas, sin símbolo, entre 5 000 y 40 000.
+- Estado: Recibida, En revisión, Completa o Incompleta.
+## Qué hacer con un registro que no cumple
+Se corrige en una columna nueva y se conserva el dato original. Si una cédula se repite, se mantiene la postulación más reciente y se avisa al postulante. Ningún registro se borra sin anotar el motivo.»</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Prompt vago, para comparar
+                    <button class="btn-copiar" aria-label="Copiar el prompt vago del anexo 8">COPIAR</button>
+                </div>
+                <div class="prompt-content">¿Cómo evito errores en el formulario?
+
+Reglas de captura del registro de postulaciones a becas de maestría (versión ficticia para la clase)
+## Para qué sirven
+Todo registro que entra a la base de postulaciones debe cumplir estas reglas antes de pasar al comité de becas.
+## Reglas por campo
+- ID: P- seguido de tres dígitos, único.
+- Fecha de postulación: dd/mm/aaaa, dentro de la ventana de la convocatoria (1 de marzo a 30 de abril de 2026).
+- Nombre: nombre propio (primera letra en mayúscula), sin espacios dobles ni al inicio o al final.
+- Cédula: formato provincia-tomo-asiento sin ceros a la izquierda (ejemplo 8-745-1120); una postulación por cédula.
+- Provincia: nombre oficial completo, sin abreviar: Bocas del Toro, Coclé, Colón, Chiriquí, Darién, Herrera, Los Santos, Panamá, Panamá Oeste o Veraguas.
+- Correo: obligatorio, con formato nombre@dominio.
+- Área: Salud, Agricultura, Ambiente, Ingeniería o Ciencias sociales.
+- Monto solicitado: número en balboas, sin símbolo, entre 5 000 y 40 000.
+- Estado: Recibida, En revisión, Completa o Incompleta.
+## Qué hacer con un registro que no cumple
+Se corrige en una columna nueva y se conserva el dato original. Si una cédula se repite, se mantiene la postulación más reciente y se avisa al postulante. Ningún registro se borra sin anotar el motivo.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Paso 2, en el mismo chat
+                    <button class="btn-copiar" aria-label="Copiar el paso 2 del anexo 8">COPIAR</button>
+                </div>
+                <div class="prompt-content">Ahora redacta el diccionario de datos de /Anexo-01_Postulaciones-becas.xlsx aplicando estas reglas. Tabla con Columna, Descripción, Tipo de dato, Formato esperado, Regla de validación y Ejemplo válido. Incluye las columnas normalizadas. Al final, lista las reglas que la tabla actual incumple.</div>
+            </div></div>
+        </section>
+            <nav class="lab-nav">
+                <a href="magistral.html" class="lab-nav-link">← Volver a la presentación</a>
+                <a href="index.html" class="lab-nav-link">Ir a la sesión</a>
+            </nav>
+        </div>
+    </div>
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

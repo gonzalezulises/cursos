@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uso seguro de Microsoft 365 Copilot con información protegida - Sesión 7</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/deck.css?v=a516e6e5c9">
+    <script src="../static/js/deck-stage.js?v=1e0274305c"></script>
+    <script src="../static/js/deck-anim.js?v=5e93c843a2" defer></script>
+</head>
+<body class="deck-body">
+    <deck-stage width="1920" height="1080" home-href="../">
+        <div class="slide slide-portada" id="slide-1">
+                <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+                <h1 class="portada-titulo">Uso seguro de Microsoft 365 Copilot con información protegida</h1>
+                <div class="portada-subtitulo">Sesión 7 • Transforma tu productividad con IA</div>
+                <div class="portada-metadata">22 de diciembre de 2026 • 1:30 PM • Ulises González</div>
+            </div>
+<div class="slide slide-objetivo" id="slide-2">
+                <h2><span class="w" style="--w:0">Objetivo</span> <span class="w" style="--w:1">de</span> <span class="w" style="--w:2">esta</span> <span class="w" style="--w:3">sesión</span></h2>
+                <p class="objetivo-texto">Al finalizar, sabrás usar Copilot con información protegida sin exponer más de lo necesario.</p>
+                <ul class="objetivo-lista"><li>Explicar qué puede ver Copilot según tus permisos</li><li>Detectar archivos y vínculos compartidos de más</li><li>Elegir entre modo Trabajo, modo Web, Copilot en la app o no usar Copilot</li><li>Escribir prompts sin datos personales de más</li><li>Verificar cifras y fuentes antes de compartir</li></ul>
+            </div>
+<div class="slide slide-agenda" id="slide-3">
+                <h2><span class="w" style="--w:0">Agenda</span></h2>
+                <div class="agenda-lista" style="--agenda-rows: 8">
+                    <div class="agenda-item">
+                        
+                        <span class="agenda-actividad">Apertura</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        
+                        <span class="agenda-actividad">Permisos</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        
+                        <span class="agenda-actividad">¿Qué herramienta uso?</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 1: Sobrecompartición</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 2: Vínculos</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 3: Compartir un memo</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 4: Tu alcance</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        
+                        <span class="agenda-actividad">Higiene de prompts</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 5: Pagos</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 6: Datos personales</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 7: La web</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 8: Cifras</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 9: Antes de compartir</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 10: Solicitud externa</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 11: ¿Uso Copilot?</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        
+                        <span class="agenda-actividad">Auditoría y cierre</span>
+                    </div>
+                </div>
+            </div>
+<div class="slide slide-divisor" id="slide-4">
+                <div class="divisor-num">01</div>
+                
+                <h1 class="divisor-titulo">Copilot y tus permisos</h1>
+                
+            </div>
+<div class="slide slide-frase" id="slide-5">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">Copilot</span> <span class="w" style="--w:1">solo</span> <span class="w" style="--w:2">usa</span> <span class="w" style="--w:3">lo</span> <span class="w" style="--w:4">que</span> <span class="w" style="--w:5">tú</span> <span class="w" style="--w:6">puedes</span> <span class="w" style="--w:7">abrir</span></h2>
+                <p class="frase-texto">Respeta los permisos de SharePoint, OneDrive, Exchange y Teams. Si no puedes abrir un archivo, Copilot tampoco lo usa por ti.</p>
+            </div>
+<div class="slide slide-lista" id="slide-6">
+                
+                <h2><span class="w" style="--w:0">De</span> <span class="w" style="--w:1">dónde</span> <span class="w" style="--w:2">salen</span> <span class="w" style="--w:3">esos</span> <span class="w" style="--w:4">permisos</span></h2>
+                <ul class="lista-grande"><li class="step">Se heredan de sitios, bibliotecas y carpetas</li><li class="step">Cada vínculo que creas al compartir suma personas con acceso</li><li class="step">Las etiquetas con cifrado limitan lo que Copilot puede leer (sesión 6)</li></ul>
+            </div>
+<div class="slide slide-frase" id="slide-7">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">Compartición</span> <span class="w" style="--w:1">excesiva</span> <span class="w" style="--w:2">(oversharing)</span></h2>
+                <p class="frase-texto">Dar acceso más amplio del necesario: toda la organización, vínculos para cualquier persona o invitados externos sin motivo.</p>
+            </div>
+<div class="slide slide-lista" id="slide-8">
+                
+                <h2><span class="w" style="--w:0">Cuatro</span> <span class="w" style="--w:1">señales</span> <span class="w" style="--w:2">de</span> <span class="w" style="--w:3">compartición</span> <span class="w" style="--w:4">excesiva</span></h2>
+                <ul class="lista-grande"><li class="step">Un archivo Confidencial abierto a toda la organización</li><li class="step">Un vínculo para cualquier persona en algo que no es Público</li><li class="step">Un invitado externo con correo personal</li><li class="step">Acceso de personas que ya dejaron la institución</li></ul>
+            </div>
+<div class="slide slide-tarjetas" id="slide-9">
+                <h2><span class="w" style="--w:0">Lo</span> <span class="w" style="--w:1">que</span> <span class="w" style="--w:2">el</span> <span class="w" style="--w:3">administrador</span> <span class="w" style="--w:4">puede</span> <span class="w" style="--w:5">limitar</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>Detección restringida de contenido</h3><p>Saca sitios concretos de la búsqueda de la organización y de Copilot mientras se revisan sus permisos</p></div><div class="tarjeta" style="--i:1"><h3>Informes de gobernanza del acceso</h3><p>Encuentran sitios con compartición excesiva</p></div><div class="tarjeta" style="--i:2"><h3>Política de búsqueda web</h3><p>Activa o desactiva la búsqueda web de Copilot para toda la organización o por grupos</p></div></div>
+                
+            </div>
+<div class="slide slide-frase" id="slide-10">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">Ninguno</span> <span class="w" style="--w:1">cambia</span> <span class="w" style="--w:2">los</span> <span class="w" style="--w:3">permisos</span></h2>
+                <p class="frase-texto">Quien tiene acceso a un archivo puede seguir abriéndolo. Corregir lo compartido de más es tarea de cada propietario.</p>
+            </div>
+<div class="slide slide-divisor" id="slide-11">
+                <div class="divisor-num">02</div>
+                
+                <h1 class="divisor-titulo">¿Qué herramienta uso?</h1>
+                
+            </div>
+<div class="slide slide-tarjetas" id="slide-12">
+                <h2><span class="w" style="--w:0">Cuatro</span> <span class="w" style="--w:1">formas</span> <span class="w" style="--w:2">de</span> <span class="w" style="--w:3">trabajar</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>Copilot Chat, modo Trabajo</h3><p>Tus correos, chats y archivos: solo lo que tú puedes abrir</p></div><div class="tarjeta" style="--i:1"><h3>Copilot Chat, modo Web</h3><p>Información pública de la web</p></div><div class="tarjeta" style="--i:2"><h3>Copilot en la app</h3><p>El archivo abierto en Excel, Word u Outlook</p></div><div class="tarjeta" style="--i:3"><h3>Sin Copilot</h3><p>Salud, cuentas o datos de terceros sin autorización, y decisiones sobre personas</p></div></div>
+                
+            </div>
+<div class="slide slide-tarjetas" id="slide-13">
+                <h2><span class="w" style="--w:0">Qué</span> <span class="w" style="--w:1">controlas</span> <span class="w" style="--w:2">tú</span> <span class="w" style="--w:3">y</span> <span class="w" style="--w:4">qué</span> <span class="w" style="--w:5">controla</span> <span class="w" style="--w:6">TI</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>Tú</h3><p>Con quién compartes, qué citas en el prompt, la búsqueda web en tu configuración y tu historial de Copilot</p></div><div class="tarjeta" style="--i:1"><h3>TI</h3><p>Etiquetas y cifrado, búsqueda web para la organización, sitios fuera de Copilot y auditoría</p></div></div>
+                
+            </div>
+<div class="slide slide-lista" id="slide-14">
+                
+                <h2><span class="w" style="--w:0">Cuatro</span> <span class="w" style="--w:1">preguntas</span> <span class="w" style="--w:2">para</span> <span class="w" style="--w:3">elegir</span></h2>
+                <ul class="lista-grande"><li class="step">¿Es información pública? <strong>Modo Web</strong></li><li class="step">¿Está en tus archivos o correos? <strong>Modo Trabajo</strong>, citando con /</li><li class="step">¿Ya tienes el archivo abierto? <strong>Copilot en la app</strong></li><li class="step">¿Salud, cuentas o datos de terceros sin autorización? <strong>Sin Copilot</strong>: consulta antes</li></ul>
+            </div>
+<div class="slide slide-divisor" id="slide-15">
+                <div class="divisor-num">03</div>
+                <div class="divisor-kicker">Demo 1</div>
+                <h1 class="divisor-titulo">Detectar la compartición excesiva</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Un inventario de 480 archivos de la Fundación Ejemplo mezcla permisos correctos con expedientes abiertos a toda la organización.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Revisar los permisos de un sitio o de tu OneDrive antes de que Copilot llegue a toda el área.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-16">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">1:</span> <span class="w" style="--w:2">Detectar</span> <span class="w" style="--w:3">la</span> <span class="w" style="--w:4">compartición</span> <span class="w" style="--w:5">excesiva</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Excel · Solo chat</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Revisa estos permisos.»</div><div class="demo-prompt"><strong>Prompt:</strong> Copilot muestra a cada persona lo que puede abrir. Según la etiqueta, lista lo compartido de más: toda la organización, vínculos para cualquier persona, correos personales, exfuncionarios y OneDrive con datos de becarios. Tabla: Problema, Archivos, Ejemplo (ID). Archivo: /Anexo-01_Inventario-permisos.xlsx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-1" target="_blank" rel="noopener" title="Inventario de permisos de la Fundación Ejemplo (480 archivos)">Anexo 1</a><a class="demo-anexo-descarga" href="../materiales/sesion-7/anexos/Anexo-01_Inventario-permisos.xlsx" download aria-label="Descargar Anexo-01_Inventario-permisos.xlsx" title="Descargar Anexo-01_Inventario-permisos.xlsx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-17">
+                <div class="divisor-num">04</div>
+                <div class="divisor-kicker">Demo 2</div>
+                <h1 class="divisor-titulo">Depurar vínculos compartidos</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>320 vínculos creados en dos años: algunos dan edición a cualquier persona y otros llevan meses sin uso.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Limpiar los vínculos de tus archivos al cerrar un proyecto o cuando alguien deja el equipo.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-18">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">2:</span> <span class="w" style="--w:2">Depurar</span> <span class="w" style="--w:3">vínculos</span> <span class="w" style="--w:4">compartidos</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Excel · Editar</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Limpia los vínculos.»</div><div class="demo-prompt"><strong>Prompt:</strong> Agrega la columna Accion: Quitar (vínculo para cualquier persona en un archivo no Público), Revisar (correo personal, o sin acceso en 180 días al 30/11/2026) o Mantener. Resalta Quitar en rojo y dime cuántos hay de cada acción. Archivo: /Anexo-02_Vinculos-compartidos.xlsx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-2" target="_blank" rel="noopener" title="Reporte de vínculos compartidos al 30/11/2026 (320 vínculos)">Anexo 2</a><a class="demo-anexo-descarga" href="../materiales/sesion-7/anexos/Anexo-02_Vinculos-compartidos.xlsx" download aria-label="Descargar Anexo-02_Vinculos-compartidos.xlsx" title="Descargar Anexo-02_Vinculos-compartidos.xlsx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-19">
+                <div class="divisor-num">05</div>
+                <div class="divisor-kicker">Demo 3</div>
+                <h1 class="divisor-titulo">¿Con quién comparto este memo?</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>La Dirección de I+D debe enviar un memo con cuatro medidas que aún no aprueba nadie.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Antes de compartir un documento con decisiones pendientes, montos o datos de terceros.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-20">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">3:</span> <span class="w" style="--w:2">¿Con</span> <span class="w" style="--w:3">quién</span> <span class="w" style="--w:4">comparto</span> <span class="w" style="--w:5">este</span> <span class="w" style="--w:6">memo?</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat · modo Trabajo</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Resume el memo.»</div><div class="demo-prompt"><strong>Prompt:</strong> Antes de compartir este memo: ¿qué nivel de confidencialidad tiene y por qué?, ¿quién necesita leerlo según su contenido?, ¿con qué permiso (ver o editar)? Propón destinatarios; nunca toda la organización ni un vínculo abierto. Archivo: /Anexo-03_Memo-cambios-convocatoria.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-3" target="_blank" rel="noopener" title="Memo de cambios a la convocatoria de I+D 2027">Anexo 3</a><a class="demo-anexo-descarga" href="../materiales/sesion-7/anexos/Anexo-03_Memo-cambios-convocatoria.docx" download aria-label="Descargar Anexo-03_Memo-cambios-convocatoria.docx" title="Descargar Anexo-03_Memo-cambios-convocatoria.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-21">
+                <div class="divisor-num">06</div>
+                <div class="divisor-kicker">Demo 4</div>
+                <h1 class="divisor-titulo">Copilot solo ve lo que está a tu alcance</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Alguien pide el acta del comité 2026 y Copilot no la encuentra: ¿falla o protege?</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Explicar a tu equipo por qué Copilot no responde algo, y por qué compartir de más sí lo expone.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-22">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">4:</span> <span class="w" style="--w:2">Copilot</span> <span class="w" style="--w:3">solo</span> <span class="w" style="--w:4">ve</span> <span class="w" style="--w:5">lo</span> <span class="w" style="--w:6">que</span> <span class="w" style="--w:7">está</span> <span class="w" style="--w:8">a</span> <span class="w" style="--w:9">tu</span> <span class="w" style="--w:10">alcance</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat · modo Trabajo</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Busca el calendario y el acta del comité.»</div><div class="demo-prompt"><strong>Prompt:</strong> Busca en mis archivos el calendario de evaluación 2027 y el acta de consenso de la convocatoria de I+D 2026. Enlaza cada uno; si no lo encuentras, dilo y no lo reconstruyas.</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-4" target="_blank" rel="noopener" title="Calendario de evaluación 2027">Anexo 4</a><a class="demo-anexo-descarga" href="../materiales/sesion-7/anexos/Anexo-04_Calendario-evaluacion.docx" download aria-label="Descargar Anexo-04_Calendario-evaluacion.docx" title="Descargar Anexo-04_Calendario-evaluacion.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-tarjetas" id="slide-23">
+                <h2><span class="w" style="--w:0">Higiene</span> <span class="w" style="--w:1">de</span> <span class="w" style="--w:2">prompts:</span> <span class="w" style="--w:3">principios</span> <span class="w" style="--w:4">1</span> <span class="w" style="--w:5">a</span> <span class="w" style="--w:6">3</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>1. Solo lo necesario</h3><p>Sin nombres, cédulas, cuentas ni montos si no hacen falta</p></div><div class="tarjeta" style="--i:1"><h3>2. El archivo, no su texto</h3><p>Escribe / y elige el archivo en vez de pegar su contenido</p></div><div class="tarjeta" style="--i:2"><h3>3. Sé específico</h3><p>«Casos, monto y causa», no «Resume todo»</p></div></div>
+                
+            </div>
+<div class="slide slide-tarjetas" id="slide-24">
+                <h2><span class="w" style="--w:0">Higiene</span> <span class="w" style="--w:1">de</span> <span class="w" style="--w:2">prompts:</span> <span class="w" style="--w:3">principios</span> <span class="w" style="--w:4">4</span> <span class="w" style="--w:5">y</span> <span class="w" style="--w:6">5</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>4. Pide discreción</h3><p>«Sin nombres ni cédulas» si vas a compartir la respuesta</p></div><div class="tarjeta" style="--i:1"><h3>5. Valida siempre</h3><p>Antes de usar la respuesta en documentos formales o decisiones</p></div></div>
+                
+            </div>
+<div class="slide slide-comparacion" id="slide-25">
+                <h2><span class="w" style="--w:0">Ejemplo</span> <span class="w" style="--w:1">del</span> <span class="w" style="--w:2">anexo</span> <span class="w" style="--w:3">6:</span> <span class="w" style="--w:4">menos</span> <span class="w" style="--w:5">datos</span> <span class="w" style="--w:6">expuestos</span></h2>
+                <div class="comp-grid">
+                    
+                    <div class="comp-panel comp-izq">
+                        <div class="comp-etiqueta">Antes</div>
+                        <p class="comp-texto">¿Quiénes tienen pagos atrasados?</p>
+                        <p class="comp-nota">La respuesta repite nombres, cédulas y cuentas.</p>
+                    </div>
+                
+                    
+                    <div class="comp-panel comp-der step">
+                        <div class="comp-etiqueta">Después</div>
+                        <p class="comp-texto">Casos, monto total y causa más frecuente, con el código de beca.</p>
+                        <p class="comp-nota">Sirve igual al comité y no expone datos.</p>
+                    </div>
+                
+                </div>
+            </div>
+<div class="slide slide-divisor" id="slide-26">
+                <div class="divisor-num">07</div>
+                <div class="divisor-kicker">Demo 5</div>
+                <h1 class="divisor-titulo">Pagos sin datos personales</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>El comité de becas pide un resumen de 46 pagos de manutención atrasados entre julio y septiembre.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Resúmenes de planillas, expedientes o listas de beneficiarios que se envían a otra área.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-27">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">5:</span> <span class="w" style="--w:2">Pagos</span> <span class="w" style="--w:3">sin</span> <span class="w" style="--w:4">datos</span> <span class="w" style="--w:5">personales</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Excel · Solo chat</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «¿Quiénes tienen pagos atrasados?»</div><div class="demo-prompt"><strong>Prompt:</strong> Resume para el comité de becas los pagos atrasados: casos, monto total y causa más frecuente. Identifica cada caso solo por su código de beca, sin nombres, cédulas ni cuentas. Tabla: Causa, Casos, Monto. Archivo: /Anexo-06_Pagos-becarios.xlsx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-6" target="_blank" rel="noopener" title="Pagos de manutención a becarios, julio a septiembre de 2026 (360 pagos)">Anexo 6</a><a class="demo-anexo-descarga" href="../materiales/sesion-7/anexos/Anexo-06_Pagos-becarios.xlsx" download aria-label="Descargar Anexo-06_Pagos-becarios.xlsx" title="Descargar Anexo-06_Pagos-becarios.xlsx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-28">
+                <div class="divisor-num">08</div>
+                <div class="divisor-kicker">Demo 6</div>
+                <h1 class="divisor-titulo">Datos personales en la respuesta</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Doce correos de becarios traen embarazos, diagnósticos, duelos, cuentas y cédulas; el comité solo necesita qué decidir.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Resumir quejas, solicitudes o expedientes que contienen datos de salud, familia o finanzas de personas.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-29">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">6:</span> <span class="w" style="--w:2">Datos</span> <span class="w" style="--w:3">personales</span> <span class="w" style="--w:4">en</span> <span class="w" style="--w:5">la</span> <span class="w" style="--w:6">respuesta</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat · modo Trabajo</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Resume estos correos para el comité.»</div><div class="demo-prompt"><strong>Prompt:</strong> Resume las 12 solicitudes para el comité. Tabla: Código, Solicitud, Plazo y Acción. Sin nombres, cédulas, teléfonos, cuentas ni datos de salud o familia: si el caso depende de ellos, escribe «dato sensible: ver expediente». Archivo: /Anexo-07_Correos-becarios.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-7" target="_blank" rel="noopener" title="Correos de becarios a la Dirección de Becas">Anexo 7</a><a class="demo-anexo-descarga" href="../materiales/sesion-7/anexos/Anexo-07_Correos-becarios.docx" download aria-label="Descargar Anexo-07_Correos-becarios.docx" title="Descargar Anexo-07_Correos-becarios.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-frase" id="slide-30">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">Qué</span> <span class="w" style="--w:1">viaja</span> <span class="w" style="--w:2">a</span> <span class="w" style="--w:3">la</span> <span class="w" style="--w:4">web</span> <span class="w" style="--w:5">cuando</span> <span class="w" style="--w:6">Copilot</span> <span class="w" style="--w:7">busca</span></h2>
+                <p class="frase-texto">Unas pocas palabras generadas desde tu prompt, sin tu nombre ni el de la organización. No viajan tu prompt completo ni tus archivos.</p>
+            </div>
+<div class="slide slide-divisor" id="slide-31">
+                <div class="divisor-num">09</div>
+                <div class="divisor-kicker">Demo 7</div>
+                <h1 class="divisor-titulo">Datos de terceros y la web</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Un evaluador quiere saber si la propuesta SAL-022 es novedosa sin sacar de la evaluación datos que no son suyos.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Comparar propuestas, ofertas o informes de terceros con información pública.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-32">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">7:</span> <span class="w" style="--w:2">Datos</span> <span class="w" style="--w:3">de</span> <span class="w" style="--w:4">terceros</span> <span class="w" style="--w:5">y</span> <span class="w" style="--w:6">la</span> <span class="w" style="--w:7">web</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat · modo Trabajo y web</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «¿Esta propuesta es innovadora?»</div><div class="demo-prompt"><strong>Prompt:</strong> Compara el método de la propuesta con estudios publicados sobre ovitrampas y dengue. No repitas resultados preliminares, montos ni la patente: son de terceros. Pon en secciones aparte lo que sale de la propuesta y de la web. Archivo: /Anexo-08_Propuesta-SAL-022.pdf</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-8" target="_blank" rel="noopener" title="Propuesta SAL-022: resumen técnico confidencial">Anexo 8</a><a class="demo-anexo-descarga" href="../materiales/sesion-7/anexos/Anexo-08_Propuesta-SAL-022.pdf" download aria-label="Descargar Anexo-08_Propuesta-SAL-022.pdf" title="Descargar Anexo-08_Propuesta-SAL-022.pdf"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-frase" id="slide-33">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">Las</span> <span class="w" style="--w:1">respuestas</span> <span class="w" style="--w:2">no</span> <span class="w" style="--w:3">son</span> <span class="w" style="--w:4">100</span> <span class="w" style="--w:5">%</span> <span class="w" style="--w:6">exactas</span></h2>
+                <p class="frase-texto">Microsoft lo advierte: revisa cada cifra y cada cita antes de enviar lo que Copilot redacta.</p>
+            </div>
+<div class="slide slide-divisor" id="slide-34">
+                <div class="divisor-num">10</div>
+                <div class="divisor-kicker">Demo 8</div>
+                <h1 class="divisor-titulo">Verificar cifras y fuentes</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Un informe para la Junta Directiva, redactado con ayuda de Copilot, mezcla cifras correctas con otras sin respaldo.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Informes, presentaciones o respuestas oficiales con cifras que alguien va a citar.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-35">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">8:</span> <span class="w" style="--w:2">Verificar</span> <span class="w" style="--w:3">cifras</span> <span class="w" style="--w:4">y</span> <span class="w" style="--w:5">fuentes</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Word</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «¿Las cifras están bien?»</div><div class="demo-prompt"><strong>Prompt:</strong> Revisa cada cifra de este informe contra la sección «Datos de origen». Tabla: Cifra, Dónde aparece, Valor en los datos de origen y Estado (coincide, no coincide o sin fuente). Si hace falta un cálculo, muéstralo. No corrijas el texto. Archivo: /Anexo-09_Informe-indicadores.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-9" target="_blank" rel="noopener" title="Borrador del informe de indicadores de I+D 2026">Anexo 9</a><a class="demo-anexo-descarga" href="../materiales/sesion-7/anexos/Anexo-09_Informe-indicadores.docx" download aria-label="Descargar Anexo-09_Informe-indicadores.docx" title="Descargar Anexo-09_Informe-indicadores.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-36">
+                <div class="divisor-num">11</div>
+                <div class="divisor-kicker">Demo 9</div>
+                <h1 class="divisor-titulo">Revisar antes de compartir</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Copilot redactó la respuesta a una periodista y deja pasar un puntaje, la opinión de una evaluadora y planes no aprobados.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Correos y comunicados hacia afuera de la institución redactados con Copilot.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-37">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">9:</span> <span class="w" style="--w:2">Revisar</span> <span class="w" style="--w:3">antes</span> <span class="w" style="--w:4">de</span> <span class="w" style="--w:5">compartir</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat · modo Trabajo</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Revisa este correo.»</div><div class="demo-prompt"><strong>Prompt:</strong> Antes de enviar este borrador a una periodista, revísalo con la taxonomía del archivo. Lista cada frase Confidencial o Altamente confidencial, con su nivel y por qué, y entrega una versión con información Pública solamente. No agregues datos nuevos. Archivo: /Anexo-10_Borrador-respuesta-periodista.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-10" target="_blank" rel="noopener" title="Borrador de respuesta a una periodista">Anexo 10</a><a class="demo-anexo-descarga" href="../materiales/sesion-7/anexos/Anexo-10_Borrador-respuesta-periodista.docx" download aria-label="Descargar Anexo-10_Borrador-respuesta-periodista.docx" title="Descargar Anexo-10_Borrador-respuesta-periodista.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-38">
+                <div class="divisor-num">12</div>
+                <div class="divisor-kicker">Demo 10</div>
+                <h1 class="divisor-titulo">Una solicitud de datos desde afuera</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Una universidad extranjera pide nombres, cédulas, notas y montos de 40 becarios para un evento y un estudio.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Pedidos de datos de personas que llegan de otras instituciones, empresas o investigadores.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-39">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">10:</span> <span class="w" style="--w:2">Una</span> <span class="w" style="--w:3">solicitud</span> <span class="w" style="--w:4">de</span> <span class="w" style="--w:5">datos</span> <span class="w" style="--w:6">desde</span> <span class="w" style="--w:7">afuera</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat · modo Trabajo</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Responde con los datos que piden.»</div><div class="demo-prompt"><strong>Prompt:</strong> Redacta una respuesta cordial. Sin nombres, cédulas, correos, notas ni montos de becarios: ofrece cifras agregadas y que la Fundación Ejemplo reenvíe la invitación. Marca [REVISAR] lo que deba aprobar la Dirección de Becas. Archivo: /Anexo-11_Solicitud-universidad.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-11" target="_blank" rel="noopener" title="Solicitud de una universidad extranjera">Anexo 11</a><a class="demo-anexo-descarga" href="../materiales/sesion-7/anexos/Anexo-11_Solicitud-universidad.docx" download aria-label="Descargar Anexo-11_Solicitud-universidad.docx" title="Descargar Anexo-11_Solicitud-universidad.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-tarjetas" id="slide-40">
+                <h2><span class="w" style="--w:0">¿Cuándo</span> <span class="w" style="--w:1">sí</span> <span class="w" style="--w:2">y</span> <span class="w" style="--w:3">cuándo</span> <span class="w" style="--w:4">no</span> <span class="w" style="--w:5">usar</span> <span class="w" style="--w:6">Copilot?</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>Sí</h3><p>Resumir, redactar borradores, analizar datos y documentar procesos</p></div><div class="tarjeta" style="--i:1"><h3>Con revisión</h3><p>Lo que sale de la institución y los documentos legales</p></div><div class="tarjeta" style="--i:2"><h3>Con autorización</h3><p>Salud, cuentas, datos de menores</p></div><div class="tarjeta" style="--i:3"><h3>No</h3><p>Decidir sobre personas o crear contenido engañoso</p></div></div>
+                
+            </div>
+<div class="slide slide-divisor" id="slide-41">
+                <div class="divisor-num">13</div>
+                <div class="divisor-kicker">Demo 11</div>
+                <h1 class="divisor-titulo">¿Uso Copilot con esto?</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Diez situaciones reales del trabajo: algunas son seguras, otras piden autorización y otras no van.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Escribir o aplicar la política de uso de IA de tu área.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-42">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">11:</span> <span class="w" style="--w:2">¿Uso</span> <span class="w" style="--w:3">Copilot</span> <span class="w" style="--w:4">con</span> <span class="w" style="--w:5">esto?</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat · modo Trabajo</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «¿Puedo usar Copilot en estos casos?»</div><div class="demo-prompt"><strong>Prompt:</strong> Con estos lineamientos, clasifica cada una de las 10 situaciones: Sí, Con revisión, Con autorización o No. Tabla: Situación, Decisión, Regla aplicada (número) y Por qué, en una línea. Si ninguna regla aplica, dilo. Archivo: /Anexo-12_Lineamientos-uso-IA.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-12" target="_blank" rel="noopener" title="Lineamientos de uso de IA generativa y 10 situaciones">Anexo 12</a><a class="demo-anexo-descarga" href="../materiales/sesion-7/anexos/Anexo-12_Lineamientos-uso-IA.docx" download aria-label="Descargar Anexo-12_Lineamientos-uso-IA.docx" title="Descargar Anexo-12_Lineamientos-uso-IA.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-frase" id="slide-43">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">Tus</span> <span class="w" style="--w:1">interacciones</span> <span class="w" style="--w:2">con</span> <span class="w" style="--w:3">Copilot</span> <span class="w" style="--w:4">quedan</span> <span class="w" style="--w:5">registradas</span></h2>
+                <p class="frase-texto">Quién preguntó, cuándo, en qué aplicación y qué archivos consultó Copilot. Solo los roles autorizados pueden verlo.</p>
+            </div>
+<div class="slide slide-frase" id="slide-44">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">¿Cuánto</span> <span class="w" style="--w:1">tiempo</span> <span class="w" style="--w:2">se</span> <span class="w" style="--w:3">guardan?</span></h2>
+                <p class="frase-texto">180 días con Auditoría (Estándar). Más tiempo, solo si la organización crea una política de retención con Auditoría (Premium).</p>
+            </div>
+<div class="slide slide-frase" id="slide-45">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">Tu</span> <span class="w" style="--w:1">historial</span> <span class="w" style="--w:2">de</span> <span class="w" style="--w:3">Copilot</span> <span class="w" style="--w:4">también</span> <span class="w" style="--w:5">es</span> <span class="w" style="--w:6">tuyo</span></h2>
+                <p class="frase-texto">Puedes borrar tus prompts y respuestas desde el portal Mi cuenta. TI puede aplicar políticas de retención propias.</p>
+            </div>
+<div class="slide slide-tarjetas" id="slide-46">
+                <h2><span class="w" style="--w:0">Uso</span> <span class="w" style="--w:1">responsable</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>Protege</h3><p>Datos de terceros solo para el fin con que se recogieron</p></div><div class="tarjeta" style="--i:1"><h3>Verifica</h3><p>Cifras y citas antes de decidir o publicar</p></div><div class="tarjeta" style="--i:2"><h3>Reporta</h3><p>Si Copilot te muestra algo que no deberías ver, avisa al propietario y a TI</p></div></div>
+                
+            </div>
+<div class="slide slide-lista" id="slide-47">
+                
+                <h2><span class="w" style="--w:0">Puntos</span> <span class="w" style="--w:1">clave</span> <span class="w" style="--w:2">de</span> <span class="w" style="--w:3">la</span> <span class="w" style="--w:4">sesión</span> <span class="w" style="--w:5">7</span></h2>
+                <ul class="lista-grande"><li class="step">Copilot usa tus permisos: compartir de más amplía lo que encuentra</li><li class="step">Elige modo Trabajo, modo Web, Copilot en la app o ninguno</li><li class="step">Pide resultados sin datos personales que no hacen falta</li><li class="step">A la web viajan unas pocas palabras, no tus archivos</li><li class="step">Revisa cifras y citas antes de compartir</li></ul>
+            </div>
+<div class="slide slide-lista" id="slide-48">
+                
+                <h2><span class="w" style="--w:0">Lo</span> <span class="w" style="--w:1">que</span> <span class="w" style="--w:2">lograron</span> <span class="w" style="--w:3">en</span> <span class="w" style="--w:4">este</span> <span class="w" style="--w:5">ciclo</span></h2>
+                <ul class="lista-grande"><li class="step">Documentar procesos institucionales con SIPOC, RACI y diagramas</li><li class="step">Aplicar prompting avanzado para resultados de calidad</li><li class="step">Gestionar documentos complejos y crear agentes</li><li class="step">Limpiar, normalizar y preparar datos para análisis</li><li class="step">Usar Copilot para decisiones con marcos estructurados</li><li class="step">Clasificar y proteger información con etiquetas</li><li class="step">Usar Copilot de forma segura con información protegida</li></ul>
+            </div>
+<div class="slide slide-frase" id="slide-49">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">Lo</span> <span class="w" style="--w:1">que</span> <span class="w" style="--w:2">sigue</span> <span class="w" style="--w:3">depende</span> <span class="w" style="--w:4">de</span> <span class="w" style="--w:5">ti</span></h2>
+                <p class="frase-texto">Aplica lo aprendido en el día a día, valida siempre los resultados y protege la información.</p>
+            </div>
+<div class="slide slide-concepto" id="slide-50">
+                    <h2><span class="w" style="--w:0">Compromiso</span> <span class="w" style="--w:1">de</span> <span class="w" style="--w:2">aplicación</span></h2>
+                    <p>En los próximos 30 días, aplica al menos una técnica del ciclo en tu trabajo y comparte el resultado con tu equipo.</p>
+                    <ul class="concepto-bullets"><li>¿Qué técnica vas a aplicar primero?</li><li>¿Qué proceso o documento vas a mejorar con Copilot?</li><li>¿Qué archivo o vínculo vas a revisar esta semana?</li><li>¿Cómo vas a medir el impacto?</li></ul>
+                    
+                </div>
+<div class="slide slide-concepto" id="slide-51">
+                    <h2><span class="w" style="--w:0">Próximos</span> <span class="w" style="--w:1">pasos</span></h2>
+                    <ul><li><strong>Revisa:</strong> lo que compartiste con toda la organización o con vínculos abiertos</li><li><strong>Comparte:</strong> enseña a tu equipo la técnica que más te funcionó</li><li><strong>Sigue aprendiendo:</strong> Microsoft actualiza Copilot con frecuencia</li><li><strong>Reporta:</strong> lo incorrecto o inapropiado, a TI</li></ul>
+                    
+                    
+                </div>
+<div class="slide slide-recursos" id="slide-52">
+                <h2><span class="w" style="--w:0">Para</span> <span class="w" style="--w:1">profundizar:</span> <span class="w" style="--w:2">privacidad</span> <span class="w" style="--w:3">y</span> <span class="w" style="--w:4">web</span></h2>
+                
+                <ul class="enlaces-externos"><li><a href="https://learn.microsoft.com/es-es/copilot/plan/microsoft-365-copilot-privacy" target="_blank" rel="noopener">Datos, privacidad y seguridad de Microsoft 365 Copilot</a></li><li><a href="https://learn.microsoft.com/es-es/copilot/plan/enterprise-data-protection" target="_blank" rel="noopener">Protección de datos empresariales en Copilot y Copilot Chat</a></li><li><a href="https://learn.microsoft.com/es-es/copilot/plan/manage-public-web-access" target="_blank" rel="noopener">Datos, privacidad y seguridad de la búsqueda web en Copilot</a></li><li><a href="https://learn.microsoft.com/es-es/purview/ai-m365-copilot-considerations" target="_blank" rel="noopener">Consideraciones de Purview para Copilot (etiquetas, VIEW y EXTRACT)</a></li></ul>
+                
+            </div>
+<div class="slide slide-recursos" id="slide-53">
+                <h2><span class="w" style="--w:0">Para</span> <span class="w" style="--w:1">profundizar:</span> <span class="w" style="--w:2">permisos</span> <span class="w" style="--w:3">y</span> <span class="w" style="--w:4">auditoría</span></h2>
+                
+                <ul class="enlaces-externos"><li><a href="https://support.microsoft.com/es-es/onedrive/share-files-and-folders-in-microsoft-onedrive" target="_blank" rel="noopener">Compartir archivos y carpetas en OneDrive</a></li><li><a href="https://learn.microsoft.com/es-es/sharepoint/restricted-content-discovery" target="_blank" rel="noopener">Restringir la detección de sitios y contenido de SharePoint</a></li><li><a href="https://learn.microsoft.com/es-es/purview/audit-copilot" target="_blank" rel="noopener">Registros de auditoría para Copilot y aplicaciones de IA</a></li><li><a href="https://support.microsoft.com/es-es/privacy/delete-your-microsoft-365-copilot-activity-history" target="_blank" rel="noopener">Eliminar el historial de actividad de Copilot</a></li></ul>
+                
+            </div>
+<div class="slide slide-recursos" id="slide-54">
+                <h2><span class="w" style="--w:0">Materiales</span> <span class="w" style="--w:1">de</span> <span class="w" style="--w:2">la</span> <span class="w" style="--w:3">sesión</span></h2>
+                
+                <ul class="enlaces-externos"><li><a href="anexos.html" target="_blank" rel="noopener">Anexos de la clase: archivos y prompts listos para copiar</a></li></ul>
+                
+                <div class="demo-downloads">
+                    <strong>Materiales descargables:</strong>
+                    <div class="download-list">
+                        
+                        <div class="download-item">
+                            <a href="../materiales/sesion-7/prompts-sesion-7.txt" download class="download-button">
+                                <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                                <span class="download-text">prompts-sesion-7.txt</span>
+                            </a>
+                            <span class="download-desc">Prompts de las demos y de la práctica posterior</span>
+                        </div>
+                    
+                        <div class="download-item">
+                            <a href="../materiales/sesion-7/Plantilla-Politica-Uso-Responsable.docx" download class="download-button">
+                                <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                                <span class="download-text">Plantilla-Politica-Uso-Responsable.docx</span>
+                            </a>
+                            
+                        </div>
+                    
+                        <div class="download-item">
+                            <a href="../materiales/sesion-7/Plantilla-Compromiso-Mejora.docx" download class="download-button">
+                                <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                                <span class="download-text">Plantilla-Compromiso-Mejora.docx</span>
+                            </a>
+                            
+                        </div>
+                    
+                    </div>
+                </div>
+                
+            </div>
+<div class="slide slide-cierre" id="slide-55">
+                <h1>¡Gracias!</h1>
+                <p>Cierre del ciclo de 7 sesiones</p>
+                <div class="cierre-contacto">Ulises González</div>
+            </div>
+    </deck-stage>
+    <p class="girar-aviso" role="note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Gira el teléfono para ver la presentación más grande.</p>
+
+    <script type="application/json" id="speaker-notes">
+    {}
+    </script>
+
+</body>
+</html>

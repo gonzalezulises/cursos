@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Patrones en 90 días de casos de soporte y un panel para la dirección">
+    <title>Patrones en 90 días de casos de soporte y un panel para la dirección · Potencia a tu equipo con Microsoft Copilot</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=905a7b07c4">
+    <link rel="stylesheet" href="../static/css/lab.css?v=31b4fbaaa2">
+    <link rel="stylesheet" href="../static/css/jornada.css?v=d0f167ee21">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <a href="index.html" class="lab-back">← Volver al bloque</a>
+            <div class="lab-header lab-principal">
+                <div class="lab-label">BLOQUE 5 · SERVICIO AL CLIENTE · LABORATORIO PRINCIPAL</div>
+                <h1 class="lab-title">Patrones en 90 días de casos de soporte y un panel para la dirección</h1>
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">TU ROL</span>
+                        <span class="lab-meta-value">Gerencia de servicio al cliente de Lamna Healthcare Company.</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Agente Analista (<em>Analyst</em>) de Microsoft 365 Copilot</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN</span>
+                        <span class="lab-meta-value">25 minutos</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">NECESITAS</span>
+                        <span class="lab-meta-value">Licencia de Microsoft 365 Copilot · OneDrive · Excel y PowerPoint para la web</span>
+                    </div>
+                </div>
+            </div>
+
+<section class="lab-archivos-top" aria-label="Archivos de este laboratorio"><h2 class="downloads-title">📥 Archivos del laboratorio</h2><div class="lab-downloads">
+            <a href="../materiales/servicio-al-cliente/Casos_Soporte_Trey_Research.xlsx" class="download-item" download>
+                <span class="download-icon" aria-hidden="true">📥</span>
+                <span class="download-info">
+                    <span class="download-name">Casos_<wbr>Soporte_<wbr>Trey_<wbr>Research.xlsx</span>
+                    <span class="download-desc">300 casos de soporte de Trey Research en 90 días: tipo de incidencia, módulo, severidad, horas de resolución y si se escaló.</span>
+                </span>
+                <span class="download-ext">XLSX</span>
+            </a></div></section>
+
+            <div class="lab-content jornada">
+                <div class="lab-column">
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">SITUACIÓN</h2>
+            <div class="lab-section-content"><p>Lamna Healthcare Company da soporte a Trey Research, una organización de investigación médica que realiza ensayos clínicos en varias sedes. En los últimos 90 días se acumularon 300 casos: retrasos al sincronizar citas, demoras al actualizar historias clínicas electrónicas (HCE), fallas intermitentes y módulos que cargan lento. La dirección de Lamna necesita entender el patrón, con datos, para priorizar correcciones con Ingeniería y Producto antes de que se afecten los ensayos.</p></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">QUÉ VAS A LOGRAR</h2>
+            <div class="lab-section-content"><p>Obtener del agente Analista un resumen con cifras verificables (categorías, severidad, módulos, escalamiento y tiempos de resolución), descubrir qué variables se relacionan y entregar una diapositiva de una página para la dirección.</p></div>
+        </div>
+
+        <div class="lab-section antes-de-empezar">
+            <h2 class="lab-section-title">ANTES DE EMPEZAR</h2>
+            <div class="lab-section-content"><ul class="lab-list"><li>Descarga «Casos_Soporte_Trey_Research.xlsx» desde «Archivos del laboratorio».</li><li>Súbelo a tu OneDrive (Copilot solo puede adjuntar archivos que estén en la nube).</li></ul></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">PASO A PASO</h2>
+            <div class="lab-section-content"><ol class="lab-steps"><li class="lab-step"><p>Abre «Casos_Soporte_Trey_Research.xlsx» en Excel para la web y recórrelo un minuto: una fila por caso, con fecha de apertura, tipo de incidencia, módulo, severidad, horas de resolución y si se escaló. Amplía las columnas si el texto se corta y luego cierra el archivo.</p></li>
+<li class="lab-step"><p>Ve a la página de inicio de Microsoft Copilot (<a href="https://copilot.cloud.microsoft/" target="_blank" rel="noopener">https://copilot.cloud.microsoft/</a>) y, en el panel de navegación, selecciona el agente Analista (<em>Analyst</em>). Si no lo ves, búscalo en la sección «Agentes» (<em>Agents</em>).</p></li>
+<li class="lab-step"><p>Adjunta el archivo con «Adjuntar archivos en la nube» (<em>Attach cloud files</em>) y pide el resumen para la dirección. Este primer prompt es un modelo con los 4 elementos (objetivo, contexto, fuentes y expectativas). El Analista tarda uno o dos minutos; si te hace preguntas antes de empezar, respóndelas en una línea. Mientras trabaja, despliega sus pasos para ver el código que ejecuta.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt modelo</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Como responsable de servicio al cliente de Lamna Healthcare Company, necesito entender qué está pasando con los casos de soporte de Trey Research. Analiza el archivo adjunto, con los casos de los últimos 90 días, y prepara un resumen breve para la dirección que incluya: las categorías de incidencia más frecuentes, la mezcla de severidad, los módulos más afectados, la tasa de escalamiento y la distribución del tiempo de resolución. Presenta cada hallazgo con su cifra y su porcentaje, en viñetas cortas.</div>
+        </div></li>
+<li class="lab-step"><p>Antes de seguir, pon a prueba el resumen: pide al Analista que revise la calidad de los datos.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Antes de seguir, revisa la calidad de los datos del archivo: ¿hay celdas vacías, casos duplicados o valores imposibles? Dime en qué casos están y si cambian alguna cifra del resumen.</div>
+        </div></li>
+<li class="lab-step"><p>Ahora escribe tú el prompt para buscar relaciones en los datos y convertirlas en gráficos.</p>
+        <div class="escribelo-tu">
+            <div class="escribelo-tu-label">✍️ Escríbelo tú</div>
+            <p>Pide al Analista que compruebe dos relaciones: entre la severidad y la tasa de escalamiento, y entre el módulo y el promedio de horas de resolución. Pídele también las tres visualizaciones que mejor comuniquen esos hallazgos. Incluye los 4 elementos: objetivo, contexto, fuentes y expectativas.</p>
+            <details>
+                <summary>Ver un ejemplo (después de intentarlo)</summary>
+                
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Ejemplo de respaldo</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Con los mismos datos de Trey Research, comprueba si existe relación entre la severidad y la tasa de escalamiento, y entre el módulo y el promedio de horas de resolución. Quiero mostrarle a la dirección de Lamna dónde concentrar a Ingeniería. Genera las tres visualizaciones que comuniquen mejor estos hallazgos, cada una con un título que diga la conclusión y una frase que explique qué significa para el negocio.</div>
+        </div>
+            </details>
+        </div></li>
+<li class="lab-step"><p>Revisa los tres gráficos y pide un panel de una página que los combine, con anotaciones. Si el Analista te sugiere un prompt parecido, puedes seleccionarlo en lugar de pegar este.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Combina las tres visualizaciones en un solo panel de una página, estilo tablero, y agrega anotaciones con los hallazgos clave directamente sobre los gráficos.</div>
+        </div></li>
+<li class="lab-step"><p>Pide la versión para presentar y su exportación a PowerPoint.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Crea una versión lista para presentar: el panel con un recuadro de texto al lado que resuma las conclusiones y las acciones recomendadas para la dirección de Lamna. Después, expórtala como una diapositiva de PowerPoint (PPTX) que pueda descargar.</div>
+        </div></li>
+<li class="lab-step"><p>Selecciona el vínculo de descarga que te da el Analista y abre la diapositiva (súbela a tu OneDrive si quieres abrirla en PowerPoint para la web). Comprueba que las cifras coinciden con el resumen y guárdala como «Analisis_Soporte_Trey_Research.pptx».</p></li></ol></div>
+        </div>
+                </div>
+                <div class="lab-column">
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">CON QUÉ SALES</h2>
+            <div class="lab-section-content"><p>«Analisis_Soporte_Trey_Research.pptx»: una diapositiva con tres gráficos anotados y un recuadro de conclusiones para la dirección de Lamna, respaldada por el resumen del Analista en el chat.</p></div>
+        </div>
+<div class="lab-success"><div class="lab-success-title">✅ Está bien si…</div><div class="lab-success-content">Los gráficos, colores y títulos cambian de una persona a otra, y el Analista puede elegir otros tipos de gráfico (barras, mapa de calor, diagrama de caja). Está bien siempre que las cifras coincidan con el archivo. Si en lugar de un PPTX te entrega una imagen PNG, también vale: insértala en una diapositiva en blanco.</div></div>
+<div class="lab-warning"><div class="lab-warning-title">⚠️ Ojo con esto</div><div class="lab-warning-content">El Analista calcula con Python, pero las conclusiones las redacta él: puede exagerar una diferencia o rotular mal un gráfico. La relación entre severidad y escalamiento es muy fuerte (se escalaron todos los casos de severidad alta y crítica), pero entre módulos el promedio de horas apenas cambia (de 5.7 a 6.6 horas). Si el Analista llama «fuerte» a esa segunda relación, pídele que la cuantifique.</div></div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">VERIFICACIÓN</h2>
+            <div class="lab-section-content"><ul class="lab-list checklist"><li>Total de 300 casos y tasa de escalamiento de 45.3 % (136 casos). Si ves otra cifra, pide al Analista que muestre el cálculo.</li><li>La categoría más frecuente es «Retraso en la sincronización de citas» (77 casos) y los módulos con más casos son «Agenda de citas» (97) y «Sincronización HCE» (96).</li><li>Escalamiento por severidad: 100 % en alta y en crítica, 17.6 % en media y 13.2 % en baja.</li><li>El Analista detectó el caso TR-3075, con -0.4 horas de resolución, un valor imposible. Si no lo menciona, pregúntale cuál es el valor mínimo de «Tiempo de resolución (horas)».</li><li>La diapositiva tiene tres gráficos con título, anotaciones y un recuadro de texto que no contradice a los gráficos.</li></ul></div>
+        </div>
+
+        <div class="lab-section plan-b">
+            <h2 class="lab-section-title">SI ALGO FALLA</h2>
+            <div class="lab-section-content"><p>Si no encuentras el agente Analista, búscalo en «Agentes» (<em>Agents</em>) del panel izquierdo. Si tu cuenta no lo tiene, usa Copilot Chat con Work IQ: adjunta el mismo archivo y usa los mismos prompts (tendrás el análisis, aunque quizá sin gráficos descargables). Si el Analista no ofrece el PPTX, pídele el panel como imagen PNG, descárgala e insértala en una diapositiva de PowerPoint para la web.</p></div>
+        </div>
+
+        <div class="lab-section para-profundizar">
+            <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+            <div class="lab-section-content"><ul class="ref-list"><li class="ref-item"><a href="https://support.microsoft.com/es-es/microsoft-365-copilot/get-started-with-analyst-in-microsoft-365-copilot" target="_blank" rel="noopener">Introducción al agente Analista en Microsoft 365 Copilot</a><span class="ref-meta">Qué hace el agente Analista y qué tipo de análisis de datos puedes pedirle.</span></li><li class="ref-item"><a href="https://support.microsoft.com/es-es/outlook/copilot-pages/draft-an-email-message-with-copilot-in-outlook" target="_blank" rel="noopener">Redactar un correo con Copilot en Outlook</a><span class="ref-meta">Cómo crear un borrador con Copilot en Outlook y ajustar su tono y su extensión.</span></li><li class="ref-item"><a href="https://support.microsoft.com/es-es/microsoft-365-copilot/get-started-with-microsoft-365-copilot-chat" target="_blank" rel="noopener">Introducción a Microsoft 365 Copilot Chat</a><span class="ref-meta">Cómo trabajar con Copilot Chat y usar tus propios archivos como fuente de una respuesta.</span></li></ul></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">FUENTE</h2>
+            <div class="lab-section-content">
+            <p class="fuente-credito">Adaptado de <strong>MS-4004</strong> · M09 · Servicio al cliente,
+            Ejercicio 1, tarea 4: <a href="https://microsoftlearning.github.io/MS-4004-Empower-workforce-copilot-use-cases/Instructions/Labs/M09-empower-workforce-copilot-customer-service/04-Ex1-4-use-analyst-agent-analyze-data.html" target="_blank" rel="noopener">Use the Analyst agent to analyze customer support data</a>
+            (en inglés, 20 min en el original). Licencia MIT, ver <a href="../creditos.html">créditos</a>.</p></div>
+        </div>
+                </div>
+            </div>
+
+            <nav class="lab-nav" aria-label="Navegación entre laboratorios">
+                <a href="index.html" class="lab-nav-link">← Volver al bloque</a>
+                <div class="lab-nav-group">
+                    <a class="lab-nav-link prev" href="../bloque-4/comunicaciones-opcional.html">← Anterior</a>
+                    <a class="lab-nav-link next" href="servicio-al-cliente-opcional.html">Siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

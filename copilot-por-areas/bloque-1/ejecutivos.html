@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Informe ejecutivo en Word a partir de datos de ventas">
+    <title>Informe ejecutivo en Word a partir de datos de ventas · Potencia a tu equipo con Microsoft Copilot</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=905a7b07c4">
+    <link rel="stylesheet" href="../static/css/lab.css?v=31b4fbaaa2">
+    <link rel="stylesheet" href="../static/css/jornada.css?v=d0f167ee21">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <a href="index.html" class="lab-back">← Volver al bloque</a>
+            <div class="lab-header lab-principal">
+                <div class="lab-label">BLOQUE 1 · EJECUTIVOS · LABORATORIO PRINCIPAL</div>
+                <h1 class="lab-title">Informe ejecutivo en Word a partir de datos de ventas</h1>
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">TU ROL</span>
+                        <span class="lab-meta-value">Dirección de operaciones (COO) de Northwind Traders.</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Word para la web + Microsoft 365 Copilot</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN</span>
+                        <span class="lab-meta-value">25 minutos</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">NECESITAS</span>
+                        <span class="lab-meta-value">Licencia de Microsoft 365 Copilot · OneDrive</span>
+                    </div>
+                </div>
+            </div>
+
+<section class="lab-archivos-top" aria-label="Archivos de este laboratorio"><h2 class="downloads-title">📥 Archivos del laboratorio</h2><div class="lab-downloads">
+            <a href="../materiales/ejecutivos/Ventas_T3_Northwind.xlsx" class="download-item" download>
+                <span class="download-icon" aria-hidden="true">📥</span>
+                <span class="download-info">
+                    <span class="download-name">Ventas_<wbr>T3_<wbr>Northwind.xlsx</span>
+                    <span class="download-desc">Ventas del tercer trimestre de 2024 y 2025 por categoría, región y mes, con una hoja de crecimiento interanual.</span>
+                </span>
+                <span class="download-ext">XLSX</span>
+            </a></div></section>
+
+            <div class="lab-content jornada">
+                <div class="lab-column">
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">SITUACIÓN</h2>
+            <div class="lab-section-content"><p>Cerró el tercer trimestre y el equipo de alta dirección espera un informe breve: cómo le fue a Northwind Traders, qué impulsó los resultados y dónde hay que ajustar. Tienes las ventas en una hoja de cálculo, pero no el tiempo para armar el informe desde cero.</p></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">QUÉ VAS A LOGRAR</h2>
+            <div class="lab-section-content"><p>Generar con Copilot en Word un informe ejecutivo del T3 con resumen, hallazgos clave, análisis interanual con gráficos y recomendaciones para el T4, comprobar dos cifras contra el archivo y preparar las 10 preguntas que probablemente te hará la dirección.</p></div>
+        </div>
+
+        <div class="lab-section antes-de-empezar">
+            <h2 class="lab-section-title">ANTES DE EMPEZAR</h2>
+            <div class="lab-section-content"><ul class="lab-list"><li>Descarga «Ventas_T3_Northwind.xlsx» desde «Archivos del laboratorio».</li><li>Súbelo a tu OneDrive (Copilot solo puede adjuntar archivos que estén en la nube).</li><li>La hoja «Resumen_Interanual» trae el crecimiento por categoría y región; la hoja «Datos_Detallados», el detalle mensual de 2024 y 2025.</li></ul></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">PASO A PASO</h2>
+            <div class="lab-section-content"><ol class="lab-steps"><li class="lab-step"><p>Entra a la página de inicio de Microsoft Copilot (<a href="https://copilot.cloud.microsoft/" target="_blank" rel="noopener">https://copilot.cloud.microsoft/</a>), abre el «Iniciador de aplicaciones» (<em>App launcher</em>, el icono de cuadrícula arriba a la izquierda), selecciona «Más aplicaciones» (<em>More apps</em>) y abre Word. Crea un documento en blanco y ponle de nombre «Informe ejecutivo T3» (haz clic en el nombre del archivo, en la barra superior): Word para la web lo guarda solo en tu OneDrive.</p></li>
+<li class="lab-step"><p>Abre el panel de Copilot con su icono (en la esquina inferior derecha del documento o en la pestaña «Inicio» (<em>Home</em>) de la cinta). Comprueba que el selector de modo diga «Permitir edición» (<em>Allow editing</em>); si dice «Solo chat» (<em>Chat only</em>), despliégalo y cambia a «Permitir edición».</p></li>
+<li class="lab-step"><p>En el cuadro del prompt selecciona «+» y luego «Adjuntar archivos en la nube» (<em>Attach cloud files</em>). Escribe Ventas_T3 en el buscador y selecciona Ventas_T3_Northwind.xlsx.</p></li>
+<li class="lab-step"><p>Pide a Copilot el informe. Este primer prompt es un modelo con los 4 elementos (objetivo, contexto, fuentes y expectativas): cópialo, pégalo y envíalo.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt modelo</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Como responsable de operaciones (COO) de Northwind Traders, necesito que crees un informe estratégico para nuestro equipo de alta dirección basado en los datos de desempeño de ventas del tercer trimestre (T3) de la empresa, que están en el archivo adjunto Ventas_T3_Northwind.xlsx. Este archivo contiene datos detallados de ventas de nuestro T3 de este año, junto con los porcentajes de crecimiento interanual de los ingresos y la utilidad del T3 por categoría y región. Crea en Word un informe ejecutivo profesional que resuma las tendencias de ventas del T3 y destaque las oportunidades emergentes y los riesgos potenciales. El informe debe incluir un resumen ejecutivo, una lista con viñetas de hallazgos clave (incluidas las categorías y regiones con mejor desempeño, las áreas cuyo desempeño cae y las oportunidades emergentes) y un análisis interanual claro (con gráficos) del crecimiento de los ingresos y la utilidad por categoría y región.</div>
+        </div></li>
+<li class="lab-step"><p>Revisa el informe que Copilot escribió en el documento: debe tener resumen ejecutivo, hallazgos clave en viñetas y análisis interanual con gráficos. Comprueba dos cifras contra el archivo: Bebidas en Norteamérica crece 61.84% en ingresos y Condimentos en Europa cae 40.64%.</p></li>
+<li class="lab-step"><p>Te faltan recomendaciones para el próximo trimestre. Esta vez escribe tú el prompt.</p>
+        <div class="escribelo-tu">
+            <div class="escribelo-tu-label">✍️ Escríbelo tú</div>
+            <p>Pide a Copilot que agregue al informe una sección «Recomendaciones estratégicas para el T4» con iniciativas sugeridas, estrategias de mitigación de riesgos e ideas para acelerar el crecimiento. Incluye los 4 elementos: objetivo, contexto, fuentes y expectativas.</p>
+            <details>
+                <summary>Ver un ejemplo (después de intentarlo)</summary>
+                
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Ejemplo de respaldo</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Agrega al final del informe una sección titulada «Recomendaciones estratégicas para el T4». La alta dirección la usará para fijar las prioridades del próximo trimestre, así que basa cada recomendación en los resultados del T3 del archivo adjunto Ventas_T3_Northwind.xlsx. Organízala en tres subsecciones: iniciativas sugeridas, estrategias de mitigación de riesgos e ideas para acelerar el crecimiento, con 3 a 5 viñetas cada una y la cifra del T3 que justifica cada viñeta.</div>
+        </div>
+            </details>
+        </div></li>
+<li class="lab-step"><p>Pide un último gráfico para el informe. Si no queda donde lo quieres, muévelo a la sección que mejor lo explique.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Crea un gráfico que compare los ingresos del T3 de 2025 por región y categoría, con los datos del archivo adjunto Ventas_T3_Northwind.xlsx, e insértalo en la sección de análisis interanual.</div>
+        </div></li>
+<li class="lab-step"><p>Prepárate para la reunión sin tocar el informe: cambia el selector a «Solo chat» y envía este prompt. La respuesta queda en el panel, no en el documento.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">¿Qué 10 preguntas estratégicas podría hacer el equipo de alta dirección después de leer este informe? Para cada una, propón una respuesta recomendada de dos o tres oraciones basada en los datos del informe.</div>
+        </div></li>
+<li class="lab-step"><p>Selecciona el icono «Copiar» (<em>Copy</em>) al final de la respuesta, crea otro documento en blanco, pega el contenido y ponle de nombre «Preguntas reunión T3». Es tu guion personal: no va en el informe.</p></li></ol></div>
+        </div>
+                </div>
+                <div class="lab-column">
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">CON QUÉ SALES</h2>
+            <div class="lab-section-content"><p>«Informe ejecutivo T3» en tu OneDrive, con resumen ejecutivo, hallazgos clave, análisis interanual con gráficos y la sección «Recomendaciones estratégicas para el T4», más un documento aparte, «Preguntas reunión T3», con las 10 preguntas y sus respuestas.</p></div>
+        </div>
+<div class="lab-success"><div class="lab-success-title">✅ Está bien si…</div><div class="lab-success-content">Copilot no escribe igual dos veces: tu informe puede traer otros títulos, otro orden, gráficos de barras o de columnas y recomendaciones distintas a las de tu vecino. Está bien mientras tenga las secciones pedidas y las cifras coincidan con el archivo.</div></div>
+<div class="lab-warning"><div class="lab-warning-title">⚠️ Ojo con esto</div><div class="lab-warning-content">La hoja «Datos_Detallados» mezcla el T3 de 2024 y el de 2025. Si Copilot suma los dos años, los totales salen casi al doble: los ingresos del T3 de 2025 suman 2,626,240 USD (2,551,035 USD en 2024). Si ves otra cifra, pídele que muestre cómo la calculó y que use solo 2025.</div></div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">VERIFICACIÓN</h2>
+            <div class="lab-section-content"><ul class="lab-list checklist"><li>Bebidas en Norteamérica aparece entre lo mejor del trimestre (+61.84% en ingresos) y Condimentos en Europa (-40.64%) o Bocadillos en Norteamérica (-40.28%) entre lo que cae.</li><li>Si el informe da totales, los ingresos del T3 de 2025 son 2,626,240 USD (+2.95% frente a 2024) y la utilidad, 568,949.29 USD (+7.46%).</li><li>La sección «Recomendaciones estratégicas para el T4» tiene iniciativas, mitigación de riesgos e ideas de crecimiento.</li><li>Las 10 preguntas quedaron en el panel y en «Preguntas reunión T3»: el informe no cambió al usar «Solo chat».</li></ul></div>
+        </div>
+
+        <div class="lab-section plan-b">
+            <h2 class="lab-section-title">SI ALGO FALLA</h2>
+            <div class="lab-section-content"><p>Si el archivo no aparece en «Adjuntar archivos en la nube», espera uno o dos minutos (OneDrive tarda en indexar lo que acabas de subir) y búscalo otra vez, o escribe / en el cuadro del prompt seguido de Ventas_T3 para referenciarlo. Si Copilot no inserta gráficos, pídele una tabla con el crecimiento interanual por categoría y región: el informe sigue sirviendo y la tabla te ayuda a verificar. Si no aparece el modo «Permitir edición», trabaja en «Solo chat» y pasa cada respuesta al documento con el icono «Copiar».</p></div>
+        </div>
+
+        <div class="lab-section para-profundizar">
+            <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+            <div class="lab-section-content"><ul class="ref-list"><li class="ref-item"><a href="https://support.microsoft.com/es-es/word/welcome-to-copilot-in-word" target="_blank" rel="noopener">Bienvenido a Copilot en Word</a><span class="ref-meta">Para conocer qué puede hacer Copilot dentro de un documento de Word, la herramienta del laboratorio principal.</span></li><li class="ref-item"><a href="https://support.microsoft.com/es-es/excel/copilot/get-started-with-copilot-in-excel" target="_blank" rel="noopener">Introducción a Copilot en Excel</a><span class="ref-meta">Para dar los primeros pasos con Copilot en Excel, la herramienta del laboratorio opcional.</span></li><li class="ref-item"><a href="https://support.microsoft.com/es-es/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot" target="_blank" rel="noopener">Introducción a la escritura de prompts en Microsoft 365 Copilot</a><span class="ref-meta">Para escribir mejores prompts, como el que redactas tú en el laboratorio principal.</span></li></ul></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">FUENTE</h2>
+            <div class="lab-section-content">
+            <p class="fuente-credito">Adaptado de <strong>MS-4004</strong> · M01 · Ejecutivos,
+            Ejercicio 2, tarea 1: <a href="https://microsoftlearning.github.io/MS-4004-Empower-workforce-copilot-use-cases/Instructions/Labs/M01-empower-workforce-copilot-executives/05-Ex2-1-use-word-create-executive-briefing.html" target="_blank" rel="noopener">Use Copilot in Word to create an executive briefing report</a>
+            (en inglés, 32 min en el original). Licencia MIT, ver <a href="../creditos.html">créditos</a>.</p></div>
+        </div>
+                </div>
+            </div>
+
+            <nav class="lab-nav" aria-label="Navegación entre laboratorios">
+                <a href="index.html" class="lab-nav-link">← Volver al bloque</a>
+                <div class="lab-nav-group">
+                    <span class="lab-nav-link disabled prev">← Anterior</span>
+                    <a class="lab-nav-link next" href="ejecutivos-opcional.html">Siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

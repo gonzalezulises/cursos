@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 5 - Matriz de decisión ponderada">
+    <title>Lab 5.5 - Matriz de decisión ponderada</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 5.5</div>
+                <h1 class="lab-title">Matriz de decisión ponderada</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Equipo completo</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Copilot Chat</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">25 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Tienes 3-4 alternativas, pero no sabes cuál elegir. Decidir 'a ojo' puede llevar a sesgo de confirmación (elegir la que ya tenías en mente). La matriz de decisión ponderada hace el criterio explícito.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Comparar alternativas con criterios explícitos y pesos
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Definir 4 criterios de decisión relevantes para tu área. Ejemplos: Costo, Impacto, Tiempo de implementación, Riesgo, Facilidad de adopción.</li><li class="lab-step">Asignar pesos a los criterios (deben sumar 100%). Ejemplo: Costo 30%, Impacto 40%, Tiempo 20%, Riesgo 10%.</li><li class="lab-step">Pedir a Copilot que genere la matriz: tabla con alternativas en filas, criterios en columnas, puntuación de 1 a 10 para cada celda, y cálculo de puntuación total ponderada.</li><li class="lab-step">Revisar las puntuaciones con el equipo: ¿están de acuerdo? Si no, ajustar manualmente (ejemplo: Copilot puso 8 en Impacto, pero el equipo cree que es 6).</li><li class="lab-step">Identificar la opción ganadora (mayor puntuación total ponderada).</li><li class="lab-step">Verificar que los pesos suman 100% y el cálculo ponderado es correcto.</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-5/Matriz_Decision_Ejemplo.xlsx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Matriz_Decision_Ejemplo.xlsx</div>
+                    <div class="download-desc">Ejemplo de matriz ponderada con 4 alternativas y cálculo completo</div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Con Microsoft 365 Copilot, reemplaza /[DOCUMENTO_LAB_4] con el documento donde guardaste las alternativas del Lab 5.4: escribe '/' y selecciónalo. En la variante 'Sin licencia: Copilot Chat (Basic)', reemplaza [PEGA_LAS_3-4_ALTERNATIVAS_DEL_LAB_4_CON_SU_DESCRIPCION] con 3 o 4 alternativas del Lab 5.4, cada una con su descripción breve.</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Revisa las alternativas documentadas en /[DOCUMENTO_LAB_4]. Evalúalas en una matriz de decisión ponderada con estos criterios: Costo (peso 30%), Impacto en resolver el problema (peso 40%), Tiempo de implementación (peso 20%), Riesgo de falla o resistencia (peso 10%). Usa escala de 1 a 10 para puntuar cada criterio (1 = malo, 10 = excelente). Muestra una tabla con: columna Alternativa, columna por cada criterio con su puntuación y peso, columna final con Puntuación Total Ponderada calculada. Ordena las alternativas de mayor a menor puntuación total. Muestra el cálculo detallado de la puntuación total para cada alternativa.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Tengo estas alternativas de solución: [PEGA_LAS_3-4_ALTERNATIVAS_DEL_LAB_4_CON_SU_DESCRIPCION]. Evalúalas en una matriz de decisión ponderada con estos criterios: Costo (peso 30%), Impacto en resolver el problema (peso 40%), Tiempo de implementación (peso 20%), Riesgo de falla o resistencia (peso 10%). Usa escala de 1 a 10 para puntuar cada criterio (1 = malo, 10 = excelente). Muestra una tabla con: columna Alternativa, columna por cada criterio con su puntuación y peso, columna final con Puntuación Total Ponderada calculada. Ordena las alternativas de mayor a menor puntuación total. Muestra el cálculo paso a paso de la puntuación total para cada alternativa (ejemplo: Alt1 = 6×0.3 + 8×0.4 + 7×0.2 + 6×0.1 = 7.2).</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Técnica estándar de toma de decisiones ponderadas • Licencia: Contenido educativo</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Matriz de decisión con alternativas evaluadas, puntuaciones ajustadas por el equipo, y opción ganadora identificada.
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>Los pesos suman exactamente 100%</li><li>El cálculo de puntuación total ponderada es correcto para al menos 2 alternativas (verificar manualmente: suma de [puntuación × peso] para cada criterio)</li><li>El equipo revisó las puntuaciones y ajustó al menos una con criterio humano (no aceptaron todas las de Copilot sin revisar)</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://en.wikipedia.org/wiki/Decision_matrix" target="_blank" rel="noopener">Wikipedia: Decision matrix</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-4.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-6.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

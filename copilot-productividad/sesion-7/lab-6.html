@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 6 - Consultar auditoría de Copilot">
+    <title>Lab 7.6 - Consultar auditoría de Copilot</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 7.6</div>
+                <h1 class="lab-title">Consultar auditoría de Copilot</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Equipo de 3-5 personas (preferiblemente con un administrador o auditor)</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Microsoft Purview o documentación oficial</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">20 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Toda interacción con Microsoft 365 Copilot queda registrada en el sistema de auditoría de Microsoft Purview. Esto permite a las organizaciones revisar quién usó Copilot, cuándo y qué consultó, para cumplimiento normativo, investigación de incidentes y auditoría interna. Vas a aprender a consultar esos registros (si tienes acceso) o a entender cómo funcionan (si no tienes acceso).
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Aprender a consultar los registros de auditoría de Copilot en Microsoft Purview
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Si el equipo tiene un administrador o auditor con acceso al portal de Microsoft Purview (https://purview.microsoft.com), pedirle que muestre cómo buscar 'Copilot' en el registro de auditoría: Ir a 'Auditoría' (Audit) → Buscar 'Copilot' o filtrar por actividad 'CopilotInteraction' → Mostrar una entrada de ejemplo</li><li class="lab-step">Si no se tiene acceso, revisar la documentación oficial: https://learn.microsoft.com/es-es/purview/audit-copilot</li><li class="lab-step">Descargar y revisar el archivo de ejemplo Reporte-Auditoria-Copilot.xlsx para ver cómo se estructura un reporte de auditoría real</li><li class="lab-step">Responder en equipo (discutir y anotar las respuestas): ¿Qué queda registrado cuando alguien usa Copilot? (usuario, fecha y hora, acción CopilotInteraction, archivo o correo consultado). ¿Quién puede ver estos registros? (solo administradores o auditores con permisos en Purview Compliance). ¿Cuánto tiempo se conservan los registros? (180 días por defecto con Auditoría (Estándar); más tiempo con Auditoría (Premium)). ¿Para qué sirven? (cumplimiento normativo, investigación de incidentes de seguridad, auditoría interna, responder preguntas como '¿quién consultó el archivo X con Copilot?')</li><li class="lab-step">Si se tiene acceso al portal, capturar un pantallazo de un registro de ejemplo (sin datos sensibles) y explicar cada campo (usuario, fecha, acción, archivo consultado)</li><li class="lab-step">Si no se tiene acceso, escribir un resumen de lo que queda registrado basándose en la documentación oficial y el archivo de ejemplo</li><li class="lab-step">Registrar las respuestas en un documento de 1 página: título, qué se registra, quién puede consultarlo, cuánto se conserva, para qué sirve, captura de ejemplo (si disponible)</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-7/Reporte-Auditoria-Copilot.xlsx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Reporte-Auditoria-Copilot.xlsx</div>
+                    <div class="download-desc"></div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Descarga Reporte-Auditoria-Copilot.xlsx (ejemplo educativo), guárdalo en OneDrive o SharePoint y abre Microsoft Copilot (https://copilot.cloud.microsoft, inicia sesión con tu cuenta institucional). Escribe / y elige el archivo. Si tu organización tiene acceso a Microsoft Purview, puedes exportar tus propios registros y analizarlos en su lugar.</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Analiza el archivo /Reporte-Auditoria-Copilot.xlsx y responde: 1) ¿Quién es el usuario con más interacciones de Copilot en el período?, 2) ¿Qué tipo de consulta es más común?, 3) ¿Qué archivos o recursos aparecen con más frecuencia?, 4) Dame 3 recomendaciones de seguridad basadas en estos patrones de uso.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Tengo un reporte de auditoría de Copilot con 20 interacciones de 5 usuarios en una semana. Los usuarios con más uso son: Usuario A (6 interacciones), Usuario B (4) y Usuario C (4). Los tipos de consulta más comunes son: Resumen (25%), Redacción (25%) y Análisis (20%). Los archivos consultados incluyen contratos (10%), hojas de cálculo de ventas, nómina y presupuesto (20%) y un memo confidencial de RH. ¿Qué 3 recomendaciones de seguridad me darías basándote en estos patrones?</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Microsoft Purview o documentación oficial • Licencia: Contenido educativo bajo CC BY 4.0</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Resumen de lo que se registra y cómo consultarlo (o captura de un registro de ejemplo si se tiene acceso)
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>El equipo sabe qué queda registrado al usar Copilot (usuario, fecha, acción, archivo consultado)</li><li>El equipo sabe quién puede consultar los registros (administradores o auditores) y para qué sirven</li><li>Si se tuvo acceso al portal, se capturó un ejemplo de registro</li></ul></div>
+        </div>
+        
+        <details class="lab-collapsible lab-respuestas">
+            <summary style="color: #00603A; font-size: 1rem;">Ver resumen de auditoría de Copilot</summary>
+            <div class="lab-collapsible-content"><p>Microsoft Purview registra toda interacción con Microsoft 365 Copilot en el registro de auditoría unificado. Esto permite auditoría y cumplimiento.</p><ol class="verificacion-lista"><li><strong>¿Qué queda registrado?</strong> Usuario que usó Copilot (nombre y correo). Fecha y hora de la interacción. Acción: 'CopilotInteraction'. Archivo, correo o chat consultado por Copilot (si aplica). Aplicación usada (Copilot en Word, Copilot Chat, Copilot en Outlook, etc.).</li><li><strong>¿Quién puede ver los registros?</strong> Solo administradores o auditores con permisos en Microsoft Purview. Los usuarios finales NO pueden ver el historial de otros usuarios (solo el suyo propio, parcialmente).</li><li><strong>¿Cuánto tiempo se conservan?</strong> 180 días por defecto con Auditoría (Estándar). Más tiempo con Auditoría (Premium).</li><li><strong>¿Para qué sirven?</strong> Cumplimiento normativo: demostrar a auditores externos que el uso de IA cumple con políticas de la organización. Investigación de incidentes: si se detecta una fuga de información, revisar quién consultó qué archivos con Copilot. Auditoría interna: revisar patrones de uso de Copilot en la organización. Responder preguntas específicas: '¿Quién consultó el archivo confidencial X con Copilot en los últimos 30 días?'</li><li><strong>¿Cómo consultarlo?</strong> Abrir portal de Microsoft Purview (https://purview.microsoft.com) → Ir a 'Auditoría' (Audit) → Buscar 'Copilot' o filtrar por actividad 'CopilotInteraction' → Ver resultados con detalles de cada interacción.</li></ol></div>
+        </details>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/es-es/purview/audit-copilot" target="_blank" rel="noopener">Auditoría de Copilot en Microsoft Purview</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-5.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-7.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

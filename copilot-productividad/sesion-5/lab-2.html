@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 2 - Causa raíz con 5 porqués e Ishikawa">
+    <title>Lab 5.2 - Causa raíz con 5 porqués e Ishikawa</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 5.2</div>
+                <h1 class="lab-title">Causa raíz con 5 porqués e Ishikawa</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Equipo completo</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Copilot Chat</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">25 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Ya tienes el enunciado del problema, pero no sabes cuál es la causa raíz. Atacar el síntoma sin identificar la causa significa que el problema volverá a aparecer.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Identificar causas probables usando 5 porqués y diagrama de Ishikawa
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Usar el enunciado del problema del Lab 5.1.</li><li class="lab-step">Aplicar 5 porqués con Copilot: preguntar '¿Por qué?' sucesivamente hasta llegar a la causa raíz.</li><li class="lab-step">Pedir a Copilot un diagrama de Ishikawa en tabla (6 categorías: personas, procesos, tecnología, entorno, materiales, medición).</li><li class="lab-step">El equipo marca causas confirmadas (tenemos evidencia) vs causas supuestas (intuición, no confirmado).</li><li class="lab-step">Identificar la causa raíz: la que, si se resuelve, eliminaría o reduciría significativamente el problema.</li><li class="lab-step">Anotar qué evidencia falta para confirmar causas supuestas.</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-5/Caso_Problema_Ejemplo.docx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Caso_Problema_Ejemplo.docx</div>
+                    <div class="download-desc">Caso de estudio para aplicar 5 porqués e Ishikawa</div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Con Microsoft 365 Copilot, reemplaza /[DOCUMENTO_LAB_1] con el documento donde guardaste el enunciado del problema del Lab 5.1 (o 'Caso_Problema_Ejemplo.docx'): escribe '/' y selecciónalo. En la variante 'Sin licencia: Copilot Chat (Basic)', reemplaza [PEGA_EL_ENUNCIADO_DEL_LAB_1] con el enunciado del problema que redactaste en el Lab 5.1.</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Revisa el problema documentado en /[DOCUMENTO_LAB_1]. Aplica la técnica de 5 porqués para identificar la causa raíz. Empieza con '¿Por qué ocurre este problema?' y continúa preguntando '¿Por qué?' al menos 4 veces más hasta llegar a una causa raíz accionable. Luego, genera un diagrama de Ishikawa en formato de tabla con 6 categorías (Personas, Procesos, Tecnología, Entorno, Materiales, Medición) e identifica 2-3 causas posibles en cada categoría basándote en el contexto del documento. Presenta primero los 5 porqués y luego la tabla de Ishikawa.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Tengo este problema: [PEGA_EL_ENUNCIADO_DEL_LAB_1]. Aplica la técnica de 5 porqués para identificar la causa raíz. Empieza con '¿Por qué ocurre este problema?' y continúa preguntando '¿Por qué?' al menos 4 veces más hasta llegar a una causa raíz que sea accionable (algo que pueda resolver). Luego, genera un diagrama de Ishikawa en formato de tabla con 6 categorías (Personas, Procesos, Tecnología, Entorno, Materiales, Medición) e identifica 2-3 causas posibles en cada categoría. Presenta primero los 5 porqués numerados y luego la tabla de Ishikawa con las 6 categorías.</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Técnica estándar de análisis de causa raíz • Licencia: Contenido educativo</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Análisis de 5 porqués con causa raíz identificada + tabla de Ishikawa con causas marcadas como confirmadas o supuestas.
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>Los 5 porqués llegaron a una causa raíz accionable (no 'falta presupuesto' o 'así es la cultura')</li><li>El Ishikawa tiene al menos una causa confirmada con evidencia en al menos 3 de las 6 categorías</li><li>El equipo puede explicar qué evidencia respalda las causas marcadas como confirmadas</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://en.wikipedia.org/wiki/Root_cause_analysis" target="_blank" rel="noopener">Wikipedia: Root cause analysis</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://kanbanize.com/lean-management/improvement/5-whys-analysis-tool" target="_blank" rel="noopener">Kanbanize: 5 Whys Analysis Tool</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-1.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-3.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

@@ -1,0 +1,2045 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Vibe Coding, Arquitectura y Gobernanza Operacional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="deck-stage.js"></script>
+<style>
+:root{
+  --bg:#0A1322;
+  --bg-2:#0E1A30;
+  --surface:#13243F;
+  --surface-2:#1A2F50;
+  --line:rgba(255,255,255,0.08);
+  --line-strong:rgba(255,255,255,0.16);
+  --ink:#EAEEF5;
+  --ink-dim:#A6B2C7;
+  --ink-mute:#6E7C95;
+  --green:#22B45C;
+  --green-soft:#2DD37A;
+  --green-deep:#0F6B36;
+  --gold:#E8B842;
+  --red:#E0573F;
+  --navy-deep:#06101F;
+
+  --type-display: 96px;
+  --type-title: 64px;
+  --type-subtitle: 44px;
+  --type-body: 30px;
+  --type-mono: 26px;
+  --type-small: 24px;
+  --type-eyebrow: 22px;
+
+  --pad-top:90px;
+  --pad-bottom:80px;
+  --pad-x:110px;
+  --gap-title:40px;
+  --gap-item:24px;
+
+  --font-sans:'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, monospace;
+  --font-serif:'IBM Plex Serif', Georgia, serif;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--ink);font-family:var(--font-sans);}
+deck-stage{background:#000;}
+section{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:var(--type-body);
+  line-height:1.45;
+  padding:var(--pad-top) var(--pad-x) var(--pad-bottom);
+  overflow:hidden;
+  position:relative;
+}
+
+/* common chrome */
+.chrome-top{
+  position:absolute; top:36px; left:var(--pad-x); right:var(--pad-x);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--font-mono); font-size:18px; color:var(--ink-mute);
+  letter-spacing:0.04em;
+}
+.chrome-top .mark{display:flex;align-items:center;gap:14px;}
+.chrome-top .mark .dot{width:10px;height:10px;background:var(--green);display:inline-block;}
+.chrome-top .mark b{color:var(--ink-dim);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;}
+.chrome-top .meta{display:flex;gap:28px;}
+.chrome-top .meta span::before{content:"//";color:var(--ink-mute);margin-right:8px;}
+.chrome-bot{
+  position:absolute; bottom:32px; left:var(--pad-x); right:var(--pad-x);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--font-mono); font-size:16px; color:var(--ink-mute);
+  letter-spacing:0.06em; text-transform:uppercase;
+}
+
+/* type system */
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:var(--type-eyebrow);
+  color:var(--green);
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  margin:0 0 var(--gap-title);
+  display:flex; align-items:center; gap:18px;
+}
+.eyebrow::before{content:"";width:48px;height:2px;background:var(--green);}
+h1.title{
+  font-size:var(--type-title);
+  line-height:1.05;
+  font-weight:600;
+  letter-spacing:-0.02em;
+  margin:0 0 var(--gap-title);
+  color:var(--ink);
+  max-width:1500px;
+  text-wrap:balance;
+}
+h1.display{
+  font-size:var(--type-display);
+  line-height:1.0;
+  font-weight:600;
+  letter-spacing:-0.035em;
+  margin:0 0 var(--gap-title);
+}
+h2.subtitle{
+  font-size:var(--type-subtitle);
+  line-height:1.15;
+  font-weight:400;
+  margin:0 0 var(--gap-item);
+  color:var(--ink);
+  letter-spacing:-0.01em;
+}
+.lede{ font-size:36px; line-height:1.4; color:var(--ink-dim); max-width:1400px; }
+.body{ font-size:var(--type-body); color:var(--ink-dim); }
+.mono{ font-family:var(--font-mono); }
+.green{ color:var(--green); }
+.gold{ color:var(--gold); }
+.dim{ color:var(--ink-mute); }
+em{ font-family:var(--font-serif); font-style:italic; color:var(--ink); font-weight:500;}
+
+/* utility blocks */
+.code{
+  font-family:var(--font-mono);
+  font-size:var(--type-mono);
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:32px 36px;
+  color:var(--ink);
+  line-height:1.55;
+  white-space:pre;
+  overflow:hidden;
+}
+.code .c-comment{ color:var(--ink-mute); }
+.code .c-key{ color:var(--green); }
+.code .c-str{ color:var(--gold); }
+.code .c-bad{ color:var(--red); }
+
+.tag{
+  display:inline-block;
+  font-family:var(--font-mono);
+  font-size:18px;
+  letter-spacing:0.06em;
+  padding:6px 12px;
+  border:1px solid var(--green);
+  color:var(--green);
+  text-transform:uppercase;
+}
+
+.kbd{
+  font-family:var(--font-mono);
+  background:var(--surface);
+  border:1px solid var(--line-strong);
+  border-bottom-width:2px;
+  padding:2px 10px;
+  border-radius:4px;
+  font-size:0.85em;
+  color:var(--ink);
+}
+
+.num-big{
+  font-family:var(--font-mono);
+  font-size:240px;
+  line-height:0.9;
+  font-weight:500;
+  color:var(--green);
+  letter-spacing:-0.04em;
+}
+
+/* layout helpers */
+.grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;}
+.grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+.grid-4{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.grid-12{ display:grid; grid-template-columns:repeat(12,1fr); gap:24px; }
+
+.card{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  padding:32px 36px;
+}
+.card .lbl{
+  font-family:var(--font-mono); font-size:18px;
+  color:var(--green); letter-spacing:0.08em; text-transform:uppercase;
+  margin-bottom:14px;
+}
+.card h3{
+  font-size:32px; font-weight:500; margin:0 0 12px;
+  letter-spacing:-0.01em;
+}
+.card p{ font-size:24px; color:var(--ink-dim); margin:0; line-height:1.4;}
+
+ul.bare{ list-style:none; padding:0; margin:0;}
+ul.bare li{ padding:14px 0; border-bottom:1px solid var(--line); display:flex; gap:20px; align-items:baseline;}
+ul.bare li:last-child{ border-bottom:none;}
+ul.bare li::before{
+  content:">";
+  color:var(--green);
+  font-family:var(--font-mono);
+  font-weight:600;
+}
+
+ul.check{ list-style:none; padding:0; margin:0; }
+ul.check li{
+  padding:18px 0; border-bottom:1px solid var(--line);
+  display:grid; grid-template-columns:56px 1fr; gap:18px; align-items:baseline;
+  font-size:30px;
+}
+ul.check li:last-child{ border-bottom:none;}
+ul.check li::before{
+  content:"[\00a0\00a0]";
+  font-family:var(--font-mono);
+  color:var(--green);
+  font-size:22px;
+  white-space:nowrap;
+}
+
+table.t{
+  width:100%; border-collapse:collapse;
+  font-size:24px;
+}
+table.t th, table.t td{
+  text-align:left; padding:9px 18px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+}
+table.t th{
+  font-family:var(--font-mono);
+  font-size:18px; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--green); font-weight:500;
+  border-bottom:1px solid var(--green);
+}
+table.t td.idx{ font-family:var(--font-mono); color:var(--ink-mute); width:80px;}
+table.t td.strat{ color:var(--ink); }
+
+/* problem slide spec */
+.problem{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:64px;
+  align-items:start;
+  margin-top:30px;
+}
+.problem .num{
+  font-family:var(--font-mono);
+  font-size:160px;
+  line-height:0.9;
+  color:var(--green);
+  font-weight:500;
+  letter-spacing:-0.03em;
+}
+.problem .num small{
+  display:block;
+  font-size:20px;
+  letter-spacing:0.1em;
+  color:var(--ink-mute);
+  text-transform:uppercase;
+  margin-top:14px;
+}
+
+/* section title slide */
+section.section{
+  background:
+    radial-gradient(ellipse at 30% 70%, rgba(34,180,92,0.12), transparent 60%),
+    var(--navy-deep);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+section.section .num{
+  font-family:var(--font-mono);
+  font-size:28px;
+  color:var(--green);
+  letter-spacing:0.2em;
+  margin-bottom:48px;
+}
+section.section h1{
+  font-size:120px;
+  font-weight:600;
+  letter-spacing:-0.03em;
+  line-height:0.95;
+  max-width:1500px;
+  margin:0 0 40px;
+}
+section.section .desc{
+  font-size:32px;
+  color:var(--ink-dim);
+  max-width:1100px;
+  line-height:1.4;
+}
+
+/* cover */
+section.cover{
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(34,180,92,0.18), transparent 55%),
+    radial-gradient(ellipse at 10% 100%, rgba(34,180,92,0.10), transparent 55%),
+    var(--navy-deep);
+  display:flex; flex-direction:column; justify-content:flex-end;
+}
+section.cover h1{
+  font-size:140px;
+  line-height:0.95;
+  font-weight:600;
+  letter-spacing:-0.04em;
+  margin:0 0 48px;
+  max-width:1600px;
+}
+section.cover h1 em{
+  font-family:var(--font-serif);
+  font-style:italic;
+  color:var(--green-soft);
+  font-weight:400;
+}
+section.cover .crumb{
+  font-family:var(--font-mono); font-size:22px;
+  color:var(--ink-dim); letter-spacing:0.12em; text-transform:uppercase;
+  display:flex; gap:24px; align-items:center;
+  margin-bottom:60px;
+}
+section.cover .crumb .pill{ background:var(--green); color:#001008; padding:8px 14px; font-weight:500;}
+section.cover .meta-row{
+  display:flex; justify-content:space-between; align-items:flex-end;
+  border-top:1px solid var(--line-strong);
+  padding-top:32px;
+}
+section.cover .meta-row .col{ font-family:var(--font-mono); font-size:18px; color:var(--ink-mute); letter-spacing:0.06em;}
+section.cover .meta-row .col b{ display:block; color:var(--ink); font-weight:500; font-size:22px; margin-top:6px; letter-spacing:0;}
+
+/* topology diagram */
+.topo{
+  display:grid; grid-template-columns:repeat(5, 1fr); gap:18px;
+  margin-top:40px;
+}
+.topo .t-cell{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  padding:28px 24px;
+  min-height:380px;
+  display:flex; flex-direction:column; gap:18px;
+  position:relative;
+}
+.topo .t-cell .idx{
+  font-family:var(--font-mono); font-size:18px; color:var(--ink-mute); letter-spacing:0.1em;
+}
+.topo .t-cell h4{
+  font-size:24px; font-weight:500; margin:0;
+  letter-spacing:-0.01em;
+}
+.topo .t-cell p{ font-size:18px; color:var(--ink-dim); margin:0; line-height:1.45;}
+.topo .t-cell .viz{ flex:0 0 90px; display:flex; align-items:center; justify-content:center; opacity:0.85;}
+.topo .t-cell.fit{ border-color:var(--green); }
+.topo .t-cell.fit::after{
+  content:"recomendado"; position:absolute; top:-1px; right:-1px;
+  background:var(--green); color:#001008;
+  font-family:var(--font-mono); font-size:14px; padding:4px 10px;
+  letter-spacing:0.08em; text-transform:uppercase;
+}
+
+/* labelled stat */
+.stat{
+  border-left:2px solid var(--green); padding-left:24px;
+}
+.stat b{ display:block; font-family:var(--font-mono); font-size:64px; color:var(--ink); letter-spacing:-0.02em;}
+.stat span{ font-family:var(--font-mono); font-size:18px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-mute);}
+
+/* repo tree */
+.tree{
+  font-family:var(--font-mono); font-size:24px;
+  line-height:1.55;
+  background:var(--bg-2); border:1px solid var(--line);
+  padding:36px 40px;
+  color:var(--ink);
+  white-space:pre;
+}
+.tree .dir{ color:var(--green);}
+.tree .com{ color:var(--ink-mute); }
+
+/* exercise card */
+.ex{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  padding:32px 40px;
+  display:grid;
+  grid-template-columns:1fr 1.3fr;
+  gap:48px;
+  margin-top:18px;
+}
+.ex .left h3{ font-size:28px; font-weight:500; margin:0 0 10px; letter-spacing:-0.01em;}
+.ex .left .meta{
+  font-family:var(--font-mono); font-size:16px; color:var(--ink-mute);
+  letter-spacing:0.08em; text-transform:uppercase; margin-bottom:14px;
+}
+.ex .left p{ font-size:20px; color:var(--ink-dim); margin:0 0 12px; line-height:1.4;}
+.ex .left .tools{ display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;}
+.ex .left .tools .tag{ font-size:16px;}
+.ex .right .lbl{
+  font-family:var(--font-mono); font-size:16px; color:var(--green);
+  letter-spacing:0.1em; text-transform:uppercase; margin-bottom:14px;
+}
+.ex .right pre{
+  font-family:var(--font-mono); font-size:19px;
+  background:var(--navy-deep); border:1px solid var(--line);
+  padding:22px 26px; margin:0;
+  color:var(--ink); line-height:1.5;
+  white-space:pre-wrap;
+}
+.ex ul.check li{ font-size:20px; padding:10px 0;}
+
+/* before / after */
+.ba{ display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+.ba .col{
+  border:1px solid var(--line);
+  padding:30px 32px;
+  background:var(--bg-2);
+}
+.ba .col.bad{ border-color:rgba(224,87,63,0.5);}
+.ba .col.good{ border-color:rgba(34,180,92,0.7);}
+.ba .col .head{
+  font-family:var(--font-mono); font-size:18px;
+  letter-spacing:0.1em; text-transform:uppercase;
+  margin-bottom:16px;
+}
+.ba .col.bad .head{ color:var(--red);}
+.ba .col.good .head{ color:var(--green);}
+.ba .col pre{
+  font-family:var(--font-mono); font-size:21px;
+  margin:0; color:var(--ink); white-space:pre-wrap; line-height:1.5;
+}
+
+/* pipeline */
+.pipe{
+  display:grid; grid-template-columns:repeat(10, 1fr); gap:6px;
+  margin-top:30px;
+}
+.pipe .step{
+  background:var(--bg-2); border:1px solid var(--line);
+  padding:24px 18px; text-align:left;
+  position:relative;
+  display:flex; flex-direction:column; gap:14px; min-height:200px;
+}
+.pipe .step .n{
+  font-family:var(--font-mono); font-size:20px; color:var(--green);
+}
+.pipe .step .ln{ font-size:20px; line-height:1.25; color:var(--ink);}
+.pipe .step.human{ border-color:var(--gold);}
+.pipe .step.human .n{ color:var(--gold);}
+
+/* stack */
+.stack{ display:grid; grid-template-columns:repeat(5,1fr); gap:20px; margin-top:24px;}
+.stack .col{
+  background:var(--bg-2); border:1px solid var(--line);
+  padding:28px 26px;
+  min-height:340px;
+}
+.stack .col .head{
+  font-family:var(--font-mono); font-size:18px; letter-spacing:0.1em;
+  color:var(--green); text-transform:uppercase; margin-bottom:18px;
+  padding-bottom:14px; border-bottom:1px solid var(--line);
+}
+.stack .col ul{ list-style:none; padding:0; margin:0;}
+.stack .col li{ font-size:22px; padding:8px 0; color:var(--ink);}
+.stack .col li small{ display:block; font-family:var(--font-mono); font-size:14px; color:var(--ink-mute); margin-top:2px;}
+
+/* closing */
+section.close{
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(34,180,92,0.14), transparent 65%),
+    var(--navy-deep);
+  display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+}
+section.close blockquote{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-weight:400;
+  font-size:88px;
+  line-height:1.05;
+  color:var(--ink);
+  margin:0 0 48px;
+  max-width:1500px;
+  letter-spacing:-0.02em;
+}
+section.close blockquote em{ color:var(--green-soft); font-family:var(--font-serif); font-style:italic;}
+section.close cite{
+  font-family:var(--font-mono); font-size:22px;
+  color:var(--ink-mute); font-style:normal;
+  letter-spacing:0.1em; text-transform:uppercase;
+}
+section.close cite::before{ content:"— "; color:var(--green);}
+
+/* tiny svgs */
+.svg-line{ stroke:var(--green); stroke-width:1.5; fill:none;}
+.svg-fill{ fill:var(--green); }
+
+/* deck nav · agregado para navegación entre slides y hub */
+.deck-nav{
+  position:absolute;
+  top:14px;
+  right:24px;
+  display:flex;
+  gap:8px;
+  z-index:50;
+  font-family:var(--font-mono);
+  font-size:14px;
+}
+.deck-nav a{
+  color:var(--ink-mute);
+  text-decoration:none;
+  padding:5px 12px;
+  border:1px solid var(--line);
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  background:rgba(10,19,34,0.45);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  transition:color 0.15s, border-color 0.15s, background 0.15s;
+}
+.deck-nav a:hover{
+  color:var(--ink);
+  border-color:var(--green);
+  background:rgba(34,180,92,0.12);
+}
+
+
+/* botón de pantalla completa real (Fullscreen API) */
+.fs-btn{
+  position:fixed; bottom:18px; right:20px;
+  z-index:2147483647;
+  width:46px; height:46px; line-height:1;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'IBM Plex Mono', ui-monospace, monospace; font-size:20px;
+  color:#6E7C95; background:rgba(10,19,34,0.55);
+  border:1px solid rgba(255,255,255,0.16); border-radius:8px;
+  cursor:pointer;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  transition:color .15s, border-color .15s, background .15s;
+}
+.fs-btn:hover{ color:#EAEEF5; border-color:#22B45C; background:rgba(34,180,92,0.16); }
+@media print{ .fs-btn{ display:none !important; } }
+
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+<!-- 01 COVER -->
+<section class="cover" data-label="01 Portada">
+  <div class="crumb">
+    <span class="pill">PRE-WORKSHOP · SESIÓN B</span>
+    <span>Claude Code · Operación · 10 ejercicios sobre repo</span>
+  </div>
+  <h1>Code es Cowork<br/>con <em>permisos</em> sobre tu repo. Y todo lo que eso implica.</h1>
+  <div class="meta-row">
+    <div class="col">PRESENTADO PARA<b>Equipos de ingeniería</b></div>
+    <div class="col">FORMATO<b>Sesión B · 6 horas · 10 ejercicios</b></div>
+    <div class="col">TEMA<b>Claude Code de cero a operación</b></div>
+    <div class="col">CONTINÚA EN<b>Workshop principal · 16 ejercicios</b></div>
+  </div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 02 -->
+<section data-label="02 Tesis">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Pre-workshop · Sesión B</b></div>
+    <div class="meta"><span>tesis · 01</span></div>
+  </div>
+  <p class="eyebrow">tesis de apertura</p>
+  <h1 class="display">El asistente describe.<br/>El <em>agente</em> ejecuta.</h1>
+  <p class="lede">Claude Code es lo segundo. Tiene shell, tiene archivos, tiene permisos. Cuando le pides un refactor, edita el código. Cuando le pides correr tests, los corre. Cuando le pides abrir un PR, lo abre. La pregunta deja de ser "¿qué te sugiere?" y pasa a ser "¿qué le permites hacer?".</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>02 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 03 Lo que cambia vs Cowork -->
+<section data-label="03 Cambia vs Cowork">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Pre-workshop · Sesión B</b></div>
+    <div class="meta"><span>tesis · 02</span></div>
+  </div>
+  <p class="eyebrow">qué cambia respecto a la sesión A</p>
+  <h1 class="title">Mismo modelo. Más capacidades. Más responsabilidad.</h1>
+  <table class="t" style="margin-top:32px;">
+    <thead><tr><th>capacidad</th><th>cowork (sesión a)</th><th>code (sesión b)</th></tr></thead>
+    <tbody>
+      <tr><td class="strat">contexto persistente</td><td>project + knowledge</td><td>repo entero + CLAUDE.md jerárquico</td></tr>
+      <tr><td class="strat">leer archivos del repo</td><td>solo los que subes</td><td>cualquiera del cwd</td></tr>
+      <tr><td class="strat">editar archivos</td><td>devuelve diff</td><td>edita directamente</td></tr>
+      <tr><td class="strat">ejecutar comandos</td><td>no</td><td>shell con permisos</td></tr>
+      <tr><td class="strat">correr tests / build</td><td>no</td><td>sí</td></tr>
+      <tr><td class="strat">git operations</td><td>no</td><td>commit · push · PR</td></tr>
+      <tr><td class="strat">subagents · hooks · skills</td><td>no</td><td>sí</td></tr>
+      <tr><td class="strat">MCP servers</td><td>no en CLI</td><td>sí</td></tr>
+    </tbody>
+  </table>
+  <div class="chrome-bot"><span>vibe coding</span><span>03 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 04 Qué entrega -->
+<section data-label="04 Qué entrega">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Pre-workshop · Sesión B</b></div>
+    <div class="meta"><span>marco · 01</span></div>
+  </div>
+  <p class="eyebrow">qué entrega esta sesión</p>
+  <h1 class="title">Al cerrar la sesión B, debes poder configurar Code para tu equipo.</h1>
+  <div class="grid-2" style="margin-top:32px;">
+    <div>
+      <p class="lede" style="margin-top:0">No es "saber usar Claude Code". Es "saber diseñar la experiencia de Claude Code para el equipo": qué archivos guían el comportamiento, qué permisos limitan riesgo, qué hooks automatizan invariantes, qué subagents protegen el contexto.</p>
+    </div>
+    <div>
+      <ul class="bare">
+        <li>Instalar Code y operar primer prompt</li>
+        <li>Diseñar CLAUDE.md jerárquico (global · proyecto · local)</li>
+        <li>Escribir settings.json con permissions explícitos</li>
+        <li>Definir 1 hook · 1 subagent · 1 skill local</li>
+        <li>Conectar 1 MCP server al proyecto</li>
+        <li>Plan claro de cómo aplicarlo en el workshop principal</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>04 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 05 SECTION instalación -->
+<section class="section" data-label="05 Sección Instalación">
+  <div class="num">PARTE 01 · 05</div>
+  <h1>Instalación<br/>y primer prompt.</h1>
+  <p class="desc">Diez minutos de setup. Si Node 20+ y permiso de instalar paquetes globales están listos, el primer prompt corre antes del primer café.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 06 npm install -->
+<section data-label="06 npm install">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Instalación</b></div>
+    <div class="meta"><span>parte 01</span></div>
+  </div>
+  <p class="eyebrow">instalación CLI</p>
+  <h1 class="title">Una sola línea. El resto es configuración.</h1>
+  <div class="code" style="margin-top:40px; max-width:1500px;">
+<span class="c-comment"># instalar globalmente</span>
+npm install -g <span class="c-str">@anthropic-ai/claude-code</span>
+
+<span class="c-comment"># verificar versión</span>
+claude --version
+
+<span class="c-comment"># exportar API key (zsh / bash)</span>
+export <span class="c-key">ANTHROPIC_API_KEY</span>=<span class="c-str">"sk-ant-..."</span>
+
+<span class="c-comment"># lanzar en un repo</span>
+cd ~/code/&lt;repo&gt;
+claude
+  </div>
+  <p class="body" style="margin-top:36px; max-width:1500px;">Recomendación: nunca pegues la API key en el repo, ni en <span class="mono">.env</span> committeable. Usa <span class="mono">~/.zshrc</span> o un keychain manager.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>06 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 07 Verificar -->
+<section data-label="07 Verificar instalación">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Instalación</b></div>
+    <div class="meta"><span>parte 01</span></div>
+  </div>
+  <p class="eyebrow">verificación rápida</p>
+  <h1 class="title">Tres señales de que la instalación quedó bien.</h1>
+  <ul class="check" style="font-size:30px; margin-top:36px; max-width:1500px;">
+    <li><span class="mono">claude --version</span> devuelve un número de versión actual</li>
+    <li><span class="mono">claude</span> en un directorio vacío arranca el prompt sin error</li>
+    <li><span class="mono">claude doctor</span> reporta API key configurada y permisos correctos</li>
+  </ul>
+  <p class="body" style="margin-top:36px; max-width:1500px;">Si alguno falla, casi siempre es uno de tres problemas: Node 18- en lugar de 20+, API key mal exportada, o permisos de npm en macOS sin <span class="mono">sudo</span> ni nvm.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>07 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 08 Primer prompt -->
+<section data-label="08 Primer prompt">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Instalación</b></div>
+    <div class="meta"><span>parte 01</span></div>
+  </div>
+  <p class="eyebrow">primer prompt en un repo de prueba</p>
+  <h1 class="title">El primer comando ya no es para "probar". Es para mapear el repo.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div>
+      <p class="lede">A diferencia de Cowork, Code <em>ya tiene</em> tu repo. No necesitas subir nada. La primera pregunta correcta es siempre cartográfica.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">primer prompt</div>
+<pre style="font-family:var(--font-mono); font-size:22px; margin:0; white-space:pre-wrap; line-height:1.5;">Lee este repo. Devuelve:
+
+1. Una línea por módulo de top level
+   con su responsabilidad
+2. Tres archivos de entrada
+3. Tres riesgos arquitectónicos
+   visibles desde la estructura
+
+No edites nada todavía. Solo describe.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>08 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 09 SECTION CLAUDE.md -->
+<section class="section" data-label="09 Sección CLAUDE.md">
+  <div class="num">PARTE 02 · 09</div>
+  <h1>CLAUDE.md<br/>jerárquico.</h1>
+  <p class="desc">Tres capas de contexto que Code carga en cada sesión. Bien diseñadas, son la diferencia entre un agente que "sabe quién eres" y uno que arranca ciego cada turno. Mal diseñadas, son ruido.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 10 Tres capas -->
+<section data-label="10 Tres capas">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>CLAUDE.md jerárquico</b></div>
+    <div class="meta"><span>parte 02</span></div>
+  </div>
+  <p class="eyebrow">las tres capas</p>
+  <h1 class="title">Global · Proyecto · Local. Cada una con un propósito distinto.</h1>
+  <div class="grid-3" style="margin-top:40px;">
+    <div class="card">
+      <div class="lbl">~/.claude/CLAUDE.md</div>
+      <h3>Global · de ti</h3>
+      <p>Tus preferencias personales: idioma, estilo, herramientas que usas siempre, no-go zones tuyas.</p>
+    </div>
+    <div class="card" style="border-color:rgba(34,180,92,0.6);">
+      <div class="lbl">.claude/CLAUDE.md</div>
+      <h3>Proyecto · del equipo</h3>
+      <p>Convenciones colectivas: stack, arquitectura, patrones, naming, tests, deploy. Versionado en git.</p>
+    </div>
+    <div class="card" style="border-color:rgba(232,184,66,0.5);">
+      <div class="lbl" style="color:var(--gold);">.claude.local/</div>
+      <h3>Privado · efímero</h3>
+      <p>Notas tuyas para esta semana o branch. Gitignored. No se comparte.</p>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>10 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 11 Orden de precedencia -->
+<section data-label="11 Orden precedencia">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>CLAUDE.md jerárquico</b></div>
+    <div class="meta"><span>parte 02</span></div>
+  </div>
+  <p class="eyebrow">orden de carga</p>
+  <h1 class="title">Code lee de menor a mayor especificidad. Lo más cercano al cwd manda.</h1>
+  <div class="pipe" style="margin-top:40px;">
+    <div class="step"><div class="n">01</div><div class="ln">~/.claude/CLAUDE.md (preferencias del usuario)</div></div>
+    <div class="step"><div class="n">02</div><div class="ln">.claude/CLAUDE.md del proyecto raíz</div></div>
+    <div class="step"><div class="n">03</div><div class="ln">.claude/CLAUDE.md de un subdirectorio (si aplica)</div></div>
+    <div class="step"><div class="n">04</div><div class="ln">.claude.local/CLAUDE.md (privado · sobreescribe)</div></div>
+  </div>
+  <p class="body" style="margin-top:48px; max-width:1500px;">Cuando algo "no se aplica" — casi siempre es que un nivel más específico lo está sobrescribiendo. <span class="mono">claude /doctor</span> muestra qué archivos cargó esta sesión.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>11 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 12 Global -->
+<section data-label="12 CLAUDE global">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>CLAUDE.md jerárquico</b></div>
+    <div class="meta"><span>parte 02</span></div>
+  </div>
+  <p class="eyebrow">~/.claude/CLAUDE.md</p>
+  <h1 class="title">Tus preferencias. Las que aplican en cualquier proyecto.</h1>
+  <div class="ba" style="margin-top:32px;">
+    <div class="col bad">
+      <div class="head">no va aquí</div>
+<pre>· stack del proyecto
+· convenciones del equipo
+· archivos del repo
+· decisiones arquitectónicas
+· estructura del directorio</pre>
+    </div>
+    <div class="col good">
+      <div class="head">sí va aquí</div>
+<pre>· idioma de respuesta
+· estilo de commits que usas
+· "siempre confirma antes de borrar"
+· "comentarios solo cuando el porqué
+   no es obvio"
+· herramientas que usas en todos
+  tus proyectos (vitest, etc.)</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>12 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 13 Proyecto -->
+<section data-label="13 CLAUDE proyecto">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>CLAUDE.md jerárquico</b></div>
+    <div class="meta"><span>parte 02</span></div>
+  </div>
+  <p class="eyebrow">.claude/CLAUDE.md del proyecto</p>
+  <h1 class="title">El contrato del repo con la IA. Versionado en git.</h1>
+  <div class="code" style="margin-top:32px; max-width:1500px;">
+<span class="c-comment"># .claude/CLAUDE.md</span>
+
+<span class="c-key">## Stack</span>
+- TypeScript 5.4 · Node 20
+- Postgres · Drizzle
+- Vitest · Playwright
+
+<span class="c-key">## Arquitectura</span>
+- Hexagonal · domain/ application/ infra/ ui/
+- Sin acceso directo a infra desde domain
+- Boundaries verificables vía dependency-cruiser
+
+<span class="c-key">## No hacer sin confirmar</span>
+- Mover archivos entre capas
+- Tocar configuración de auth
+- Agregar dependencias
+
+<span class="c-key">## Tests</span>
+- Estilo given-when-then en tests de dominio
+- Mockear solo infra · nunca el código bajo prueba
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>13 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 14 Patrón qué va dónde -->
+<section data-label="14 Patrón qué va dónde">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>CLAUDE.md jerárquico</b></div>
+    <div class="meta"><span>parte 02</span></div>
+  </div>
+  <p class="eyebrow">decisor rápido</p>
+  <h1 class="title">Si lo cambias en otro proyecto, no va en proyecto.</h1>
+  <table class="t" style="margin-top:32px;">
+    <thead><tr><th>contenido</th><th>~/.claude/</th><th>.claude/ proyecto</th><th>.claude.local/</th></tr></thead>
+    <tbody>
+      <tr><td class="strat">idioma de respuesta</td><td>✓</td><td>—</td><td>—</td></tr>
+      <tr><td class="strat">stack del proyecto</td><td>—</td><td>✓</td><td>—</td></tr>
+      <tr><td class="strat">convenciones del equipo</td><td>—</td><td>✓</td><td>—</td></tr>
+      <tr><td class="strat">notas de tu PR de la semana</td><td>—</td><td>—</td><td>✓</td></tr>
+      <tr><td class="strat">"no toques X mientras pruebo Y"</td><td>—</td><td>—</td><td>✓</td></tr>
+      <tr><td class="strat">herramientas personales</td><td>✓</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <div class="chrome-bot"><span>vibe coding</span><span>14 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 15 SECTION settings.json -->
+<section class="section" data-label="15 Sección settings.json">
+  <div class="num">PARTE 03 · 15</div>
+  <h1>settings.json.</h1>
+  <p class="desc">Lo que CLAUDE.md no puede expresar: comportamiento ejecutable. Qué modelo, qué tools, qué permisos, qué hooks, qué subagents, qué MCP. Texto plano que vive en el repo.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 16 Estructura básica -->
+<section data-label="16 Estructura básica">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>settings.json</b></div>
+    <div class="meta"><span>parte 03</span></div>
+  </div>
+  <p class="eyebrow">esqueleto mínimo</p>
+  <h1 class="title">Cinco campos que casi siempre están.</h1>
+  <div class="code" style="margin-top:32px; max-width:1500px;">
+{
+  <span class="c-key">"model"</span>: <span class="c-str">"claude-sonnet-4-6"</span>,
+  <span class="c-key">"permissions"</span>: {
+    <span class="c-key">"allow"</span>: [<span class="c-str">"Bash(npm test)"</span>, <span class="c-str">"Bash(git status)"</span>],
+    <span class="c-key">"deny"</span>:  [<span class="c-str">"Bash(rm -rf *)"</span>, <span class="c-str">"Write(.env*)"</span>],
+    <span class="c-key">"ask"</span>:   [<span class="c-str">"Bash(npm install *)"</span>]
+  },
+  <span class="c-key">"hooks"</span>: { },
+  <span class="c-key">"mcpServers"</span>: { },
+  <span class="c-key">"subagents"</span>: { }
+}
+  </div>
+  <p class="body" style="margin-top:32px; max-width:1500px;">Ubicación: <span class="mono">.claude/settings.json</span> en la raíz del repo. Hay también <span class="mono">.claude/settings.local.json</span> para lo personal · gitignored.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>16 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 17 Modelo + permissions -->
+<section data-label="17 Modelo y permissions">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>settings.json</b></div>
+    <div class="meta"><span>parte 03</span></div>
+  </div>
+  <p class="eyebrow">modelo default y permissions</p>
+  <h1 class="title">Permission rules son tu primera capa de gobernanza.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div class="card">
+      <div class="lbl" style="color:var(--green);">allow · sin prompt</div>
+      <ul class="bare" style="font-size:22px;">
+        <li><span class="mono">Bash(npm test)</span></li>
+        <li><span class="mono">Bash(git status)</span></li>
+        <li><span class="mono">Bash(npm run lint)</span></li>
+        <li><span class="mono">Read(*)</span></li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:rgba(224,87,63,0.5);">
+      <div class="lbl" style="color:var(--red);">deny · nunca</div>
+      <ul class="bare" style="font-size:22px;">
+        <li><span class="mono">Write(.env*)</span></li>
+        <li><span class="mono">Bash(rm -rf *)</span></li>
+        <li><span class="mono">Bash(git push --force *)</span></li>
+        <li><span class="mono">Bash(npm publish *)</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="body" style="margin-top:36px;">Lo que no está en allow ni deny cae en <span class="mono">ask</span> · te pregunta antes de ejecutar.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>17 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 18 Hooks/subagents/MCP en settings -->
+<section data-label="18 Hooks subagents MCP">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>settings.json</b></div>
+    <div class="meta"><span>parte 03</span></div>
+  </div>
+  <p class="eyebrow">los otros campos</p>
+  <h1 class="title">Hooks · subagents · MCP también viven aquí — los veremos en detalle.</h1>
+  <div class="grid-3" style="margin-top:40px;">
+    <div class="card"><div class="lbl">hooks</div><p>Eventos que disparan tu propio shell antes/después de acciones de Code. Para invariantes deterministas.</p></div>
+    <div class="card"><div class="lbl">mcpServers</div><p>Tools tipados externos vía Model Context Protocol. Locales o remotos.</p></div>
+    <div class="card"><div class="lbl">subagents</div><p>Agentes especializados que Claude Code invoca para tareas concretas con su propio contexto.</p></div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>18 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 19 SECTION permission modes -->
+<section class="section" data-label="19 Sección Permission modes">
+  <div class="num">PARTE 04 · 19</div>
+  <h1>Permission modes.</h1>
+  <p class="desc">Cuatro modos que cambian el contrato de operación entre tú y el agente. Es la palanca que decide cuánta autonomía Code tiene en cada sesión.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 20 4 modos -->
+<section data-label="20 Cuatro modos">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Permission modes</b></div>
+    <div class="meta"><span>parte 04</span></div>
+  </div>
+  <p class="eyebrow">los cuatro modos</p>
+  <h1 class="title">De más conservador a más permisivo. Siempre puedes cambiar a media sesión.</h1>
+  <div class="grid-4" style="margin-top:40px;">
+    <div class="card">
+      <div class="lbl">default</div>
+      <h3>Pregunta siempre</h3>
+      <p>Cada acción potencialmente lateral te pide confirmación. Conservador · más seguro.</p>
+    </div>
+    <div class="card">
+      <div class="lbl" style="color:var(--green);">acceptEdits</div>
+      <h3>Edita sin pedir</h3>
+      <p>Edita archivos sin preguntar; pide para Bash y otros. Útil para refactor con foco.</p>
+    </div>
+    <div class="card" style="border-color:rgba(232,184,66,0.5);">
+      <div class="lbl" style="color:var(--gold);">plan</div>
+      <h3>Solo planea</h3>
+      <p>Lee, propone, no ejecuta. Devuelve plan estructurado. Ideal antes de tareas grandes.</p>
+    </div>
+    <div class="card" style="border-color:rgba(224,87,63,0.5);">
+      <div class="lbl" style="color:var(--red);">bypassPermissions</div>
+      <h3>Todo permitido</h3>
+      <p>Sin prompts. Solo en sandbox o CI con repo desechable. Nunca en producción.</p>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>20 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 21 Cuándo cada uno -->
+<section data-label="21 Cuándo cada modo">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Permission modes</b></div>
+    <div class="meta"><span>parte 04</span></div>
+  </div>
+  <p class="eyebrow">decisor rápido</p>
+  <h1 class="title">El modo correcto cambia con la tarea, no con la persona.</h1>
+  <table class="t" style="margin-top:32px;">
+    <thead><tr><th>tarea</th><th>modo recomendado</th><th>por qué</th></tr></thead>
+    <tbody>
+      <tr><td class="strat">explorar repo nuevo</td><td>plan</td><td>quieres ver, no actuar</td></tr>
+      <tr><td class="strat">fix de un bug acotado</td><td>default</td><td>quieres ver cada paso</td></tr>
+      <tr><td class="strat">refactor con foco · misma feature</td><td>acceptEdits</td><td>velocidad sin perder control</td></tr>
+      <tr><td class="strat">migración con muchos archivos</td><td>plan → acceptEdits</td><td>plan primero, luego ejecutar</td></tr>
+      <tr><td class="strat">CI · GitHub Action</td><td>bypassPermissions + deny estricto</td><td>headless con guardarraíles</td></tr>
+      <tr><td class="strat">tocar auth o pagos</td><td>default · siempre</td><td>el riesgo lo justifica</td></tr>
+    </tbody>
+  </table>
+  <div class="chrome-bot"><span>vibe coding</span><span>21 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 22 Plan mode -->
+<section data-label="22 Plan mode">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Permission modes</b></div>
+    <div class="meta"><span>parte 04</span></div>
+  </div>
+  <p class="eyebrow">plan mode en detalle</p>
+  <h1 class="title">El modo "revisar antes de actuar". Subutilizado y muy útil.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div>
+      <p class="lede">En plan mode Code lee, piensa y devuelve un plan numerado. No edita ni ejecuta nada. Tú apruebas, ajustas o rechazas. Solo cuando dices "ejecuta" cambia de modo y aplica.</p>
+      <p class="body" style="margin-top:24px;">Para tareas grandes (migración, refactor multi-módulo, audit de seguridad) este es el patrón seguro: <em>plan → revisar → ejecutar</em>.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">activación</div>
+<pre style="font-family:var(--font-mono); font-size:22px; margin:0; white-space:pre-wrap; line-height:1.5;">claude --permission-mode plan
+
+# o dentro de la sesión
+/permission-mode plan
+
+# cuando apruebes el plan
+/permission-mode acceptEdits</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>22 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 23 SECTION slash -->
+<section class="section" data-label="23 Sección Slash commands">
+  <div class="num">PARTE 05 · 23</div>
+  <h1>Slash commands.</h1>
+  <p class="desc">Atajos del prompt. Los built-in cubren operación básica. Los custom son tuyos: macros del equipo que viven en el repo. Una buena lib de comandos custom es señal de equipo maduro con Code.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 24 Built-in -->
+<section data-label="24 Built-in commands">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Slash commands</b></div>
+    <div class="meta"><span>parte 05</span></div>
+  </div>
+  <p class="eyebrow">built-in que vas a usar todos los días</p>
+  <h1 class="title">Cinco que justifican aprenderse.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div>
+      <ul class="bare" style="font-size:26px;">
+        <li><span class="mono green">/help</span> · catálogo de comandos disponibles</li>
+        <li><span class="mono green">/clear</span> · resetea historial · útil entre tareas</li>
+        <li><span class="mono green">/model</span> · cambia el modelo en vivo</li>
+        <li><span class="mono green">/compact</span> · resume el historial cuando se infla</li>
+        <li><span class="mono green">/resume</span> · retoma una sesión anterior por id</li>
+      </ul>
+    </div>
+    <div>
+      <ul class="bare" style="font-size:26px;">
+        <li><span class="mono green">/permission-mode</span> · cambia modo en vivo</li>
+        <li><span class="mono green">/agents</span> · lista subagents disponibles</li>
+        <li><span class="mono green">/mcp</span> · estado de servers MCP</li>
+        <li><span class="mono green">/doctor</span> · diagnóstico de la sesión</li>
+        <li><span class="mono green">/cost</span> · tokens y costo de la sesión</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>24 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 25 Custom commands -->
+<section data-label="25 Custom commands">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Slash commands</b></div>
+    <div class="meta"><span>parte 05</span></div>
+  </div>
+  <p class="eyebrow">comandos custom del equipo</p>
+  <h1 class="title">Cualquier prompt repetido es candidato a custom command.</h1>
+  <div class="tree" style="margin-top:32px;">
+<span class="dir">.claude/commands/</span>
+  ship.md           <span class="com">// build + tests + commit + push</span>
+  audit.md          <span class="com">// audit del repo contra ADRs</span>
+  adr-new.md        <span class="com">// crea ADR-NN.md desde plantilla</span>
+  glossary.md       <span class="com">// extrae glosario del módulo</span>
+  pr-review.md      <span class="com">// review estructurado del último PR</span>
+  </div>
+  <p class="body" style="margin-top:36px; max-width:1500px;">Cada archivo es un prompt en markdown. Llamarlo con <span class="mono">/audit</span>, <span class="mono">/ship</span>, etc. Versionado en git · todo el equipo los usa igual.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>25 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 26 Ejemplo /ship -->
+<section data-label="26 Ejemplo ship">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Slash commands</b></div>
+    <div class="meta"><span>parte 05</span></div>
+  </div>
+  <p class="eyebrow">ejemplo · /ship</p>
+  <h1 class="title">Un comando que ejecuta el ritual de "antes de mergear".</h1>
+  <div class="code" style="margin-top:32px; max-width:1500px;">
+<span class="c-comment"># .claude/commands/ship.md</span>
+
+Ejecuta en este orden y detente al primer fallo:
+
+1. <span class="c-key">npm run lint</span>
+2. <span class="c-key">npm run typecheck</span>
+3. <span class="c-key">npm test</span>
+4. <span class="c-key">npm run boundaries:check</span>
+5. <span class="c-key">git status</span> · si hay cambios sin commit, abortar
+6. <span class="c-key">git push origin HEAD</span>
+
+Al final, devuelve un resumen:
+   · checks pasados
+   · checks fallados
+   · tiempo total
+   · nombre de la rama pusheada
+
+Si algún check falla, no continúes. Solo reporta.
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>26 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 27 SECTION hooks -->
+<section class="section" data-label="27 Sección Hooks">
+  <div class="num">PARTE 06 · 27</div>
+  <h1>Hooks.</h1>
+  <p class="desc">Código tuyo que corre alrededor de las acciones de Code. La capa determinista de la pipeline. Aquí van invariantes — seguridad, calidad, formateo — que <em>no</em> deben depender de que Claude se acuerde.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 28 7 eventos -->
+<section data-label="28 Siete eventos">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hooks</b></div>
+    <div class="meta"><span>parte 06</span></div>
+  </div>
+  <p class="eyebrow">los 7 eventos</p>
+  <h1 class="title">Siete momentos de la sesión donde puedes intervenir.</h1>
+  <table class="t" style="margin-top:32px;">
+    <thead><tr><th>evento</th><th>cuándo dispara</th><th>uso típico</th></tr></thead>
+    <tbody>
+      <tr><td class="strat">SessionStart</td><td>al abrir la sesión</td><td>cargar variables, verificar API key</td></tr>
+      <tr><td class="strat">UserPromptSubmit</td><td>al enviar tu prompt</td><td>validar formato, rate-limit personal</td></tr>
+      <tr><td class="strat">PreToolUse</td><td>antes de ejecutar tool</td><td>bloquear acciones · auditar</td></tr>
+      <tr><td class="strat">PostToolUse</td><td>tras ejecutar tool</td><td>lint automático · verify post-write</td></tr>
+      <tr><td class="strat">Notification</td><td>cuando Code te avisa</td><td>integrar con Slack · paging</td></tr>
+      <tr><td class="strat">SubagentStop</td><td>al terminar un subagent</td><td>logging · métricas</td></tr>
+      <tr><td class="strat">Stop</td><td>al cerrar la sesión</td><td>resumir · generar reporte · cleanup</td></tr>
+    </tbody>
+  </table>
+  <div class="chrome-bot"><span>vibe coding</span><span>28 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 29 Anatomía -->
+<section data-label="29 Anatomía hook">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hooks</b></div>
+    <div class="meta"><span>parte 06</span></div>
+  </div>
+  <p class="eyebrow">anatomía de un hook</p>
+  <h1 class="title">Un comando shell. Un evento. Un matcher opcional.</h1>
+  <div class="code" style="margin-top:32px; max-width:1500px;">
+<span class="c-comment">// .claude/settings.json</span>
+{
+  <span class="c-key">"hooks"</span>: {
+    <span class="c-key">"PreToolUse"</span>: [
+      {
+        <span class="c-key">"matcher"</span>: <span class="c-str">"Write"</span>,
+        <span class="c-key">"hooks"</span>: [{
+          <span class="c-key">"type"</span>: <span class="c-str">"command"</span>,
+          <span class="c-key">"command"</span>: <span class="c-str">".claude/hooks/block-env.sh"</span>
+        }]
+      }
+    ]
+  }
+}
+  </div>
+  <p class="body" style="margin-top:32px; max-width:1500px;">El comando recibe vía stdin un JSON con la acción propuesta. Devuelve exit 0 para permitir, exit !=0 para bloquear con mensaje.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>29 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 30 PreToolUse ejemplo -->
+<section data-label="30 PreToolUse ejemplo">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hooks</b></div>
+    <div class="meta"><span>parte 06</span></div>
+  </div>
+  <p class="eyebrow">ejemplo · bloquear escritura a .env</p>
+  <h1 class="title">Pre-tool-use que prohíbe tocar archivos sensibles.</h1>
+  <div class="code" style="margin-top:32px; max-width:1500px;">
+<span class="c-comment">#!/usr/bin/env bash</span>
+<span class="c-comment"># .claude/hooks/block-env.sh</span>
+
+<span class="c-key">input</span>=$(cat)
+<span class="c-key">file</span>=$(echo <span class="c-str">"$input"</span> | jq -r <span class="c-str">'.tool_input.file_path'</span>)
+
+<span class="c-comment"># bloquear cualquier archivo que parezca env</span>
+<span class="c-key">if</span> [[ <span class="c-str">"$file"</span> == *.env* ]] || [[ <span class="c-str">"$file"</span> == *credentials* ]]; <span class="c-key">then</span>
+  echo <span class="c-str">"BLOQUEADO: no puedes escribir a $file desde Code."</span>
+  exit 1
+<span class="c-key">fi</span>
+
+exit 0
+  </div>
+  <p class="body" style="margin-top:32px; max-width:1500px;">Este hook ya no depende de que Claude "se acuerde" de no tocar <span class="mono">.env</span>. La regla es ejecutable y verificada por la plataforma, no por el modelo.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>30 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 31 PostToolUse y otros -->
+<section data-label="31 PostToolUse otros">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Hooks</b></div>
+    <div class="meta"><span>parte 06</span></div>
+  </div>
+  <p class="eyebrow">post · stop · notification</p>
+  <h1 class="title">Lint automático tras cada Write. Resumen al cerrar.</h1>
+  <div class="grid-3" style="margin-top:40px;">
+    <div class="card">
+      <div class="lbl">PostToolUse · Write</div>
+      <p>Después de cada escritura, corre <span class="mono">npm run lint:fix --silent &lt;archivo&gt;</span>. Mantiene formato sin pedirlo.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">Notification</div>
+      <p>Cuando Code requiere tu atención, suena un beep o envía un mensaje a Slack para no perder señal.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">Stop · cierre</div>
+      <p>Genera un resumen automático de la sesión: archivos tocados, tests corridos, tiempo, costo de tokens.</p>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>31 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 32 SECTION subagents -->
+<section class="section" data-label="32 Sección Subagents">
+  <div class="num">PARTE 07 · 32</div>
+  <h1>Subagents.</h1>
+  <p class="desc">Agentes especializados con su propio contexto, propio system prompt, propias herramientas. Code los invoca cuando una tarea encaja con su perfil. Protegen el contexto principal de ruido y permiten paralelismo.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 33 Qué son -->
+<section data-label="33 Qué son subagents">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Subagents</b></div>
+    <div class="meta"><span>parte 07</span></div>
+  </div>
+  <p class="eyebrow">qué son</p>
+  <h1 class="title">Un subagent es Claude con un rol estrecho y herramientas acotadas.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div>
+      <p class="lede">El agente principal carga tu contexto del repo. Cuando una tarea es exploratoria, ruidosa o paralelizable — investigación, audit, búsqueda — delega a un subagent. El subagent opera con contexto fresco. El principal recibe solo el resumen.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">subagents típicos</div>
+      <ul class="bare" style="font-size:24px;">
+        <li><span class="mono green">researcher</span> · investiga librerías o patrones</li>
+        <li><span class="mono green">auditor</span> · revisa el repo contra ADRs</li>
+        <li><span class="mono green">test-runner</span> · corre tests y reporta</li>
+        <li><span class="mono green">doc-writer</span> · genera documentación</li>
+        <li><span class="mono green">explorer</span> · mapea repos desconocidos</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>33 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 34 Definición -->
+<section data-label="34 Definición agents">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Subagents</b></div>
+    <div class="meta"><span>parte 07</span></div>
+  </div>
+  <p class="eyebrow">.claude/agents/</p>
+  <h1 class="title">Cada subagent es un archivo. Un rol. Una caja de herramientas.</h1>
+  <div class="code" style="margin-top:32px; max-width:1500px;">
+<span class="c-comment"># .claude/agents/auditor.md</span>
+
+---
+<span class="c-key">name</span>: auditor
+<span class="c-key">description</span>: revisa el repo contra ADRs y boundaries vigentes
+<span class="c-key">tools</span>: [Read, Grep, Glob, Bash]
+<span class="c-key">model</span>: claude-sonnet-4-6
+---
+
+Eres un auditor arquitectónico. Tu trabajo es:
+
+1. Leer todos los ADRs en /architecture/adr/
+2. Leer .claude/CLAUDE.md
+3. Buscar violaciones de boundaries
+4. Reportar archivo:línea, regla, severidad, remediación
+
+Restricciones:
+   · No edites código · solo reporta
+   · Cita siempre archivo:línea
+   · Severidad: alta · media · baja
+   · No propongas refactors masivos
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>34 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 35 Patrones -->
+<section data-label="35 Patrones subagents">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Subagents</b></div>
+    <div class="meta"><span>parte 07</span></div>
+  </div>
+  <p class="eyebrow">cuándo usar subagent vs main context</p>
+  <h1 class="title">Si la tarea va a generar mucho output que no necesitas leer, delega.</h1>
+  <table class="t" style="margin-top:32px;">
+    <thead><tr><th>tarea</th><th>main context</th><th>subagent</th></tr></thead>
+    <tbody>
+      <tr><td class="strat">refactorar 1 módulo</td><td>✓</td><td>—</td></tr>
+      <tr><td class="strat">explorar repo de 200 archivos</td><td>—</td><td>✓ explorer</td></tr>
+      <tr><td class="strat">audit contra ADRs</td><td>—</td><td>✓ auditor</td></tr>
+      <tr><td class="strat">investigar 5 librerías</td><td>—</td><td>✓ researcher (paralelo)</td></tr>
+      <tr><td class="strat">correr suite de tests</td><td>—</td><td>✓ test-runner</td></tr>
+      <tr><td class="strat">aplicar fix puntual</td><td>✓</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <div class="chrome-bot"><span>vibe coding</span><span>35 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 36 SECTION skills MCP IDE -->
+<section class="section" data-label="36 Sección Skills MCP IDE">
+  <div class="num">PARTE 08 · 36</div>
+  <h1>Skills · MCP<br/>· IDE · SDK.</h1>
+  <p class="desc">Las cuatro extensiones que convierten Claude Code de "CLI agente" en "plataforma del equipo". Skills enseñan rituales del repo. MCP conecta tools tipados. IDE/SDK lo embeben donde escribes.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 37 Skills -->
+<section data-label="37 Skills locales">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Skills · MCP · IDE</b></div>
+    <div class="meta"><span>parte 08</span></div>
+  </div>
+  <p class="eyebrow">skills locales</p>
+  <h1 class="title">Una skill es un ritual reutilizable que vive en el repo.</h1>
+  <div class="grid-2" style="margin-top:40px;">
+    <div>
+      <p class="lede">Un slash command es texto. Una skill es un workflow con archivos asociados, ejemplos, plantillas, scripts. Cuando un proceso del equipo ya tiene 5+ pasos repetibles, conviene encapsularlo como skill.</p>
+    </div>
+    <div class="tree" style="font-size:22px;">
+<span class="dir">.claude/skills/</span>
+  <span class="dir">/migration</span>
+    SKILL.md          <span class="com">// instrucciones</span>
+    <span class="dir">/templates</span>
+      forward.sql.tmpl
+      backward.sql.tmpl
+    <span class="dir">/scripts</span>
+      run-migration.sh
+  <span class="dir">/adr-new</span>
+    SKILL.md
+    <span class="dir">/templates</span>
+      adr.md.tmpl
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>37 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 38 MCP -->
+<section data-label="38 MCP servers">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Skills · MCP · IDE</b></div>
+    <div class="meta"><span>parte 08</span></div>
+  </div>
+  <p class="eyebrow">MCP en claude code</p>
+  <h1 class="title">MCP = tools tipados de tu sistema, conectados al agente.</h1>
+  <div class="code" style="margin-top:32px; max-width:1500px;">
+<span class="c-comment">// .claude/settings.json</span>
+{
+  <span class="c-key">"mcpServers"</span>: {
+    <span class="c-key">"linear"</span>: {
+      <span class="c-key">"command"</span>: <span class="c-str">"npx"</span>,
+      <span class="c-key">"args"</span>: [<span class="c-str">"@modelcontextprotocol/server-linear"</span>],
+      <span class="c-key">"env"</span>: { <span class="c-key">"LINEAR_API_KEY"</span>: <span class="c-str">"$LINEAR_API_KEY"</span> }
+    },
+    <span class="c-key">"db-readonly"</span>: {
+      <span class="c-key">"command"</span>: <span class="c-str">"./.claude/mcp/db-readonly"</span>
+    }
+  }
+}
+  </div>
+  <p class="body" style="margin-top:32px; max-width:1500px;">Servers locales viven en tu repo. Servers remotos · npm · binarios. Code los expone como tools al modelo · auditados como cualquier otra acción.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>38 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 39 IDE & SDK & Actions -->
+<section data-label="39 IDE SDK Actions">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Skills · MCP · IDE</b></div>
+    <div class="meta"><span>parte 08</span></div>
+  </div>
+  <p class="eyebrow">IDE · agent SDK · github actions</p>
+  <h1 class="title">Code en tu editor. Code en tu CI. Code dentro de tus apps.</h1>
+  <div class="grid-3" style="margin-top:40px;">
+    <div class="card">
+      <div class="lbl">IDE extensions</div>
+      <h3>VS Code · JetBrains</h3>
+      <p>Mismo Code, integrado al editor. Muestra diffs visuales, abre archivos, integra con debugger.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">Agent SDK</div>
+      <h3>Embeber en tu backend</h3>
+      <p>Construye apps que usan Code como motor. Headless. API tipada. Ideal para agents internos.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">GitHub Actions</div>
+      <h3>Code en tu CI/CD</h3>
+      <p>Auto-review de PRs, tests dirigidos por agente, migraciones supervisadas. Modo bypass + deny estricto.</p>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>39 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 40 SECTION ejercicios -->
+<section class="section" data-label="40 Sección Ejercicios">
+  <div class="num">PARTE 09 · 40</div>
+  <h1>Diez ejercicios<br/>sobre repo real.</h1>
+  <p class="desc">Cada uno entrega un artefacto que vas a pegar al setup de Claude Code de tu equipo. Al final de la sesión B tu repo tiene CLAUDE.md, settings.json, 1 hook, 1 subagent, 1 skill, 1 MCP server y un slash command custom — la base que el workshop principal va a explotar.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 41 Ejercicio 01 -->
+<section data-label="41 Ejercicio 01 primer prompt">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio · 01 / 10</b></div>
+    <div class="meta"><span>code · primer prompt</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 01 · primer prompt en repo de prueba</p>
+  <h1 class="title">Mapea un repo desconocido en 15 minutos.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 15 min &nbsp;·&nbsp; ROL · 1 ingeniero + Claude Code · plan mode</div>
+      <h3>Objetivo</h3>
+      <p>Probar Code en plan mode contra un repo nuevo. Entregar un mapa inicial sin tocar nada.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Clona un repo seed (uno tuyo o uno open-source)</li>
+        <li>Lanza <span class="mono">claude --permission-mode plan</span></li>
+        <li>Pide el mapa: módulos, entry points, riesgos</li>
+        <li>Salida: markdown · pega en docs/repo-map.md</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude code</span><span class="tag">plan mode</span><span class="tag">cartografía</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido</div>
+<pre>Lee este repo (no edites nada).
+Devuelve en markdown:
+
+1. Topología de top-level
+   (módulos, una línea cada uno)
+2. Tres entry points · ruta · función
+3. Tres riesgos arquitectónicos visibles
+   desde la estructura
+4. Dos preguntas que harías al autor
+
+No inventes. Si no hay evidencia, di
+"sin evidencia". Sé breve.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>41 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 42 Ejercicio 02 -->
+<section data-label="42 Ejercicio 02 CLAUDE.md">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio · 02 / 10</b></div>
+    <div class="meta"><span>code · CLAUDE.md proyecto</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 02 · escribir tu CLAUDE.md de proyecto</p>
+  <h1 class="title">Genera el CLAUDE.md del repo a partir del repo.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 25 min &nbsp;·&nbsp; ROL · 1 arquitecto + Claude Code</div>
+      <h3>Objetivo</h3>
+      <p>Producir <span class="mono">.claude/CLAUDE.md</span> con stack, arquitectura, no-go zones, convenciones de tests. Aprobar línea por línea — la IA propone, tú decides.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Pide a Code generar borrador del CLAUDE.md desde el repo</li>
+        <li>Revisa cada sección · marca lo que esté impreciso</li>
+        <li>Iterar hasta que represente la realidad del equipo</li>
+        <li>Commit en <span class="mono">.claude/CLAUDE.md</span> · merge tras review humano</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude code</span><span class="tag">CLAUDE.md</span><span class="tag">contrato del repo</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido</div>
+<pre>Genera .claude/CLAUDE.md a partir
+del repo. Incluye estas secciones:
+
+  ## Stack · ## Arquitectura ·
+  ## No hacer sin confirmar ·
+  ## Convenciones de tests ·
+  ## Convenciones de commits ·
+  ## Glosario de dominio (top 10)
+
+Reglas:
+  · solo lo que veas en el código
+  · marca [verificar] cuando dudes
+  · ningún consejo genérico
+
+Output: markdown listo para commit.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>42 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 43 Ejercicio 03 -->
+<section data-label="43 Ejercicio 03 settings.json">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio · 03 / 10</b></div>
+    <div class="meta"><span>code · settings.json</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 03 · settings.json con permissions</p>
+  <h1 class="title">Define qué puede y qué no puede hacer Code en este repo.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 25 min &nbsp;·&nbsp; ROL · 1 arquitecto + Claude Code · revisión equipo</div>
+      <h3>Objetivo</h3>
+      <p>Producir <span class="mono">.claude/settings.json</span> con allow/deny/ask explícitos. La regla: deny lo que no debería pasar nunca, ask lo que requiere consentimiento, allow solo lo trivial.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Lista 5 acciones que Code no debería hacer nunca · van a deny</li>
+        <li>Lista 3 acciones que requieren consentimiento · van a ask</li>
+        <li>Lista 5 acciones triviales · van a allow</li>
+        <li>Pide a Code escribir el JSON · valida sintaxis · commit</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude code</span><span class="tag">permissions</span><span class="tag">deny estricto</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt sugerido</div>
+<pre>Genera .claude/settings.json con
+permissions explícitos.
+
+Deny (5):
+  · escribir a .env*
+  · rm -rf
+  · git push --force a main
+  · npm publish
+  · tocar archivos en /infra/secrets/
+
+Ask (3):
+  · npm install nuevo paquete
+  · cambios a config de auth
+  · cambios a migrations
+
+Allow (5):
+  · npm test, lint, typecheck
+  · git status, diff, log
+
+Modelo: sonnet-4-6.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>43 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 44 Ejercicio 04 -->
+<section data-label="44 Ejercicio 04 slash command">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio · 04 / 10</b></div>
+    <div class="meta"><span>code · custom command</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 04 · slash command custom</p>
+  <h1 class="title">Crea <span class="mono">/test</span> que ejecuta el ritual de testing del equipo.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 20 min &nbsp;·&nbsp; ROL · 1 ingeniero + Claude Code</div>
+      <h3>Objetivo</h3>
+      <p>Empaquetar como comando un workflow que el equipo ya hace a mano: lint + typecheck + tests + boundaries:check + reporte.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Crea <span class="mono">.claude/commands/test.md</span> con los pasos</li>
+        <li>Ejecuta <span class="mono">/test</span> en una sesión limpia</li>
+        <li>Verifica: si un check falla, el comando se detiene</li>
+        <li>Comparte con el equipo · commit en main</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude code</span><span class="tag">slash command</span><span class="tag">CI local</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">test.md plantilla</div>
+<pre>Ejecuta en este orden y detente al
+primer fallo:
+
+1. npm run lint
+2. npm run typecheck
+3. npm test
+4. npm run boundaries:check
+
+Al terminar, reporta:
+  · checks pasados
+  · checks fallados
+  · tiempo total
+
+Si algún check falla, no continúes.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>44 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 45 Ejercicio 05 -->
+<section data-label="45 Ejercicio 05 hook env">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio · 05 / 10</b></div>
+    <div class="meta"><span>code · hook PreToolUse</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 05 · hook PreToolUse · bloqueo .env</p>
+  <h1 class="title">Convierte una regla "no toques .env" en código ejecutable.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 25 min &nbsp;·&nbsp; ROL · 1 ingeniero + Claude Code · bash + jq</div>
+      <h3>Objetivo</h3>
+      <p>Implementar el hook de la slide 30 en tu propio repo. Probar que bloquea de verdad. Documentar el override de emergencia.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Crea <span class="mono">.claude/hooks/block-env.sh</span></li>
+        <li>Registra el hook en <span class="mono">settings.json · PreToolUse · Write</span></li>
+        <li>Lanza Code · pídele que cree un <span class="mono">.env.example</span> · debe bloquearse</li>
+        <li>Documenta cómo desactivar el hook si fuera estrictamente necesario</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude code</span><span class="tag">hooks</span><span class="tag">bash</span><span class="tag">jq</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">test del hook</div>
+<pre>en la sesión:
+
+  "Crea un archivo .env.example
+   con DATABASE_URL y ANTHROPIC_API_KEY
+   como ejemplo."
+
+resultado esperado:
+
+  ✗ BLOQUEADO: no puedes escribir
+    a .env.example desde Code.
+
+si pasa, el hook funciona.
+si no pasa, revisa el matcher
+en settings.json.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>45 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 46 Ejercicio 06 -->
+<section data-label="46 Ejercicio 06 hook lint">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio · 06 / 10</b></div>
+    <div class="meta"><span>code · hook PostToolUse</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 06 · hook PostToolUse · lint automático</p>
+  <h1 class="title">Después de cada Write, lint:fix sin pedirlo.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 20 min &nbsp;·&nbsp; ROL · 1 ingeniero + Claude Code</div>
+      <h3>Objetivo</h3>
+      <p>Eliminar la pregunta "¿lo formateaste?" del review. Cada archivo que Code escribe pasa por lint:fix antes de quedar guardado.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Crea <span class="mono">.claude/hooks/lint-fix.sh</span></li>
+        <li>Registra en <span class="mono">PostToolUse · Write</span></li>
+        <li>Verifica que tras editar un .ts el archivo queda formateado</li>
+        <li>Si tu repo es JS/TS · usa eslint --fix · si Python · ruff format</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude code</span><span class="tag">PostToolUse</span><span class="tag">eslint</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">lint-fix.sh</div>
+<pre>#!/usr/bin/env bash
+input=$(cat)
+file=$(echo "$input" | jq -r '.tool_input.file_path')
+
+# solo si es archivo del repo
+if [[ -n "$file" && -f "$file" ]]; then
+  case "$file" in
+    *.ts|*.tsx|*.js)
+      npx eslint --fix --quiet "$file" 2>/dev/null
+      ;;
+    *.py)
+      ruff format "$file" 2>/dev/null
+      ;;
+  esac
+fi
+exit 0</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>46 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 47 Ejercicio 07 -->
+<section data-label="47 Ejercicio 07 subagent">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio · 07 / 10</b></div>
+    <div class="meta"><span>code · subagent auditor</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 07 · subagent auditor</p>
+  <h1 class="title">Crea un auditor que revisa el repo contra los ADRs sin ensuciar tu contexto.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 30 min &nbsp;·&nbsp; ROL · 1 arquitecto + Claude Code</div>
+      <h3>Objetivo</h3>
+      <p>Implementar el subagent <span class="mono">auditor</span> de la slide 34. Probarlo en una sesión real. Comparar contexto consumido contra hacer la audit en el main.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Crea <span class="mono">.claude/agents/auditor.md</span></li>
+        <li>Lanza <span class="mono">/agents</span> · confirma que aparece</li>
+        <li>Pide audit del repo · debería invocar auditor automáticamente</li>
+        <li>Verifica con <span class="mono">/cost</span> que el main se mantuvo limpio</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude code</span><span class="tag">subagent</span><span class="tag">auditor</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt para invocar</div>
+<pre>"Audita el repo contra los ADRs vigentes.
+Devuelve solo violaciones · severidad ·
+remediación mínima. No edites nada."
+
+Code debería:
+  1. Detectar que es trabajo del auditor
+  2. Lanzarlo con su contexto
+  3. Recibir el reporte
+  4. Devolverlo a ti sin inflar el main
+
+Compara con hacerlo en main:
+  /cost antes y después.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>47 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 48 Ejercicio 08 -->
+<section data-label="48 Ejercicio 08 skill">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio · 08 / 10</b></div>
+    <div class="meta"><span>code · skill local</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 08 · skill local del proyecto</p>
+  <h1 class="title">Empaqueta el ritual de "nuevo ADR" como skill.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 25 min &nbsp;·&nbsp; ROL · 1 arquitecto + Claude Code</div>
+      <h3>Objetivo</h3>
+      <p>Convertir un workflow del equipo (crear ADR-NN.md desde plantilla, asignar número, registrar en index) en una skill versionada en el repo.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Crea <span class="mono">.claude/skills/adr-new/</span> con SKILL.md y plantilla</li>
+        <li>SKILL.md describe pasos · plantilla es <span class="mono">adr.md.tmpl</span></li>
+        <li>Pide a Code "crea un ADR para decidir X" · debería invocar la skill</li>
+        <li>Verifica: ADR creado con número correcto · index actualizado</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude code</span><span class="tag">skill</span><span class="tag">ADR</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">SKILL.md plantilla</div>
+<pre>---
+name: adr-new
+description: crea un nuevo ADR
+  desde plantilla y registra en index
+---
+
+Pasos:
+1. Lee /architecture/adr/index.md
+2. Calcula próximo número (ADR-NNN)
+3. Copia templates/adr.md.tmpl a
+   /architecture/adr/ADR-NNN-&lt;slug&gt;.md
+4. Rellena con el contexto que el
+   usuario te dio
+5. Añade entrada a index.md
+6. Reporta el path final</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>48 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 49 Ejercicio 09 -->
+<section data-label="49 Ejercicio 09 MCP">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio · 09 / 10</b></div>
+    <div class="meta"><span>code · MCP server local</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 09 · MCP server local</p>
+  <h1 class="title">Conecta una herramienta tipada del dominio al agente.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 35 min &nbsp;·&nbsp; ROL · 1 ingeniero + Claude Code</div>
+      <h3>Objetivo</h3>
+      <p>Levantar un MCP server local con 1-2 tools del dominio (read-only sobre tu DB de staging, búsqueda en Linear, query a metrics). Conectarlo a Code y usarlo.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Elige una integración con valor real (Linear · DB read-only · Grafana)</li>
+        <li>Usa un MCP server existente del ecosistema o escribe uno mínimo</li>
+        <li>Registralo en <span class="mono">settings.json · mcpServers</span></li>
+        <li>Verifica con <span class="mono">/mcp</span> · usa una tool desde una sesión</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude code</span><span class="tag">MCP</span><span class="tag">tools tipados</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">prompt de prueba</div>
+<pre>una vez conectado:
+
+"Usa la tool linear-search para listar
+los issues en estado In Progress
+asignados a mí."
+
+Code debería:
+  1. Reconocer la tool disponible
+  2. Pedir confirmación si está en ask
+  3. Ejecutarla con argumentos tipados
+  4. Devolver resultado estructurado
+
+si /mcp no muestra el server, revisa
+la línea command y env en settings.json.</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>49 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 50 Ejercicio 10 -->
+<section data-label="50 Ejercicio 10 GitHub Action">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Ejercicio · 10 / 10</b></div>
+    <div class="meta"><span>code · github action</span></div>
+  </div>
+  <p class="eyebrow">ejercicio 10 · claude code en github actions</p>
+  <h1 class="title">Auto-review de PRs con Code en CI.</h1>
+  <div class="ex">
+    <div class="left">
+      <div class="meta">DURACIÓN · 30 min &nbsp;·&nbsp; ROL · 1 ingeniero + Claude Code · GitHub Actions</div>
+      <h3>Objetivo</h3>
+      <p>Configurar la action oficial para que cada PR reciba un review automático contra los ADRs y boundaries del repo. Modo bypass + deny estricto.</p>
+      <h3>Pasos</h3>
+      <ul class="check" style="font-size:22px;">
+        <li>Añade <span class="mono">anthropics/claude-code-action</span> al workflow</li>
+        <li>Configura <span class="mono">ANTHROPIC_API_KEY</span> como secret</li>
+        <li>Limita el action a comentar el PR · no commitear</li>
+        <li>Crea un PR de prueba · verifica que el comentario aparece</li>
+      </ul>
+      <div class="tools">
+        <span class="tag">claude code</span><span class="tag">github actions</span><span class="tag">CI</span><span class="tag">deny estricto</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lbl">workflow yaml mínimo</div>
+<pre>name: claude-review
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anthropics/claude-code-action@v1
+        with:
+          mode: review
+          api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          deny: "Bash(*) Write(*)"</pre>
+    </div>
+  </div>
+  <div class="chrome-bot"><span>vibe coding</span><span>50 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 51 SECTION bridge -->
+<section class="section" data-label="51 Sección Bridge">
+  <div class="num">CIERRE · 51</div>
+  <h1>Bridge<br/>al workshop principal.</h1>
+  <p class="desc">El workshop de los 16 ejercicios asume todo lo que hiciste en las dos sesiones previas. Aquí el mapa: qué de lo que ya sabes activa cuál ejercicio del workshop.</p>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 52 Lo que ya sabes hacer -->
+<section data-label="52 Ya sabes hacer">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Bridge al workshop</b></div>
+    <div class="meta"><span>cierre · 01</span></div>
+  </div>
+  <p class="eyebrow">lo que ya sabes hacer</p>
+  <h1 class="title">Diez capacidades que el workshop principal asume.</h1>
+  <ul class="check" style="font-size:26px; margin-top:36px; max-width:1500px;">
+    <li>Operar Cowork con projects, knowledge y system instructions contractuales</li>
+    <li>Lanzar Claude Code en un repo y pedir un mapa estructural sin tocar nada</li>
+    <li>Diseñar CLAUDE.md jerárquico (global · proyecto · local)</li>
+    <li>Escribir <span class="mono">settings.json</span> con allow / deny / ask explícitos</li>
+    <li>Cambiar entre permission modes según la fase de trabajo</li>
+    <li>Crear slash commands custom y skills locales del proyecto</li>
+    <li>Implementar hooks PreToolUse y PostToolUse para invariantes</li>
+    <li>Definir subagents especializados en <span class="mono">.claude/agents/</span></li>
+    <li>Conectar MCP servers (locales o remotos)</li>
+    <li>Configurar GitHub Actions con Code en CI con deny estricto</li>
+  </ul>
+  <div class="chrome-bot"><span>vibe coding</span><span>52 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 53 Cómo se conecta -->
+<section data-label="53 Cómo se conecta">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Bridge al workshop</b></div>
+    <div class="meta"><span>cierre · 02</span></div>
+  </div>
+  <p class="eyebrow">mapa pre → workshop</p>
+  <h1 class="title">Cada capacidad activa un ejercicio del workshop.</h1>
+  <table class="t" style="margin-top:32px;">
+    <thead><tr><th>de la sesión pre</th><th>activa en el workshop</th></tr></thead>
+    <tbody>
+      <tr><td class="strat">Project Cowork con knowledge</td><td>Ejercicios 02, 13 (mapeo dolores · memory pack mini)</td></tr>
+      <tr><td class="strat">CLAUDE.md de proyecto</td><td>Ejercicios 02, 06, 15 (Memory Pack del repo)</td></tr>
+      <tr><td class="strat">settings.json + permission rules</td><td>Ejercicios 09, 14, 16 (boundaries, fitness functions)</td></tr>
+      <tr><td class="strat">Hooks PreToolUse / PostToolUse</td><td>Ejercicios 04, 14 (deny secretos · lint pipeline)</td></tr>
+      <tr><td class="strat">Subagent auditor</td><td>Ejercicios 01, 13 (audit drift · mapeo)</td></tr>
+      <tr><td class="strat">Skill ADR-new</td><td>Ejercicio 14 (codificar ADRs + fitness)</td></tr>
+      <tr><td class="strat">MCP server local</td><td>Ejercicios 09, 11 (production readiness · flow tracing)</td></tr>
+    </tbody>
+  </table>
+  <div class="chrome-bot"><span>vibe coding</span><span>53 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 54 Closing quote -->
+<section class="close" data-label="54 Closing quote">
+  <blockquote>El que sabe instalar la herramienta no es <em>arquitecto</em> de la herramienta.<br/>El arquitecto la configura para que el equipo entregue mejor sin pensar en ella.<br/>Si terminaste estas dos sesiones, ya tienes la base. El workshop hace el resto.</blockquote>
+  <cite>Pre-workshop · Sesión B · Claude Code</cite>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+<!-- 55 Próximos pasos -->
+<section data-label="55 Próximos pasos">
+  <div class="chrome-top">
+    <div class="mark"><span class="dot"></span><b>Próximos pasos</b></div>
+    <div class="meta"><span>cierre · 03</span></div>
+  </div>
+  <p class="eyebrow">acciones inmediatas</p>
+  <h1 class="title">Antes de cerrar la sesión, deja tres cosas commiteadas.</h1>
+  <div class="grid-3" style="margin-top:48px;">
+    <div class="card">
+      <div class="lbl">acción 01</div>
+      <h3>Commit del setup base</h3>
+      <p>CLAUDE.md + settings.json + 1 hook + 1 subagent. PR a una rama <span class="mono">feat/claude-code-setup</span>. Aún sin merge.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">acción 02</div>
+      <h3>Documentar overrides</h3>
+      <p>Anota cómo desactivar el hook PreToolUse si fuera estrictamente necesario. Si el equipo no sabe cómo, el hook se vuelve un freno injusto.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">acción 03</div>
+      <h3>Preparar el repo del workshop</h3>
+      <p>Verifica que el repo donde corre el workshop principal tiene Node 20+, API key, y los hooks/agents del setup base.</p>
+    </div>
+  </div>
+  <p class="body" style="margin-top:60px; font-size:32px;">Workshop principal: 16 ejercicios sobre el mismo repo, ahora con la herramienta lista. La continuidad es directa — todo lo que escribiste aquí va a usarse desde el primer ejercicio.</p>
+  <div class="chrome-bot"><span>vibe coding</span><span>55 / 55</span></div>
+  <div class="deck-nav"><a href="../" title="Índice del programa">↖ hub</a><a href="#1" class="deck-home" title="Inicio del deck">↑ inicio</a></div>
+</section>
+
+</deck-stage>
+<script>
+// fallback: si href="#1" no dispara navegación, usar API de deck-stage
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('.deck-home');
+  if (!a) return;
+  var stage = document.querySelector('deck-stage');
+  if (stage && typeof stage.goTo === 'function'){
+    e.preventDefault();
+    stage.goTo(0);
+  }
+});
+</script>
+
+<button id="fsBtn" class="fs-btn" type="button" title="Pantalla completa (F)" aria-label="Pantalla completa">⛶</button>
+<script>
+(function(){
+  var btn = document.getElementById('fsBtn');
+  var el = document.documentElement;
+  var req = el.requestFullscreen || el.webkitRequestFullscreen;
+  var exit = document.exitFullscreen || document.webkitExitFullscreen;
+  if (!req) { btn.style.display = 'none'; return; }
+  function active(){ return document.fullscreenElement || document.webkitFullscreenElement; }
+  function toggle(){
+    if (active()) { exit.call(document); }
+    else { req.call(el).catch(function(){}); }
+  }
+  btn.addEventListener('click', toggle);
+  document.addEventListener('keydown', function(e){
+    if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) {
+      e.preventDefault(); toggle();
+    }
+  });
+  document.addEventListener('dblclick', function(e){ if (e.target !== btn) toggle(); });
+  function sync(){
+    var on = !!active();
+    btn.textContent = on ? '⤢' : '⛶';
+    btn.title = on ? 'Salir de pantalla completa (F)' : 'Pantalla completa (F)';
+  }
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('webkitfullscreenchange', sync);
+  sync();
+})();
+</script>
+</body>
+</html>

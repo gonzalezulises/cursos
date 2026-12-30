@@ -1,0 +1,134 @@
+Correo 1:
+De: maria.gonzalez@example.com
+Para: compras@example.com
+Asunto: Solicitud de suministros urgente
+Fecha: 12 de octubre de 2026
+
+Buenas tardes,
+
+Necesitamos con urgencia 10 cajas de papel tamaño carta y 5 tóners para las impresoras HP del piso 3. El inventario está agotado y tenemos impresiones pendientes para la reunión de gerencia del viernes. El monto estimado es $800. 
+
+Gracias,
+María González
+Coordinadora de Logística
+
+---
+
+Correo 2:
+From: juan.perez@example.com
+To: compras@example.com
+Subject: Solicitud equipos nuevos
+Date: 15 oct 2026
+
+Hola,
+
+Requerimos 3 laptops nuevas para el equipo de desarrollo que ingresó este mes. Especificaciones: 16GB RAM, procesador i7. Prioridad alta ya que los nuevos no tienen equipo asignado.
+
+Saludos,
+Juan Perez
+
+---
+
+Correo 3:
+Para: Compras
+De: Ana Rodriguez (ana.rodriguez@example.com)
+Fecha: 18/10/2026
+
+Solicito autorización para contratar servicio de mantenimiento de aires acondicionados del edificio A. El contrato anual vence en 2 semanas. Monto aproximado: $12,000 anuales. Es un servicio recurrente, prioridad media.
+
+Att,
+Ana R.
+
+---
+
+Correo 4:
+asunto: URGENTE suministros oficina
+de: carlos.smith@example.com
+para: compras@example.com
+20 de octubre 2026
+
+NECESITO 50 FOLDERS OFICIO CON URGENCIA PARA ARCHIVAR DOCUMENTOS DE AUDITORIA. FECHA LIMITE: 25 OCT. MONTO ESTIMADO $150.
+
+Carlos Smith
+Archivo General
+
+---
+
+Correo 5:
+From: sofia.chen@example.com
+Sent: Monday, October 21, 2026
+To: compras@example.com
+Subject: Equipos para sala de capacitación
+
+Estimados,
+
+Para la sala de capacitación nueva necesitamos: 1 proyector (mínimo 3000 lumens), 1 pantalla de proyección 120 pulgadas, 1 pizarra blanca 2m x 1.5m, 20 sillas apilables. El presupuesto asignado es $5,500. Estado: pendiente de aprobación de Dirección. Prioridad media, fecha estimada de compra: noviembre.
+
+Cordialmente,
+Sofia Chen
+Jefa de Capacitación
+
+---
+
+Correo 6:
+Hola equipo de compras,
+
+Solicito 100 libretas tamaño oficio con logo institucional para distribuir en el evento de aniversario (15 de noviembre). También 100 bolígrafos con logo. Monto: aprox $600. Urgente porque el proveedor necesita 15 días de producción.
+
+Miguel Hernández
+Comunicaciones
+22/10/2026
+
+---
+
+Correo 7:
+Subject: Renovación licencias Office
+From: laura.martinez@example.com
+Date: Oct 23, 2026
+
+Compras,
+
+Las licencias de Microsoft Office 365 de 50 usuarios vencen el 30 de noviembre. Necesitamos renovarlas antes del vencimiento. Costo anual: $8,750. Prioridad alta. 
+
+Laura Martínez
+TI
+
+---
+
+Correo 8:
+para: compras@example.com
+de: pedro.gomez@example.com
+fecha: 25 octubre 2026
+
+Requiero 5 escritorios ejecutivos y 5 sillas ergonómicas para las oficinas del nuevo piso. Presupuesto: $4,000. Sin urgencia, para entrega en diciembre.
+
+Pedro Gómez
+Infraestructura
+
+---
+
+Correo 9:
+From: isabel.torres@example.com
+To: compras@example.com
+Date: 26/10/26
+Subject: Material de limpieza
+
+Buenos días,
+
+El inventario de material de limpieza está bajo: necesitamos jabón líquido, papel higiénico, toallas de papel, desinfectante. Monto estimado: $1,200 mensuales (contrato recurrente). Prioridad media.
+
+Isabel Torres
+Servicios Generales
+
+---
+
+Correo 10:
+ASUNTO: Servicio de seguridad adicional
+DE: jorge.lopez@example.com
+PARA: compras
+FECHA: 28 oct 2026
+
+Por evento especial del 10 de noviembre necesitamos contratar 4 guardias de seguridad adicionales (turno de 12 horas). Costo: $800. Prioridad alta, confirmar disponibilidad del proveedor.
+
+Jorge López
+Coordinador de Eventos

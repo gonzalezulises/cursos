@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 1 - Inventario documental y permisos">
+    <title>Lab 3.1 - Inventario documental y permisos</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 3.1</div>
+                <h1 class="lab-title">Inventario documental y permisos</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Equipo de 3-5 personas</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Excel o OneNote</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">15 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Tu equipo trabaja con documentos importantes (reglamentos, políticas, manuales, procedimientos), pero no todos saben dónde están ni quién tiene acceso. Necesitas crear un inventario estructurado con Copilot para facilitar el acceso y gestión.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Usar Copilot para generar una tabla de inventario de los 5 documentos más importantes del área con ubicación, audiencia y nivel de sensibilidad, y plan de reubicación.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">En equipo, hacer una lista rápida de los 5 documentos más importantes del área: reglamentos, políticas, manuales, procedimientos, guías.</li><li class="lab-step">Pedir a Copilot que genere una plantilla de tabla de inventario documental usando el prompt de abajo.</li><li class="lab-step">Completar la tabla generada con la información de cada documento: nombre, ubicación actual, quién necesita acceso, nivel de sensibilidad.</li><li class="lab-step">Pedir a Copilot que identifique qué documentos requieren reubicación basándose en mejores prácticas de ubicación.</li><li class="lab-step">Generar con Copilot un plan de acción para reubicar documentos y ajustar permisos.</li><li class="lab-step">Exportar la tabla a Excel para seguimiento.</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-3/Plantilla_Inventario_Documental.xlsx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Plantilla_Inventario_Documental.xlsx</div>
+                    <div class="download-desc">Plantilla de Excel para completar el inventario de documentos</div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+            <div class="lab-prompts">
+                <h2>Prompts de Copilot</h2>
+                
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Genera una tabla de inventario documental con estas columnas: Nombre del documento, Tipo (reglamento/política/manual/procedimiento/guía), Ubicación actual, Ubicación recomendada (OneDrive/SharePoint/Teams), Quién necesita acceso, Nivel de sensibilidad (Público/Interno/Confidencial), Acción requerida. Incluye 5 filas vacías para completar. Después de la tabla, lista las mejores prácticas de ubicación de documentos en Microsoft 365 según el nivel de sensibilidad.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Genera una tabla de inventario documental con estas columnas: Nombre del documento, Tipo (reglamento/política/manual/procedimiento/guía), Ubicación actual, Ubicación recomendada (OneDrive/SharePoint/Teams), Quién necesita acceso, Nivel de sensibilidad (Público/Interno/Confidencial), Acción requerida. Incluye 5 filas vacías para completar. Después de la tabla, lista las mejores prácticas de ubicación de documentos en Microsoft 365 según el nivel de sensibilidad.</div>
+            </div>
+            
+                <div class="prompt-attribution">Fuente: Propio</div>
+            </div>
+            
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Tabla de inventario en Excel con 5 documentos catalogados y plan de acción para reubicación.
+                        </div>
+                        
+                        
+        <div class="lab-success">
+            <div class="lab-success-title">ESTÁ BIEN SI</div>
+            <div class="lab-success-content">Algunos documentos están en ubicaciones no ideales (correo, escritorio local). El objetivo es identificarlos para posteriormente moverlos, no moverlos todos en este laboratorio.</div>
+        </div>
+        
+                        
+        <div class="lab-warning">
+            <div class="lab-warning-title">OJO CON ESTO</div>
+            <div class="lab-warning-content">No uses documentos confidenciales reales para practicar con Copilot en estos laboratorios. Si el único documento relevante es confidencial, usa un documento de práctica o un documento público similar.</div>
+        </div>
+        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>Cada documento tiene los 4 campos completos (nombre, ubicación, audiencia, sensibilidad) y el equipo identificó al menos un documento que requiere reubicación o ajuste de permisos.</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/en-us/sharepoint/" target="_blank" rel="noopener">SharePoint Documentation</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/en-us/purview/" target="_blank" rel="noopener">Microsoft 365 Compliance Documentation</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    
+                    <a href="lab-2.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

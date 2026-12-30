@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 5 - Extracción a tabla y Excel">
+    <title>Lab 3.5 - Extracción a tabla y Excel</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 3.5</div>
+                <h1 class="lab-title">Extracción a tabla y Excel</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Individual</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Microsoft 365 Copilot en Word + Excel</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">20 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Un documento contiene información dispersa en varias páginas (obligaciones con plazos, requisitos con responsables, criterios con puntuaciones) que es más útil en formato de tabla filtrable que en párrafos de texto.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Extraer información específica de un documento a tabla estructurada, exportarla a Excel y filtrarla para análisis.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Elige un documento que contenga información estructurable dispersa en varias páginas: obligaciones con plazos y responsables, requisitos con criterios, riesgos con mitigaciones, actividades con fechas.</li><li class="lab-step">Define las columnas que necesitas. Ejemplos: Obligación - Responsable - Plazo - Consecuencia, Requisito - Criterio - Puntuación mínima - Verificación, Riesgo - Probabilidad - Impacto - Mitigación.</li><li class="lab-step">Abre el documento en Word. Abre el panel de Copilot en Word (o usa Copilot Chat si no tienes licencia Microsoft 365 Copilot).</li><li class="lab-step">Pide extracción a tabla usando el prompt de abajo (adapta las columnas a tu caso).</li><li class="lab-step">Revisa la tabla generada. Verifica que todas las filas tienen fuente en el documento (no inventadas por Copilot).</li><li class="lab-step">Selecciona la tabla completa en la respuesta de Copilot, copia (Ctrl+C).</li><li class="lab-step">Abre Excel, pega (Ctrl+V). La tabla se pega con formato de columnas.</li><li class="lab-step">Aplica filtros en Excel (pestaña Datos > Filtro) y filtra por criterio relevante: por ejemplo, filtrar por Responsable 'Tu área' o por Plazo 'Menos de 30 días'.</li><li class="lab-step">Ordena por plazo o por criticidad para identificar prioridades.</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-3/Acuerdo_Servicios_IT.docx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Acuerdo_Servicios_IT.docx</div>
+                    <div class="download-desc">Acuerdo de servicios IT ficticio con 15 obligaciones dispersas para Empresa Ejemplo y el cliente</div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+            <div class="lab-prompts">
+                <h2>Prompts de Copilot</h2>
+                
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> En la variante 'Sin licencia: Copilot Chat (Basic)', reemplaza [Pegar texto del documento] con el texto del archivo descargable 'Acuerdo_Servicios_IT.docx'.</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Extrae todas las obligaciones de este acuerdo en una tabla de 4 columnas: Obligación (descripción breve), Responsable (Empresa Ejemplo o Cliente), Plazo (días o fecha límite), Consecuencia por incumplimiento. Ordena por plazo (más urgente primero). Presenta solo la tabla sin explicaciones adicionales.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">[Pegar texto del documento]
+
+Extrae todas las obligaciones de este acuerdo en tabla de 4 columnas: Obligación, Responsable, Plazo, Consecuencia por incumplimiento. Ordena por plazo (más urgente primero).</div>
+            </div>
+            
+                <div class="prompt-attribution">Fuente: Propio</div>
+            </div>
+            
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Tabla en Excel con información extraída, filtrada por tu área o por plazo urgente, ordenada por prioridad.
+                        </div>
+                        
+                        
+        <div class="lab-success">
+            <div class="lab-success-title">ESTÁ BIEN SI</div>
+            <div class="lab-success-content">La tabla no captura todas las obligaciones del documento. Si el documento tiene 20 obligaciones y Copilot extrae 15, pide completar: 'Faltan las obligaciones de las secciones X y Y del documento. Añádelas a la tabla.'</div>
+        </div>
+        
+                        
+        <div class="lab-warning">
+            <div class="lab-warning-title">OJO CON ESTO</div>
+            <div class="lab-warning-content">Verifica que cada fila de la tabla tiene fuente verificable en el documento. Copilot puede inventar obligaciones genéricas que no están en el texto. Elimina filas inventadas.</div>
+        </div>
+        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>La tabla en Excel se puede filtrar correctamente, cada fila corresponde a información verificable en el documento original.</li><li>al filtrar por tu área o por plazo urgente identificas claramente tus prioridades.</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/en-us/power-query/power-query-what-is-power-query" target="_blank" rel="noopener">Power Query Documentation</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://support.microsoft.com/en-us/office/excel-video-training-9bc05390-e94c-46af-a5b3-d7c22f6990bb" target="_blank" rel="noopener">Excel Video Training</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-4.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-6.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

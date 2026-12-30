@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limpieza, organización y normalización de información con Copilot - Sesión 4</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/deck.css?v=a516e6e5c9">
+    <script src="../static/js/deck-stage.js?v=1e0274305c"></script>
+    <script src="../static/js/deck-anim.js?v=5e93c843a2" defer></script>
+</head>
+<body class="deck-body">
+    <deck-stage width="1920" height="1080" home-href="../">
+        <div class="slide slide-portada" id="slide-1">
+                <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+                <h1 class="portada-titulo">Limpieza, organización y normalización de información con Copilot</h1>
+                <div class="portada-subtitulo">Sesión 4 • Transforma tu productividad con IA</div>
+                <div class="portada-metadata">17 de noviembre de 2026 • 1:30 PM • Ulises González</div>
+            </div>
+<div class="slide slide-objetivo" id="slide-2">
+                <h2><span class="w" style="--w:0">Objetivo</span> <span class="w" style="--w:1">de</span> <span class="w" style="--w:2">esta</span> <span class="w" style="--w:3">sesión</span></h2>
+                <p class="objetivo-texto">Al finalizar, sabrás dejar una tabla lista para decidir y elegir la herramienta adecuada para cada paso.</p>
+                <ul class="objetivo-lista"><li>Diagnosticar la calidad de una tabla</li><li>Elegir entre Excel, Limpiar datos, Copilot en Excel y Copilot Chat</li><li>Normalizar sin perder el original</li><li>Distinguir un duplicado de un error de captura</li><li>Pasar correos y PDF a tablas</li><li>Evitar que el error vuelva</li></ul>
+            </div>
+<div class="slide slide-agenda" id="slide-3">
+                <h2><span class="w" style="--w:0">Agenda</span></h2>
+                <div class="agenda-lista" style="--agenda-rows: 8">
+                    <div class="agenda-item">
+                        
+                        <span class="agenda-actividad">Apertura</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        
+                        <span class="agenda-actividad">Calidad de datos</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        
+                        <span class="agenda-actividad">¿Qué herramienta uso?</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 1: Diagnóstico</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 2: Normalizar</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 3: Limpiar datos</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 4: Separar columnas</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 5: Duplicados</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 6: ¿Duplicado o error?</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 7: Resumen de pagos</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 8: Columnas calculadas</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 9: Correos a tabla</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 10: PDF a tabla</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 11: Cuidar el origen</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 12: Diccionario</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        
+                        <span class="agenda-actividad">Cierre</span>
+                    </div>
+                </div>
+            </div>
+<div class="slide slide-divisor" id="slide-4">
+                <div class="divisor-num">01</div>
+                
+                <h1 class="divisor-titulo">Conceptos clave</h1>
+                
+            </div>
+<div class="slide slide-tarjetas" id="slide-5">
+                <h2><span class="w" style="--w:0">Cuatro</span> <span class="w" style="--w:1">preguntas</span> <span class="w" style="--w:2">sobre</span> <span class="w" style="--w:3">la</span> <span class="w" style="--w:4">calidad</span> <span class="w" style="--w:5">de</span> <span class="w" style="--w:6">tus</span> <span class="w" style="--w:7">datos</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>Completitud</h3><p>¿Hay celdas vacías?</p></div><div class="tarjeta" style="--i:1"><h3>Unicidad</h3><p>¿Hay duplicados que no deberían existir?</p></div><div class="tarjeta" style="--i:2"><h3>Consistencia</h3><p>¿El mismo dato se escribe igual siempre?</p></div><div class="tarjeta" style="--i:3"><h3>Validez</h3><p>¿Los valores cumplen las reglas del negocio?</p></div></div>
+                <p class="slide-nota">Copilot en Excel te ayuda a evaluar y mejorar cada una.</p>
+            </div>
+<div class="slide slide-lista" id="slide-6">
+                <div class="slide-kicker">Anexo 1 · 1000 postulaciones (ficticio)</div>
+                <h2><span class="w" style="--w:0">Ejemplo:</span> <span class="w" style="--w:1">el</span> <span class="w" style="--w:2">registro</span> <span class="w" style="--w:3">de</span> <span class="w" style="--w:4">postulaciones</span> <span class="w" style="--w:5">a</span> <span class="w" style="--w:6">becas</span></h2>
+                <ul class="lista-grande"><li class="step"><strong>Completitud:</strong> 54 postulaciones sin correo</li><li class="step"><strong>Unicidad:</strong> 37 cédulas repetidas</li><li class="step"><strong>Consistencia:</strong> la provincia escrita de 49 formas: PANAMA, Pma., Chiq.…</li><li class="step"><strong>Validez:</strong> 6 fechas fuera de la convocatoria y 46 montos fuera de regla</li></ul>
+            </div>
+<div class="slide slide-lista" id="slide-7">
+                
+                <h2><span class="w" style="--w:0">Prepara</span> <span class="w" style="--w:1">el</span> <span class="w" style="--w:2">archivo</span> <span class="w" style="--w:3">antes</span> <span class="w" style="--w:4">de</span> <span class="w" style="--w:5">pedirle</span> <span class="w" style="--w:6">algo</span> <span class="w" style="--w:7">a</span> <span class="w" style="--w:8">Copilot</span></h2>
+                <ul class="lista-grande"><li class="step">Convierte el rango en tabla: <strong>Insertar &gt; Tabla</strong></li><li class="step">Una sola fila de encabezados, sin títulos ni logos encima</li><li class="step">Cada columna con un nombre único y claro</li><li class="step">Archivo guardado en OneDrive o SharePoint, no en el escritorio</li></ul>
+            </div>
+<div class="slide slide-tarjetas" id="slide-8">
+                <h2><span class="w" style="--w:0">Elige</span> <span class="w" style="--w:1">cuánto</span> <span class="w" style="--w:2">puede</span> <span class="w" style="--w:3">tocar</span> <span class="w" style="--w:4">Copilot</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>Editar</h3><p>Cambia el libro directamente; todo se puede deshacer</p></div><div class="tarjeta" style="--i:1"><h3>Planificar</h3><p>Propone los pasos y espera tu visto bueno</p></div><div class="tarjeta" style="--i:2"><h3>Solo chat</h3><p>Analiza y responde sin tocar el libro</p></div></div>
+                
+            </div>
+<div class="slide slide-tarjetas" id="slide-9">
+                <h2><span class="w" style="--w:0">Hasta</span> <span class="w" style="--w:1">dónde</span> <span class="w" style="--w:2">llega</span> <span class="w" style="--w:3">la</span> <span class="w" style="--w:4">limpieza</span> <span class="w" style="--w:5">con</span> <span class="w" style="--w:6">Copilot</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>Tamaño</h3><p>Rinde mejor hasta 50 000 filas y 100 columnas</p></div><div class="tarjeta" style="--i:1"><h3>Idioma</h3><p>Rinde mejor en inglés: en español, revisa más</p></div><div class="tarjeta" style="--i:2"><h3>Precisión</h3><p>Puede no sugerir nada o sugerir mal: revisa antes de aceptar</p></div></div>
+                
+            </div>
+<div class="slide slide-divisor" id="slide-10">
+                <div class="divisor-num">02</div>
+                
+                <h1 class="divisor-titulo">¿Qué herramienta uso?</h1>
+                
+            </div>
+<div class="slide slide-tarjetas" id="slide-11">
+                <h2><span class="w" style="--w:0">Cuatro</span> <span class="w" style="--w:1">herramientas,</span> <span class="w" style="--w:2">cuatro</span> <span class="w" style="--w:3">trabajos</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>Excel solo</h3><p>Sabes el botón o la fórmula: filtrar, Quitar duplicados, Texto en columnas. Exacto y repetible.</p></div><div class="tarjeta" style="--i:1"><h3>Limpiar datos</h3><p>Errores de escritura: mayúsculas, tildes, espacios de más y números guardados como texto.</p></div><div class="tarjeta" style="--i:2"><h3>Copilot en Excel</h3><p>No sabes la fórmula o son varios pasos: diagnosticar, crear columnas, resaltar, resumir.</p></div><div class="tarjeta" style="--i:3"><h3>Copilot Chat</h3><p>La información aún no es una tabla (correos, Word, PDF) o hay que cruzar documentos.</p></div></div>
+                
+            </div>
+<div class="slide slide-lista" id="slide-12">
+                
+                <h2><span class="w" style="--w:0">Cuatro</span> <span class="w" style="--w:1">preguntas</span> <span class="w" style="--w:2">para</span> <span class="w" style="--w:3">elegir</span></h2>
+                <ul class="lista-grande"><li class="step">¿Ya es una tabla? Si no, empieza en <strong>Copilot Chat</strong></li><li class="step">¿Sabes qué botón o fórmula usar? Hazlo en <strong>Excel</strong>: más rápido y exacto</li><li class="step">¿Son errores de escritura o espacios? Prueba <strong>Limpiar datos</strong></li><li class="step">¿Varios pasos o una fórmula que no sabes? Pídeselo a <strong>Copilot en Excel</strong></li></ul>
+            </div>
+<div class="slide slide-frase" id="slide-13">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">¿Y</span> <span class="w" style="--w:1">si</span> <span class="w" style="--w:2">la</span> <span class="w" style="--w:3">limpieza</span> <span class="w" style="--w:4">se</span> <span class="w" style="--w:5">repite</span> <span class="w" style="--w:6">cada</span> <span class="w" style="--w:7">mes?</span></h2>
+                <p class="frase-texto">Guarda el proceso, no el resultado: el prompt en Prompt Lab o los pasos en Power Query (Datos > Obtener datos).</p>
+            </div>
+<div class="slide slide-divisor" id="slide-14">
+                <div class="divisor-num">03</div>
+                <div class="divisor-kicker">Demo 1</div>
+                <h1 class="divisor-titulo">Diagnóstico de calidad</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>El registro de 1000 postulaciones a becas debe llegar limpio al comité, y nadie sabe cuántos errores trae.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Cualquier tabla que recibes de otra área antes de usarla: inscripciones, inventarios, listas de beneficiarios.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-15">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">1:</span> <span class="w" style="--w:2">Diagnóstico</span> <span class="w" style="--w:3">de</span> <span class="w" style="--w:4">calidad</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Excel · Solo chat</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Analiza la calidad de esta tabla.»</div><div class="demo-prompt"><strong>Prompt:</strong> Revisa este registro antes del comité. Por columna: vacíos, duplicados, formatos distintos y valores fuera de regla (monto de 5 000 a 40 000; fecha del 1/3 al 30/4/2026). Tabla: Columna, Problema, Filas, Ejemplo. No cambies datos. Archivo: /Anexo-01_Postulaciones-becas.xlsx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-1" target="_blank" rel="noopener" title="Registro de postulaciones a becas (1000 filas)">Anexo 1</a><a class="demo-anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-01_Postulaciones-becas.xlsx" download aria-label="Descargar Anexo-01_Postulaciones-becas.xlsx" title="Descargar Anexo-01_Postulaciones-becas.xlsx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-16">
+                <div class="divisor-num">04</div>
+                <div class="divisor-kicker">Demo 2</div>
+                <h1 class="divisor-titulo">Normalizar en columnas nuevas</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>El registro de 800 investigadores escribe la Universidad de Panamá de cinco formas y mezcla PhD, Dr. y Doctorado.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Unificar nombres, fechas, provincias o cédulas antes de filtrar, contar o cruzar datos.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-17">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">2:</span> <span class="w" style="--w:2">Normalizar</span> <span class="w" style="--w:3">en</span> <span class="w" style="--w:4">columnas</span> <span class="w" style="--w:5">nuevas</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Excel · Editar</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Arregla los formatos.»</div><div class="demo-prompt"><strong>Prompt:</strong> Agrega columnas nuevas sin tocar las originales: Institucion_normalizada (nombre oficial completo, sin siglas), Grado_normalizado (Licenciatura, Maestría o Doctorado), SNI_normalizado (Candidato, Nacional I, II o III, o Distinguido) y ORCID_normalizado (0000-0000-0000-0000; REVISAR si no tiene 16 dígitos). Archivo: /Anexo-02_Investigadores.xlsx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-2" target="_blank" rel="noopener" title="Registro de investigadores (800 filas)">Anexo 2</a><a class="demo-anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-02_Investigadores.xlsx" download aria-label="Descargar Anexo-02_Investigadores.xlsx" title="Descargar Anexo-02_Investigadores.xlsx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-18">
+                <div class="divisor-num">05</div>
+                <div class="divisor-kicker">Demo 3</div>
+                <h1 class="divisor-titulo">Limpiar datos con Copilot</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>1000 estudiantes inscritos en talleres de vocaciones científicas, con nombres en mayúsculas, espacios de más y edades guardadas como texto.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Listas de asistencia o inscripción capturadas a mano o exportadas de otro sistema.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-19">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">3:</span> <span class="w" style="--w:2">Limpiar</span> <span class="w" style="--w:3">datos</span> <span class="w" style="--w:4">con</span> <span class="w" style="--w:5">Copilot</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Excel · Datos > Limpiar datos</div>
+                
+                <div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-3" target="_blank" rel="noopener" title="Asistentes a talleres de vocaciones científicas (1000 filas)">Anexo 3</a><a class="demo-anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-03_Talleres-vocaciones.xlsx" download aria-label="Descargar Anexo-03_Talleres-vocaciones.xlsx" title="Descargar Anexo-03_Talleres-vocaciones.xlsx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+                <div class="demo-resultado">
+                    <strong>Pasos de la demo:</strong>
+                    <ol><li>Abrir el anexo 3 y crear una copia de la hoja Datos</li><li>Datos > Limpiar datos: revisar las tarjetas de texto inconsistente, números como texto y espacios</li><li>Aplicar solo las que tengan sentido</li></ol>
+                </div>
+                
+            </div>
+<div class="slide slide-demo" id="slide-20">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">3</span> <span class="w" style="--w:2">sin</span> <span class="w" style="--w:3">Limpiar</span> <span class="w" style="--w:4">datos</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Excel · Editar</div>
+                
+                <div class="demo-prompt"><strong>Prompt:</strong> En columnas nuevas, corrige mayúsculas, tildes y espacios de más en Colegio, Provincia, Estudiante y Taller, y convierte Edad a número. Dime cuántas celdas cambiaste por columna.</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-3" target="_blank" rel="noopener" title="Asistentes a talleres de vocaciones científicas (1000 filas)">Anexo 3</a><a class="demo-anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-03_Talleres-vocaciones.xlsx" download aria-label="Descargar Anexo-03_Talleres-vocaciones.xlsx" title="Descargar Anexo-03_Talleres-vocaciones.xlsx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-frase" id="slide-21">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">Revisa</span> <span class="w" style="--w:1">antes</span> <span class="w" style="--w:2">de</span> <span class="w" style="--w:3">reemplazar</span></h2>
+                <p class="frase-texto">Revisa a mano una muestra de filas antes de reemplazar los datos originales.</p>
+            </div>
+<div class="slide slide-divisor" id="slide-22">
+                <div class="divisor-num">06</div>
+                <div class="divisor-kicker">Demo 4</div>
+                <h1 class="divisor-titulo">Separar columnas con Copilot</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Cada pago a becarios en el exterior trae ciudad y país en una celda, y la moneda pegada al monto, escritos de muchas formas.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Columnas que mezclan dos datos: dirección, nombre completo, código y descripción, monto y moneda.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-23">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">4:</span> <span class="w" style="--w:2">Separar</span> <span class="w" style="--w:3">columnas</span> <span class="w" style="--w:4">con</span> <span class="w" style="--w:5">Copilot</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Excel · Editar</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Separa las columnas.»</div><div class="demo-prompt"><strong>Prompt:</strong> Separa Destino en Ciudad y País (nombre oficial) y Monto en Moneda (EUR, USD, GBP o CAD) e Importe (número). Escribe REVISAR si no puedes separarlo con certeza. Al final, dime si un botón de Excel lo habría hecho igual. Archivo: /Anexo-04_Pagos-manutencion.xlsx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-4" target="_blank" rel="noopener" title="Pagos a becarios en el exterior (1000 filas)">Anexo 4</a><a class="demo-anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-04_Pagos-manutencion.xlsx" download aria-label="Descargar Anexo-04_Pagos-manutencion.xlsx" title="Descargar Anexo-04_Pagos-manutencion.xlsx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-24">
+                <div class="divisor-num">07</div>
+                <div class="divisor-kicker">Demo 5</div>
+                <h1 class="divisor-titulo">Duplicados y valores fuera de regla</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>En las postulaciones, 37 cédulas aparecen más de una vez y 46 montos están fuera de regla o vacíos.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Padrones, listas de beneficiarios o bases de contactos donde un registro repetido cuesta dinero o un cupo.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-25">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">5:</span> <span class="w" style="--w:2">Duplicados</span> <span class="w" style="--w:3">y</span> <span class="w" style="--w:4">valores</span> <span class="w" style="--w:5">fuera</span> <span class="w" style="--w:6">de</span> <span class="w" style="--w:7">regla</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Excel · Editar</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Quita los duplicados.»</div><div class="demo-prompt"><strong>Prompt:</strong> Resalta en naranja las filas con cédula repetida y en rojo las que tienen el monto fuera de 5 000 a 40 000 o vacío. Dime cuántas hay de cada tipo, con sus ID. No borres ninguna fila.</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-1" target="_blank" rel="noopener" title="Registro de postulaciones a becas (1000 filas)">Anexo 1</a><a class="demo-anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-01_Postulaciones-becas.xlsx" download aria-label="Descargar Anexo-01_Postulaciones-becas.xlsx" title="Descargar Anexo-01_Postulaciones-becas.xlsx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-26">
+                <div class="divisor-num">08</div>
+                <div class="divisor-kicker">Demo 6</div>
+                <h1 class="divisor-titulo">¿Duplicado o error de captura?</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Dos postulantes distintos comparten una cédula: borrar el «duplicado» sería perder una postulación.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Depurar registros de personas, proveedores o expedientes antes de eliminar filas.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-27">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">6:</span> <span class="w" style="--w:2">¿Duplicado</span> <span class="w" style="--w:3">o</span> <span class="w" style="--w:4">error</span> <span class="w" style="--w:5">de</span> <span class="w" style="--w:6">captura?</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Excel · Solo chat</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «¿Cuáles son duplicados?»</div><div class="demo-prompt"><strong>Prompt:</strong> De las cédulas repetidas, clasifica cada par: misma persona (el nombre coincide al normalizar) o posible error de captura (nombres distintos). Para la misma persona, marca cuál conservar: la postulación más reciente. Tabla: Cédula, ID, Nombre, Fecha, Clasificación, Conservar. No borres filas.</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-1" target="_blank" rel="noopener" title="Registro de postulaciones a becas (1000 filas)">Anexo 1</a><a class="demo-anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-01_Postulaciones-becas.xlsx" download aria-label="Descargar Anexo-01_Postulaciones-becas.xlsx" title="Descargar Anexo-01_Postulaciones-becas.xlsx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-frase" id="slide-28">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">Copilot</span> <span class="w" style="--w:1">sugiere;</span> <span class="w" style="--w:2">tú</span> <span class="w" style="--w:3">decides</span></h2>
+                <p class="frase-texto">Propone fórmulas y formato condicional, pero el criterio para borrar o corregir un dato es tuyo.</p>
+            </div>
+<div class="slide slide-divisor" id="slide-29">
+                <div class="divisor-num">09</div>
+                <div class="divisor-kicker">Demo 7</div>
+                <h1 class="divisor-titulo">De los pagos a un resumen</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Finanzas pregunta cuánto se pagó a becarios por país y en qué moneda.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Pasar de una tabla depurada a un total por categoría para un informe.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-30">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">7:</span> <span class="w" style="--w:2">De</span> <span class="w" style="--w:3">los</span> <span class="w" style="--w:4">pagos</span> <span class="w" style="--w:5">a</span> <span class="w" style="--w:6">un</span> <span class="w" style="--w:7">resumen</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Excel · Editar</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Haz un resumen.»</div><div class="demo-prompt"><strong>Prompt:</strong> En una hoja nueva, crea una tabla dinámica con País en filas y Moneda en columnas: suma de Importe y número de pagos. Dime qué país concentra más pagos de manutención.</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-4" target="_blank" rel="noopener" title="Pagos a becarios en el exterior (1000 filas)">Anexo 4</a><a class="demo-anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-04_Pagos-manutencion.xlsx" download aria-label="Descargar Anexo-04_Pagos-manutencion.xlsx" title="Descargar Anexo-04_Pagos-manutencion.xlsx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-31">
+                <div class="divisor-num">10</div>
+                <div class="divisor-kicker">Demo 8</div>
+                <h1 class="divisor-titulo">Columnas calculadas</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>La alta dirección pide saber cuáles de 300 proyectos de I+D van atrasados en sus desembolsos.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Indicadores que salen de una tabla: avance, saldo, días de atraso, alertas por umbral.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-32">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">8:</span> <span class="w" style="--w:2">Columnas</span> <span class="w" style="--w:3">calculadas</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Excel · Editar</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Agrega una columna de avance.»</div><div class="demo-prompt"><strong>Prompt:</strong> Para el informe a la alta dirección, agrega columnas con fórmula: Porcentaje_desembolsado, Saldo_pendiente y Alerta («Revisar» si va por debajo del 50 % con 6 meses o menos, o sin informe al día). Explica cada fórmula. Archivo: /Anexo-05_Desembolsos-proyectos.xlsx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-5" target="_blank" rel="noopener" title="Desembolsos de proyectos de I+D (300 filas)">Anexo 5</a><a class="demo-anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-05_Desembolsos-proyectos.xlsx" download aria-label="Descargar Anexo-05_Desembolsos-proyectos.xlsx" title="Descargar Anexo-05_Desembolsos-proyectos.xlsx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-33">
+                <div class="divisor-num">11</div>
+                <div class="divisor-kicker">Demo 9</div>
+                <h1 class="divisor-titulo">De correos a tabla</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>La Ventanilla de consultas recibió 10 correos en una semana y hay que repartirlos por tema y urgencia.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Buzones de consultas, solicitudes o quejas que hoy se leen uno por uno.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-34">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">9:</span> <span class="w" style="--w:2">De</span> <span class="w" style="--w:3">correos</span> <span class="w" style="--w:4">a</span> <span class="w" style="--w:5">tabla</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Organiza estos correos.»</div><div class="demo-prompt"><strong>Prompt:</strong> Pasa los 10 correos a una tabla: Fecha, Remitente, Tema (Becas, Convocatorias, Feria, Vocaciones o Plataforma), Provincia, Pedido en una línea y Urgencia (Alta si el plazo venció o vence a 10 días o menos del 10 de abril). Si falta un dato, «sin dato». Archivo: /Anexo-06_Correos-ventanilla.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-6" target="_blank" rel="noopener" title="Correos de la Ventanilla de consultas">Anexo 6</a><a class="demo-anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-06_Correos-ventanilla.docx" download aria-label="Descargar Anexo-06_Correos-ventanilla.docx" title="Descargar Anexo-06_Correos-ventanilla.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-35">
+                <div class="divisor-num">12</div>
+                <div class="divisor-kicker">Demo 10</div>
+                <h1 class="divisor-titulo">Del PDF a una tabla</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>El acta de la Feria Científica llegó en PDF, con puntajes escritos de tres formas distintas.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Actas, informes o listados en PDF o Word que hay que llevar a Excel.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-36">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">10:</span> <span class="w" style="--w:2">Del</span> <span class="w" style="--w:3">PDF</span> <span class="w" style="--w:4">a</span> <span class="w" style="--w:5">una</span> <span class="w" style="--w:6">tabla</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Haz una tabla con esto.»</div><div class="demo-prompt"><strong>Prompt:</strong> Extrae los proyectos del acta en una tabla: N.º, Proyecto, Colegio, Provincia, Categoría y Puntaje (número de 0 a 100; convierte los escritos en letras). Si falta un dato, «sin dato». Ordena por puntaje, de mayor a menor. Archivo: /Anexo-07_Acta-feria-cientifica.pdf</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-7" target="_blank" rel="noopener" title="Acta de calificación de la Feria Científica Juvenil">Anexo 7</a><a class="demo-anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-07_Acta-feria-cientifica.pdf" download aria-label="Descargar Anexo-07_Acta-feria-cientifica.pdf" title="Descargar Anexo-07_Acta-feria-cientifica.pdf"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-frase" id="slide-37">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">Limpia</span> <span class="w" style="--w:1">una</span> <span class="w" style="--w:2">vez</span> <span class="w" style="--w:3">y</span> <span class="w" style="--w:4">cuida</span> <span class="w" style="--w:5">el</span> <span class="w" style="--w:6">origen</span></h2>
+                <p class="frase-texto">Validación en formularios, listas desplegables y restricciones evitan que los errores vuelvan a entrar.</p>
+            </div>
+<div class="slide slide-divisor" id="slide-38">
+                <div class="divisor-num">13</div>
+                <div class="divisor-kicker">Demo 11</div>
+                <h1 class="divisor-titulo">Cuidar el origen</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Los mismos errores vuelven en cada convocatoria porque el formulario acepta cualquier cosa.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Formularios de Forms y hojas de captura que llenan varias personas.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-39">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">11:</span> <span class="w" style="--w:2">Cuidar</span> <span class="w" style="--w:3">el</span> <span class="w" style="--w:4">origen</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «¿Cómo evito errores en el formulario?»</div><div class="demo-prompt"><strong>Prompt:</strong> Con estas reglas, diseña cómo evitar que los errores vuelvan a entrar. Por campo: Regla, Validación de datos en Excel (tipo y mensaje) y Pregunta equivalente en Microsoft Forms. Marca [REVISAR] lo que Excel no valide. Archivo: /Anexo-08_Reglas-captura.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-8" target="_blank" rel="noopener" title="Reglas de captura del registro de postulaciones">Anexo 8</a><a class="demo-anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-08_Reglas-captura.docx" download aria-label="Descargar Anexo-08_Reglas-captura.docx" title="Descargar Anexo-08_Reglas-captura.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-40">
+                <div class="divisor-num">14</div>
+                <div class="divisor-kicker">Demo 12</div>
+                <h1 class="divisor-titulo">Diccionario de datos</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Las reglas de limpieza viven en la cabeza de quien limpió; la próxima persona empieza de cero.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Toda tabla que se actualiza cada periodo o pasa de mano en mano.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-41">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">12:</span> <span class="w" style="--w:2">Diccionario</span> <span class="w" style="--w:3">de</span> <span class="w" style="--w:4">datos</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat</div>
+                
+                <div class="demo-downloads">
+                    <strong>Archivos de esta demo:</strong>
+                    <div class="download-list">
+                        
+                        <div class="download-item">
+                            <a href="../materiales/sesion-4/anexos/Anexo-01_Postulaciones-becas.xlsx" download class="download-button">
+                                <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                                <span class="download-text">Anexo-01_Postulaciones-becas.xlsx</span>
+                            </a>
+                            <span class="download-desc">Registro ficticio de 1000 postulaciones con errores</span>
+                        </div>
+                    
+                        <div class="download-item">
+                            <a href="../materiales/sesion-4/anexos/Anexo-08_Reglas-captura.docx" download class="download-button">
+                                <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                                <span class="download-text">Anexo-08_Reglas-captura.docx</span>
+                            </a>
+                            <span class="download-desc">Reglas ficticias de cada campo</span>
+                        </div>
+                    
+                    </div>
+                </div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Haz un diccionario de datos.»</div><div class="demo-prompt"><strong>Prompt:</strong> Redacta el diccionario de datos de /Anexo-01_Postulaciones-becas.xlsx con estas reglas: Columna, Descripción, Tipo, Formato, Regla de validación y Ejemplo. Incluye las columnas normalizadas y lista las reglas que la tabla incumple.</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-8" target="_blank" rel="noopener" title="Reglas de captura del registro de postulaciones">Anexo 8</a><a class="demo-anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-08_Reglas-captura.docx" download aria-label="Descargar Anexo-08_Reglas-captura.docx" title="Descargar Anexo-08_Reglas-captura.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-1" target="_blank" rel="noopener" title="Registro de postulaciones a becas (1000 filas)">Anexo 1</a><a class="demo-anexo-descarga" href="../materiales/sesion-4/anexos/Anexo-01_Postulaciones-becas.xlsx" download aria-label="Descargar Anexo-01_Postulaciones-becas.xlsx" title="Descargar Anexo-01_Postulaciones-becas.xlsx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-comparacion" id="slide-42">
+                <h2><span class="w" style="--w:0">Antes</span> <span class="w" style="--w:1">y</span> <span class="w" style="--w:2">después</span> <span class="w" style="--w:3">de</span> <span class="w" style="--w:4">limpiar</span></h2>
+                <div class="comp-grid">
+                    
+                    <div class="comp-panel comp-izq">
+                        <div class="comp-etiqueta">Datos sucios</div>
+                        <p class="comp-texto">Reunión de 2 horas porque nadie confía en los números.</p>
+                        <p class="comp-nota">«¿Por qué hay 2 Panamás?» «¿Estos duplicados son reales?»</p>
+                    </div>
+                
+                    
+                    <div class="comp-panel comp-der step">
+                        <div class="comp-etiqueta">Datos limpios</div>
+                        <p class="comp-texto">Reunión de 30 minutos enfocada en decidir.</p>
+                        <p class="comp-nota">El diccionario de datos responde «¿Cómo se calculó esto?»</p>
+                    </div>
+                
+                </div>
+            </div>
+<div class="slide slide-sintesis" id="slide-43">
+                <h2><span class="w" style="--w:0">Resumen</span> <span class="w" style="--w:1">de</span> <span class="w" style="--w:2">la</span> <span class="w" style="--w:3">sesión</span></h2>
+                <ul class="sintesis-lista"><li>Diagnosticar antes de tocar los datos</li><li>Elegir la herramienta: Excel, Limpiar datos, Copilot en Excel o Copilot Chat</li><li>Normalizar en columnas nuevas y revisar antes de reemplazar</li><li>Marcar duplicados; decidir tú qué se borra</li><li>Pasar correos y PDF a tablas sin inventar datos</li><li>Cuidar el origen y documentar las reglas</li></ul>
+                <div class="mensaje-final">Copilot te ahorra fórmulas; las reglas y la revisión son tuyas.</div>
+            </div>
+<div class="slide slide-recursos" id="slide-44">
+                <h2><span class="w" style="--w:0">Para</span> <span class="w" style="--w:1">profundizar</span> <span class="w" style="--w:2">y</span> <span class="w" style="--w:3">practicar</span></h2>
+                
+                <ul class="enlaces-externos"><li><a href="anexos.html" target="_blank" rel="noopener">Anexos de la clase: archivos y prompts listos para copiar</a></li><li><a href="https://support.microsoft.com/es-es/excel/copilot/get-started-with-copilot-in-excel" target="_blank" rel="noopener">Microsoft: Introducción a Copilot en Excel</a></li></ul>
+                
+                <div class="demo-downloads">
+                    <strong>Materiales descargables:</strong>
+                    <div class="download-list">
+                        
+                        <div class="download-item">
+                            <a href="../materiales/sesion-4/prompts-sesion-4.txt" download class="download-button">
+                                <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                                <span class="download-text">prompts-sesion-4.txt</span>
+                            </a>
+                            <span class="download-desc">Los prompts de esta sesión</span>
+                        </div>
+                    
+                        <div class="download-item">
+                            <a href="../materiales/sesion-4/Plantilla-Diccionario-Datos.xlsx" download class="download-button">
+                                <svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                                <span class="download-text">Plantilla-Diccionario-Datos.xlsx</span>
+                            </a>
+                            <span class="download-desc">Plantilla para el diccionario de tu equipo</span>
+                        </div>
+                    
+                    </div>
+                </div>
+                
+            </div>
+<div class="slide slide-anticipo" id="slide-45">
+                <h2><span class="w" style="--w:0">Próxima</span> <span class="w" style="--w:1">sesión</span></h2>
+                <div class="anticipo-fecha">1 de diciembre de 2026, 1:30 PM</div>
+                <ul class="anticipo-temas"><li>Sesión 5: Asistente estratégico para decisiones</li><li>Análisis de escenarios con Copilot</li><li>Comparación de opciones con criterios definidos</li><li>Dashboard ejecutivo desde datos limpios</li></ul>
+            </div>
+<div class="slide slide-cierre" id="slide-46">
+                <h1>¡Gracias!</h1>
+                <p>Sesión 4: Limpieza y normalización de información completada</p>
+                <div class="cierre-contacto"></div>
+            </div>
+    </deck-stage>
+    <p class="girar-aviso" role="note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Gira el teléfono para ver la presentación más grande.</p>
+
+    <script type="application/json" id="speaker-notes">
+    {}
+    </script>
+
+</body>
+</html>

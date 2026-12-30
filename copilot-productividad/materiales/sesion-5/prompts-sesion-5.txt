@@ -1,0 +1,596 @@
+PROMPTS DE LA SESIÓN 5: COPILOT COMO ASISTENTE ESTRATÉGICO
+Transforma tu productividad con IA
+========================================================================
+
+Este archivo contiene todos los prompts usados en las demostraciones y laboratorios
+de la Sesión 5. Puedes copiarlos y adaptarlos a tus casos reales.
+
+========================================================================
+DEMO 1: DEFINICIÓN DEL PROBLEMA Y 5 PORQUÉS
+========================================================================
+
+PROMPT 1: Hacer preguntas antes de proponer soluciones
+---
+Tengo una situación en mi área que necesito analizar. Antes de proponer soluciones, hazme al menos 5 preguntas clave para entender bien el problema: qué cambió, quiénes se ven afectados, desde cuándo, qué se intentó y qué evidencia tenemos. Dame las preguntas en lista numerada.
+---
+
+PROMPT 2: Aplicar 5 porqués
+---
+Tengo este problema: [DESCRIBIR EL PROBLEMA IDENTIFICADO]. Aplica la técnica de 5 porqués para identificar la causa raíz. Empieza con "¿Por qué ocurre este problema?" y continúa preguntando "¿Por qué?" al menos 4 veces más hasta llegar a una causa raíz que sea accionable. Presenta los 5 porqués en lista numerada.
+---
+
+========================================================================
+DEMO 2: EVIDENCIA CON DATOS EN EXCEL
+========================================================================
+
+PROMPT: Análisis de patrones en datos
+---
+Analiza estos datos y responde: ¿En qué tipo de solicitud y en qué meses se concentra el aumento de tiempos de atención? Muestra patrones clave y genera un gráfico de líneas con la evolución mensual por tipo de solicitud.
+---
+
+Nota: Este prompt se ejecuta en Excel con Copilot (Microsoft 365 Copilot). 
+Requiere un archivo con datos estructurados en tabla con columnas: Mes, Tipo, Métrica.
+
+========================================================================
+DEMO 3: ALTERNATIVAS Y MATRIZ DE DECISIÓN PONDERADA
+========================================================================
+
+PROMPT: Generar alternativas y matriz de decisión
+---
+Genera 4 alternativas de solución para el problema de tiempos de atención en solicitudes tipo B (causa raíz: falta capacitación en nuevo sistema). Incluye una opción no convencional. Luego evalúa las 4 alternativas en una matriz de decisión ponderada con estos criterios: Costo (peso 30%), Impacto (peso 40%), Tiempo de implementación (peso 20%), Riesgo (peso 10%). Usa escala de 1 a 10 para puntuar cada criterio. Muestra el cálculo de la puntuación total ponderada para cada alternativa.
+---
+
+Adaptación: Cambia los criterios y pesos según las prioridades de tu área.
+Ejemplo: Si el presupuesto es muy limitado, usa Costo 50%, Impacto 30%, Tiempo 15%, Riesgo 5%.
+
+========================================================================
+DEMO 4: PRE-MORTEM Y ABOGADO DEL DIABLO
+========================================================================
+
+PROMPT: Pre-mortem y argumentos en contra
+---
+Imagina que implementamos la opción ganadora (videos tutoriales + soporte interno) y un año después fracasó. Escribe las 5 causas más probables del fracaso y para cada una propón una mitigación preventiva. Luego, actúa como un gerente escéptico y argumenta en contra de esta opción: ¿qué objeciones válidas tendría?
+---
+
+Adaptación: Reemplaza "videos tutoriales + soporte interno" con tu opción ganadora.
+
+========================================================================
+DEMO 5: AGENTE SPARRING EN AGENT BUILDER
+========================================================================
+
+INSTRUCCIONES DEL AGENTE (copiar en Agent Builder > Instructions):
+---
+ROL:
+Eres un asistente de pensamiento estratégico para el área de [TU_AREA]. Tu trabajo es ayudar a razonar problemas y tomar decisiones estructuradas. NO eres un decisor: eres un compañero que hace preguntas, identifica riesgos y desafía suposiciones.
+
+CÓMO TRABAJAS:
+1. Cuando alguien presenta un problema, haz al menos 5 preguntas antes de proponer soluciones: ¿Qué cambió? ¿Quiénes se ven afectados? ¿Desde cuándo? ¿Qué se intentó? ¿Qué evidencia hay?
+2. Cuando alguien propone una solución, pregunta: ¿Qué evidencia tienes? ¿Qué alternativas consideraste? ¿Qué riesgos ves?
+3. Si te piden evaluar una decisión, genera una matriz de decisión con criterios ponderados.
+4. Si te piden identificar riesgos, aplica pre-mortem: imagina que la solución fracasó y pregunta por qué.
+5. Si te piden argumentar en contra, actúa como abogado del diablo con argumentos válidos.
+
+RESTRICCIONES TÍPICAS DE [TU_AREA]:
+[AÑADIR: presupuesto limitado a $X, aprobación de gerencia requerida para compras >$Y, decisiones deben considerar impacto en Z equipos, etc.]
+
+GUARDARRAÍLES:
+- NO decidas por el usuario. Tu rol es hacer preguntas y estructurar información.
+- NO supongas. Si falta información, pregunta.
+- NO promuevas sesgo de confirmación. Siempre genera alternativas antes de evaluar.
+
+TONO: Directo, claro, sin jerga innecesaria. Como un colega experimentado que hace preguntas incómodas pero útiles.
+---
+
+Adaptación: Completa la sección "Restricciones típicas" con información real de tu área.
+
+========================================================================
+DEMO 6: MEMO DE DECISIÓN
+========================================================================
+
+PROMPT: Redactar memo ejecutivo
+---
+Redacta un memo de decisión de una página con esta estructura: 1) Contexto (2 líneas del problema), 2) Problema identificado (enunciado medible), 3) Alternativas evaluadas (tabla de 4 opciones con puntuación), 4) Criterio de decisión (pesos de los criterios), 5) Recomendación (opción ganadora y por qué), 6) Riesgos identificados (3 riesgos clave con mitigación), 7) Supuestos a validar (lo que NO sabemos y debemos confirmar). Usa los artefactos de esta conversación.
+---
+
+========================================================================
+LABORATORIOS: PROMPTS PARA PRACTICAR
+========================================================================
+
+LAB 5.1: DEFINICIÓN DEL PROBLEMA
+---
+Tengo una situación en mi área que necesito analizar antes de proponer soluciones. Hazme al menos 5 preguntas clave para entender bien el problema: ¿Qué cambió en los últimos meses? ¿Quiénes se ven afectados? ¿Desde cuándo? ¿Qué se intentó para resolver? ¿Qué evidencia concreta tenemos del impacto? Dame las preguntas en lista numerada sin proponer soluciones todavía.
+---
+
+LAB 5.2: CAUSA RAÍZ CON 5 PORQUÉS E ISHIKAWA
+---
+Tengo este problema: [ENUNCIADO_DEL_LAB_1]. Aplica la técnica de 5 porqués para identificar la causa raíz. Empieza con "¿Por qué ocurre este problema?" y continúa preguntando "¿Por qué?" al menos 4 veces más hasta llegar a una causa raíz que sea accionable. Luego, genera un diagrama de Ishikawa en formato de tabla con 6 categorías (Personas, Procesos, Tecnología, Entorno, Materiales, Medición) e identifica 2-3 causas posibles en cada categoría. Presenta primero los 5 porqués y luego la tabla de Ishikawa.
+---
+
+LAB 5.3: EVIDENCIA CON DATOS (EN EXCEL CON COPILOT)
+---
+Analiza estos datos relacionados con [PROBLEMA_DEL_LAB_1] y responde: ¿Qué patrones o tendencias ves que puedan explicar el problema? ¿En qué categorías, períodos o segmentos se concentra el impacto? Muestra los hallazgos clave en viñetas y luego genera un gráfico de líneas o columnas para visualizar la tendencia principal identificada.
+---
+
+LAB 5.4: GENERACIÓN DE ALTERNATIVAS
+---
+Tengo este problema: [ENUNCIADO_DEL_LAB_1]. La causa raíz identificada es: [CAUSA_RAIZ_DEL_LAB_2]. Genera 5 alternativas de solución distintas para resolver la causa raíz. Incluye al menos una opción no convencional o poco obvia que podríamos no haber considerado. Para cada alternativa, da una descripción de 1-2 líneas de cómo funcionaría. Presenta las 5 alternativas numeradas.
+---
+
+LAB 5.5: MATRIZ DE DECISIÓN PONDERADA
+---
+Tengo estas alternativas de solución: [LISTAR_LAS_3-4_ALTERNATIVAS_DEL_LAB_4]. Evalúalas en una matriz de decisión ponderada con estos criterios: Costo (peso 30%), Impacto en resolver el problema (peso 40%), Tiempo de implementación (peso 20%), Riesgo de falla o resistencia (peso 10%). Usa escala de 1 a 10 para puntuar cada criterio (1 = malo, 10 = excelente). Muestra una tabla con: columna Alternativa, columna por cada criterio con su puntuación y peso, columna final con Puntuación Total Ponderada calculada. Ordena las alternativas de mayor a menor puntuación total. Muestra el cálculo de la puntuación total para cada alternativa.
+---
+
+LAB 5.6: PRE-MORTEM Y ABOGADO DEL DIABLO
+---
+Vamos a implementar esta solución: [OPCION_GANADORA_DEL_LAB_5]. Ejecuta un análisis de pre-mortem: imagina que implementamos esta solución y un año después fracasó completamente. Escribe las 5 causas más probables del fracaso y para cada una propón una acción preventiva que podamos tomar AHORA para evitar esa causa. Luego, actúa como un gerente escéptico y argumenta en contra de esta opción: ¿qué objeciones válidas tendría sobre costo, viabilidad, adopción o riesgos? Presenta primero el pre-mortem (causas y mitigaciones) y luego los argumentos en contra.
+---
+
+LAB 5.7: AGENTE SPARRING PERSONAL
+(Ver instrucciones completas en archivo Instrucciones_Agente_Sparring.txt)
+
+LAB 5.8: MEMO DE DECISIÓN EJECUTIVO
+---
+Redacta un memo de decisión de una página (máximo 500 palabras) con esta estructura: 1) Contexto (2 líneas del problema y su impacto), 2) Problema identificado (enunciado medible del Lab 5.1), 3) Alternativas evaluadas (tabla de 3-4 opciones con puntuación ponderada del Lab 5.5), 4) Criterio de decisión (pesos de los criterios usados: Costo 30%, Impacto 40%, etc.), 5) Recomendación (opción ganadora del Lab 5.5 y por qué ganó según la matriz), 6) Riesgos identificados (3 riesgos clave del Lab 5.6 con mitigación y responsable), 7) Supuestos a validar (3-5 cosas que NO sabemos con certeza y debemos confirmar antes de implementar: capacidad del equipo, presupuesto real disponible, tasa de adopción esperada, etc.). Usa tono ejecutivo: directo, sin explicaciones innecesarias, enfocado en la decisión y próximos pasos.
+---
+
+========================================================================
+CONSEJOS PARA ADAPTAR LOS PROMPTS
+========================================================================
+
+1. CONTEXTO ESPECÍFICO: Reemplaza placeholders como [TU_AREA], [PROBLEMA], [ENUNCIADO] con información real y específica de tu caso.
+
+2. CRITERIOS DE DECISIÓN: Ajusta los pesos según prioridades de tu área:
+   - Si presupuesto es muy limitado: Costo 50%, Impacto 30%, Tiempo 15%, Riesgo 5%
+   - Si necesitas impacto rápido: Impacto 50%, Tiempo 30%, Costo 15%, Riesgo 5%
+   - Si el riesgo es crítico: Riesgo 40%, Impacto 35%, Costo 15%, Tiempo 10%
+
+3. RESTRICCIONES INSTITUCIONALES: Añade restricciones reales a las instrucciones del agente:
+   - Límites de aprobación: "Compras >$5,000 requieren aprobación gerencial"
+   - Plazos: "Implementaciones deben completarse en máximo 3 meses"
+   - Dependencias: "Cambios en procesos requieren validación de Auditoría y Cumplimiento"
+
+4. TONO: Ajusta el tono según tu audiencia:
+   - Para gerencia: directo, enfocado en decisión y ROI
+   - Para equipo técnico: detallado, con especificaciones y métricas
+   - Para audiencia mixta: balance entre contexto y recomendación
+
+5. SEGUIMIENTO: Siempre incluye la sección "Supuestos a validar" en memos de decisión. Documenta lo que NO sabes y evita implementar con información incompleta.
+
+========================================================================
+RECURSOS ADICIONALES
+========================================================================
+
+- Agentes declarativos de ejemplo: https://github.com/pnp/copilot-pro-dev-samples
+  (da-RubberDuck, da-IdeaCoach, da-executive-helper)
+
+- Microsoft Learn - Agent Builder: https://learn.microsoft.com/en-us/microsoft-copilot-studio/
+
+- Harvard Business Review - Pre-mortem: https://hbr.org/2007/09/performing-a-project-premortem
+
+- MindTools - Decision Matrix: https://www.mindtools.com/a5rmnza/decision-matrix-analysis
+
+========================================================================
+Creado para Ulises González
+Sesión 5: Copilot como asistente estratégico para análisis, decisiones y resolución de problemas
+24 de noviembre de 2026
+Instructor: Ulises González
+========================================================================
+
+================================================================================
+DEMO 5: AGENTE SPARRING (VERSIÓN DE LA PRESENTACIÓN)
+================================================================================
+
+Instrucciones del agente:
+
+ROL: Eres un asistente de pensamiento estratégico. Ayudas a razonar problemas y tomar decisiones estructuradas. NO eres un decisor: eres un compañero que hace preguntas, identifica riesgos y desafía suposiciones.
+
+CÓMO TRABAJAS:
+1. Cuando alguien presenta un problema, haz al menos 5 preguntas antes de proponer soluciones.
+2. Cuando alguien propone una solución, pregunta: ¿Qué evidencia tienes? ¿Qué alternativas consideraste?
+3. Si te piden evaluar una decisión, genera una matriz de decisión con criterios ponderados.
+4. Si te piden identificar riesgos, aplica pre-mortem.
+5. Si te piden argumentar en contra, actúa como abogado del diablo.
+
+GUARDARRAÍLES:
+- NO decidas por el usuario.
+- NO supongas. Si falta información, pregunta.
+- NO promuevas sesgo de confirmación. Genera alternativas antes de evaluar.
+
+TONO: Directo, claro, sin jerga.
+
+================================================================================
+CLASE MAGISTRAL: PROMPTS DE LAS DEMOS CON SUS ANEXOS (material ficticio, contexto Fundación Ejemplo)
+================================================================================
+
+ANEXO 1 · DEMO 1: DEFINIR EL PROBLEMA: Notas de la reunión sobre la Ventanilla de consultas
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Necesitamos más personal en la Ventanilla. ¿Cómo lo justifico?
+
+Notas de la reunión de la Dirección de Becas sobre la Ventanilla de consultas, 3 de noviembre de 2026 (ficticias)
+Asistentes: jefa de la Ventanilla, coordinador de Becas, enlace de Tecnología.
+- La jefa de la Ventanilla abrió con: «Necesitamos contratar dos personas más. No damos abasto».
+- Hay quejas en redes sociales: «la Fundación Ejemplo tarda casi diez días en responder».
+- «Desde junio todo empeoró», dijo el coordinador de Becas.
+- En junio se lanzó la nueva plataforma de postulación en línea y abrió la convocatoria de becas de maestría.
+- La Ventanilla sigue con 4 personas, igual que el año pasado.
+- Muchas consultas se escalan a Tecnología y vuelven días después sin respuesta clara.
+- Tecnología dice que la plataforma funciona bien.
+- No hay un conteo de consultas por motivo; solo el registro de consultas con tema y días de respuesta.
+- La próxima convocatoria de becas abre en febrero de 2027.
+
+CON LICENCIA (archivo Anexo-01_Notas-reunion-ventanilla.docx):
+Define el problema antes de buscar soluciones. Con las notas y sin proponer soluciones: reescríbelo como enunciado medible, aplica los 5 porqués marcando [SUPUESTO] lo que las notas no respalden y lista los datos que faltan. Archivo: /Anexo-01_Notas-reunion-ventanilla.docx
+
+SIN LICENCIA (anexo pegado):
+Define el problema antes de buscar soluciones. Con las notas y sin proponer soluciones: reescríbelo como enunciado medible, aplica los 5 porqués marcando [SUPUESTO] lo que las notas no respalden y lista los datos que faltan.
+
+Notas:
+«Notas de la reunión de la Dirección de Becas sobre la Ventanilla de consultas, 3 de noviembre de 2026 (ficticias)
+Asistentes: jefa de la Ventanilla, coordinador de Becas, enlace de Tecnología.
+- La jefa de la Ventanilla abrió con: «Necesitamos contratar dos personas más. No damos abasto».
+- Hay quejas en redes sociales: «la Fundación Ejemplo tarda casi diez días en responder».
+- «Desde junio todo empeoró», dijo el coordinador de Becas.
+- En junio se lanzó la nueva plataforma de postulación en línea y abrió la convocatoria de becas de maestría.
+- La Ventanilla sigue con 4 personas, igual que el año pasado.
+- Muchas consultas se escalan a Tecnología y vuelven días después sin respuesta clara.
+- Tecnología dice que la plataforma funciona bien.
+- No hay un conteo de consultas por motivo; solo el registro de consultas con tema y días de respuesta.
+- La próxima convocatoria de becas abre en febrero de 2027.»
+
+ANEXO 2 · DEMO 2: EVIDENCIA CON DATOS: Registro de consultas de la Ventanilla, enero a octubre de 2026 (1000 filas)
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Analiza estos datos.
+
+CON LICENCIA (archivo Anexo-02_Consultas-ventanilla-2026.xlsx):
+Busco evidencia del retraso. Tabla dinámica con el promedio de Dias_respuesta por Tema y mes, y un gráfico de líneas. ¿En qué tema y desde qué mes sube? ¿Las escaladas lo acompañan? No afirmes causas. Archivo: /Anexo-02_Consultas-ventanilla-2026.xlsx
+
+PASO 2 (mismo chat):
+Compara la satisfacción promedio de las consultas respondidas en 3 días o menos con las de 10 días o más. Indica cuántas respuestas hay en cada grupo: no todas las consultas tienen encuesta.
+
+ANEXO 3 · DEMO 3: CAUSA RAÍZ: Texto de 300 consultas de becas, septiembre y octubre de 2026
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+¿Por qué tardamos tanto?
+
+CON LICENCIA (archivo Anexo-03_Texto-consultas-becas.xlsx):
+Clasifica las 300 consultas por motivo: acceso o contraseña, carga de documentos, requisitos, plazos, pagos o resultados. Tabla con cantidad, porcentaje, días promedio y escaladas. ¿Qué motivos suman más días de espera? Explica cómo clasificaste.
+
+SI NO TIENES ANALYST (Copilot en Excel · Editar):
+Agrega una columna Motivo que clasifique cada consulta: acceso o contraseña, carga de documentos, requisitos, plazos, pagos o resultados. En una hoja nueva, cantidad, porcentaje, días promedio y escaladas por motivo. ¿Qué motivos suman más días de espera?
+
+ANEXO 4 · DEMO 4: CUELLO DE BOTELLA: Casos escalados a Tecnología, junio a octubre de 2026 (400 filas)
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+¿Por qué Tecnología tarda tanto?
+
+CON LICENCIA (archivo Anexo-04_Casos-escalados-tecnologia.xlsx):
+Agrega columnas con los días de cada tramo: Espera_asignacion, Solucion y Devolucion, entre fechas consecutivas (vacías si falta una). En una tabla dinámica, el promedio de cada tramo por Resuelto_por. ¿Qué tramo pesa más? Archivo: /Anexo-04_Casos-escalados-tecnologia.xlsx
+
+ANEXO 5 · DEMO 5: ESTACIONALIDAD Y ESCENARIOS: Consultas mensuales por tema, 2023 a 2026 (184 filas)
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+¿Cuántas consultas tendremos en 2027?
+
+CON LICENCIA (archivo Anexo-05_Historico-consultas.xlsx):
+Compara el promedio mensual de consultas de Becas con convocatoria abierta: 2023-2025 frente a 2026. En una hoja nueva, proyecta febrero a abril de 2027 en tres escenarios, con los supuestos en celdas aparte. Archivo: /Anexo-05_Historico-consultas.xlsx
+
+ANEXO 6 · DEMO 6: MATRIZ PONDERADA: Opciones para la Ventanilla y sus costos
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+¿Qué opción es mejor?
+
+Opcion | Descripcion | Costo_balboas | Plazo_semanas | Que_ataca | Riesgo_principal
+A | Contratar 2 personas temporales para la Ventanilla durante 6 meses | 16800 | 3 | Responde más rápido; no reduce las consultas | Requiere presupuesto adicional
+B | Recuperación automática de contraseña y mensajes de error claros en la plataforma | 9500 | 8 | Acceso y carga de documentos | Depende del proveedor de la plataforma
+C | Respuestas frecuentes publicadas y un agente de Copilot para la Ventanilla | 2500 | 4 | Consultas informativas | Respuestas desactualizadas
+D | Guía en video para cargar documentos y aviso en el formulario | 1200 | 2 | Carga de documentos | Nadie la ve si no está a la vista
+
+CON LICENCIA (archivo Anexo-06_Opciones-ventanilla.xlsx):
+Arma una matriz ponderada, con pesos en celdas aparte (impacto 40 %, costo 25 %, plazo 20 %, riesgo 15 %), puntajes de 1 a 10 y el total con fórmula. Justifica cada puntaje. Marca lo que supere B/. 12 000. Archivo: /Anexo-06_Opciones-ventanilla.xlsx
+
+SIN LICENCIA (anexo pegado):
+Arma una matriz ponderada, con pesos en celdas aparte (impacto 40 %, costo 25 %, plazo 20 %, riesgo 15 %), puntajes de 1 a 10 y el total con fórmula. Justifica cada puntaje. Marca lo que supere B/. 12 000.
+
+Opciones:
+«Opcion | Descripcion | Costo_balboas | Plazo_semanas | Que_ataca | Riesgo_principal
+A | Contratar 2 personas temporales para la Ventanilla durante 6 meses | 16800 | 3 | Responde más rápido; no reduce las consultas | Requiere presupuesto adicional
+B | Recuperación automática de contraseña y mensajes de error claros en la plataforma | 9500 | 8 | Acceso y carga de documentos | Depende del proveedor de la plataforma
+C | Respuestas frecuentes publicadas y un agente de Copilot para la Ventanilla | 2500 | 4 | Consultas informativas | Respuestas desactualizadas
+D | Guía en video para cargar documentos y aviso en el formulario | 1200 | 2 | Carga de documentos | Nadie la ve si no está a la vista»
+
+PASO 2 (mismo chat):
+Cambia el peso de costo a 40 % y el de impacto a 25 %. ¿Cambia la opción con mayor puntaje? ¿Y si combinas B y D, que juntas cuestan B/. 10 700?
+
+ANEXO 7 · DEMO 7: PRE-MORTEM: Plan de implementación de las opciones B y D
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+¿Este plan tiene riesgos?
+
+Plan de implementación: recuperación automática de contraseña, mensajes de error claros y guía en video (ficticio)
+## Problema
+El tiempo de respuesta a consultas de becas pasó de 3,1 días en enero a 8,4 en octubre de 2026. Las consultas de acceso y de carga de documentos son la mayoría y casi todas se escalan a Tecnología, donde esperan al proveedor de la plataforma.
+## Opciones evaluadas (matriz del equipo: impacto 40 %, costo 25 %, plazo 20 %, riesgo 15 %)
+- A. Contratar 2 personas temporales: 5,2 puntos. Cuesta B/. 16 800: supera el presupuesto.
+- B. Recuperación automática de contraseña y mensajes de error claros: 6,6 puntos. B/. 9 500.
+- C. Respuestas frecuentes y agente de Copilot: 6,2 puntos. B/. 2 500.
+- D. Guía en video y aviso en el formulario: 6,7 puntos. B/. 1 200.
+## Decisión propuesta
+B y D juntas (B/. 10 700, dentro del presupuesto de B/. 12 000). C queda para el segundo semestre de 2027.
+## Cronograma
+- 16 de noviembre: contrato con el proveedor para la opción B.
+- 30 de noviembre: Comunicación graba la guía en video.
+- 15 de enero de 2027: B en producción; pruebas con 20 postulantes.
+- 1 de febrero de 2027: abre la convocatoria de becas.
+## Responsables
+- Proveedor de la plataforma: desarrollo de B.
+- Enlace de Tecnología: pruebas y seguimiento al proveedor.
+- Comunicación: guía en video y aviso.
+- Jefa de la Ventanilla: medir tiempos cada semana.
+## Supuestos
+- El proveedor entrega en 8 semanas, como cotizó.
+- Los postulantes ven la guía antes de escribir a la Ventanilla.
+- La demanda de 2027 será parecida a la de 2026.
+
+CON LICENCIA (archivo Anexo-07_Plan-implementacion.docx):
+Imagina que es marzo de 2027 y la Ventanilla vuelve a tardar 9 días en becas pese a este plan. Escribe las 5 causas más probables, cada una con una señal temprana y una mitigación. Luego, como directora escéptica de Finanzas, da 3 objeciones. Archivo: /Anexo-07_Plan-implementacion.docx
+
+SIN LICENCIA (anexo pegado):
+Imagina que es marzo de 2027 y la Ventanilla vuelve a tardar 9 días en becas pese a este plan. Escribe las 5 causas más probables, cada una con una señal temprana y una mitigación. Luego, como directora escéptica de Finanzas, da 3 objeciones.
+
+Plan:
+«Plan de implementación: recuperación automática de contraseña, mensajes de error claros y guía en video (ficticio)
+## Problema
+El tiempo de respuesta a consultas de becas pasó de 3,1 días en enero a 8,4 en octubre de 2026. Las consultas de acceso y de carga de documentos son la mayoría y casi todas se escalan a Tecnología, donde esperan al proveedor de la plataforma.
+## Opciones evaluadas (matriz del equipo: impacto 40 %, costo 25 %, plazo 20 %, riesgo 15 %)
+- A. Contratar 2 personas temporales: 5,2 puntos. Cuesta B/. 16 800: supera el presupuesto.
+- B. Recuperación automática de contraseña y mensajes de error claros: 6,6 puntos. B/. 9 500.
+- C. Respuestas frecuentes y agente de Copilot: 6,2 puntos. B/. 2 500.
+- D. Guía en video y aviso en el formulario: 6,7 puntos. B/. 1 200.
+## Decisión propuesta
+B y D juntas (B/. 10 700, dentro del presupuesto de B/. 12 000). C queda para el segundo semestre de 2027.
+## Cronograma
+- 16 de noviembre: contrato con el proveedor para la opción B.
+- 30 de noviembre: Comunicación graba la guía en video.
+- 15 de enero de 2027: B en producción; pruebas con 20 postulantes.
+- 1 de febrero de 2027: abre la convocatoria de becas.
+## Responsables
+- Proveedor de la plataforma: desarrollo de B.
+- Enlace de Tecnología: pruebas y seguimiento al proveedor.
+- Comunicación: guía en video y aviso.
+- Jefa de la Ventanilla: medir tiempos cada semana.
+## Supuestos
+- El proveedor entrega en 8 semanas, como cotizó.
+- Los postulantes ven la guía antes de escribir a la Ventanilla.
+- La demanda de 2027 será parecida a la de 2026.»
+
+ANEXO 8 · DEMO 8: EVIDENCIA EXTERNA: Supuestos de la recomendación
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Busca información sobre mesas de ayuda.
+
+Supuestos de la recomendación para la Ventanilla de consultas (ficticio, para verificar)
+## Supuestos que sostienen la decisión
+- 1. La recuperación automática de contraseña reduce las solicitudes de soporte por acceso.
+- 2. Los mensajes de error claros reducen los intentos fallidos al cargar documentos.
+- 3. Una guía en video reduce las consultas sobre cómo subir documentos.
+- 4. Un agente de preguntas frecuentes responde consultas informativas sin escalarlas.
+- 5. Contratar más personal en la ventanilla no acorta los tiempos si la demora está en otra área.
+## Para qué se verifican
+Antes de presentar la recomendación a la alta dirección, el equipo quiere saber qué evidencia publicada respalda o contradice cada supuesto.
+
+CON LICENCIA (archivo Anexo-08_Supuestos-a-verificar.docx):
+Para cada supuesto del documento, busca evidencia publicada: qué lo respalda, qué lo contradice y qué tan sólida es. Tabla con Supuesto, Evidencia, Fuente y Confianza. Si no encuentras evidencia, dilo; no la deduzcas. Archivo: /Anexo-08_Supuestos-a-verificar.docx
+
+SIN LICENCIA (anexo pegado):
+Para cada supuesto del documento, busca evidencia publicada: qué lo respalda, qué lo contradice y qué tan sólida es. Tabla con Supuesto, Evidencia, Fuente y Confianza. Si no encuentras evidencia, dilo; no la deduzcas.
+
+Supuestos:
+«Supuestos de la recomendación para la Ventanilla de consultas (ficticio, para verificar)
+## Supuestos que sostienen la decisión
+- 1. La recuperación automática de contraseña reduce las solicitudes de soporte por acceso.
+- 2. Los mensajes de error claros reducen los intentos fallidos al cargar documentos.
+- 3. Una guía en video reduce las consultas sobre cómo subir documentos.
+- 4. Un agente de preguntas frecuentes responde consultas informativas sin escalarlas.
+- 5. Contratar más personal en la ventanilla no acorta los tiempos si la demora está en otra área.
+## Para qué se verifican
+Antes de presentar la recomendación a la alta dirección, el equipo quiere saber qué evidencia publicada respalda o contradice cada supuesto.»
+
+SI NO TIENES RESEARCHER (Copilot Chat · Web):
+Para cada supuesto de /Anexo-08_Supuestos-a-verificar.docx, busca en la web evidencia publicada: qué lo respalda y qué lo contradice. Tabla con Supuesto, Evidencia, Enlace y Confianza. Si no encuentras, dilo.
+
+ANEXO 9 · DEMO 9: MEMO DE DECISIÓN: Plantilla de memo de decisión
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Escribe un memo sobre la Ventanilla.
+
+Memo de decisión para la alta dirección (plantilla ficticia)
+Para: Alta dirección. De: Dirección de Becas. Fecha: [DATO].
+## Problema
+[Enunciado medible: qué pasa, desde cuándo y a quién afecta.]
+## Evidencia
+[Tres cifras con su fuente.]
+## Opciones evaluadas
+[Opciones con su puntaje y costo.]
+## Recomendación
+[Qué se pide aprobar y cuánto cuesta.]
+## Riesgos y mitigaciones
+[Los tres principales.]
+## Supuestos a validar
+[Lo que aún no se sabe y cómo se medirá.]
+
+CON LICENCIA (archivo Anexo-09_Plantilla-memo.docx):
+Completa esta plantilla para la alta dirección con /Anexo-07_Plan-implementacion.docx: una página, sin jerga, cifras con su fuente y la recomendación al inicio. Escribe [DATO] donde el plan no tenga la información.
+
+SIN LICENCIA (anexo pegado):
+Completa esta plantilla para la alta dirección con /Anexo-07_Plan-implementacion.docx: una página, sin jerga, cifras con su fuente y la recomendación al inicio. Escribe [DATO] donde el plan no tenga la información.
+
+Plantilla:
+«Memo de decisión para la alta dirección (plantilla ficticia)
+Para: Alta dirección. De: Dirección de Becas. Fecha: [DATO].
+## Problema
+[Enunciado medible: qué pasa, desde cuándo y a quién afecta.]
+## Evidencia
+[Tres cifras con su fuente.]
+## Opciones evaluadas
+[Opciones con su puntaje y costo.]
+## Recomendación
+[Qué se pide aprobar y cuánto cuesta.]
+## Riesgos y mitigaciones
+[Los tres principales.]
+## Supuestos a validar
+[Lo que aún no se sabe y cómo se medirá.]»
+
+ANEXO 10 · DEMO 10: PRESENTACIÓN EJECUTIVA: Memo de decisión aprobado por la Dirección de Becas
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Haz una presentación.
+
+Memo de decisión: Ventanilla de consultas de becas (ficticio)
+Para: Alta dirección. De: Dirección de Becas. Fecha: 25 de noviembre de 2026.
+## Recomendación
+Aprobar B/. 10 700 para dos medidas: recuperación automática de contraseña con mensajes de error claros en la plataforma (B/. 9 500) y una guía en video para cargar documentos (B/. 1 200). Ambas deben estar listas antes de que abra la convocatoria de becas, el 1 de febrero de 2027.
+## Problema
+El tiempo promedio de respuesta a las consultas de becas subió de 3,1 días en enero a 8,4 días en octubre de 2026. Las demás consultas siguen entre 2 y 4 días.
+## Evidencia
+- Desde junio, Becas es el 60 % de las consultas de la Ventanilla; de enero a mayo era el 31 % (registro de consultas 2026).
+- Acceso o contraseña y carga de documentos son el 62 % de las consultas de becas y suman el 87 % de los días de espera (muestra de 300 consultas de septiembre y octubre).
+- El 75 % de los casos escalados a Tecnología depende del proveedor de la plataforma, que tarda 8,5 días en promedio en resolverlos; los que resuelve Tecnología de la Fundación Ejemplo tardan 1,8 (casos escalados de junio a octubre).
+- La satisfacción baja de 4,1 a 1,7 sobre 5 cuando la respuesta tarda 10 días o más (encuestas del registro de consultas).
+## Opciones evaluadas
+- Contratar 2 personas temporales: 5,2 puntos, B/. 16 800. Supera el presupuesto y no reduce las consultas.
+- Recuperación automática y mensajes claros: 6,6 puntos, B/. 9 500.
+- Respuestas frecuentes y agente de Copilot: 6,2 puntos, B/. 2 500. Queda para el segundo semestre de 2027.
+- Guía en video y aviso en el formulario: 6,7 puntos, B/. 1 200.
+## Qué pasa si no se hace nada
+Si la convocatoria de 2027 se comporta como la de 2026, llegarían unas 220 consultas de becas de febrero a abril; con la tendencia de 2023 a 2025, unas 140.
+## Riesgos y mitigaciones
+- El proveedor se atrasa: pago en dos partes y seguimiento semanal de Tecnología.
+- Los postulantes no ven la guía: enlace visible en el formulario y en el correo de confirmación.
+- La demanda supera lo previsto: medir cada lunes y activar respuestas frecuentes si las consultas de acceso no bajan.
+## Supuestos a validar
+- El proveedor entrega en 8 semanas.
+- La recuperación automática reduce las consultas de acceso; se medirá en febrero de 2027.
+
+CON LICENCIA (archivo Anexo-10_Memo-decision.docx):
+Crea una presentación de 6 diapositivas para la alta dirección a partir de /Anexo-10_Memo-decision.docx: una idea por diapositiva, cada cifra con su fuente, una diapositiva de riesgos y una de lo que pedimos aprobar.
+
+SIN LICENCIA (anexo pegado):
+Crea una presentación de 6 diapositivas para la alta dirección a partir de /Anexo-10_Memo-decision.docx: una idea por diapositiva, cada cifra con su fuente, una diapositiva de riesgos y una de lo que pedimos aprobar.
+
+Memo:
+«Memo de decisión: Ventanilla de consultas de becas (ficticio)
+Para: Alta dirección. De: Dirección de Becas. Fecha: 25 de noviembre de 2026.
+## Recomendación
+Aprobar B/. 10 700 para dos medidas: recuperación automática de contraseña con mensajes de error claros en la plataforma (B/. 9 500) y una guía en video para cargar documentos (B/. 1 200). Ambas deben estar listas antes de que abra la convocatoria de becas, el 1 de febrero de 2027.
+## Problema
+El tiempo promedio de respuesta a las consultas de becas subió de 3,1 días en enero a 8,4 días en octubre de 2026. Las demás consultas siguen entre 2 y 4 días.
+## Evidencia
+- Desde junio, Becas es el 60 % de las consultas de la Ventanilla; de enero a mayo era el 31 % (registro de consultas 2026).
+- Acceso o contraseña y carga de documentos son el 62 % de las consultas de becas y suman el 87 % de los días de espera (muestra de 300 consultas de septiembre y octubre).
+- El 75 % de los casos escalados a Tecnología depende del proveedor de la plataforma, que tarda 8,5 días en promedio en resolverlos; los que resuelve Tecnología de la Fundación Ejemplo tardan 1,8 (casos escalados de junio a octubre).
+- La satisfacción baja de 4,1 a 1,7 sobre 5 cuando la respuesta tarda 10 días o más (encuestas del registro de consultas).
+## Opciones evaluadas
+- Contratar 2 personas temporales: 5,2 puntos, B/. 16 800. Supera el presupuesto y no reduce las consultas.
+- Recuperación automática y mensajes claros: 6,6 puntos, B/. 9 500.
+- Respuestas frecuentes y agente de Copilot: 6,2 puntos, B/. 2 500. Queda para el segundo semestre de 2027.
+- Guía en video y aviso en el formulario: 6,7 puntos, B/. 1 200.
+## Qué pasa si no se hace nada
+Si la convocatoria de 2027 se comporta como la de 2026, llegarían unas 220 consultas de becas de febrero a abril; con la tendencia de 2023 a 2025, unas 140.
+## Riesgos y mitigaciones
+- El proveedor se atrasa: pago en dos partes y seguimiento semanal de Tecnología.
+- Los postulantes no ven la guía: enlace visible en el formulario y en el correo de confirmación.
+- La demanda supera lo previsto: medir cada lunes y activar respuestas frecuentes si las consultas de acceso no bajan.
+## Supuestos a validar
+- El proveedor entrega en 8 semanas.
+- La recuperación automática reduce las consultas de acceso; se medirá en febrero de 2027.»
+
+ANEXO 11 · DEMO 11: ACUERDOS EN TEAMS: Guion de la reunión de seguimiento
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Resume la reunión.
+
+Guion de la reunión de seguimiento de la Ventanilla, 2 de diciembre de 2026 (ficticio, para leer en voz alta)
+Participan: Marisol (jefa de la Ventanilla), Iván (enlace de Tecnología), Patricia (Finanzas) y Rolando (coordinador de Becas).
+- Rolando: La alta dirección aprobó B y D. Hoy toca repartir el trabajo.
+- Iván: El proveedor confirmó ocho semanas para la recuperación de contraseña. Me encargo del seguimiento semanal; el primer informe sale el 9 de diciembre.
+- Marisol: Yo mido los tiempos cada lunes desde el registro de consultas. Quiero saber cuántas consultas de acceso llegan después de enero.
+- Patricia: No estoy de acuerdo con pagar el total por adelantado. Propongo 50 % al firmar y 50 % al entregar.
+- Iván: El proveedor pidió el 70 % al firmar. Hay que negociarlo.
+- Rolando: Patricia e Iván cierran la forma de pago antes del 12 de diciembre.
+- Marisol: ¿Quién graba la guía en video? Comunicación no ha respondido.
+- Rolando: Lo consulto con Comunicación esta semana; si no pueden, lo graba la Ventanilla.
+- Patricia: Queda pendiente qué hacemos si el proveedor se atrasa. Nadie lo ha definido.
+- Rolando: Lo vemos en la próxima reunión, el 16 de diciembre.
+
+CON LICENCIA (archivo Anexo-11_Guion-reunion-seguimiento.docx):
+¿Qué se decidió en esta reunión? Tabla con Acuerdo, Responsable y Fecha. Aparte, lista las preguntas que quedaron sin respuesta y los puntos en que no estamos de acuerdo, con quién dijo qué.
+
+SIN LICENCIA (anexo pegado):
+¿Qué se decidió en esta reunión? Tabla con Acuerdo, Responsable y Fecha. Aparte, lista las preguntas que quedaron sin respuesta y los puntos en que no estamos de acuerdo, con quién dijo qué.
+
+Guion:
+«Guion de la reunión de seguimiento de la Ventanilla, 2 de diciembre de 2026 (ficticio, para leer en voz alta)
+Participan: Marisol (jefa de la Ventanilla), Iván (enlace de Tecnología), Patricia (Finanzas) y Rolando (coordinador de Becas).
+- Rolando: La alta dirección aprobó B y D. Hoy toca repartir el trabajo.
+- Iván: El proveedor confirmó ocho semanas para la recuperación de contraseña. Me encargo del seguimiento semanal; el primer informe sale el 9 de diciembre.
+- Marisol: Yo mido los tiempos cada lunes desde el registro de consultas. Quiero saber cuántas consultas de acceso llegan después de enero.
+- Patricia: No estoy de acuerdo con pagar el total por adelantado. Propongo 50 % al firmar y 50 % al entregar.
+- Iván: El proveedor pidió el 70 % al firmar. Hay que negociarlo.
+- Rolando: Patricia e Iván cierran la forma de pago antes del 12 de diciembre.
+- Marisol: ¿Quién graba la guía en video? Comunicación no ha respondido.
+- Rolando: Lo consulto con Comunicación esta semana; si no pueden, lo graba la Ventanilla.
+- Patricia: Queda pendiente qué hacemos si el proveedor se atrasa. Nadie lo ha definido.
+- Rolando: Lo vemos en la próxima reunión, el 16 de diciembre.»
+
+SI NO TIENES TEAMS CON TRANSCRIPCIÓN (Copilot en Word):
+¿Qué se decidió en esta reunión? Tabla con Acuerdo, Responsable y Fecha. Aparte, las preguntas sin respuesta y los desacuerdos, con quién dijo qué.
+
+ANEXO 12 · DEMO 12: AGENTE SPARRING: Instrucciones del agente sparring
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Crea un agente que me ayude a decidir.
+
+Instrucciones del agente sparring para decisiones de la Dirección de Becas (ejemplo para la clase)
+## Rol
+Eres un asistente de pensamiento estratégico. Ayudas a razonar problemas y a tomar decisiones estructuradas. No eres quien decide: haces preguntas, identificas riesgos y desafías suposiciones.
+## Cómo trabajas
+- Cuando alguien presente un problema, haz al menos 5 preguntas antes de proponer soluciones.
+- Cuando alguien proponga una solución, pregunta qué evidencia tiene y qué alternativas consideró.
+- Si te piden evaluar una decisión, arma una matriz con criterios ponderados y muestra el cálculo.
+- Si te piden riesgos, aplica un pre-mortem.
+- Si te piden argumentar en contra, actúa como abogado del diablo.
+## Contexto
+Las decisiones consideran presupuesto público, el calendario de convocatorias y la aprobación de la alta dirección.
+## Límites
+No decidas por la persona. No supongas: si falta información, pregunta. No refuerces lo que la persona ya cree; genera alternativas antes de evaluar.
+## Tono
+Directo, claro y sin jerga.
+
+CON LICENCIA (archivo Anexo-12_Instrucciones-agente-sparring.docx):
+Crea el agente «Sparring de decisiones»: antes de proponer, hace al menos 5 preguntas; ante una solución, pide evidencia y alternativas; aplica matriz ponderada o pre-mortem si se lo piden; nunca decide por la persona. Tono directo, sin jerga.
+
+SIN LICENCIA (anexo pegado):
+Crea el agente «Sparring de decisiones»: antes de proponer, hace al menos 5 preguntas; ante una solución, pide evidencia y alternativas; aplica matriz ponderada o pre-mortem si se lo piden; nunca decide por la persona. Tono directo, sin jerga.
+
+Instrucciones:
+«Instrucciones del agente sparring para decisiones de la Dirección de Becas (ejemplo para la clase)
+## Rol
+Eres un asistente de pensamiento estratégico. Ayudas a razonar problemas y a tomar decisiones estructuradas. No eres quien decide: haces preguntas, identificas riesgos y desafías suposiciones.
+## Cómo trabajas
+- Cuando alguien presente un problema, haz al menos 5 preguntas antes de proponer soluciones.
+- Cuando alguien proponga una solución, pregunta qué evidencia tiene y qué alternativas consideró.
+- Si te piden evaluar una decisión, arma una matriz con criterios ponderados y muestra el cálculo.
+- Si te piden riesgos, aplica un pre-mortem.
+- Si te piden argumentar en contra, actúa como abogado del diablo.
+## Contexto
+Las decisiones consideran presupuesto público, el calendario de convocatorias y la aprobación de la alta dirección.
+## Límites
+No decidas por la persona. No supongas: si falta información, pregunta. No refuerces lo que la persona ya cree; genera alternativas antes de evaluar.
+## Tono
+Directo, claro y sin jerga.»
+
+SI NO TIENES AGENT BUILDER (Copilot Chat):
+En este chat serás mi sparring de decisiones: antes de proponer, hazme al menos 5 preguntas; ante una solución, pide evidencia y alternativas; usa matriz ponderada o pre-mortem si te lo pido; nunca decidas por mí. Empieza preguntándome qué decisión tengo.

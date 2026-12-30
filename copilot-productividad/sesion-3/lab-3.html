@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 3 - Preguntas, citas y verificación">
+    <title>Lab 3.3 - Preguntas, citas y verificación</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 3.3</div>
+                <h1 class="lab-title">Preguntas, citas y verificación</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Individual</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Microsoft 365 Copilot en Word o Copilot Chat</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">20 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Antes de confiar en las respuestas de Copilot para tomar decisiones, necesitas verificar que responde correctamente y que cita sus fuentes. Copilot puede equivocarse en interpretaciones o en números de sección.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Hacer 5 preguntas específicas sobre un documento, verificar que las respuestas citan fuentes, y comprobar manualmente 3 citas contra el documento original.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Usa el mismo documento del Lab 3.2 (debe ser un documento de 10+ páginas con información verificable: plazos, requisitos, responsables, montos).</li><li class="lab-step">Haz 5 preguntas específicas sobre contenido del documento. Ejemplos: '¿Cuál es el plazo máximo para aprobar una compra de $5000?', '¿Qué requisitos debe cumplir un proveedor nuevo?', '¿Quién aprueba compras de más de $10,000?'</li><li class="lab-step">Para cada pregunta, usa un prompt que solicite cita de la sección: '¿Cuál es el plazo máximo para aprobar una compra de $5000? Indica en qué sección o artículo del reglamento está esta información.'</li><li class="lab-step">Registra las 5 respuestas de Copilot con sus citas.</li><li class="lab-step">Abre el documento original y verifica manualmente 3 de las citas: ¿la información está en esa sección? ¿el artículo o sección mencionada existe? ¿la información es correcta?</li><li class="lab-step">Si una cita es incorrecta o la información no coincide, corrige a Copilot: 'La Sección X dice Y, no Z. Corrige tu respuesta con base en el texto real del documento.'</li><li class="lab-step">Registra qué citas fueron correctas y cuáles requirieron corrección.</li>
+                        </ol>
+                    </div>
+                    
+                    
+                </div>
+                
+                <div class="lab-column">
+                    
+            <div class="lab-prompts">
+                <h2>Prompts de Copilot</h2>
+                
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> En la variante 'Sin licencia: Copilot Chat (Basic)', reemplaza [Pegar texto del documento si usas Copilot Chat (Basic)] con el texto del 'Reglamento_Compras.docx' que usaste en el Lab 3.2.</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">¿Cuál es el plazo máximo para aprobar una compra de $5000? Indica en qué sección o artículo del reglamento está esta información.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">[Pegar texto del documento si usas Copilot Chat (Basic)]
+
+¿Cuál es el plazo máximo para aprobar una compra de $5000? Indica en qué sección o artículo del reglamento está esta información.</div>
+            </div>
+            
+                <div class="prompt-attribution">Fuente: Adaptado de microsoft/copilot-camp E1A: matriz de pruebas para agentes • Licencia: MIT</div>
+            </div>
+            
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Registro de 5 preguntas con respuestas de Copilot y citas, más verificación manual de 3 citas con resultado (correcta o incorrecta).
+                        </div>
+                        
+                        
+        <div class="lab-success">
+            <div class="lab-success-title">ESTÁ BIEN SI</div>
+            <div class="lab-success-content">Copilot se equivocó en una o dos citas. Lo importante es que detectaste el error mediante verificación manual y corregiste a Copilot.</div>
+        </div>
+        
+                        
+        <div class="lab-warning">
+            <div class="lab-warning-title">OJO CON ESTO</div>
+            <div class="lab-warning-content">No confíes ciegamente en las citas de Copilot. Puede equivocarse en el número de sección o interpretar incorrectamente. La verificación manual es crítica para decisiones importantes.</div>
+        </div>
+        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>Las 3 citas verificadas manualmente coinciden con el documento original, O identificaste y corregiste los errores de Copilot y obtuviste respuestas correctas después de la corrección.</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://www.technologyreview.com/topic/artificial-intelligence/" target="_blank" rel="noopener">Fact-Checking AI Output</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://owl.purdue.edu/owl/research_and_citation/conducting_research/evaluating_sources_of_information/index.html" target="_blank" rel="noopener">Evaluating Information Sources</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-2.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-4.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

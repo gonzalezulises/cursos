@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 8 - Guía rápida de clasificación del equipo">
+    <title>Lab 6.8 - Guía rápida de clasificación del equipo</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 6.8</div>
+                <h1 class="lab-title">Guía rápida de clasificación del equipo</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Equipo de 3-5 personas con validación del responsable del área</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Microsoft 365 Copilot en Word o Copilot Chat</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">25 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            El equipo completa la sesión 6 del ciclo y quiere dejar un entregable práctico: una guía de clasificación de 1 página que cualquier persona del área pueda consultar antes de etiquetar un documento. La guía incluye la taxonomía oficial, ejemplos del área y criterios para decidir.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Crear una referencia práctica de 1 página para clasificar información del área
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Revisar la taxonomía oficial y los ejemplos del área generados en los laboratorios 1 y 2</li><li class="lab-step">Usar Copilot para generar el primer borrador de la guía usando el prompt de arriba (especificar el área: Auditoría, Finanzas, Recursos Humanos, etc.)</li><li class="lab-step">Revisar el borrador en equipo: ¿los ejemplos son relevantes para nuestra área? ¿la pregunta clave ayuda a decidir? ¿falta algo?</li><li class="lab-step">Ajustar los ejemplos con casos reales del área (reemplazar genéricos por específicos)</li><li class="lab-step">Agregar una sección "Qué hacer en caso de duda" con contacto del área de seguridad o TI de la organización</li><li class="lab-step">Formatear como tabla clara o lista visual (no párrafos largos)</li><li class="lab-step">Validar la guía con el área de seguridad o TI: ¿coincide con la taxonomía oficial? ¿los ejemplos son correctos?</li><li class="lab-step">Si la validación aprueba, compartir la guía en el espacio del equipo (SharePoint, Teams, OneDrive compartido) con etiqueta "General" o "Interno"</li><li class="lab-step">Compromiso del equipo: consultar esta guía antes de etiquetar documentos nuevos</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-6/practica/Plantilla-Guia-Clasificacion.docx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Plantilla-Guia-Clasificacion.docx</div>
+                    <div class="download-desc"></div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Reemplaza [ÁREA, ej: Auditoría Interna] (o [ÁREA, especificar: …] en la variante 'Sin licencia: Copilot Chat (Basic)') con el nombre de tu área (por ejemplo: 'Auditoría Interna').</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Actúa como asesor de seguridad de información. Redacta una guía rápida de clasificación de 1 página para el equipo de [ÁREA, ej: Auditoría Interna]. Incluye: 1) Taxonomía oficial de 4 niveles con definiciones breves (Público, General, Confidencial, Altamente Confidencial), 2) 3 ejemplos concretos del área por cada nivel, 3) Pregunta clave para decidir nivel ("¿Qué daño causaría si se filtrara?"), 4) Qué hacer en caso de duda (consultar con área de seguridad). Formato: tabla clara, lenguaje sencillo.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Actúa como asesor de seguridad de información. TAREA: redacta una guía rápida de clasificación de información para el equipo de [ÁREA, especificar: Auditoría, Finanzas, Recursos Humanos, etc.]. ESTRUCTURA: 1) Introducción breve (2 líneas sobre por qué clasificar), 2) Tabla con 4 niveles (Público, General, Confidencial, Altamente Confidencial) con definición breve y 3 ejemplos concretos del área por nivel, 3) Pregunta clave para decidir nivel, 4) Qué hacer en caso de duda. RESTRICCIONES: máximo 1 página, tabla clara, lenguaje sencillo (evitar jerga técnica).</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Basado en la taxonomía oficial y buenas prácticas de seguridad de información • Licencia: Contenido educativo bajo CC BY 4.0</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Guía de clasificación de 1 página validada por el responsable del área
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>La guía tiene máximo 1 página y es fácil de consultar</li><li>Incluye taxonomía oficial, 3 ejemplos del área por nivel, pregunta clave y contacto en caso de duda</li><li>La guía fue validada por el área de seguridad o el responsable del área</li><li>Se compartió en el espacio del equipo y todos saben dónde encontrarla</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/es-es/purview/create-sensitivity-labels" target="_blank" rel="noopener">Crear y publicar etiquetas de confidencialidad</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-7.html" class="lab-nav-link">← Lab anterior</a>
+                    
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

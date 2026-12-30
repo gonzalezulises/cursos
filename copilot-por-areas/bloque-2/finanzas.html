@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Análisis del COGS de una nueva línea de productos en Excel">
+    <title>Análisis del COGS de una nueva línea de productos en Excel · Potencia a tu equipo con Microsoft Copilot</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=905a7b07c4">
+    <link rel="stylesheet" href="../static/css/lab.css?v=31b4fbaaa2">
+    <link rel="stylesheet" href="../static/css/jornada.css?v=d0f167ee21">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <a href="index.html" class="lab-back">← Volver al bloque</a>
+            <div class="lab-header lab-principal">
+                <div class="lab-label">BLOQUE 2 · FINANZAS · LABORATORIO PRINCIPAL</div>
+                <h1 class="lab-title">Análisis del COGS de una nueva línea de productos en Excel</h1>
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">TU ROL</span>
+                        <span class="lab-meta-value">Líder de análisis financiero de Fabrikam.</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Excel para la web + Microsoft 365 Copilot</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN</span>
+                        <span class="lab-meta-value">25 minutos</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">NECESITAS</span>
+                        <span class="lab-meta-value">Licencia de Microsoft 365 Copilot · OneDrive · Excel para la web</span>
+                    </div>
+                </div>
+            </div>
+
+<section class="lab-archivos-top" aria-label="Archivos de este laboratorio"><h2 class="downloads-title">📥 Archivos del laboratorio</h2><div class="lab-downloads">
+            <a href="../materiales/finanzas/Estimaciones_COGS_EcoSmart.xlsx" class="download-item" download>
+                <span class="download-icon" aria-hidden="true">📥</span>
+                <span class="download-info">
+                    <span class="download-name">Estimaciones_<wbr>COGS_<wbr>EcoSmart.xlsx</span>
+                    <span class="download-desc">50 estimaciones del costo de los bienes vendidos (COGS) de la línea EcoSmart, por componente, material y proveedor.</span>
+                </span>
+                <span class="download-ext">XLSX</span>
+            </a></div></section>
+
+            <div class="lab-content jornada">
+                <div class="lab-column">
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">SITUACIÓN</h2>
+            <div class="lab-section-content"><p>Operaciones te acaba de entregar las estimaciones del costo de los bienes vendidos (COGS) de EcoSmart, la nueva línea de productos de Fabrikam, y antes de que lleguen a la dirección tienes que validarlas: hay datos incompletos y cifras que no cuadran. Además, la dirección quiere saber qué componentes y materiales encarecen la producción para decidir dónde negociar con proveedores o ajustar procesos.</p></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">QUÉ VAS A LOGRAR</h2>
+            <div class="lab-section-content"><p>Que Copilot documente los datos y sus fallas, encuentre patrones y valores atípicos, grafique los cinco componentes con mayor COGS promedio y resuma los tres principales impulsores de costo, todo en hojas nuevas del mismo libro; y que tú compruebes en las celdas originales al menos dos de sus hallazgos.</p></div>
+        </div>
+
+        <div class="lab-section antes-de-empezar">
+            <h2 class="lab-section-title">ANTES DE EMPEZAR</h2>
+            <div class="lab-section-content"><ul class="lab-list"><li>Descarga «Estimaciones_COGS_EcoSmart.xlsx» desde «Archivos del laboratorio».</li><li>Ten abierta la página de inicio de Microsoft Copilot (<code><a href="https://copilot.cloud.microsoft/" target="_blank" rel="noopener">https://copilot.cloud.microsoft/</a></code>) con tu cuenta de trabajo.</li></ul></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">PASO A PASO</h2>
+            <div class="lab-section-content"><ol class="lab-steps"><li class="lab-step"><p>En la página de inicio de Microsoft Copilot, abre el «Iniciador de aplicaciones» (<em>App launcher</em>, la cuadrícula de la esquina superior izquierda), selecciona «Más aplicaciones» (<em>More apps</em>) y luego <strong>Excel</strong>.</p></li>
+<li class="lab-step"><p>En Excel para la web, selecciona «Cargar un archivo» (<em>Upload a file</em>) y elige «Estimaciones_COGS_EcoSmart.xlsx» en tu carpeta de descargas. Excel lo guarda en tu OneDrive y lo abre: Copilot solo trabaja con libros guardados en la nube.</p></li>
+<li class="lab-step"><p>Abre el panel de Copilot con el ícono de Copilot (abajo a la derecha del libro o en la pestaña «Inicio» (<em>Home</em>)). Deja el selector de modelo en «Automático» (<em>Auto</em>) y confirma que el selector de modo diga «Permitir edición» (<em>Allow editing</em>); si dice «Solo chat» (<em>Chat only</em>), despliégalo y cámbialo. Así Copilot trabaja directamente en el libro.</p></li>
+<li class="lab-step"><p>Pide a Copilot que describa el conjunto de datos y sus problemas de calidad. Este primer prompt es un modelo con los 4 elementos (objetivo, contexto, fuentes y expectativas): úsalo de guía para los siguientes.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt modelo</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Trabajo en el área de análisis financiero de Fabrikam. Me pidieron analizar la hoja de cálculo de estimaciones de COGS de EcoSmart, la nueva línea de productos de Fabrikam. ¿Puedes revisar el conjunto de datos de esta hoja de cálculo y entregarme dos cosas en una hoja nueva: (1) una descripción clara de cada columna clave y su propósito, y (2) una lista de los datos faltantes o incoherentes que puedan afectar la exactitud? Presenta tus hallazgos en un formato breve y estructurado en una hoja nueva.</div>
+        </div></li>
+<li class="lab-step"><p>Revisa la hoja nueva que creó Copilot. Después vuelve a «Hoja1», la de los datos (Copilot podría haberle cambiado el nombre), y comprueba en las celdas uno de los datos faltantes que señaló, por ejemplo, un proveedor vacío.</p></li>
+<li class="lab-step"><p>Desde «Hoja1», pide a Copilot los patrones de costo y un gráfico con los cinco componentes de mayor COGS promedio.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Busca patrones en los datos de la hoja «Hoja1» y resume qué componentes del producto tienen el COGS promedio más alto, calculado con la columna «Costo total (COGS)». En una hoja nueva, incluye una tabla con el COGS promedio por componente, ordenada de mayor a menor, y un gráfico de barras con los cinco componentes de COGS promedio más alto.</div>
+        </div></li>
+<li class="lab-step"><p>Revisa la tabla y el gráfico. Vuelve a «Hoja1» y pide a Copilot que busque valores atípicos o anomalías.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Busca en la hoja «Hoja1» valores atípicos o anomalías en los costos que puedan indicar errores de datos o costos de material inusualmente altos. Comprueba también, fila por fila, si «Unidades estimadas» multiplicado por «Costo unitario» coincide con «Costo total (COGS)». Devuelve los resultados en una hoja nueva, con el número de fila, el valor sospechoso y el motivo.</div>
+        </div></li>
+<li class="lab-step"><p>Comprueba tú una de las filas que señaló Copilot: en una celda vacía de «Hoja1», multiplica sus unidades por su costo unitario (si es la fila 17, escribe <code>=D17*E17</code>) y compara el resultado con su «Costo total (COGS)». Después borra esa celda.</p></li>
+<li class="lab-step"><p>Vuelve a «Hoja1» y escribe tú el prompt del resumen que verá el equipo de Operaciones.</p>
+        <div class="escribelo-tu">
+            <div class="escribelo-tu-label">✍️ Escríbelo tú</div>
+            <p>Pide a Copilot, en una hoja nueva, un resumen breve de los tres principales impulsores de costo de la línea EcoSmart y de las oportunidades para reducirlos. Incluye los 4 elementos: objetivo (qué quieres), contexto (para quién es y para qué), fuentes (qué hojas o columnas usar) y expectativas (formato y extensión).</p>
+            <details>
+                <summary>Ver un ejemplo (después de intentarlo)</summary>
+                
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Ejemplo de respaldo</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Necesito un resumen de los tres principales impulsores de costo de la línea EcoSmart para el equipo de Operaciones, que decidirá dónde negociar con proveedores o ajustar procesos. Usa los datos de la hoja «Hoja1» y los análisis de patrones y valores atípicos que ya están en este libro, y señala las filas con datos incoherentes en lugar de usarlas como si estuvieran bien. Para cada impulsor, indica el componente o material, su COGS total y promedio, y una o dos oportunidades concretas para reducir costos. Preséntalo en una hoja nueva, en una tabla de no más de 10 filas.</div>
+        </div>
+            </details>
+        </div></li>
+<li class="lab-step"><p>Revisa las hojas nuevas y selecciona «Listo» (<em>Done</em>) en el panel de Copilot para conservar los cambios. Excel para la web guarda el libro solo en tu OneDrive.</p></li></ol></div>
+        </div>
+                </div>
+                <div class="lab-column">
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">CON QUÉ SALES</h2>
+            <div class="lab-section-content"><p>El libro «Estimaciones_COGS_EcoSmart.xlsx» en tu OneDrive con cuatro hojas nuevas hechas por Copilot: calidad de los datos, patrones de costo con gráfico, valores atípicos y resumen de los impulsores de costo.</p></div>
+        </div>
+<div class="lab-success"><div class="lab-success-title">✅ Está bien si…</div><div class="lab-success-content">Los nombres de las hojas nuevas, el orden de las columnas, los colores del gráfico y la redacción cambian de una persona a otra. También es válido que Copilot marque como incoherentes las 13 filas sin notas o los pares de filas con el mismo componente, material y proveedor pero distinto costo (filas 13 y 45; 29 y 37). Lo que no debería cambiar: las 2 filas sin proveedor, las 3 filas con costo unitario incoherente y los cinco componentes de mayor COGS promedio.</div></div>
+<div class="lab-warning"><div class="lab-warning-title">⚠️ Ojo con esto</div><div class="lab-warning-content">Copilot presenta los promedios con mucha seguridad aunque haya usado la columna equivocada. Si en tu gráfico aparecen arriba «Termostato inteligente» o «Pantalla LED», Copilot promedió el costo unitario o recalculó el total con los tres costos unitarios erróneos: pídele que use «Costo total (COGS)» y que excluya o señale esas filas. Revisa también que cada cifra del resumen exista en «Hoja1» o en una hoja de análisis; si Copilot propone un ahorro en dólares o un porcentaje, pregúntale de dónde sale.</div></div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">VERIFICACIÓN</h2>
+            <div class="lab-section-content"><ul class="lab-list checklist"><li>La hoja de calidad de los datos señala las 2 filas sin proveedor: 16 y 23 de «Hoja1», ambas de «Cargador inteligente».</li><li>La hoja de valores atípicos incluye los 3 costos unitarios que no cuadran con el costo total: 652.6 (fila 17, Sensor de energía), 732.82 (fila 24, Termostato inteligente) y 892.75 (fila 28, Pantalla LED).</li><li>El gráfico muestra, de mayor a menor COGS promedio: Marco reciclado (≈ 292,606 USD), Filtro de agua (≈ 285,864), Cargador inteligente (≈ 238,442), Sensor de energía (≈ 217,412, o ≈ 213,910 si Copilot excluye la fila 17) y Batería ecológica (≈ 191,847).</li><li>Cada cifra del resumen de impulsores de costo se puede rastrear hasta «Hoja1» o hasta una de las hojas de análisis.</li></ul></div>
+        </div>
+
+        <div class="lab-section plan-b">
+            <h2 class="lab-section-title">SI ALGO FALLA</h2>
+            <div class="lab-section-content"><p>Si Copilot responde en el panel sin crear hojas, despliega el selector de modo y elige «Permitir edición». Si tu versión no tiene ese selector, pide la misma respuesta «en forma de tabla» y cópiala a una hoja nueva con el botón de copiar de la respuesta. Si Copilot dice que no puede trabajar con el archivo, vuelve a abrirlo con «Cargar un archivo» para que quede guardado en OneDrive. Si el gráfico no aparece, pide primero la tabla de promedios y luego: «Crea un gráfico de barras con esta tabla».</p></div>
+        </div>
+
+        <div class="lab-section para-profundizar">
+            <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+            <div class="lab-section-content"><ul class="ref-list"><li class="ref-item"><a href="https://support.microsoft.com/es-es/excel/copilot/get-started-with-copilot-in-excel" target="_blank" rel="noopener">Introducción a Copilot en Excel</a><span class="ref-meta">Guía de soporte de Microsoft para empezar a analizar y editar datos con Copilot en Excel.</span></li><li class="ref-item"><a href="https://support.microsoft.com/es-es/excel/copilot/visualize-your-data-with-copilot-in-excel" target="_blank" rel="noopener">Visualizar datos con Copilot en Excel</a><span class="ref-meta">Guía de soporte de Microsoft para pedirle gráficos a Copilot a partir de tus datos.</span></li><li class="ref-item"><a href="https://support.microsoft.com/es-es/excel/copilot/frequently-asked-questions-about-copilot-in-excel" target="_blank" rel="noopener">Preguntas frecuentes sobre Copilot en Excel</a><span class="ref-meta">Respuestas de Microsoft a las dudas más comunes sobre Copilot en Excel.</span></li></ul></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">FUENTE</h2>
+            <div class="lab-section-content">
+            <p class="fuente-credito">Adaptado de <strong>MS-4004</strong> · M05 · Finanzas,
+            Ejercicio 1, tarea 1: <a href="https://microsoftlearning.github.io/MS-4004-Empower-workforce-copilot-use-cases/Instructions/Labs/M05-empower-workforce-copilot-finance/01-Ex1-1-use-excel-analyze-product-line.html" target="_blank" rel="noopener">Use Copilot in Excel to analyze new product line COGS</a>
+            (en inglés, 44 min en el original). Licencia MIT, ver <a href="../creditos.html">créditos</a>.</p></div>
+        </div>
+                </div>
+            </div>
+
+            <nav class="lab-nav" aria-label="Navegación entre laboratorios">
+                <a href="index.html" class="lab-nav-link">← Volver al bloque</a>
+                <div class="lab-nav-group">
+                    <a class="lab-nav-link prev" href="../bloque-1/legal-opcional.html">← Anterior</a>
+                    <a class="lab-nav-link next" href="finanzas-opcional.html">Siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

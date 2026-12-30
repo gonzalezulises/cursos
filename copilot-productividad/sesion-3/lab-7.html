@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 7 - Diseñar conocimiento y alcance del agente con Copilot">
+    <title>Lab 3.7 - Diseñar conocimiento y alcance del agente con Copilot</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 3.7</div>
+                <h1 class="lab-title">Diseñar conocimiento y alcance del agente con Copilot</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Equipo de 3-5 personas</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Copilot Chat</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">15 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Antes de crear un agente documental con Agent Builder, necesitas definir claramente qué documentos debe conocer, qué preguntas típicas responderá, y qué está fuera de su alcance. Copilot puede ayudarte a estructurar esta definición.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Usar Copilot para generar el inventario de conocimiento del agente y diseñar una matriz de 8 preguntas de prueba categorizada.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">En equipo, identifiquen un tema donde un agente documental sería útil. Ejemplos: reglamento de compras, manual de operación, políticas de RR.HH., procedimientos de calidad.</li><li class="lab-step">Listar 3-5 documentos relacionados con ese tema (deben estar en SharePoint para que el agente pueda acceder).</li><li class="lab-step">Usar el prompt de abajo para que Copilot genere preguntas típicas que usuarios harían sobre esos documentos.</li><li class="lab-step">Revisar las preguntas generadas y clasificarlas: dentro de alcance, fuera de alcance, ambiguas, desconocidas.</li><li class="lab-step">Pedir a Copilot que genere una matriz de prueba estructurada con 8 preguntas distribuidas en las 4 categorías.</li><li class="lab-step">Para preguntas dentro de alcance, documentar la respuesta esperada con cita de sección.</li><li class="lab-step">Este inventario estructurado será el insumo para Lab 3.8 donde crearán el agente.</li>
+                        </ol>
+                    </div>
+                    
+                    
+                </div>
+                
+                <div class="lab-column">
+                    
+            <div class="lab-prompts">
+                <h2>Prompts de Copilot</h2>
+                
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Reemplaza [TIPO DE DOCUMENTO, ej: Reglamento de Compras] con el tipo de documento sobre el que trabajará tu agente (por ejemplo: 'Reglamento de Compras' si usas el archivo del Lab 3.8).</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Genera 15 preguntas típicas que usuarios de una institución harían sobre un [TIPO DE DOCUMENTO, ej: Reglamento de Compras]. Incluye: preguntas sobre requisitos, plazos, responsables, procesos, excepciones, sanciones. Presenta las preguntas numeradas. Luego, clasifica 8 de esas preguntas en 4 categorías: (1) Dentro de alcance - información que está en el documento, (2) Fuera de alcance - temas no relacionados con el documento, (3) Ambigua - necesita aclaración, (4) Desconocida - información que probablemente no está en el documento. Usa formato de tabla con columnas: Pregunta, Categoría, Justificación.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Genera 15 preguntas típicas que usuarios de una institución harían sobre un [TIPO DE DOCUMENTO, ej: Reglamento de Compras]. Incluye: preguntas sobre requisitos, plazos, responsables, procesos, excepciones, sanciones. Presenta las preguntas numeradas. Luego, clasifica 8 de esas preguntas en 4 categorías: (1) Dentro de alcance - información que está en el documento, (2) Fuera de alcance - temas no relacionados con el documento, (3) Ambigua - necesita aclaración, (4) Desconocida - información que probablemente no está en el documento. Usa formato de tabla con columnas: Pregunta, Categoría, Justificación.</div>
+            </div>
+            
+                <div class="prompt-attribution">Fuente: Adaptado de microsoft/copilot-camp E1A: matriz de pruebas • Licencia: MIT</div>
+            </div>
+            
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Lista de 3-5 documentos del conocimiento del agente, matriz de 8 preguntas de prueba clasificadas (dentro de alcance, fuera de alcance, ambigua, desconocida), y respuestas esperadas para las preguntas dentro de alcance.
+                        </div>
+                        
+                        
+        <div class="lab-success">
+            <div class="lab-success-title">ESTÁ BIEN SI</div>
+            <div class="lab-success-content">Las preguntas de prueba no cubren todos los casos posibles. Con 8 preguntas bien diseñadas puedes detectar la mayoría de los problemas del agente antes de compartirlo con el equipo completo.</div>
+        </div>
+        
+                        
+        <div class="lab-warning">
+            <div class="lab-warning-title">OJO CON ESTO</div>
+            <div class="lab-warning-content">Las preguntas fuera de alcance deben ser realistas: preguntas que una persona real podría hacer aunque no estén en el alcance del agente. Ejemplo realista: si el agente es sobre compras, alguien puede preguntar '¿Cuántos días de vacaciones tengo?' (fuera de alcance). Ejemplo no realista: '¿Cuál es la capital de Francia?' (nadie preguntaría eso a un agente de compras).</div>
+        </div>
+        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>Las 8 preguntas están clasificadas correctamente (4 dentro, 2 fuera, 1 ambigua, 1 desconocida), las preguntas dentro de alcance tienen respuesta esperada con cita de sección.</li><li>el equipo puede explicar por qué cada pregunta está en su categoría.</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio" target="_blank" rel="noopener">Microsoft Copilot Studio Fundamentals</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/en-us/azure/bot-service/bot-service-design-principles" target="_blank" rel="noopener">Conversational AI Design Principles</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-6.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-8.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

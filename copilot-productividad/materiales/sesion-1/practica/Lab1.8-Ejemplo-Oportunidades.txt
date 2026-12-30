@@ -1,0 +1,59 @@
+Ejemplo de análisis de oportunidades - Laboratorio 1.8
+==========================================================
+
+Proceso analizado: Solicitud y aprobación de vacaciones
+Área: Recursos Humanos
+
+OPORTUNIDADES DE MEJORA Y AUTOMATIZACIÓN IDENTIFICADAS:
+
+1. Paso: Colaborador solicita vacaciones
+   - Oportunidad: Automatizar con formulario digital
+   - Tipo de automatización: Power Automate + SharePoint
+   - Impacto estimado: Alto (elimina formularios en papel, reduce tiempo de 2 días a minutos)
+   - Riesgo de no automatizar: Solicitudes perdidas, demoras en aprobaciones
+
+2. Paso: Validación de días disponibles
+   - Oportunidad: Consulta automática al sistema de nómina
+   - Tipo de automatización: Integración API o Power Automate
+   - Impacto estimado: Medio (elimina validaciones manuales propensas a error)
+   - Riesgo de no automatizar: Aprobaciones erróneas, conflictos posteriores
+
+3. Paso: Jefe inmediato revisa
+   - Oportunidad: Notificación automática por correo/Teams
+   - Tipo de automatización: Power Automate con aprobaciones
+   - Impacto estimado: Alto (reduce tiempo de respuesta de días a horas)
+   - Riesgo de no automatizar: Solicitudes olvidadas, falta de trazabilidad
+
+4. Paso: RRHH valida fechas
+   - Oportunidad: Dashboard de cobertura en tiempo real
+   - Tipo de automatización: Power BI + SharePoint
+   - Impacto estimado: Medio (visibilidad inmediata de conflictos)
+   - Riesgo de no automatizar: Decisiones basadas en información desactualizada
+
+5. Paso: Registro de aprobación
+   - Oportunidad: Consolidar en base de datos única
+   - Tipo de automatización: SharePoint List o Dataverse
+   - Impacto estimado: Alto (elimina Excel dispersos, auditoría completa)
+   - Riesgo de no automatizar: Registros duplicados o perdidos
+
+6. Paso: Actualización de calendario
+   - Oportunidad: Sincronización automática con Outlook
+   - Tipo de automatización: Graph API o Power Automate
+   - Impacto estimado: Medio (visibilidad del equipo, evita conflictos)
+   - Riesgo de no automatizar: Calendarios desactualizados, mala planificación
+
+7. Paso: Descuento de días del saldo
+   - Oportunidad: Actualización automática en sistema de nómina
+   - Tipo de automatización: Integración Power Automate + sistema RRHH
+   - Impacto estimado: Alto (elimina errores de registro manual)
+   - Riesgo de no automatizar: Saldos incorrectos, conflictos laborales
+
+RESUMEN DE IMPACTO:
+- Tiempo ahorrado por solicitud: 2-3 días → 30 minutos
+- Reducción de errores: 80%
+- Mejora en trazabilidad: 100%
+- Inversión inicial: Media (requiere configuración Power Automate + SharePoint)
+- Retorno de inversión: 3-6 meses
+
+RECOMENDACIÓN:
+Priorizar automatización de pasos 1, 3 y 5 por su alto impacto y factibilidad técnica.

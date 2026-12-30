@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bloque 5 · Servicio y tecnología: versión de lectura para teléfono.">
+    <title>Bloque 5 · Servicio y tecnología</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=905a7b07c4">
+    <link rel="stylesheet" href="../static/css/lectura.css?v=64f8ae0eda">
+</head>
+<body data-theme="dark">
+    <main class="lectura">
+        <nav class="lectura-nav" aria-label="Navegación">
+            <a href="index.html">← Volver</a>
+            <a class="ver-presentacion" href="presentacion.html?modo=presentacion">Ver como presentación →</a>
+        </nav>
+        <header class="lectura-header">
+            <p>Versión para leer en el teléfono: las mismas láminas, una debajo de otra, con sus archivos para descargar.</p>
+        </header>
+<div class="slide slide-portada" id="slide-1">
+                <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+                <h1 class="portada-titulo">Bloque 5 · Servicio y tecnología</h1>
+                <div class="portada-subtitulo">Servicio al cliente · TI</div>
+                <div class="portada-metadata">12:40 p. m. a 1:40 p. m. · 60 minutos · Potencia a tu equipo con Microsoft Copilot</div>
+            </div>
+<div class="slide slide-objetivo" id="slide-2">
+                <h2>Objetivo del bloque</h2>
+                <p class="objetivo-texto">Encontrar patrones en datos de soporte con el agente Analista y ordenar información dispersa en el marco de un proyecto.</p>
+                <ul class="objetivo-lista"><li>Servicio al cliente: Patrones en 90 días de casos de soporte y un panel para la dirección</li><li>TI: Marco del proyecto de modernización de red a partir de seis fuentes dispersas</li></ul>
+            </div>
+<div class="slide slide-agenda" id="slide-3">
+                <h2>Cómo usamos los 60 minutos</h2>
+                <div class="agenda-lista" style="--agenda-rows: 3">
+                    <div class="agenda-item">
+                        <span class="agenda-tiempo">0-5 min</span>
+                        <span class="agenda-actividad">Conexión, caso y demostración de la primera área</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        <span class="agenda-tiempo">5-30 min</span>
+                        <span class="agenda-actividad">Laboratorio de la primera área</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        <span class="agenda-tiempo">30-33 min</span>
+                        <span class="agenda-actividad">Caso y demostración de la segunda área</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        <span class="agenda-tiempo">33-58 min</span>
+                        <span class="agenda-actividad">Laboratorio de la segunda área</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        <span class="agenda-tiempo">58-60 min</span>
+                        <span class="agenda-actividad">Cierre del bloque: qué se lleva cada área</span>
+                    </div>
+                </div>
+            </div>
+<div class="slide slide-pregunta" id="slide-4">
+                <h2>Antes de empezar</h2>
+                
+                <div style="font-size:22px;line-height:1.4"><p class="objetivo-texto">¿Dónde vive hoy la información de tu proyecto más importante: en cuántos correos, chats y documentos distintos?</p><p>Piénsalo 30 segundos y compártelo con quien tienes al lado.</p></div>
+            </div>
+<div class="slide slide-divisor" id="slide-5">
+                <div class="divisor-num">01</div>
+                
+                <h1 class="divisor-titulo">Servicio al cliente: Patrones en 90 días de casos de soporte y un panel para la dirección</h1>
+            </div>
+<div class="slide slide-contenido" id="slide-6">
+                <h2>El caso</h2>
+                <p>Lamna Healthcare Company da soporte a Trey Research, una organización de investigación médica que realiza ensayos clínicos en varias sedes. En los últimos 90 días se acumularon 300 casos: retrasos al sincronizar citas, demoras al actualizar historias clínicas electrónicas (HCE), fallas intermitentes y módulos que cargan lento. La dirección de Lamna necesita entender el patrón, con datos, para priorizar correcciones con Ingeniería y Producto antes de que se afecten los ensayos.</p>
+                <ul><li>Tu rol: gerencia de servicio al cliente de Lamna Healthcare Company.</li></ul>
+            <div class="demo-downloads"><strong>Los datos del caso</strong><div class="download-list"><div class="download-item"><a href="../materiales/servicio-al-cliente/Casos_Soporte_Trey_Research.xlsx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">Casos_Soporte_Trey_Research.xlsx</span></a></div></div></div></div>
+<div class="slide slide-demo" id="slide-7" data-timer-min="2">
+                <h2>Demo: El agente Analista encuentra el patrón en 300 casos de soporte</h2>
+                <div class="demo-duracion">2 minutos</div>
+                <div class="demo-setup"><strong>Herramienta:</strong> Agente Analista (<em>Analyst</em>) de Microsoft 365 Copilot</div>
+                
+                <div class="demo-prompt"><strong>Prompt:</strong> Como responsable de servicio al cliente de Lamna Healthcare Company, necesito entender qué está pasando con los casos de soporte de Trey Research. Analiza el archivo adjunto, con los casos de los últimos 90 días, y prepara un resumen breve para la dirección que incluya: las categorías de incidencia más frecuentes, la mezcla de severidad, los módulos más afectados, la tasa de escalamiento y la distribución del tiempo de resolución. Presenta cada hallazgo con su cifra y su porcentaje, en viñetas cortas.</div>
+                
+                
+                
+                <div class="demo-resultado">
+                    <strong>Pasos de la demo:</strong>
+                    <ol><li>Muestra el archivo unos segundos: 300 casos, una fila por caso, con severidad, módulo, horas de resolución y si se escaló.</li><li>En el Analista, adjunta el archivo con «Adjuntar archivos en la nube» (<em>Attach cloud files</em>), pega el prompt y envíalo.</li><li>Mientras responde, despliega sus pasos de razonamiento y enseña el código de Python que ejecuta: calcula sobre el archivo, no de memoria.</li><li>Cierra comparando una cifra en voz alta: la tasa de escalamiento que reporta (45.3 %) contra el conteo del archivo (136 de 300 casos).</li></ol>
+                </div>
+                
+            </div>
+<div class="slide slide-contenido" id="slide-8">
+                <h2>Tu turno: 25 minutos</h2>
+                <p>Obtener del agente Analista un resumen con cifras verificables (categorías, severidad, módulos, escalamiento y tiempos de resolución), descubrir qué variables se relacionan y entregar una diapositiva de una página para la dirección.</p>
+                
+            <div class="demo-downloads"><strong>Archivos del laboratorio</strong><div class="download-list"><div class="download-item"><a href="../materiales/servicio-al-cliente/Casos_Soporte_Trey_Research.xlsx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">Casos_Soporte_Trey_Research.xlsx</span></a></div></div></div><div class="slide-ctas"><a class="slide-cta" href="servicio-al-cliente.html">Abrir el laboratorio con los pasos y prompts →</a><a class="slide-cta" href="servicio-al-cliente-opcional.html">Si terminas antes: Correo de conclusiones de soporte para la dirección, de Copilot Chat a Outlook →</a></div></div>
+<div class="slide slide-contenido" id="slide-9">
+                <h2>Si terminas antes: Correo de conclusiones de soporte para la dirección, de Copilot Chat a Outlook</h2>
+                <p>Redactar con Copilot Chat un correo para la dirección a partir de 60 resúmenes de casos y pulirlo con Copilot en Outlook: mejorar la apertura, agregar una sección de riesgos y ajustar el tono para ejecutivos.</p>
+                <ul><li>Ejercicio opcional · 20 minutos · Copilot Chat con Work IQ + Copilot en Outlook para la web</li></ul>
+            <div class="demo-downloads"><strong>Archivos del ejercicio opcional</strong><div class="download-list"><div class="download-item"><a href="../materiales/servicio-al-cliente/Resumenes_Casos_Soporte_Tailwind_Traders.docx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">Resumenes_Casos_Soporte_Tailwind_Traders.docx</span></a></div></div></div><div class="slide-ctas"><a class="slide-cta" href="servicio-al-cliente-opcional.html">Abrir el ejercicio opcional con los pasos y prompts →</a></div></div>
+<div class="slide slide-divisor" id="slide-10">
+                <div class="divisor-num">02</div>
+                
+                <h1 class="divisor-titulo">TI: Marco del proyecto de modernización de red a partir de seis fuentes dispersas</h1>
+            </div>
+<div class="slide slide-contenido" id="slide-11">
+                <h2>El caso</h2>
+                <p>Boulder Innovations va a renovar su red troncal: varios enrutadores y conmutadores dejarán de recibir actualizaciones de seguridad después del T4. Antes de mover un solo equipo, la dirección de TI (CIO) quiere entender el propósito, los objetivos, los entregables y las partes interesadas del proyecto, pero esa información está repartida entre correos, un chat de Teams, notas de reunión y memos.</p>
+                <ul><li>Tu rol: liderazgo del equipo de TI de Boulder Innovations a cargo de la modernización de red.</li></ul>
+            <div class="demo-downloads"><strong>Los datos del caso</strong><div class="download-list compacta"><div class="download-item"><a href="../materiales/ti/ti-principal-archivos.zip" download class="download-button"><span class="download-icon">📥</span><span class="download-text">Los 6 archivos (ZIP)</span></a></div><div class="download-item"><a href="../materiales/ti/BI_Borrador_Propuesta_Proyecto.docx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">BI_Borrador_Propuesta_Proyecto.docx</span></a></div><div class="download-item"><a href="../materiales/ti/BI_Hilo_Correo_Discusion_Presupuesto.docx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">BI_Hilo_Correo_Discusion_Presupuesto.docx</span></a></div><div class="download-item"><a href="../materiales/ti/BI_Exportacion_Chat_Teams.txt" download class="download-button"><span class="download-icon">📥</span><span class="download-text">BI_Exportacion_Chat_Teams.txt</span></a></div><div class="download-item"><a href="../materiales/ti/BI_Notas_Reunion_Partes_Interesadas.docx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">BI_Notas_Reunion_Partes_Interesadas.docx</span></a></div><div class="download-item"><a href="../materiales/ti/BI_Correo_Resumen_Cotizaciones_Proveedores.docx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">BI_Correo_Resumen_Cotizaciones_Proveedores.docx</span></a></div><div class="download-item"><a href="../materiales/ti/BI_Memo_Riesgos_Seguridad.docx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">BI_Memo_Riesgos_Seguridad.docx</span></a></div></div></div></div>
+<div class="slide slide-demo" id="slide-12" data-timer-min="2">
+                <h2>Demo: Seis fuentes dispersas, un marco de proyecto con fuentes citadas</h2>
+                <div class="demo-duracion">2 minutos</div>
+                <div class="demo-setup"><strong>Herramienta:</strong> Microsoft 365 Copilot Chat con Work IQ + Copilot en Word para la web</div>
+                
+                <div class="demo-prompt"><strong>Prompt:</strong> Resume el proyecto «Modernización de Red y Mejora de Seguridad» de Boulder Innovations a partir de los documentos adjuntos. Crea un marco conciso para la dirección que cubra: propósito y alcance, objetivos principales, entregables clave, hitos, riesgos y partes interesadas. Cita tus fuentes (nombres de archivo y fechas) y señala cualquier dato contradictorio. Presenta el resumen en secciones breves con viñetas, seguido de un apéndice que relacione cada sección con sus fuentes.</div>
+                
+                
+                
+                <div class="demo-resultado">
+                    <strong>Pasos de la demo:</strong>
+                    <ol><li>Muestra los seis archivos en OneDrive: la propuesta inicial, el resumen de cotizaciones, el hilo de presupuesto, las notas de la reunión, el memo de seguridad y el chat de Teams exportado.</li><li>Adjúntalos con «Adjuntar archivos en la nube» (<em>Attach cloud files</em>), pega el prompt y envíalo.</li><li>En la respuesta, señala el apéndice que relaciona cada sección con sus archivos y los datos contradictorios que encontró.</li><li>Abre el hilo de presupuesto y comprueba en vivo dos cifras del marco: el tope de $500K y la contingencia de $40K.</li></ol>
+                </div>
+                
+            </div>
+<div class="slide slide-contenido" id="slide-13">
+                <h2>Tu turno: 25 minutos</h2>
+                <p>Convertir seis fuentes dispersas en un marco de proyecto con fuentes citadas y contradicciones señaladas, y llevarlo a un documento de Word con un elemento visual y una sección de preguntas y respuestas para la dirección.</p>
+                
+            <div class="demo-downloads"><strong>Archivos del laboratorio</strong><div class="download-list compacta"><div class="download-item"><a href="../materiales/ti/ti-principal-archivos.zip" download class="download-button"><span class="download-icon">📥</span><span class="download-text">Los 6 archivos (ZIP)</span></a></div><div class="download-item"><a href="../materiales/ti/BI_Borrador_Propuesta_Proyecto.docx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">BI_Borrador_Propuesta_Proyecto.docx</span></a></div><div class="download-item"><a href="../materiales/ti/BI_Hilo_Correo_Discusion_Presupuesto.docx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">BI_Hilo_Correo_Discusion_Presupuesto.docx</span></a></div><div class="download-item"><a href="../materiales/ti/BI_Exportacion_Chat_Teams.txt" download class="download-button"><span class="download-icon">📥</span><span class="download-text">BI_Exportacion_Chat_Teams.txt</span></a></div><div class="download-item"><a href="../materiales/ti/BI_Notas_Reunion_Partes_Interesadas.docx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">BI_Notas_Reunion_Partes_Interesadas.docx</span></a></div><div class="download-item"><a href="../materiales/ti/BI_Correo_Resumen_Cotizaciones_Proveedores.docx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">BI_Correo_Resumen_Cotizaciones_Proveedores.docx</span></a></div><div class="download-item"><a href="../materiales/ti/BI_Memo_Riesgos_Seguridad.docx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">BI_Memo_Riesgos_Seguridad.docx</span></a></div></div></div><div class="slide-ctas"><a class="slide-cta" href="ti.html">Abrir el laboratorio con los pasos y prompts →</a><a class="slide-cta" href="ti-opcional.html">Si terminas antes: Lluvia de ideas de riesgos del proyecto con Copilot en Whiteboard →</a></div></div>
+<div class="slide slide-contenido" id="slide-14">
+                <h2>Si terminas antes: Lluvia de ideas de riesgos del proyecto con Copilot en Whiteboard</h2>
+                <p>Reunir al menos 18 riesgos en notas adhesivas, sumar los de inactividad del sistema, agruparlos por categoría y guardar un resumen de la sesión en Word.</p>
+                <ul><li>Ejercicio opcional · 20 minutos · Microsoft Whiteboard con Copilot + Word para la web</li></ul>
+            <div class="demo-downloads"><strong>Archivos del ejercicio opcional</strong><div class="download-list"><div class="download-item"><a href="../materiales/ti/Respaldo_Marco_Proyecto_Modernizacion_Red.docx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">Respaldo_Marco_Proyecto_Modernizacion_Red.docx</span></a></div></div></div><div class="slide-ctas"><a class="slide-cta" href="ti-opcional.html">Abrir el ejercicio opcional con los pasos y prompts →</a></div></div>
+<div class="slide slide-sintesis" id="slide-15">
+                <h2>Qué se lleva cada área</h2>
+                <ul class="sintesis-lista"><li>Servicio al cliente: El Analista ejecuta código sobre tus datos y te deja ver cómo llegó a cada cifra: revisa el cálculo antes de llevar la conclusión a la dirección.</li><li>TI: Copilot une fuentes dispersas en minutos; pedirle que cite y que muestre las contradicciones es lo que te dice qué verificar.</li></ul>
+                <div class="mensaje-final">Copilot conecta fuentes dispersas en minutos; la pregunta bien hecha y la verificación siguen siendo tuyas.</div>
+            </div>
+<div class="slide slide-anticipo" id="slide-16">
+                <h2>Lo que sigue</h2>
+                <div class="anticipo-fecha">Cierre de la jornada</div>
+                <ul class="anticipo-temas"><li>Tu plan de adopción</li><li>Autoevaluación</li></ul>
+            </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pronóstico presupuestario del T4 con Copilot en Excel">
+    <title>Pronóstico presupuestario del T4 con Copilot en Excel · Potencia a tu equipo con Microsoft Copilot</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=905a7b07c4">
+    <link rel="stylesheet" href="../static/css/lab.css?v=31b4fbaaa2">
+    <link rel="stylesheet" href="../static/css/jornada.css?v=d0f167ee21">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <a href="index.html" class="lab-back">← Volver al bloque</a>
+            <div class="lab-header lab-opcional">
+                <div class="lab-label">BLOQUE 1 · EJECUTIVOS · EJERCICIO OPCIONAL</div>
+                <h1 class="lab-title">Pronóstico presupuestario del T4 con Copilot en Excel</h1>
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">TU ROL</span>
+                        <span class="lab-meta-value">Dirección de operaciones (COO) de Northwind Traders.</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Excel para la web + Microsoft 365 Copilot</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN</span>
+                        <span class="lab-meta-value">25 minutos</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">NECESITAS</span>
+                        <span class="lab-meta-value">Licencia de Microsoft 365 Copilot · OneDrive</span>
+                    </div>
+                </div>
+            </div>
+
+<section class="lab-archivos-top" aria-label="Archivos de este laboratorio"><h2 class="downloads-title">📥 Archivos del laboratorio</h2><div class="lab-downloads">
+            <a href="../materiales/ejecutivos/Pronostico_Presupuesto_T4_Northwind.xlsx" class="download-item" download>
+                <span class="download-icon" aria-hidden="true">📥</span>
+                <span class="download-info">
+                    <span class="download-name">Pronostico_<wbr>Presupuesto_<wbr>T4_<wbr>Northwind.xlsx</span>
+                    <span class="download-desc">Pronóstico del T4 (octubre a diciembre) por categoría, región y mes: ingresos y gastos proyectados, costos, margen y factor de riesgo, más una hoja de escenarios hipotéticos.</span>
+                </span>
+                <span class="download-ext">XLSX</span>
+            </a></div></section>
+
+            <div class="lab-content jornada">
+                <div class="lab-column">
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">SITUACIÓN</h2>
+            <div class="lab-section-content"><p>Se acerca el cuarto trimestre y, antes de aprobar el presupuesto, la dirección quiere saber dónde se puede estar gastando de más y qué le pasaría al flujo de caja si las ventas caen. Tienes el pronóstico del T4 por categoría, región y mes, con costos y factores de riesgo, pero no el tiempo para modelarlo a mano.</p></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">QUÉ VAS A LOGRAR</h2>
+            <div class="lab-section-content"><p>Obtener con Copilot en Excel un análisis del pronóstico del T4 con áreas de gasto excesivo y oportunidades de ahorro, una hoja de análisis avanzado y un escenario de caída de ventas del 10% con su efecto en el flujo de caja.</p></div>
+        </div>
+
+        <div class="lab-section antes-de-empezar">
+            <h2 class="lab-section-title">ANTES DE EMPEZAR</h2>
+            <div class="lab-section-content"><ul class="lab-list"><li>Descarga «Pronostico_Presupuesto_T4_Northwind.xlsx» desde «Archivos del laboratorio».</li><li>Lo subirás a tu OneDrive desde Excel en el paso 1: Copilot en Excel solo trabaja con libros guardados en la nube.</li></ul></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">PASO A PASO</h2>
+            <div class="lab-section-content"><ol class="lab-steps"><li class="lab-step"><p>Entra a la página de inicio de Microsoft Copilot (<a href="https://copilot.cloud.microsoft/" target="_blank" rel="noopener">https://copilot.cloud.microsoft/</a>), abre el «Iniciador de aplicaciones» (<em>App launcher</em>), selecciona «Más aplicaciones» (<em>More apps</em>) y abre Excel. Selecciona «Cargar» (<em>Upload</em>) y abre Pronostico_Presupuesto_T4_Northwind.xlsx.</p></li>
+<li class="lab-step"><p>Abre el panel de Copilot. Deja el selector de modelo en «Automático» (<em>Auto</em>) y comprueba que el modo diga «Permitir edición» (<em>Allow editing</em>); si dice «Solo chat» (<em>Chat only</em>), cámbialo.</p></li>
+<li class="lab-step"><p>Pide el análisis general. Si Copilot te hace preguntas antes de empezar, elige la opción que prefieras y selecciona «Enviar» (<em>Submit</em>).</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Analiza este libro y pronostica los ingresos y gastos esperados para el próximo trimestre (T4: octubre a diciembre) a partir de las proyecciones de la hoja Pronóstico_T4. Señala las áreas con posible gasto excesivo, sugiere oportunidades de ahorro de costos y genera gráficos y tablas que resuman las métricas financieras clave.</div>
+        </div></li>
+<li class="lab-step"><p>Pide el análisis avanzado: Copilot hace cálculos más profundos (con Python, detrás de escena) y los deja en una hoja nueva. Cuando termine, conserva los cambios con «Listo» (<em>Done</em>) al pie del panel y cambia el nombre de la hoja nueva a «Análisis».</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Usa el modo de análisis avanzado para obtener resultados más profundos. Identifica tendencias clave, valores atípicos y factores determinantes, y explica qué significan. Explora patrones en estos datos y pronostica posibles resultados.</div>
+        </div></li>
+<li class="lab-step"><p>Vuelve a la hoja «Pronóstico_T4» y pide el escenario de caída de ventas. Si Copilot pregunta cómo deben comportarse los costos cuando bajan las ventas, elige una opción. Cambia el nombre de la hoja nueva a «Caída de ventas».</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Crea en una hoja nueva un escenario hipotético que muestre el impacto en el flujo de caja de una caída del 10% en las ventas.</div>
+        </div></li>
+<li class="lab-step"><p>Desde la hoja «Pronóstico_T4», pide dos de los gráficos que más usan los ejecutivos.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Crea un gráfico de columnas agrupadas que compare los ingresos y los gastos proyectados de cada mes del T4 y muestre en qué meses el margen es más ajustado. Crea también un gráfico circular con la proporción de los costos de cadena de suministro, mercadeo y mano de obra.</div>
+        </div></li>
+<li class="lab-step"><p>Revisa que el libro tenga las hojas «Análisis» y «Caída de ventas» y los dos gráficos. Excel para la web guarda los cambios solo en tu OneDrive.</p></li></ol></div>
+        </div>
+                </div>
+                <div class="lab-column">
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">CON QUÉ SALES</h2>
+            <div class="lab-section-content"><p>Pronostico_Presupuesto_T4_Northwind.xlsx en tu OneDrive, con dos hojas nuevas («Análisis» y «Caída de ventas») y al menos dos gráficos.</p></div>
+        </div>
+<div class="lab-success"><div class="lab-success-title">✅ Está bien si…</div><div class="lab-success-content">Copilot puede hacerte preguntas antes de responder, proponer supuestos distintos para los costos cuando caen las ventas o crear otros tipos de gráfico. Está bien mientras explique sus supuestos y las cifras salgan del libro.</div></div>
+<div class="lab-warning"><div class="lab-warning-title">⚠️ Ojo con esto</div><div class="lab-warning-content">Es un archivo de práctica con datos sintéticos: la columna «Margen de utilidad» casi nunca coincide con ingresos menos gastos, y la suma de los tres costos nunca da «Gastos proyectados». Si Copilot calcula márgenes o totales de gasto, pregúntale qué columnas usó antes de llevar una cifra a la dirección, por ejemplo: «¿Coinciden los márgenes de la columna con ingresos menos gastos?».</div></div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">VERIFICACIÓN</h2>
+            <div class="lab-section-content"><ul class="lab-list checklist"><li>Las áreas de gasto excesivo incluyen las tres filas en las que los gastos proyectados superan a los ingresos, todas en Norteamérica: Bocadillos en octubre, Lácteos en noviembre y Frutas y verduras en diciembre. Si Copilot no las menciona, pregúntale por ellas.</li><li>Los ingresos proyectados del T4 suman 3,643,511 USD; con una caída del 10% quedan en 3,279,159.90 USD (364,351.10 USD menos).</li><li>La hoja «Caída de ventas» explica qué supuesto usó para los costos: fijos, variables o una mezcla.</li></ul></div>
+        </div>
+
+        <div class="lab-section plan-b">
+            <h2 class="lab-section-title">SI ALGO FALLA</h2>
+            <div class="lab-section-content"><p>Si no aparece el modo «Permitir edición», envía los mismos prompts en «Solo chat» y copia los resultados a una hoja nueva con el icono «Copiar» (<em>Copy</em>). Si el análisis avanzado no crea una hoja nueva, repite el prompt y agrega «con Python». Si Copilot propone convertir los datos en tabla, acepta: no cambia ninguna cifra.</p></div>
+        </div>
+
+        <div class="lab-section para-profundizar">
+            <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+            <div class="lab-section-content"><ul class="ref-list"><li class="ref-item"><a href="https://support.microsoft.com/es-es/word/welcome-to-copilot-in-word" target="_blank" rel="noopener">Bienvenido a Copilot en Word</a><span class="ref-meta">Para conocer qué puede hacer Copilot dentro de un documento de Word, la herramienta del laboratorio principal.</span></li><li class="ref-item"><a href="https://support.microsoft.com/es-es/excel/copilot/get-started-with-copilot-in-excel" target="_blank" rel="noopener">Introducción a Copilot en Excel</a><span class="ref-meta">Para dar los primeros pasos con Copilot en Excel, la herramienta del laboratorio opcional.</span></li><li class="ref-item"><a href="https://support.microsoft.com/es-es/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot" target="_blank" rel="noopener">Introducción a la escritura de prompts en Microsoft 365 Copilot</a><span class="ref-meta">Para escribir mejores prompts, como el que redactas tú en el laboratorio principal.</span></li></ul></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">FUENTE</h2>
+            <div class="lab-section-content">
+            <p class="fuente-credito">Adaptado de <strong>MS-4004</strong> · M01 · Ejecutivos,
+            Ejercicio 2, tarea 2: <a href="https://microsoftlearning.github.io/MS-4004-Empower-workforce-copilot-use-cases/Instructions/Labs/M01-empower-workforce-copilot-executives/06-Ex2-2-use-excel-perform-budget-analysis.html" target="_blank" rel="noopener">Use Copilot in Excel to perform budget forecast analysis</a>
+            (en inglés, 30 min en el original). Licencia MIT, ver <a href="../creditos.html">créditos</a>.</p></div>
+        </div>
+                </div>
+            </div>
+
+            <nav class="lab-nav" aria-label="Navegación entre laboratorios">
+                <a href="index.html" class="lab-nav-link">← Volver al bloque</a>
+                <div class="lab-nav-group">
+                    <a class="lab-nav-link prev" href="ejecutivos.html">← Anterior</a>
+                    <a class="lab-nav-link next" href="legal.html">Siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 1 - Perfil de calidad de mi conjunto de datos">
+    <title>Lab 4.1 - Perfil de calidad de mi conjunto de datos</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 4.1</div>
+                <h1 class="lab-title">Perfil de calidad de mi conjunto de datos</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Individual o en parejas</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Copilot en Excel (Microsoft 365)</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">20 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Tu equipo maneja una tabla de solicitudes, clientes o registros con datos capturados manualmente. Sospechas que tiene errores, pero no sabes cuáles ni cuántos.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Diagnosticar los problemas de calidad en un archivo real del equipo
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Abre tu archivo de Excel en OneDrive o SharePoint</li><li class="lab-step">Convierte el rango de datos en Tabla (Insertar > Tabla)</li><li class="lab-step">Elige el modo Solo chat para que Copilot analice sin cambiar el libro</li><li class="lab-step">Abre el panel de Copilot en Excel</li><li class="lab-step">Usa el prompt para pedir diagnóstico de calidad</li><li class="lab-step">Registra los problemas por columna en una lista</li>
+                        </ol>
+                    </div>
+                    
+                    
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Analiza la calidad de esta tabla e identifica: 1) Columnas con celdas vacías (calcula porcentaje de completitud), 2) Columnas con formatos inconsistentes (fechas, nombres, números), 3) Posibles valores duplicados en columnas que deberían ser únicas, 4) Valores que parecen atípicos o fuera de rango. Dame un resumen con ejemplos concretos de cada problema.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">No es posible analizar archivos de Excel directamente con Copilot Chat (Basic). ALTERNATIVA: exporta tu tabla a CSV, abre en un editor de texto, copia 50 filas de muestra y pégalas en Copilot Chat con el prompt: 'Analiza esta muestra de datos. Identifica: 1) Columnas con valores vacíos, 2) Formatos inconsistentes, 3) Posibles duplicados, 4) Valores atípicos. Dame un resumen con ejemplos.'</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Adaptado de prácticas de Data Quality Assessment • Licencia: Contenido educativo bajo CC BY 4.0</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Lista de problemas por columna con ejemplos específicos
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>Cada problema tiene: nombre de columna, tipo de problema y al menos un ejemplo concreto</li><li>Identificaste al menos 3 tipos diferentes de problemas de calidad</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://support.microsoft.com/en-us/excel/copilot/clean-up-your-data-with-copilot-in-excel" target="_blank" rel="noopener">Limpiar datos con Copilot en Excel</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://support.microsoft.com/en-us/excel/copilot/format-data-for-copilot-in-excel" target="_blank" rel="noopener">Formatear datos para Copilot en Excel</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://support.microsoft.com/en-us/excel/top-ten-ways-to-clean-your-data" target="_blank" rel="noopener">Top 10 formas de limpiar datos en Excel</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    
+                    <a href="lab-2.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

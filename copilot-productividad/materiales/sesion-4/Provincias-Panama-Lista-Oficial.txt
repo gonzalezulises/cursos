@@ -1,0 +1,19 @@
+Lista Oficial de Provincias de Panamá
+==========================================
+
+1. Panamá
+2. Coclé
+3. Colón
+4. Chiriquí
+5. Herrera
+6. Los Santos
+7. Veraguas
+8. Bocas del Toro
+9. Darién
+10. Panamá Oeste
+
+Notas:
+- Usar acentos correctos: Panamá (no Panama), Coclé (no Cocle), Chiriquí (no Chiriqui)
+- "Ciudad de Panamá" se normaliza a "Panamá"
+- Capitales de provincias (David, Chitré, Santiago, etc.) se normalizan a la provincia correspondiente
+- Abreviaturas (Pma., Pto., etc.) no son válidas en la lista oficial

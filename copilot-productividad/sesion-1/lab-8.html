@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 8 - Oportunidades de mejora y automatización">
+    <title>Lab 1.8 - Oportunidades de mejora y automatización</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 1.8</div>
+                <h1 class="lab-title">Oportunidades de mejora y automatización</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Equipo completo</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Copilot Chat</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">20 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Ahora que el proceso está documentado, puedes identificar mejoras rápidas: pasos que se pueden automatizar, consolidar o eliminar.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Identificar mejoras rápidas sobre el proceso documentado y priorizar una para implementar.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Abre Microsoft Copilot (https://copilot.cloud.microsoft, inicia sesión con tu cuenta institucional). Con licencia Premium, referencia el procedimiento completo con /; sin licencia, súbelo o pega su texto.</li><li class="lab-step">Aplica el prompt de oportunidades de automatización (abajo). Copilot listará pasos que podrían automatizarse o mejorarse.</li><li class="lab-step">Revisa la lista con el equipo. Clasifica cada oportunidad por impacto (alto, medio, bajo) y facilidad (fácil, media, difícil).</li><li class="lab-step">Elige una mejora rápida (alto impacto y fácil o media facilidad) que el equipo pueda implementar en los próximos 30 días.</li><li class="lab-step">Define el siguiente paso para esa mejora: quién es el responsable, cuándo se hará y qué riesgo tiene (qué puede salir mal).</li><li class="lab-step">Documenta la tabla de oportunidades y la mejora priorizada en un archivo de Excel o Word.</li><li class="lab-step">Guarda como 'Oportunidades_[PROCESO].xlsx'.</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-1/practica/Lab1.8-Ejemplo-Oportunidades.txt" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Lab1.8-Ejemplo-Oportunidades.txt</div>
+                    <div class="download-desc">Ejemplo de análisis de oportunidades de mejora y automatización</div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+                <div class="prompt-card">
+                    <div class="prompt-card-header">
+                        <span class="prompt-label">Prompt</span>
+                    </div>
+                    
+                    <div class="prompt-variants-note">
+                        <strong>Diferencia de licencias:</strong> Este prompt usa referencias a archivos con <code>/</code>, que solo funcionan en Microsoft 365 Copilot (Premium). Si usas Copilot Chat (Basic), pega el contenido del archivo directamente en el prompt o súbelo si la opción está disponible.
+                    </div>
+                    <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Reemplaza [PROCEDIMIENTO] con el nombre del procedimiento que redactó tu equipo en el Lab 1.7 (por ejemplo: 'Procedimiento_Capacitacion_Externa.docx'). Con Microsoft 365 Copilot escribe '/' y selecciónalo de la lista; con Copilot Chat (Basic), pega el texto del procedimiento en el lugar de [PROCEDIMIENTO]. Si no lo tienes, usa 'Borrador-Proceso-Ejemplo.docx' del Lab 1.4.</div>
+                    <div class="prompt-variant">
+                        <div class="prompt-variant-header">
+                            Con licencia Microsoft 365 Copilot (Premium)
+                            <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                        </div>
+                        <div class="prompt-content">Analiza el procedimiento en /<span class="prompt-variables">[PROCEDIMIENTO]</span> e identifica oportunidades de automatización o mejora. Para cada paso del proceso, indica: 1) Si se puede automatizar (total o parcialmente) y con qué herramienta (Power Automate, formulario de SharePoint, macros de Excel, etc.); 2) Si se puede consolidar con otro paso para ahorrar tiempo; 3) Si hay riesgo de error manual que una automatización reduciría. Presenta las oportunidades en una tabla con columnas: Paso, Oportunidad, Tipo de automatización, Impacto estimado, Riesgo de no automatizar.</div>
+                    </div>
+                    <div class="prompt-variant">
+                        <div class="prompt-variant-header">
+                            Sin licencia: Copilot Chat (Basic)
+                            <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                        </div>
+                        <div class="prompt-content">Analiza el procedimiento en <span class="prompt-variables">[PROCEDIMIENTO]</span> (que pegaste) e identifica oportunidades de automatización o mejora. Para cada paso del proceso, indica: 1) Si se puede automatizar (total o parcialmente) y con qué herramienta (Power Automate, formulario de SharePoint, macros de Excel, etc.); 2) Si se puede consolidar con otro paso para ahorrar tiempo; 3) Si hay riesgo de error manual que una automatización reduciría. Presenta las oportunidades en una tabla con columnas: Paso, Oportunidad, Tipo de automatización, Impacto estimado, Riesgo de no automatizar.</div>
+                    </div>
+                    
+                    <div class="prompt-attribution">Fuente: Adaptado de pnp/copilot-prompts m365-detect-hidden-automation-business • Licencia: MIT</div>
+                </div>
+                
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Tabla de oportunidades de mejora con una mejora priorizada, su responsable, plazo y riesgo identificado.
+                        </div>
+                        
+                        
+        <div class="lab-success">
+            <div class="lab-success-title">ESTÁ BIEN SI</div>
+            <div class="lab-success-content">La mejora elegida tiene responsable asignado, un plazo definido (dentro de los próximos 30 días) y el equipo identificó al menos un riesgo de implementarla (qué puede salir mal).</div>
+        </div>
+        
+                        
+        <div class="lab-warning">
+            <div class="lab-warning-title">OJO CON ESTO</div>
+            <div class="lab-warning-content">No todas las automatizaciones valen la pena. Si un paso ocurre una vez al mes y toma 5 minutos, automatizarlo puede costar más tiempo del que ahorra. Prioriza lo que tiene alto impacto.</div>
+        </div>
+        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content">El equipo puede explicar en una frase por qué eligieron esa mejora y no otra, y quién es el responsable de darle seguimiento.</div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://github.com/pnp/copilot-prompts/tree/main/samples/prompts/m365-detect-hidden-automation-business" target="_blank" rel="noopener">pnp m365-detect-hidden-automation-business</a>
+                        <span class="ref-meta">inglés • MIT, con atribución</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://github.com/pnp/copilot-prompts/tree/main/samples/prompts/m365-ai-automation-opportunity-finder" target="_blank" rel="noopener">pnp m365-ai-automation-opportunity-finder</a>
+                        <span class="ref-meta">inglés • MIT, con atribución</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://adoption.microsoft.com/es-es/scenario-library/" target="_blank" rel="noopener">Biblioteca de escenarios de Microsoft Adoption</a>
+                        <span class="ref-meta">español • Solo enlace</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-7.html" class="lab-nav-link">← Lab anterior</a>
+                    
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

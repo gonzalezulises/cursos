@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sesión 5: Copilot como asistente estratégico para análisis, decisiones y resolución de problemas">
+    <title>Sesión 5 - Copilot como asistente estratégico para análisis, decisiones y resolución de problemas</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/hub.css?v=038f73bffb">
+    <style>
+        .session-page {
+            min-height: 100vh;
+            background: var(--bg-dark);
+            color: var(--text-dark-primary);
+            padding: var(--space-12) var(--space-6);
+        }
+        .session-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            color: var(--accent-cyan);
+            text-decoration: none;
+            margin-bottom: var(--space-8);
+            font-weight: var(--font-semibold);
+        }
+        .back-link:hover {
+            color: var(--text-dark-primary);
+        }
+        .session-hero {
+            margin-bottom: var(--space-12);
+        }
+        .session-hero h1 {
+            font-size: 3rem;
+            font-weight: var(--font-extrabold);
+            margin-bottom: var(--space-4);
+            line-height: 1.2;
+        }
+        .session-hero .highlight {
+            color: var(--accent-cyan);
+        }
+        .session-date-large {
+            font-size: 1.25rem;
+            color: var(--text-dark-secondary);
+            margin-bottom: var(--space-3);
+        }
+        .session-objective-large {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: var(--text-dark-secondary);
+            margin-top: var(--space-6);
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: var(--font-bold);
+            margin-bottom: var(--space-6);
+            color: var(--text-dark-primary);
+        }
+        .labs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--space-6);
+            margin-bottom: var(--space-12);
+        }
+        .lab-card {
+            background: var(--bg-dark-surface);
+            border: 1px solid var(--bg-dark-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            gap: var(--space-4);
+            transition: all var(--transition-base);
+        }
+        .lab-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 8px 24px rgba(79, 191, 139, 0.15);
+        }
+        .lab-number {
+            font-size: 2.5rem;
+            font-weight: var(--font-black);
+            color: var(--accent-cyan);
+            font-family: var(--font-mono);
+            min-width: 60px;
+        }
+        .lab-info h3 {
+            font-size: 1.125rem;
+            font-weight: var(--font-bold);
+            margin-bottom: var(--space-2);
+            color: var(--text-dark-primary);
+        }
+        .lab-info p {
+            font-size: 0.9375rem;
+            color: var(--text-dark-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--space-3);
+        }
+        .lab-duration {
+            font-size: 0.875rem;
+            color: var(--text-dark-tertiary);
+        }
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-4);
+            margin-top: var(--space-8);
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-4) var(--space-8);
+            background: var(--accent-text);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            font-weight: var(--font-semibold);
+            font-size: 1.125rem;
+            transition: all var(--transition-base);
+        }
+        .btn-primary:hover {
+            background: var(--accent-text-hover);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-4) var(--space-8);
+            background: transparent;
+            border: 2px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            font-weight: var(--font-semibold);
+            font-size: 1.125rem;
+            transition: all var(--transition-base);
+        }
+        .btn-secondary:hover {
+            background: rgba(79, 191, 139, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="session-page">
+        <div class="session-container">
+            <a href="../" class="back-link">← Volver al inicio</a>
+            
+            <div class="session-hero">
+                <h1>Sesión 5<br><span class="highlight">Copilot como asistente estratégico para análisis, decisiones y resolución de problemas</span></h1>
+                <p class="session-date-large"><svg class="icon icon-calendar" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> 1 de diciembre de 2026</p>
+                <p class="session-objective-large"><strong>Objetivo:</strong> Usar Copilot para análisis de causa raíz, generación de alternativas y toma de decisiones con matriz ponderada.</p>
+                
+                <div class="action-buttons">
+                    <a href="magistral.html" class="btn-primary">Ver Presentación Magistral</a>
+                    <a href="#labs" class="btn-secondary">Ir a Laboratorios</a>
+                </div>
+            </div>
+            
+            <h2 class="section-title" id="labs">Laboratorios Prácticos</h2>
+            <div class="labs-grid">
+                
+        <a href="lab-1.html" class="lab-card">
+            <div class="lab-number">1</div>
+            <div class="lab-info">
+                <h3>Definición y enunciado del problema</h3>
+                <p>Enunciar un problema real de forma clara, medible y sin incluir la solución</p>
+                <span class="lab-duration"><svg class="icon icon-timer" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg> 20 min</span>
+            </div>
+        </a>
+        
+        <a href="lab-2.html" class="lab-card">
+            <div class="lab-number">2</div>
+            <div class="lab-info">
+                <h3>Causa raíz con 5 porqués e Ishikawa</h3>
+                <p>Identificar causas probables usando 5 porqués y diagrama de Ishikawa</p>
+                <span class="lab-duration"><svg class="icon icon-timer" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg> 25 min</span>
+            </div>
+        </a>
+        
+        <a href="lab-3.html" class="lab-card">
+            <div class="lab-number">3</div>
+            <div class="lab-info">
+                <h3>Evidencia con análisis de datos</h3>
+                <p>Respaldar el análisis con datos propios usando Copilot en Excel</p>
+                <span class="lab-duration"><svg class="icon icon-timer" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg> 25 min</span>
+            </div>
+        </a>
+        
+        <a href="lab-4.html" class="lab-card">
+            <div class="lab-number">4</div>
+            <div class="lab-info">
+                <h3>Generación de alternativas</h3>
+                <p>Ampliar el abanico de opciones antes de evaluar</p>
+                <span class="lab-duration"><svg class="icon icon-timer" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg> 20 min</span>
+            </div>
+        </a>
+        
+        <a href="lab-5.html" class="lab-card">
+            <div class="lab-number">5</div>
+            <div class="lab-info">
+                <h3>Matriz de decisión ponderada</h3>
+                <p>Comparar alternativas con criterios explícitos y pesos</p>
+                <span class="lab-duration"><svg class="icon icon-timer" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg> 25 min</span>
+            </div>
+        </a>
+        
+        <a href="lab-6.html" class="lab-card">
+            <div class="lab-number">6</div>
+            <div class="lab-info">
+                <h3>Pre-mortem y abogado del diablo</h3>
+                <p>Identificar riesgos antes de implementar la solución</p>
+                <span class="lab-duration"><svg class="icon icon-timer" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg> 20 min</span>
+            </div>
+        </a>
+        
+        <a href="lab-7.html" class="lab-card">
+            <div class="lab-number">7</div>
+            <div class="lab-info">
+                <h3>Agente sparring personal</h3>
+                <p>Crear un asistente de pensamiento reutilizable con Agent Builder</p>
+                <span class="lab-duration"><svg class="icon icon-timer" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg> 25 min</span>
+            </div>
+        </a>
+        
+        <a href="lab-8.html" class="lab-card">
+            <div class="lab-number">8</div>
+            <div class="lab-info">
+                <h3>Memo de decisión ejecutivo</h3>
+                <p>Documentar la decisión en memo de una página con supuestos a validar</p>
+                <span class="lab-duration"><svg class="icon icon-timer" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg> 20 min</span>
+            </div>
+        </a>
+        
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloque 1 · Dirección y gobierno</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=905a7b07c4">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/deck.css?v=b8cda16cbf">
+    <link rel="stylesheet" href="../static/css/deck-jornada.css?v=279889868d">
+    <script>
+        // En un teléfono, la versión de lectura; las láminas solo si se piden con ?modo=presentacion
+        if (window.matchMedia('(max-width: 700px)').matches && new URLSearchParams(location.search).get('modo') !== 'presentacion') {
+            location.replace('presentacion-lectura.html');
+        }
+    </script>
+    <script src="../static/js/deck-stage.js?v=54b016a67b"></script>
+</head>
+<body class="deck-body">
+    <deck-stage width="1920" height="1080" home-href="index.html" reading-href="presentacion-lectura.html">
+        <div class="slide slide-portada" id="slide-1">
+                <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+                <h1 class="portada-titulo">Bloque 1 · Dirección y gobierno</h1>
+                <div class="portada-subtitulo">Ejecutivos · Legal</div>
+                <div class="portada-metadata">8:20 a. m. a 9:20 a. m. · 60 minutos · Potencia a tu equipo con Microsoft Copilot</div>
+            </div>
+<div class="slide slide-objetivo" id="slide-2">
+                <h2>Objetivo del bloque</h2>
+                <p class="objetivo-texto">Convertir datos de ventas y un contrato extenso en documentos breves que sostienen una decisión de la dirección.</p>
+                <ul class="objetivo-lista"><li>Ejecutivos: Informe ejecutivo en Word a partir de datos de ventas</li><li>Legal: Resumen ejecutivo de un contrato de proveedor en Word</li></ul>
+            </div>
+<div class="slide slide-agenda" id="slide-3">
+                <h2>Cómo usamos los 60 minutos</h2>
+                <div class="agenda-lista" style="--agenda-rows: 3">
+                    <div class="agenda-item">
+                        <span class="agenda-tiempo">0-5 min</span>
+                        <span class="agenda-actividad">Conexión, caso y demostración de la primera área</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        <span class="agenda-tiempo">5-30 min</span>
+                        <span class="agenda-actividad">Laboratorio de la primera área</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        <span class="agenda-tiempo">30-33 min</span>
+                        <span class="agenda-actividad">Caso y demostración de la segunda área</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        <span class="agenda-tiempo">33-58 min</span>
+                        <span class="agenda-actividad">Laboratorio de la segunda área</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        <span class="agenda-tiempo">58-60 min</span>
+                        <span class="agenda-actividad">Cierre del bloque: qué se lleva cada área</span>
+                    </div>
+                </div>
+            </div>
+<div class="slide slide-pregunta" id="slide-4">
+                <h2>Antes de empezar</h2>
+                
+                <div style="font-size:22px;line-height:1.4"><p class="objetivo-texto">¿Cuánto tiempo te tomó el último informe que preparaste para la gerencia, y cuánto de ese tiempo se fue en buscar y ordenar información?</p><p>Piénsalo 30 segundos y compártelo con quien tienes al lado.</p></div>
+            </div>
+<div class="slide slide-divisor" id="slide-5">
+                <div class="divisor-num">01</div>
+                
+                <h1 class="divisor-titulo">Ejecutivos: Informe ejecutivo en Word a partir de datos de ventas</h1>
+            </div>
+<div class="slide slide-contenido" id="slide-6">
+                <h2>El caso</h2>
+                <p>Cerró el tercer trimestre y el equipo de alta dirección espera un informe breve: cómo le fue a Northwind Traders, qué impulsó los resultados y dónde hay que ajustar. Tienes las ventas en una hoja de cálculo, pero no el tiempo para armar el informe desde cero.</p>
+                <ul><li>Tu rol: dirección de operaciones (COO) de Northwind Traders.</li></ul>
+            <div class="demo-downloads"><strong>Los datos del caso</strong><div class="download-list"><div class="download-item"><a href="../materiales/ejecutivos/Ventas_T3_Northwind.xlsx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">Ventas_T3_Northwind.xlsx</span></a></div></div></div></div>
+<div class="slide slide-demo" id="slide-7" data-timer-min="2">
+                <h2>Demo: De la hoja de ventas al informe ejecutivo con un solo prompt</h2>
+                <div class="demo-duracion">2 minutos</div>
+                <div class="demo-setup"><strong>Herramienta:</strong> Word para la web + Microsoft 365 Copilot</div>
+                
+                <div class="demo-prompt"><strong>Prompt:</strong> Como responsable de operaciones (COO) de Northwind Traders, necesito que crees un informe estratégico para nuestro equipo de alta dirección basado en los datos de desempeño de ventas del tercer trimestre (T3) de la empresa, que están en el archivo adjunto Ventas_T3_Northwind.xlsx. Este archivo contiene datos detallados de ventas de nuestro T3 de este año, junto con los porcentajes de crecimiento interanual de los ingresos y la utilidad del T3 por categoría y región. Crea en Word un informe ejecutivo profesional que resuma las tendencias de ventas del T3 y destaque las oportunidades emergentes y los riesgos potenciales. El informe debe incluir un resumen ejecutivo, una lista con viñetas de hallazgos clave (incluidas las categorías y regiones con mejor desempeño, las áreas cuyo desempeño cae y las oportunidades emergentes) y un análisis interanual claro (con gráficos) del crecimiento de los ingresos y la utilidad por categoría y región.</div>
+                
+                
+                
+                <div class="demo-resultado">
+                    <strong>Pasos de la demo:</strong>
+                    <ol><li>Adjunta Ventas_T3_Northwind.xlsx con «+» &gt; «Adjuntar archivos en la nube» (<em>Attach cloud files</em>).</li><li>Pega el prompt modelo y señala en voz alta sus 4 elementos: objetivo, contexto, fuentes y expectativas.</li><li>Mientras Copilot escribe, muestra en la hoja «Resumen_Interanual» la fila de Bebidas en Norteamérica: +61.84% en ingresos.</li><li>Cuando termine, busca esa cifra en el informe y compárala en pantalla con la hoja.</li><li>Cambia el selector a «Solo chat» (<em>Chat only</em>) y explica la diferencia: Copilot responde en el panel y no toca el documento.</li></ol>
+                </div>
+                
+            </div>
+<div class="slide slide-contenido" id="slide-8">
+                <h2>Tu turno: 25 minutos</h2>
+                <p>Generar con Copilot en Word un informe ejecutivo del T3 con resumen, hallazgos clave, análisis interanual con gráficos y recomendaciones para el T4, comprobar dos cifras contra el archivo y preparar las 10 preguntas que probablemente te hará la dirección.</p>
+                
+            <div class="demo-downloads"><strong>Archivos del laboratorio</strong><div class="download-list"><div class="download-item"><a href="../materiales/ejecutivos/Ventas_T3_Northwind.xlsx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">Ventas_T3_Northwind.xlsx</span></a></div></div></div><div class="slide-ctas"><a class="slide-cta" href="ejecutivos.html">Abrir el laboratorio con los pasos y prompts →</a><a class="slide-cta" href="ejecutivos-opcional.html">Si terminas antes: Pronóstico presupuestario del T4 con Copilot en Excel →</a></div></div>
+<div class="slide slide-contenido" id="slide-9">
+                <h2>Si terminas antes: Pronóstico presupuestario del T4 con Copilot en Excel</h2>
+                <p>Obtener con Copilot en Excel un análisis del pronóstico del T4 con áreas de gasto excesivo y oportunidades de ahorro, una hoja de análisis avanzado y un escenario de caída de ventas del 10% con su efecto en el flujo de caja.</p>
+                <ul><li>Ejercicio opcional · 25 minutos · Excel para la web + Microsoft 365 Copilot</li></ul>
+            <div class="demo-downloads"><strong>Archivos del ejercicio opcional</strong><div class="download-list"><div class="download-item"><a href="../materiales/ejecutivos/Pronostico_Presupuesto_T4_Northwind.xlsx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">Pronostico_Presupuesto_T4_Northwind.xlsx</span></a></div></div></div><div class="slide-ctas"><a class="slide-cta" href="ejecutivos-opcional.html">Abrir el ejercicio opcional con los pasos y prompts →</a></div></div>
+<div class="slide slide-divisor" id="slide-10">
+                <div class="divisor-num">02</div>
+                
+                <h1 class="divisor-titulo">Legal: Resumen ejecutivo de un contrato de proveedor en Word</h1>
+            </div>
+<div class="slide slide-contenido" id="slide-11">
+                <h2>El caso</h2>
+                <p>Boulder Innovations quiere que VanArsdel, Ltd. le suministre materiales para su nueva línea de carros de juguete a control remoto. Llegó el contrato y la alta dirección necesita hoy un resumen claro de pagos, terminación, responsabilidad y ley aplicable para decidir si sigue adelante. No tienes tiempo para resumirlo a mano y, aun así, no puedes pasar por alto ninguna cláusula de riesgo.</p>
+                <ul><li>Tu rol: asesoría jurídica interna de Boulder Innovations.</li></ul>
+            <div class="demo-downloads"><strong>Los datos del caso</strong><div class="download-list"><div class="download-item"><a href="../materiales/legal/Contrato_Suministro_Boulder_VanArsdel.docx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">Contrato_Suministro_Boulder_VanArsdel.docx</span></a></div></div></div></div>
+<div class="slide slide-demo" id="slide-12" data-timer-min="2">
+                <h2>Demo: Del contrato al resumen ejecutivo, con las alertas en rojo</h2>
+                <div class="demo-duracion">2 minutos</div>
+                <div class="demo-setup"><strong>Herramienta:</strong> Word para la web + Microsoft 365 Copilot</div>
+                
+                <div class="demo-prompt"><strong>Prompt:</strong> Como integrante del equipo legal de Boulder Innovations, necesito un resumen ejecutivo del contrato adjunto Contrato_Suministro_Boulder_VanArsdel.docx para que la alta dirección decida si avanza con VanArsdel, Ltd. como proveedor de materiales para nuestra nueva línea de carros de juguete a control remoto. Crea un documento titulado «Contrato de suministro de VanArsdel: resumen ejecutivo» con estas secciones: vigencia y renovación; terminación; condiciones de pago; responsabilidad e indemnización; manejo de datos (privacidad, retención y notificación de brechas de seguridad); ley aplicable; y resolución de disputas. Agrega una sección «Alertas y desviaciones» en letra roja que destaque las cláusulas inusuales o señales de alerta de las secciones de indemnización y terminación. Cierra el documento con una sección breve «Riesgos clave y desviaciones». Si el contrato no trata alguno de estos temas, dilo expresamente en lugar de suponer su contenido.</div>
+                
+                
+                
+                <div class="demo-resultado">
+                    <strong>Pasos de la demo:</strong>
+                    <ol><li>Adjunta el contrato con «+» &gt; «Adjuntar archivos en la nube» (<em>Attach cloud files</em>).</li><li>Pega el prompt modelo y señala sus 4 elementos; subraya la última frase, que le pide a Copilot no suponer lo que el contrato no dice.</li><li>Cuando termine, recorre la sección «Alertas y desviaciones» en rojo.</li><li>Abre la cláusula 6.2 del contrato en la otra pestaña y muestra que la indemnización solo obliga al Proveedor.</li><li>Busca «Manejo de datos» en el resumen y muestra que dice que el contrato no lo trata.</li></ol>
+                </div>
+                
+            </div>
+<div class="slide slide-contenido" id="slide-13">
+                <h2>Tu turno: 25 minutos</h2>
+                <p>Producir con Copilot en Word un resumen ejecutivo del contrato con las siete secciones que pide la dirección, las alertas en rojo, una comparación de las condiciones de pago y una tabla de responsabilidades, y comprobar cada alerta contra la cláusula que la origina.</p>
+                
+            <div class="demo-downloads"><strong>Archivos del laboratorio</strong><div class="download-list"><div class="download-item"><a href="../materiales/legal/Contrato_Suministro_Boulder_VanArsdel.docx" download class="download-button"><span class="download-icon">📥</span><span class="download-text">Contrato_Suministro_Boulder_VanArsdel.docx</span></a></div></div></div><div class="slide-ctas"><a class="slide-cta" href="legal.html">Abrir el laboratorio con los pasos y prompts →</a><a class="slide-cta" href="legal-opcional.html">Si terminas antes: Informe de riesgos regulatorios para una auditoría de privacidad →</a></div></div>
+<div class="slide slide-contenido" id="slide-14">
+                <h2>Si terminas antes: Informe de riesgos regulatorios para una auditoría de privacidad</h2>
+                <p>Obtener con Investigador un informe de riesgos de una a dos páginas, en lenguaje sencillo, sobre lo que priorizan los reguladores bajo la CCPA y la CPRA, con una tabla de riesgos y acciones y cinco acciones inmediatas, guardado como documento de Word en tu OneDrive.</p>
+                <ul><li>Ejercicio opcional · 25 minutos · Microsoft 365 Copilot, agente Investigador (<em>Researcher</em>)</li><li>No necesita archivos para empezar.</li></ul>
+            <div class="slide-ctas"><a class="slide-cta" href="legal-opcional.html">Abrir el ejercicio opcional con los pasos y prompts →</a></div></div>
+<div class="slide slide-sintesis" id="slide-15">
+                <h2>Qué se lleva cada área</h2>
+                <ul class="sintesis-lista"><li>Ejecutivos: Un prompt con objetivo, contexto, fuentes y expectativas convierte datos crudos en un borrador ejecutivo en minutos; tu trabajo pasa a ser verificar y decidir.</li><li>Legal: Copilot resume un contrato en minutos, pero cada alerta se valida contra la cláusula que la origina: lo que el contrato no dice, Copilot no debe inventarlo.</li></ul>
+                <div class="mensaje-final">Copilot redacta el primer borrador; tú decides qué entra y verificas cada cifra contra la fuente.</div>
+            </div>
+<div class="slide slide-anticipo" id="slide-16">
+                <h2>Lo que sigue</h2>
+                <div class="anticipo-fecha">Bloque 2 · Finanzas y operaciones</div>
+                <ul class="anticipo-temas"><li>Finanzas · Operaciones</li></ul>
+            </div>
+    </deck-stage>
+    <script>
+        // Sin menú de miniaturas hasta 900 px, también al girar la pantalla o cambiar el ancho
+        (function () {
+            const narrow = window.matchMedia('(max-width: 900px)');
+            const deck = document.querySelector('deck-stage');
+            const apply = () => deck.toggleAttribute('no-rail', narrow.matches);
+            apply();
+            narrow.addEventListener('change', apply);
+        })();
+    </script>
+
+    <script type="application/json" id="speaker-notes">{}</script>
+
+    <script>
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            const deck = document.querySelector('deck-stage');
+            if (!deck) return;
+            
+            const currentSlide = parseInt(window.location.hash.slice(1)) || 1;
+            const totalSlides = deck.querySelectorAll('.slide').length;
+            
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                const nextSlide = Math.min(currentSlide + 1, totalSlides);
+                window.location.hash = nextSlide;
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                const prevSlide = Math.max(currentSlide - 1, 1);
+                window.location.hash = prevSlide;
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                window.location.hash = 1;
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                window.location.hash = totalSlides;
+            }
+        });
+
+        // Initialize to slide 1 if no hash
+        if (!window.location.hash) {
+            window.location.hash = '1';
+        }
+    </script>
+</body>
+</html>

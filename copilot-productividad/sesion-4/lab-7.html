@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 7 - De texto no estructurado a tabla">
+    <title>Lab 4.7 - De texto no estructurado a tabla</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 4.7</div>
+                <h1 class="lab-title">De texto no estructurado a tabla</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Individual</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Copilot Chat (funciona igual con licencia Microsoft 365 Copilot (Premium) o sin licencia)</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">25 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Recibes solicitudes por correo en texto libre. Cada correo tiene información desordenada. Necesitas extraer datos a una tabla con columnas estándar.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Convertir correos o notas en tabla estructurada con Copilot Chat
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Reúne 10 correos o notas con solicitudes o información similar</li><li class="lab-step">Define las columnas que necesitas extraer (Fecha, Solicitante, Tipo, Monto, etc.)</li><li class="lab-step">Copia el texto de los 10 correos</li><li class="lab-step">Pega en Copilot Chat con el prompt</li><li class="lab-step">Copilot genera una tabla estructurada</li><li class="lab-step">Copia la tabla a Excel y valida que la información es correcta</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-4/Correos-Solicitudes-Ficticios.txt" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Correos-Solicitudes-Ficticios.txt</div>
+                    <div class="download-desc">10 correos ficticios con solicitudes en texto libre</div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Nota:</strong> Este prompt funciona igual en Microsoft 365 Copilot y en Copilot Chat (Basic).
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Reemplaza [PEGA AQUÍ LOS 10 CORREOS] con el texto completo del archivo descargable 'Correos-Solicitudes-Ficticios.txt'.</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Prompt (funciona en ambas versiones)
+                    <button class="btn-copiar" aria-label="Copiar prompt (funciona en ambas versiones)">COPIAR</button>
+                </div>
+                <div class="prompt-content">Convierte estos 10 correos de solicitud en una tabla con 6 columnas: Fecha (dd/mm/aaaa), Solicitante (nombre completo), Tipo (Suministros / Servicios / Equipos), Prioridad (Alta / Media / Baja), Monto estimado (número o 'sin dato'), Estado (Pendiente / En proceso / Aprobada / Rechazada). Si una información no está en el correo, marca como 'sin dato'. NO inventes información. Presenta solo la tabla en formato que pueda copiar a Excel.
+
+[PEGA AQUÍ LOS 10 CORREOS]</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Adaptado de pnp/copilot-prompts: m365-information-format • Licencia: MIT (repositorio fuente)</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Tabla en Excel con 10 filas (una por correo) y 6 columnas, con información extraída correctamente
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>La tabla tiene 10 filas y 6 columnas</li><li>Campos sin información están marcados 'sin dato' (Copilot NO inventó datos)</li><li>Al menos 8 de 10 filas tienen la fecha, solicitante y tipo correctamente extraídos</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://support.microsoft.com/es-es/excel/copilot/get-started-with-copilot-in-excel" target="_blank" rel="noopener">Introducción a Copilot en Excel (Español)</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://support.microsoft.com/es-es/office/preguntas-m%C3%A1s-frecuentes-sobre-copilot-en-excel-7a13758f-d61e-4a56-8440-f2c9a07802ec" target="_blank" rel="noopener">Preguntas frecuentes sobre Copilot en Excel</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-6.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-8.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

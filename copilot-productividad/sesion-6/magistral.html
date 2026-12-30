@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificación y protección de información con etiquetas de sensibilidad - Sesión 6</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/deck.css?v=a516e6e5c9">
+    <script src="../static/js/deck-stage.js?v=1e0274305c"></script>
+    <script src="../static/js/deck-anim.js?v=5e93c843a2" defer></script>
+</head>
+<body class="deck-body">
+    <deck-stage width="1920" height="1080" home-href="../">
+        <div class="slide slide-portada" id="slide-1">
+                <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+                <h1 class="portada-titulo">Clasificación y protección de información con etiquetas de sensibilidad</h1>
+                <div class="portada-subtitulo">Sesión 6 • Transforma tu productividad con IA</div>
+                <div class="portada-metadata">15 de diciembre de 2026 • 1:30 PM • Ulises González</div>
+            </div>
+<div class="slide slide-objetivo" id="slide-2">
+                <h2><span class="w" style="--w:0">Objetivo</span> <span class="w" style="--w:1">de</span> <span class="w" style="--w:2">esta</span> <span class="w" style="--w:3">sesión</span></h2>
+                <p class="objetivo-texto">Al finalizar, sabrás decidir qué nivel lleva un documento y usar Copilot para revisarlo antes de compartirlo.</p>
+                <ul class="objetivo-lista"><li>Aplicar la política de clasificación con Copilot</li><li>Detectar datos sensibles en documentos y tablas</li><li>Preparar versiones para publicar o compartir</li><li>Revisar etiquetas y compartidos de una biblioteca</li><li>Saber qué etiqueta lleva lo que crea Copilot</li><li>Distinguir qué hace Copilot, qué hace la etiqueta y qué decides tú</li></ul>
+            </div>
+<div class="slide slide-agenda" id="slide-3">
+                <h2><span class="w" style="--w:0">Agenda</span></h2>
+                <div class="agenda-lista" style="--agenda-rows: 9">
+                    <div class="agenda-item">
+                        
+                        <span class="agenda-actividad">Apertura</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        
+                        <span class="agenda-actividad">Conceptos</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        
+                        <span class="agenda-actividad">¿Qué herramienta uso?</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 1: Guía de la política</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 2: ¿Qué nivel?</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 3: Datos sensibles</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 4: Versión pública</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 5: Responder sin filtrar</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 6: Revisar una biblioteca</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 7: Compartido de más</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 8: Tabla para compartir</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 9: Lo que crea Copilot</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 10: Mezclar fuentes</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 11: Presentación del acta</span>
+                    </div>
+                
+                    <div class="agenda-item agenda-demo">
+                        
+                        <span class="agenda-actividad">Demo 12: Clasificar un lote</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        
+                        <span class="agenda-actividad">Copilot y la protección</span>
+                    </div>
+                
+                    <div class="agenda-item">
+                        
+                        <span class="agenda-actividad">Cierre</span>
+                    </div>
+                </div>
+            </div>
+<div class="slide slide-divisor" id="slide-4">
+                <div class="divisor-num">01</div>
+                
+                <h1 class="divisor-titulo">Conceptos clave</h1>
+                
+            </div>
+<div class="slide slide-lista" id="slide-5">
+                
+                <h2><span class="w" style="--w:0">¿Por</span> <span class="w" style="--w:1">qué</span> <span class="w" style="--w:2">clasificar</span> <span class="w" style="--w:3">la</span> <span class="w" style="--w:4">información?</span></h2>
+                <ul class="lista-grande"><li class="step">Una filtración daña a personas y a la institución</li><li class="step">Hay obligaciones legales: datos personales y acuerdos de confidencialidad</li><li class="step">El nivel dice quién puede leer, editar y compartir</li><li class="step">Copilot usa lo que tú puedes abrir: lo mal compartido aparece en sus respuestas</li></ul>
+            </div>
+<div class="slide slide-tarjetas" id="slide-6">
+                <h2><span class="w" style="--w:0">¿Qué</span> <span class="w" style="--w:1">es</span> <span class="w" style="--w:2">una</span> <span class="w" style="--w:3">etiqueta</span> <span class="w" style="--w:4">de</span> <span class="w" style="--w:5">confidencialidad?</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>Una marca en el archivo</h3><p>Viaja con el documento o correo, donde se guarde</p></div><div class="tarjeta" style="--i:1"><h3>Marcas visibles</h3><p>Encabezado, pie de página o marca de agua</p></div><div class="tarjeta" style="--i:2"><h3>Protección opcional</h3><p>Cifrado y permisos: quién lee, copia o imprime</p></div></div>
+                <p class="slide-nota">En español se llama etiqueta de confidencialidad; en inglés, sensitivity label.</p>
+            </div>
+<div class="slide slide-lista" id="slide-7">
+                <div class="slide-kicker">Anexo 1 · Política de clasificación (ficticia)</div>
+                <h2><span class="w" style="--w:0">Ejemplo:</span> <span class="w" style="--w:1">los</span> <span class="w" style="--w:2">cuatro</span> <span class="w" style="--w:3">niveles</span> <span class="w" style="--w:4">de</span> <span class="w" style="--w:5">la</span> <span class="w" style="--w:6">Fundación Ejemplo</span></h2>
+                <ul class="lista-grande"><li class="step"><strong>Público:</strong> aprobado para publicar (bases, comunicados)</li><li class="step"><strong>Interno:</strong> trabajo del personal (borradores, calendarios)</li><li class="step"><strong>Confidencial:</strong> evaluaciones, presupuestos no aprobados, resultados sin publicar</li><li class="step"><strong>Altamente confidencial:</strong> cédulas, cuentas, salud, menores</li></ul>
+            </div>
+<div class="slide slide-tarjetas" id="slide-8">
+                <h2><span class="w" style="--w:0">¿Quién</span> <span class="w" style="--w:1">configura</span> <span class="w" style="--w:2">y</span> <span class="w" style="--w:3">quién</span> <span class="w" style="--w:4">aplica?</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>Administración de Purview</h3><p>Crea las etiquetas, sus marcas y su cifrado, y las publica a usuarios</p></div><div class="tarjeta" style="--i:1"><h3>Tú</h3><p>Aplicas la etiqueta correcta a lo que creas o modificas</p></div><div class="tarjeta" style="--i:2"><h3>El sistema</h3><p>Puede recomendar o aplicar una etiqueta si detecta contenido sensible</p></div></div>
+                
+            </div>
+<div class="slide slide-lista" id="slide-9">
+                
+                <h2><span class="w" style="--w:0">Tres</span> <span class="w" style="--w:1">reglas</span> <span class="w" style="--w:2">que</span> <span class="w" style="--w:3">puede</span> <span class="w" style="--w:4">activar</span> <span class="w" style="--w:5">tu</span> <span class="w" style="--w:6">organización</span></h2>
+                <ul class="lista-grande"><li class="step">Etiqueta predeterminada: lo nuevo ya llega etiquetado</li><li class="step">Etiqueta obligatoria: no guardas ni envías sin elegir una</li><li class="step">Justificación: bajar o quitar una etiqueta pide un motivo</li></ul>
+            </div>
+<div class="slide slide-lista" id="slide-10">
+                
+                <h2><span class="w" style="--w:0">Dónde</span> <span class="w" style="--w:1">se</span> <span class="w" style="--w:2">aplica</span> <span class="w" style="--w:3">una</span> <span class="w" style="--w:4">etiqueta</span></h2>
+                <ul class="lista-grande"><li class="step">Word, Excel y PowerPoint: Inicio > Confidencialidad</li><li class="step">En la Web: también en la barra de título, junto al nombre</li><li class="step">Outlook: Confidencialidad, al redactar el correo</li><li class="step">Si no ves etiquetas, tu organización no las publicó para ti</li></ul>
+            </div>
+<div class="slide slide-divisor" id="slide-11">
+                <div class="divisor-num">02</div>
+                
+                <h1 class="divisor-titulo">¿Qué herramienta uso?</h1>
+                
+            </div>
+<div class="slide slide-tarjetas" id="slide-12">
+                <h2><span class="w" style="--w:0">Tres</span> <span class="w" style="--w:1">actores,</span> <span class="w" style="--w:2">tres</span> <span class="w" style="--w:3">trabajos</span></h2>
+                <div class="tarjetas-grid"><div class="tarjeta" style="--i:0"><h3>Copilot</h3><p>Lee, detecta datos sensibles, propone el nivel con su motivo y redacta versiones para compartir.</p></div><div class="tarjeta" style="--i:1"><h3>La etiqueta (Purview)</h3><p>Marca y protege el archivo, viaja con él y se hereda en lo que Copilot crea.</p></div><div class="tarjeta" style="--i:2"><h3>Tú</h3><p>Decides el nivel, justificas si lo bajas y eliges con quién compartir.</p></div></div>
+                
+            </div>
+<div class="slide slide-lista" id="slide-13">
+                
+                <h2><span class="w" style="--w:0">Cuatro</span> <span class="w" style="--w:1">preguntas</span> <span class="w" style="--w:2">para</span> <span class="w" style="--w:3">elegir</span></h2>
+                <ul class="lista-grande"><li class="step">¿Necesitas saber qué contiene o qué nivel le toca? Pregúntale a <strong>Copilot</strong></li><li class="step">¿La protección debe viajar con el archivo? Aplica la <strong>etiqueta</strong></li><li class="step">¿Vas a bajar el nivel, publicar o compartir fuera? <strong>Decides tú</strong></li><li class="step">¿No hay etiquetas en tu Office? Pídelas a <strong>TI</strong></li></ul>
+            </div>
+<div class="slide slide-divisor" id="slide-14">
+                <div class="divisor-num">03</div>
+                <div class="divisor-kicker">Demo 1</div>
+                <h1 class="divisor-titulo">Guía de bolsillo de la política</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>La política de clasificación tiene nueve secciones y nadie la consulta al guardar un archivo.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Cualquier norma larga que el equipo debe aplicar a diario: reglamentos, procedimientos, manuales.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-15">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">1:</span> <span class="w" style="--w:2">Guía</span> <span class="w" style="--w:3">de</span> <span class="w" style="--w:4">bolsillo</span> <span class="w" style="--w:5">de</span> <span class="w" style="--w:6">la</span> <span class="w" style="--w:7">política</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Resume esta política.»</div><div class="demo-prompt"><strong>Prompt:</strong> Convierte esta política en una guía de bolsillo: cinco preguntas de sí o no, en orden, que lleven al nivel correcto, con un ejemplo de la Fundación Ejemplo por nivel. Cita la sección de cada regla. Archivo: /Anexo-01_Politica-clasificacion.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-1" target="_blank" rel="noopener" title="Política de clasificación de la información">Anexo 1</a><a class="demo-anexo-descarga" href="../materiales/sesion-6/anexos/Anexo-01_Politica-clasificacion.docx" download aria-label="Descargar Anexo-01_Politica-clasificacion.docx" title="Descargar Anexo-01_Politica-clasificacion.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-16">
+                <div class="divisor-num">04</div>
+                <div class="divisor-kicker">Demo 2</div>
+                <h1 class="divisor-titulo">¿Qué nivel le corresponde?</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>El consolidado de evaluaciones de 8 propuestas circula por correo antes de la sesión de consenso.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Decidir el nivel de un documento que vas a guardar, enviar o subir a una carpeta compartida.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-17">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">2:</span> <span class="w" style="--w:2">¿Qué</span> <span class="w" style="--w:3">nivel</span> <span class="w" style="--w:4">le</span> <span class="w" style="--w:5">corresponde?</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «¿Esto es confidencial?»</div><div class="demo-prompt"><strong>Prompt:</strong> Según /Anexo-01_Politica-clasificacion.docx, ¿qué nivel corresponde a este consolidado? Cita la regla, copia las frases que lo determinan y di qué preguntarías a la persona dueña si dudas. Archivo: /Anexo-02_Evaluaciones-pares.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-2" target="_blank" rel="noopener" title="Consolidado de evaluaciones de pares">Anexo 2</a><a class="demo-anexo-descarga" href="../materiales/sesion-6/anexos/Anexo-02_Evaluaciones-pares.docx" download aria-label="Descargar Anexo-02_Evaluaciones-pares.docx" title="Descargar Anexo-02_Evaluaciones-pares.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-1" target="_blank" rel="noopener" title="Política de clasificación de la información">Anexo 1</a><a class="demo-anexo-descarga" href="../materiales/sesion-6/anexos/Anexo-01_Politica-clasificacion.docx" download aria-label="Descargar Anexo-01_Politica-clasificacion.docx" title="Descargar Anexo-01_Politica-clasificacion.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-18">
+                <div class="divisor-num">05</div>
+                <div class="divisor-kicker">Demo 3</div>
+                <h1 class="divisor-titulo">Datos sensibles en un expediente</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Finanzas pide el expediente de una becaria para pagarle tres meses atrasados.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Antes de reenviar expedientes, formularios o solicitudes con datos de personas.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-19">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">3:</span> <span class="w" style="--w:2">Datos</span> <span class="w" style="--w:3">sensibles</span> <span class="w" style="--w:4">en</span> <span class="w" style="--w:5">un</span> <span class="w" style="--w:6">expediente</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Word</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Resume este expediente.»</div><div class="demo-prompt"><strong>Prompt:</strong> Haz una tabla con cada dato personal de este expediente: Dato, Tipo (identificación, bancario, salud, contacto u otro) y Sección. Luego dime qué quitarías para enviárselo a Finanzas y por qué. Archivo: /Anexo-03_Expediente-becaria.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-3" target="_blank" rel="noopener" title="Expediente de una becaria">Anexo 3</a><a class="demo-anexo-descarga" href="../materiales/sesion-6/anexos/Anexo-03_Expediente-becaria.docx" download aria-label="Descargar Anexo-03_Expediente-becaria.docx" title="Descargar Anexo-03_Expediente-becaria.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-20">
+                <div class="divisor-num">06</div>
+                <div class="divisor-kicker">Demo 4</div>
+                <h1 class="divisor-titulo">Versión pública con justificación</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>El comunicado de la Feria Científica está etiquetado Confidencial porque trae notas internas.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Comunicados, informes o presentaciones que pasan de borrador interno a publicación.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-21">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">4:</span> <span class="w" style="--w:2">Versión</span> <span class="w" style="--w:3">pública</span> <span class="w" style="--w:4">con</span> <span class="w" style="--w:5">justificación</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Mejora este comunicado.»</div><div class="demo-prompt"><strong>Prompt:</strong> Comunicación aprobó publicar este borrador sin las notas internas. Entrega la versión pública (sin puntajes, datos personales ni temas abiertos) y una justificación de una línea para bajar la etiqueta de Confidencial a Público. Archivo: /Anexo-04_Comunicado-feria-borrador.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-4" target="_blank" rel="noopener" title="Borrador del comunicado de la Feria Científica">Anexo 4</a><a class="demo-anexo-descarga" href="../materiales/sesion-6/anexos/Anexo-04_Comunicado-feria-borrador.docx" download aria-label="Descargar Anexo-04_Comunicado-feria-borrador.docx" title="Descargar Anexo-04_Comunicado-feria-borrador.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-22">
+                <div class="divisor-num">07</div>
+                <div class="divisor-kicker">Demo 5</div>
+                <h1 class="divisor-titulo">Responder sin filtrar</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Un investigador externo pide su puntaje y quién lo evaluó; una colega quiere reenviarle el consolidado.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Respuestas a terceros cuando el hilo trae información interna pegada.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-23">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">5:</span> <span class="w" style="--w:2">Responder</span> <span class="w" style="--w:3">sin</span> <span class="w" style="--w:4">filtrar</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Responde este correo.»</div><div class="demo-prompt"><strong>Prompt:</strong> Un investigador externo pide su puntaje y quién lo evaluó. Según /Anexo-01_Politica-clasificacion.docx, redacta la respuesta: qué puede saber hoy, qué no y desde cuándo. Luego lista qué partes del hilo no deben reenviarse. Archivo: /Anexo-05_Hilo-correos-propuesta.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-5" target="_blank" rel="noopener" title="Hilo de correos sobre una propuesta evaluada">Anexo 5</a><a class="demo-anexo-descarga" href="../materiales/sesion-6/anexos/Anexo-05_Hilo-correos-propuesta.docx" download aria-label="Descargar Anexo-05_Hilo-correos-propuesta.docx" title="Descargar Anexo-05_Hilo-correos-propuesta.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-1" target="_blank" rel="noopener" title="Política de clasificación de la información">Anexo 1</a><a class="demo-anexo-descarga" href="../materiales/sesion-6/anexos/Anexo-01_Politica-clasificacion.docx" download aria-label="Descargar Anexo-01_Politica-clasificacion.docx" title="Descargar Anexo-01_Politica-clasificacion.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-frase" id="slide-24">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">Copilot</span> <span class="w" style="--w:1">sugiere;</span> <span class="w" style="--w:2">tú</span> <span class="w" style="--w:3">decides</span></h2>
+                <p class="frase-texto">Copilot propone el nivel y su motivo. La decisión de clasificar, bajar o compartir es de la persona dueña.</p>
+            </div>
+<div class="slide slide-divisor" id="slide-25">
+                <div class="divisor-num">08</div>
+                <div class="divisor-kicker">Demo 6</div>
+                <h1 class="divisor-titulo">Revisar una biblioteca</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>La biblioteca de la Dirección de I+D tiene 420 archivos y nadie sabe cuántos tienen la etiqueta equivocada.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Revisiones periódicas de carpetas compartidas, sitios de proyecto o equipos de Teams.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-26">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">6:</span> <span class="w" style="--w:2">Revisar</span> <span class="w" style="--w:3">una</span> <span class="w" style="--w:4">biblioteca</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Excel · Editar</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Revisa las etiquetas.»</div><div class="demo-prompt"><strong>Prompt:</strong> Agrega Nivel_esperado según Contenido: Altamente confidencial si menciona cédula, cuenta o salud; Confidencial si menciona puntajes, evaluaciones o presupuesto no aprobado; Público si dice publicado; si no, Interno. Agrega Desajuste frente a Etiqueta_actual. Archivo: /Anexo-06_Inventario-biblioteca-ID.xlsx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-6" target="_blank" rel="noopener" title="Inventario de la biblioteca de la Dirección de I+D (420 archivos)">Anexo 6</a><a class="demo-anexo-descarga" href="../materiales/sesion-6/anexos/Anexo-06_Inventario-biblioteca-ID.xlsx" download aria-label="Descargar Anexo-06_Inventario-biblioteca-ID.xlsx" title="Descargar Anexo-06_Inventario-biblioteca-ID.xlsx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-27">
+                <div class="divisor-num">09</div>
+                <div class="divisor-kicker">Demo 7</div>
+                <h1 class="divisor-titulo">¿Qué está compartido de más?</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Algunos archivos confidenciales de la biblioteca están compartidos con un vínculo abierto o con externos.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Antes de activar Copilot en un equipo: lo compartido de más aparece en las respuestas de quien tiene acceso.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-28">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">7:</span> <span class="w" style="--w:2">¿Qué</span> <span class="w" style="--w:3">está</span> <span class="w" style="--w:4">compartido</span> <span class="w" style="--w:5">de</span> <span class="w" style="--w:6">más?</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Excel · Editar</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «¿Qué está mal compartido?»</div><div class="demo-prompt"><strong>Prompt:</strong> Marca en rojo las filas con Nivel_esperado Confidencial o Altamente confidencial compartidas con «Cualquier persona con el vínculo» o «Externos invitados». En una hoja nueva, cuéntalas por Propietario. No cambies datos.</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-6" target="_blank" rel="noopener" title="Inventario de la biblioteca de la Dirección de I+D (420 archivos)">Anexo 6</a><a class="demo-anexo-descarga" href="../materiales/sesion-6/anexos/Anexo-06_Inventario-biblioteca-ID.xlsx" download aria-label="Descargar Anexo-06_Inventario-biblioteca-ID.xlsx" title="Descargar Anexo-06_Inventario-biblioteca-ID.xlsx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-29">
+                <div class="divisor-num">10</div>
+                <div class="divisor-kicker">Demo 8</div>
+                <h1 class="divisor-titulo">Una tabla para compartir</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Estadística pide la base de 300 becarios para un informe, pero trae cédulas, cuentas y notas de salud.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Bases de beneficiarios, inscritos o personal que otra área necesita para contar, no para identificar.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-30">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">8:</span> <span class="w" style="--w:2">Una</span> <span class="w" style="--w:3">tabla</span> <span class="w" style="--w:4">para</span> <span class="w" style="--w:5">compartir</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Excel · Editar</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Quita los datos personales.»</div><div class="demo-prompt"><strong>Prompt:</strong> En una hoja nueva para Estadística, deja solo Codigo, Provincia, Programa, Area, Pais, Manutencion_mensual y Estado, y agrega Rango_edad a partir de Fecha_nacimiento. No toques la hoja original. Dime qué columnas quitaste y por qué. Archivo: /Anexo-07_Base-becarios.xlsx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-7" target="_blank" rel="noopener" title="Base de becarios en el exterior (300 filas)">Anexo 7</a><a class="demo-anexo-descarga" href="../materiales/sesion-6/anexos/Anexo-07_Base-becarios.xlsx" download aria-label="Descargar Anexo-07_Base-becarios.xlsx" title="Descargar Anexo-07_Base-becarios.xlsx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-frase" id="slide-31">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">Lo</span> <span class="w" style="--w:1">que</span> <span class="w" style="--w:2">Copilot</span> <span class="w" style="--w:3">crea</span> <span class="w" style="--w:4">hereda</span> <span class="w" style="--w:5">la</span> <span class="w" style="--w:6">etiqueta</span></h2>
+                <p class="frase-texto">En Word, PowerPoint y Outlook, lo que Copilot redacta a partir de un archivo etiquetado lleva la etiqueta de ese archivo.</p>
+            </div>
+<div class="slide slide-divisor" id="slide-32">
+                <div class="divisor-num">11</div>
+                <div class="divisor-kicker">Demo 9</div>
+                <h1 class="divisor-titulo">Lo que crea Copilot</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>La Junta Directiva pide un resumen de una página del informe de avance de un proyecto de salud.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Resúmenes, minutas o presentaciones que se redactan a partir de documentos etiquetados.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-33">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">9:</span> <span class="w" style="--w:2">Lo</span> <span class="w" style="--w:3">que</span> <span class="w" style="--w:4">crea</span> <span class="w" style="--w:5">Copilot</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en Word</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Resume este informe.»</div><div class="demo-prompt"><strong>Prompt:</strong> Redacta un resumen de una página para la Junta Directiva: avance, resultados preliminares, ejecución y riesgos, sin datos de los participantes. Al final, di qué nivel de la política lleva el resumen y por qué. Archivo: /Anexo-08_Informe-avance-proyecto.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-8" target="_blank" rel="noopener" title="Informe de avance de un proyecto de I+D">Anexo 8</a><a class="demo-anexo-descarga" href="../materiales/sesion-6/anexos/Anexo-08_Informe-avance-proyecto.docx" download aria-label="Descargar Anexo-08_Informe-avance-proyecto.docx" title="Descargar Anexo-08_Informe-avance-proyecto.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-frase" id="slide-34">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">Varias</span> <span class="w" style="--w:1">fuentes:</span> <span class="w" style="--w:2">gana</span> <span class="w" style="--w:3">la</span> <span class="w" style="--w:4">de</span> <span class="w" style="--w:5">mayor</span> <span class="w" style="--w:6">prioridad</span></h2>
+                <p class="frase-texto">Si Copilot usa varios archivos, el resultado hereda la etiqueta de mayor prioridad, casi siempre la más restrictiva.</p>
+            </div>
+<div class="slide slide-divisor" id="slide-35">
+                <div class="divisor-num">12</div>
+                <div class="divisor-kicker">Demo 10</div>
+                <h1 class="divisor-titulo">Mezclar fuentes de distinto nivel</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Comunicación quiere anunciar la convocatoria 2027 con las bases publicadas y el presupuesto, que aún no se aprueba.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Anuncios, informes o presentaciones que combinan documentos públicos con internos.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-36">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">10:</span> <span class="w" style="--w:2">Mezclar</span> <span class="w" style="--w:3">fuentes</span> <span class="w" style="--w:4">de</span> <span class="w" style="--w:5">distinto</span> <span class="w" style="--w:6">nivel</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Redacta un anuncio de la convocatoria.»</div><div class="demo-prompt"><strong>Prompt:</strong> Con /Anexo-09_Bases-convocatoria-2027.docx y este presupuesto, redacta un anuncio de la convocatoria. Luego di qué nivel lleva el anuncio, de qué archivo sale cada cifra y qué quitarías para publicarlo. Archivo: /Anexo-10_Presupuesto-convocatoria-2027.xlsx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-10" target="_blank" rel="noopener" title="Presupuesto preliminar de la convocatoria 2027 (168 líneas)">Anexo 10</a><a class="demo-anexo-descarga" href="../materiales/sesion-6/anexos/Anexo-10_Presupuesto-convocatoria-2027.xlsx" download aria-label="Descargar Anexo-10_Presupuesto-convocatoria-2027.xlsx" title="Descargar Anexo-10_Presupuesto-convocatoria-2027.xlsx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-9" target="_blank" rel="noopener" title="Bases publicadas de la convocatoria 2027">Anexo 9</a><a class="demo-anexo-descarga" href="../materiales/sesion-6/anexos/Anexo-09_Bases-convocatoria-2027.docx" download aria-label="Descargar Anexo-09_Bases-convocatoria-2027.docx" title="Descargar Anexo-09_Bases-convocatoria-2027.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-37">
+                <div class="divisor-num">13</div>
+                <div class="divisor-kicker">Demo 11</div>
+                <h1 class="divisor-titulo">Una presentación a partir del acta</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>La Junta Directiva pide los acuerdos del Comité de Becas en diapositivas, y el acta trae códigos y datos de salud.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Presentaciones para órganos directivos hechas a partir de actas, informes o expedientes.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-38">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">11:</span> <span class="w" style="--w:2">Una</span> <span class="w" style="--w:3">presentación</span> <span class="w" style="--w:4">a</span> <span class="w" style="--w:5">partir</span> <span class="w" style="--w:6">del</span> <span class="w" style="--w:7">acta</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot en PowerPoint</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «Haz una presentación del acta.»</div><div class="demo-prompt"><strong>Prompt:</strong> Crea una presentación de seis diapositivas para la Junta Directiva con los acuerdos del acta: becas aprobadas, monto, lista de espera, pagos atrasados y pendientes. Sin códigos de becarios ni datos de salud. Archivo: /Anexo-11_Acta-comite-becas.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-11" target="_blank" rel="noopener" title="Acta del Comité de Becas">Anexo 11</a><a class="demo-anexo-descarga" href="../materiales/sesion-6/anexos/Anexo-11_Acta-comite-becas.docx" download aria-label="Descargar Anexo-11_Acta-comite-becas.docx" title="Descargar Anexo-11_Acta-comite-becas.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-39">
+                <div class="divisor-num">14</div>
+                <div class="divisor-kicker">Demo 12</div>
+                <h1 class="divisor-titulo">Clasificar un lote</h1>
+                <dl class="divisor-caso"><div class="divisor-dato"><dt>El caso</dt><dd>Una carpeta compartida tiene 30 documentos que nadie ha clasificado.</dd></div><div class="divisor-dato"><dt>Dónde se aplica</dt><dd>Ordenar carpetas heredadas, migraciones a SharePoint o el cierre de un proyecto.</dd></div></dl>
+            </div>
+<div class="slide slide-demo" id="slide-40">
+                <h2><span class="w" style="--w:0">Demo</span> <span class="w" style="--w:1">12:</span> <span class="w" style="--w:2">Clasificar</span> <span class="w" style="--w:3">un</span> <span class="w" style="--w:4">lote</span></h2>
+                
+                <div class="demo-setup"><strong>Herramienta:</strong> Copilot Chat</div>
+                
+                <div class="demo-vago"><span class="demo-vago-etiqueta">Vago</span> «¿Qué etiqueta le pongo a estos documentos?»</div><div class="demo-prompt"><strong>Prompt:</strong> Con /Anexo-01_Politica-clasificacion.docx, sugiere el nivel de cada documento D01 a D30. Tabla: Documento, Nivel sugerido, Regla aplicada y Pregunta para la persona dueña si dudas. Es una sugerencia: decide la persona dueña. Archivo: /Anexo-12_Documentos-sin-clasificar.docx</div><div class="demo-anexos"><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-12" target="_blank" rel="noopener" title="Treinta documentos sin clasificar">Anexo 12</a><a class="demo-anexo-descarga" href="../materiales/sesion-6/anexos/Anexo-12_Documentos-sin-clasificar.docx" download aria-label="Descargar Anexo-12_Documentos-sin-clasificar.docx" title="Descargar Anexo-12_Documentos-sin-clasificar.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span><span class="demo-anexo-ficha"><a class="demo-anexo" href="anexos.html#anexo-1" target="_blank" rel="noopener" title="Política de clasificación de la información">Anexo 1</a><a class="demo-anexo-descarga" href="../materiales/sesion-6/anexos/Anexo-01_Politica-clasificacion.docx" download aria-label="Descargar Anexo-01_Politica-clasificacion.docx" title="Descargar Anexo-01_Politica-clasificacion.docx"><svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></span></div>
+                
+                
+                
+            </div>
+<div class="slide slide-divisor" id="slide-41">
+                <div class="divisor-num">15</div>
+                
+                <h1 class="divisor-titulo">Copilot y la protección</h1>
+                
+            </div>
+<div class="slide slide-comparacion" id="slide-42">
+                <h2><span class="w" style="--w:0">Permisos</span> <span class="w" style="--w:1">de</span> <span class="w" style="--w:2">un</span> <span class="w" style="--w:3">archivo</span> <span class="w" style="--w:4">cifrado</span></h2>
+                <div class="comp-grid">
+                    
+                    <div class="comp-panel comp-izq">
+                        <div class="comp-etiqueta">VIEW</div>
+                        <p class="comp-texto">Leer el documento</p>
+                        <p class="comp-nota">Lo ves en la aplicación.</p>
+                    </div>
+                
+                    
+                    <div class="comp-panel comp-der step">
+                        <div class="comp-etiqueta">EXTRACT</div>
+                        <p class="comp-texto">Copiar y extraer su contenido</p>
+                        <p class="comp-nota">En la interfaz se llama Copiar.</p>
+                    </div>
+                
+                </div>
+            </div>
+<div class="slide slide-frase" id="slide-43">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">Sin</span> <span class="w" style="--w:1">EXTRACT,</span> <span class="w" style="--w:2">Copilot</span> <span class="w" style="--w:3">no</span> <span class="w" style="--w:4">resume</span> <span class="w" style="--w:5">ese</span> <span class="w" style="--w:6">archivo</span></h2>
+                <p class="frase-texto">Puede darte el vínculo para abrirlo, pero no resume su contenido. Con el archivo abierto, Copilot no está disponible.</p>
+            </div>
+<div class="slide slide-frase" id="slide-44">
+                <h2 class="frase-titulo"><span class="w" style="--w:0">Cita</span> <span class="w" style="--w:1">el</span> <span class="w" style="--w:2">archivo</span> <span class="w" style="--w:3">con</span> <span class="w" style="--w:4">/,</span> <span class="w" style="--w:5">no</span> <span class="w" style="--w:6">pegues</span> <span class="w" style="--w:7">su</span> <span class="w" style="--w:8">texto</span></h2>
+                <p class="frase-texto">Si citas el archivo, Copilot respeta tus permisos y muestra su etiqueta. El texto pegado no trae etiqueta.</p>
+            </div>
+<div class="slide slide-comparacion" id="slide-45">
+                <h2><span class="w" style="--w:0">Marcas</span> <span class="w" style="--w:1">de</span> <span class="w" style="--w:2">contenido</span> <span class="w" style="--w:3">y</span> <span class="w" style="--w:4">cifrado</span></h2>
+                <div class="comp-grid">
+                    
+                    <div class="comp-panel comp-izq">
+                        <div class="comp-etiqueta">Marcas</div>
+                        <p class="comp-texto">Encabezado, pie de página o marca de agua</p>
+                        <p class="comp-nota">Señal visual.</p>
+                    </div>
+                
+                    
+                    <div class="comp-panel comp-der step">
+                        <div class="comp-etiqueta">Cifrado</div>
+                        <p class="comp-texto">Decide quién abre, copia o imprime</p>
+                        <p class="comp-nota">Protección técnica. No siempre se ve.</p>
+                    </div>
+                
+                </div>
+            </div>
+<div class="slide slide-lista" id="slide-46">
+                
+                <h2><span class="w" style="--w:0">Etiquetas</span> <span class="w" style="--w:1">de</span> <span class="w" style="--w:2">sitios</span> <span class="w" style="--w:3">y</span> <span class="w" style="--w:4">equipos</span></h2>
+                <ul class="lista-grande"><li class="step">Una etiqueta de sitio protege el sitio o equipo de Teams: privacidad y acceso de externos</li><li class="step">No etiqueta los archivos que guardas en él</li><li class="step">Una biblioteca sí puede tener etiqueta predeterminada para sus archivos</li></ul>
+            </div>
+<div class="slide slide-comparacion" id="slide-47">
+                <h2><span class="w" style="--w:0">Etiquetado</span> <span class="w" style="--w:1">recomendado</span> <span class="w" style="--w:2">y</span> <span class="w" style="--w:3">automático</span></h2>
+                <div class="comp-grid">
+                    
+                    <div class="comp-panel comp-izq">
+                        <div class="comp-etiqueta">En tus apps</div>
+                        <p class="comp-texto">Office recomienda o aplica una etiqueta mientras escribes</p>
+                        <p class="comp-nota">Tú la aceptas o la cambias.</p>
+                    </div>
+                
+                    
+                    <div class="comp-panel comp-der step">
+                        <div class="comp-etiqueta">En el servicio</div>
+                        <p class="comp-texto">Una directiva etiqueta archivos en SharePoint, OneDrive y Exchange</p>
+                        <p class="comp-nota">Sin preguntarte.</p>
+                    </div>
+                
+                </div>
+            </div>
+<div class="slide slide-lista" id="slide-48">
+                
+                <h2><span class="w" style="--w:0">Lo</span> <span class="w" style="--w:1">que</span> <span class="w" style="--w:2">la</span> <span class="w" style="--w:3">administración</span> <span class="w" style="--w:4">ve</span></h2>
+                <ul class="lista-grande"><li class="step">Quién cambió una etiqueta y su justificación</li><li class="step">Qué archivos etiquetados usó Copilot en una respuesta</li><li class="step">Reportes de cuánto está etiquetado y con qué nivel</li></ul>
+            </div>
+<div class="slide slide-lista" id="slide-49">
+                
+                <h2><span class="w" style="--w:0">Buenas</span> <span class="w" style="--w:1">prácticas</span> <span class="w" style="--w:2">al</span> <span class="w" style="--w:3">crear</span></h2>
+                <ul class="lista-grande"><li class="step">Clasifica al crear, no al compartir</li><li class="step">Si dudas entre dos niveles, el más alto</li><li class="step">Revisa la etiqueta de lo que Copilot redacta</li></ul>
+            </div>
+<div class="slide slide-lista" id="slide-50">
+                
+                <h2><span class="w" style="--w:0">Buenas</span> <span class="w" style="--w:1">prácticas</span> <span class="w" style="--w:2">al</span> <span class="w" style="--w:3">compartir</span></h2>
+                <ul class="lista-grande"><li class="step">Nunca «Cualquier persona con el vínculo» para lo confidencial</li><li class="step">Justifica cada vez que bajes una etiqueta</li><li class="step">Usa tu cuenta institucional con Copilot</li></ul>
+            </div>
+<div class="slide slide-sintesis" id="slide-51">
+                <h2><span class="w" style="--w:0">Resumen</span> <span class="w" style="--w:1">de</span> <span class="w" style="--w:2">la</span> <span class="w" style="--w:3">sesión</span></h2>
+                <ul class="sintesis-lista"><li>Clasificar es tarea de quien crea o modifica</li><li>Copilot aplica la política, detecta datos sensibles y prepara versiones</li><li>La etiqueta marca, protege y se hereda en lo que Copilot crea</li><li>Sin EXTRACT, Copilot no resume un archivo cifrado</li><li>Revisa lo compartido de más antes que nada</li><li>Copilot sugiere; la persona dueña decide</li></ul>
+                <div class="mensaje-final">Copilot te ayuda a decidir el nivel; la decisión y la etiqueta son tuyas.</div>
+            </div>
+<div class="slide slide-recursos" id="slide-52">
+                <h2><span class="w" style="--w:0">Para</span> <span class="w" style="--w:1">profundizar</span></h2>
+                
+                <ul class="enlaces-externos"><li><a href="anexos.html" target="_blank" rel="noopener">Anexos de la clase: archivos y prompts listos para copiar</a></li><li><a href="https://support.microsoft.com/es-es/office/apply-sensitivity-labels-to-your-files-2f96e7cd-d5a4-403b-8bd7-4cc636bae0f9" target="_blank" rel="noopener">Aplicar etiquetas de confidencialidad a los archivos</a></li><li><a href="https://learn.microsoft.com/es-es/purview/sensitivity-labels" target="_blank" rel="noopener">Información sobre las etiquetas de confidencialidad</a></li><li><a href="https://learn.microsoft.com/es-es/purview/ai-m365-copilot" target="_blank" rel="noopener">Purview para Microsoft 365 Copilot: etiquetas y herencia</a></li><li><a href="https://learn.microsoft.com/es-es/purview/ai-m365-copilot-considerations" target="_blank" rel="noopener">Consideraciones de Purview para Microsoft 365 Copilot</a></li><li><a href="https://learn.microsoft.com/es-es/purview/apply-sensitivity-label-automatically" target="_blank" rel="noopener">Aplicar una etiqueta automáticamente</a></li></ul>
+                
+            </div>
+<div class="slide slide-anticipo" id="slide-53">
+                <h2><span class="w" style="--w:0">Próxima</span> <span class="w" style="--w:1">sesión</span></h2>
+                <div class="anticipo-fecha">22 de diciembre de 2026, 1:30 PM</div>
+                <ul class="anticipo-temas"><li>Sesión 7: Uso seguro de Microsoft 365 Copilot con información protegida</li><li>Permisos y compartición excesiva</li><li>Higiene de prompts y uso responsable</li><li>Cierre del ciclo de 7 sesiones</li></ul>
+            </div>
+<div class="slide slide-cierre" id="slide-54">
+                <h1>¡Gracias!</h1>
+                <p>Sesión 6: Clasificación y protección de información completada</p>
+                <div class="cierre-contacto"></div>
+            </div>
+    </deck-stage>
+    <p class="girar-aviso" role="note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Gira el teléfono para ver la presentación más grande.</p>
+
+    <script type="application/json" id="speaker-notes">
+    {}
+    </script>
+
+</body>
+</html>

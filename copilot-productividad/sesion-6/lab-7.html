@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 7 - Copilot y contenido etiquetado">
+    <title>Lab 6.7 - Copilot y contenido etiquetado</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 6.7</div>
+                <h1 class="lab-title">Copilot y contenido etiquetado</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Individual con licencia de Microsoft 365 Copilot</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Microsoft 365 Copilot en Word</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">25 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Necesitas generar un resumen ejecutivo del informe de auditoría confidencial para presentar a la Alta Dirección. Usarás Microsoft 365 Copilot para generar el resumen, y verificarás que el documento generado herede la etiqueta "Confidencial" del informe original.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Comprobar cómo Copilot respeta etiquetas y hereda clasificación en contenido generado
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Verificar que el archivo Lab6.3-Informe-Auditoria-Confidencial.docx está guardado en OneDrive con etiqueta "Confidencial"</li><li class="lab-step">Abrir Word, crear un documento nuevo</li><li class="lab-step">Abrir el panel de Copilot en Word</li><li class="lab-step">Usar el prompt: "Referencia /file Lab6.3-Informe-Auditoria-Confidencial.docx y genera un resumen ejecutivo de 1 párrafo con los 3 hallazgos principales. Audiencia: Alta Dirección. Tono: ejecutivo, conciso."</li><li class="lab-step">Copilot genera el resumen</li><li class="lab-step">CRUCIAL: verificar la etiqueta del documento nuevo. Debe heredar la etiqueta "Confidencial" del archivo fuente</li><li class="lab-step">Si el documento nuevo NO tiene etiqueta "Confidencial", investigar por qué: ¿el archivo fuente tenía etiqueta? ¿Está habilitada la herencia de etiquetas en tu tenant?</li><li class="lab-step">Guardar el documento como Lab6.7-Resumen-Ejecutivo-Herencia.docx</li><li class="lab-step">Opcional: hacer una segunda prueba con un archivo "General" y verificar que el documento generado hereda etiqueta "General"</li><li class="lab-step">Discutir en equipo: ¿qué pasa si Copilot lee 2 archivos, uno "General" y otro "Confidencial"? (Respuesta: hereda la más restrictiva, "Confidencial")</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-6/practica/Lab6.7-Caso-EXTRACT.docx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Lab6.7-Caso-EXTRACT.docx</div>
+                    <div class="download-desc"></div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> En la variante 'Sin licencia: Copilot Chat (Basic)', reemplaza [PEGAR contenido del informe] con el texto del archivo descargable 'Lab6.7-Caso-EXTRACT.docx'.</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">En Word con Copilot, referencia el archivo Lab6.3-Informe-Auditoria-Confidencial.docx usando /file. Genera un resumen ejecutivo de 1 párrafo (máximo 100 palabras) con los 3 hallazgos principales. Destinatario: Alta Dirección. Tono: ejecutivo, conciso, enfocado en decisiones.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">NOTA: Copilot Chat (Basic) no puede leer archivos etiquetados con cifrado. Para este ejercicio, copia manualmente el contenido del informe de auditoría. PROMPT: Resume en 1 párrafo ejecutivo (máximo 100 palabras) los 3 hallazgos principales de este informe de auditoría: [PEGAR contenido del informe]. Audiencia: Alta Dirección. Tono: conciso, enfocado en decisiones.</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Documentación de Microsoft Learn sobre Copilot y Purview • Licencia: Contenido educativo bajo CC BY 4.0</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Documento generado por Copilot con nota de qué etiqueta heredó y por qué
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>El documento generado por Copilot heredó la etiqueta "Confidencial" del archivo fuente</li><li>Entiendes la diferencia entre permisos VIEW y EXTRACT y cómo afectan a Copilot</li><li>Puedes explicar en tus palabras cómo funciona la herencia de etiquetas en Copilot</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/es-es/purview/ai-m365-copilot-considerations" target="_blank" rel="noopener">Consideraciones de Purview para Microsoft 365 Copilot</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-6.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-8.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

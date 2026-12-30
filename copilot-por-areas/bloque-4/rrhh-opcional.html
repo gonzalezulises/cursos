@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Métricas de efectividad de gerentes en Excel">
+    <title>Métricas de efectividad de gerentes en Excel · Potencia a tu equipo con Microsoft Copilot</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=905a7b07c4">
+    <link rel="stylesheet" href="../static/css/lab.css?v=31b4fbaaa2">
+    <link rel="stylesheet" href="../static/css/jornada.css?v=d0f167ee21">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <a href="index.html" class="lab-back">← Volver al bloque</a>
+            <div class="lab-header lab-opcional">
+                <div class="lab-label">BLOQUE 4 · RECURSOS HUMANOS · EJERCICIO OPCIONAL</div>
+                <h1 class="lab-title">Métricas de efectividad de gerentes en Excel</h1>
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">TU ROL</span>
+                        <span class="lab-meta-value">Análisis de RR. HH. en Contoso; el encargo viene de Holly Dickson, responsable de Personas (CPO).</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Excel para la web + Microsoft 365 Copilot</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN</span>
+                        <span class="lab-meta-value">20 minutos</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">NECESITAS</span>
+                        <span class="lab-meta-value">Licencia de Microsoft 365 Copilot · OneDrive</span>
+                    </div>
+                </div>
+            </div>
+
+<section class="lab-archivos-top" aria-label="Archivos de este laboratorio"><h2 class="downloads-title">📥 Archivos del laboratorio</h2><div class="lab-downloads">
+            <a href="../materiales/rrhh/Metricas_Gerentes_Contoso.xlsx" class="download-item" download>
+                <span class="download-icon" aria-hidden="true">📥</span>
+                <span class="download-info">
+                    <span class="download-name">Metricas_<wbr>Gerentes_<wbr>Contoso.xlsx</span>
+                    <span class="download-desc">Compromiso, rotación, capacitación, antigüedad, ascensos y desempeño de 15 gerentes de 10 departamentos.</span>
+                </span>
+                <span class="download-ext">XLSX</span>
+            </a></div></section>
+
+            <div class="lab-content jornada">
+                <div class="lab-column">
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">SITUACIÓN</h2>
+            <div class="lab-section-content"><p>Holly Dickson, responsable de Personas de Contoso, te entregó una hoja con las métricas de 15 gerentes. Quiere saber qué indicadores muestran mejor sus fortalezas y cuáles revelan oportunidades de desarrollo, como una rotación alta o poca capacitación completada. No tienes tiempo de armar filtros, rankings y gráficos a mano.</p></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">QUÉ VAS A LOGRAR</h2>
+            <div class="lab-section-content"><p>Obtener, en hojas nuevas que crea Copilot dentro del mismo libro, un resumen de las métricas clave, la lista de gerentes en riesgo (compromiso menor al 70% y rotación mayor al 15%), un ranking de la salud de los equipos y un gráfico por departamento.</p></div>
+        </div>
+
+        <div class="lab-section antes-de-empezar">
+            <h2 class="lab-section-title">ANTES DE EMPEZAR</h2>
+            <div class="lab-section-content"><ul class="lab-list"><li>Descarga «Metricas_Gerentes_Contoso.xlsx» desde «Archivos del laboratorio».</li><li>Súbelo a tu OneDrive: Copilot en Excel solo trabaja con archivos guardados en la nube.</li></ul></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">PASO A PASO</h2>
+            <div class="lab-section-content"><ol class="lab-steps"><li class="lab-step"><p>En <a href="https://copilot.cloud.microsoft/" target="_blank" rel="noopener">https://copilot.cloud.microsoft/</a>, abre el «Iniciador de aplicaciones» (<em>App launcher</em>, el ícono de cuadrícula de arriba a la izquierda), selecciona «Más aplicaciones» (<em>More apps</em>) y luego Excel. Abre «Metricas_Gerentes_Contoso.xlsx» desde tu OneDrive; si no lo encuentras, súbelo con «Cargar un archivo» (<em>Upload a file</em>).</p></li>
+<li class="lab-step"><p>Selecciona el ícono de Copilot (abajo a la derecha) para abrir el panel. Comprueba que el selector de modo dice «Permitir edición» (<em>Allow editing</em>) y no «Solo chat» (<em>Chat only</em>); si no, cámbialo. Deja el selector de modelo en «Automático» (<em>Auto</em>).</p></li>
+<li class="lab-step"><p>Pide un resumen de los datos. Este primer prompt es un modelo con los 4 elementos: objetivo, contexto, fuentes (las columnas) y expectativas (una tabla con conclusiones accionables). Revisa la hoja nueva que crea Copilot.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt modelo</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Resume el conjunto de datos de Metricas_Gerentes_Contoso.xlsx e identifica qué métricas de RR. HH. indican con más fuerza la efectividad de los gerentes. Esta tarea forma parte de una revisión de RR. HH. en Contoso para evaluar las fortalezas y las oportunidades de desarrollo de los gerentes, como una rotación alta o una baja finalización de la capacitación. Usa las columnas del archivo (Puntuación de compromiso, Tasa de rotación, Capacitación completada, Antigüedad promedio del equipo, Ascensos internos y Calificación de desempeño). Presenta los resultados en una tabla clara y concisa, con conclusiones accionables que se puedan incluir en un informe.</div>
+        </div></li>
+<li class="lab-step"><p>Vuelve a la hoja «Hoja1» (Copilot puede haberle cambiado el nombre): Copilot trabaja sobre la hoja que tienes abierta. Pide la lista de gerentes en riesgo.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Identifica a los gerentes con una puntuación de compromiso menor al 70% y una tasa de rotación mayor al 15%, y presenta los resultados en una hoja nueva.</div>
+        </div></li>
+<li class="lab-step"><p>Vuelve a «Hoja1» y explora si dos métricas se relacionan.</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">¿Hay algún patrón entre la capacitación completada y la calificación de desempeño? Presenta el análisis en una hoja nueva y explica qué tan fuerte es la relación.</div>
+        </div></li>
+<li class="lab-step"><p>Vuelve a «Hoja1» y pide un ranking. Si Copilot te hace preguntas de seguimiento (por ejemplo, cómo ponderar cada métrica), elige una opción y selecciona «Enviar» (<em>Submit</em>).</p>
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Prompt para copiar</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Crea una tabla que clasifique a los gerentes según la salud general de su equipo, considerando el compromiso, la rotación y la capacitación. Preséntala en una hoja nueva.</div>
+        </div></li>
+<li class="lab-step"><p>Vuelve a «Hoja1» y pide el gráfico para el informe de Holly. Escribe tú el prompt.</p>
+        <div class="escribelo-tu">
+            <div class="escribelo-tu-label">✍️ Escríbelo tú</div>
+            <p>Pide un gráfico de barras que compare la tasa de rotación con la puntuación de compromiso por departamento. Incluye los 4 elementos: objetivo (el gráfico), contexto (es para el informe de Holly sobre la salud de los equipos), fuente (las columnas de la hoja) y expectativas (tipo de gráfico, en una hoja nueva, con título y ejes rotulados).</p>
+            <details>
+                <summary>Ver un ejemplo (después de intentarlo)</summary>
+                
+        <div class="prompt-card prompt-inline">
+            <div class="prompt-card-header">
+                <span class="prompt-label">Ejemplo de respaldo</span>
+                <button class="btn-copiar" type="button" aria-label="Copiar el prompt al portapapeles">Copiar</button>
+            </div>
+            <div class="prompt-content">Crea un gráfico de barras que compare la tasa de rotación promedio y la puntuación de compromiso promedio de cada departamento, con las columnas Departamento, Tasa de rotación (%) y Puntuación de compromiso (%). Es para un informe de RR. HH. sobre la salud de los equipos de Contoso. Colócalo en una hoja nueva, con un título claro y los ejes rotulados.</div>
+        </div>
+            </details>
+        </div></li></ol></div>
+        </div>
+                </div>
+                <div class="lab-column">
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">CON QUÉ SALES</h2>
+            <div class="lab-section-content"><p>«Metricas_Gerentes_Contoso.xlsx» en tu OneDrive con las hojas nuevas que creó Copilot: resumen de métricas, gerentes en riesgo, relación entre capacitación y desempeño, ranking de salud de los equipos y gráfico por departamento.</p></div>
+        </div>
+<div class="lab-success"><div class="lab-success-title">✅ Está bien si…</div><div class="lab-success-content">Copilot puede nombrar las hojas a su manera, usar otra ponderación para el ranking o destacar otras métricas clave. La lista de gerentes en riesgo, en cambio, debe ser la misma para todos.</div></div>
+<div class="lab-warning"><div class="lab-warning-title">⚠️ Ojo con esto</div><div class="lab-warning-content">Si escribes el prompt con otra hoja activa, Copilot analiza esa hoja y no los datos originales: vuelve siempre a «Hoja1». En la pregunta de patrones, desconfía de conclusiones tajantes: con 15 gerentes, la relación entre capacitación y desempeño es débil (un coeficiente cercano a 0.3). Si Copilot habla de una relación fuerte, pídele el coeficiente y cómo lo calculó.</div></div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">VERIFICACIÓN</h2>
+            <div class="lab-section-content"><ul class="lab-list checklist"><li>La hoja de gerentes en riesgo muestra exactamente 5 nombres: Eric Solomon, Quincy Brooks, Mario Rogers, Kerry Allen y Nicole Wagner.</li><li>Benjamin Stuart (compromiso de 63%) no está en esa lista: su rotación es de 6.5%.</li><li>En el ranking, Jacob Hancock (Ingeniería: 81% de compromiso, 6.6% de rotación y 100% de capacitación) queda entre los primeros.</li><li>Las cifras de las hojas nuevas coinciden con «Hoja1» (revisa al menos dos gerentes).</li></ul></div>
+        </div>
+
+        <div class="lab-section plan-b">
+            <h2 class="lab-section-title">SI ALGO FALLA</h2>
+            <div class="lab-section-content"><p>Si no ves «Permitir edición», trabaja en «Solo chat»: Copilot responde en el panel en lugar de crear hojas, y puedes copiar la tabla que te da. Si el ícono de Copilot está gris, comprueba que abriste el archivo desde OneDrive (no una copia local) y que el guardado automático está activado.</p></div>
+        </div>
+
+        <div class="lab-section para-profundizar">
+            <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+            <div class="lab-section-content"><ul class="ref-list"><li class="ref-item"><a href="https://learn.microsoft.com/es-es/microsoft-365/copilot/extensibility/agent-builder" target="_blank" rel="noopener">Crear agentes con Agent Builder</a><span class="ref-meta">Para entender qué es Agent Builder, quién puede usarlo y cómo se pasa de una descripción a un agente.</span></li><li class="ref-item"><a href="https://learn.microsoft.com/es-es/microsoft-365/copilot/extensibility/agent-builder-add-knowledge" target="_blank" rel="noopener">Agregar conocimiento a un agente</a><span class="ref-meta">Para elegir qué fuentes puede consultar un agente (archivos, sitios, búsqueda web) y conocer sus límites.</span></li><li class="ref-item"><a href="https://support.microsoft.com/es-es/excel/copilot/get-started-with-copilot-in-excel" target="_blank" rel="noopener">Introducción a Copilot en Excel</a><span class="ref-meta">Para repasar los requisitos y los primeros pasos de Copilot en Excel, la herramienta del ejercicio opcional.</span></li></ul></div>
+        </div>
+
+        <div class="lab-section ">
+            <h2 class="lab-section-title">FUENTE</h2>
+            <div class="lab-section-content">
+            <p class="fuente-credito">Adaptado de <strong>MS-4004</strong> · M06 · Recursos humanos,
+            Ejercicio 1, tarea 1: <a href="https://microsoftlearning.github.io/MS-4004-Empower-workforce-copilot-use-cases/Instructions/Labs/M06-empower-workforce-copilot-hr/01-Ex1-1-use-excel-identify-manager-metrics.html" target="_blank" rel="noopener">Use Copilot in Excel to identify key manager metrics</a>
+            (en inglés, 30 min en el original). Licencia MIT, ver <a href="../creditos.html">créditos</a>.</p></div>
+        </div>
+                </div>
+            </div>
+
+            <nav class="lab-nav" aria-label="Navegación entre laboratorios">
+                <a href="index.html" class="lab-nav-link">← Volver al bloque</a>
+                <div class="lab-nav-group">
+                    <a class="lab-nav-link prev" href="rrhh.html">← Anterior</a>
+                    <a class="lab-nav-link next" href="comunicaciones.html">Siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

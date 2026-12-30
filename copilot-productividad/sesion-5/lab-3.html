@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 3 - Evidencia con análisis de datos">
+    <title>Lab 5.3 - Evidencia con análisis de datos</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 5.3</div>
+                <h1 class="lab-title">Evidencia con análisis de datos</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Individual o parejas</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Microsoft 365 Copilot en Excel</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">25 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Las causas identificadas son hipótesis. Necesitas evidencia concreta: datos de tu área que confirmen o descarten las causas antes de invertir tiempo en soluciones.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Respaldar el análisis con datos propios usando Copilot en Excel
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Identificar qué datos del área están relacionados con el problema: tiempos, cantidades, errores, costos, frecuencias.</li><li class="lab-step">Abrir un archivo Excel con esos datos (anonimizado si es necesario). Debe tener al menos 2 meses de datos con columnas de fecha, tipo/categoría y métrica.</li><li class="lab-step">En el panel de Copilot en Excel, pedir análisis de patrones y tendencias relacionados con el problema.</li><li class="lab-step">Pedir a Copilot que genere un gráfico para visualizar la tendencia.</li><li class="lab-step">Contrastar los hallazgos con las causas del Lab 5.2: ¿los datos confirman alguna causa? ¿Descartan alguna?</li><li class="lab-step">Anotar hallazgos clave con referencia a celdas del archivo (ejemplo: 'Tipo B aumentó 200% en columna C, filas 15-22').</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-5/Tiempos_Atencion.xlsx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Tiempos_Atencion.xlsx</div>
+                    <div class="download-desc">Ejemplo de datos ficticios de tiempos de atención por mes y tipo</div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Reemplaza [PROBLEMA_DEL_LAB_1] con una frase que resuma el problema del Lab 5.1. Con Microsoft 365 Copilot, ejecuta el prompt en Excel con 'Tiempos_Atencion.xlsx' (descargable arriba) abierto. En la variante 'Sin licencia: Copilot Chat (Basic)', reemplaza [PEGAR_RESUMEN_DE_DATOS: primeras 10 filas y totales] con las primeras 10 filas y los totales de ese archivo.</div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Analiza estos datos relacionados con [PROBLEMA_DEL_LAB_1] y responde: ¿Qué patrones o tendencias ves que puedan explicar el problema? ¿En qué categorías, períodos o segmentos se concentra el impacto? Muestra los hallazgos clave en viñetas y luego genera un gráfico de líneas o columnas para visualizar la tendencia principal identificada.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Tengo estos datos sobre [PROBLEMA_DEL_LAB_1]: [PEGAR_RESUMEN_DE_DATOS: primeras 10 filas y totales]. Analiza y responde: ¿Qué patrones o tendencias ves que puedan explicar el problema? ¿En qué categorías, períodos o segmentos se concentra el impacto? Muestra los hallazgos clave en viñetas. (Nota: Copilot Chat no puede generar gráficos de Excel; deberás crear el gráfico manualmente con los datos identificados.)</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Uso de Copilot en Excel para análisis exploratorio • Licencia: Contenido educativo</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Hallazgos con gráfico que muestra la tendencia clave + contrastación con causas del Lab 5.2 (confirmadas, descartadas o sin evidencia).
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>Cada hallazgo se puede rastrear a celdas específicas del archivo (columna y filas)</li><li>El gráfico muestra claramente la tendencia principal (aumento, disminución, concentración en categoría específica)</li><li>El equipo identificó al menos una causa del Lab 5.2 confirmada por los datos o una causa descartada por falta de evidencia</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a" target="_blank" rel="noopener">Microsoft Support: Get started with Copilot in Excel</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-2.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-4.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

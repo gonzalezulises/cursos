@@ -1,0 +1,148 @@
+/* Design Tokens */
+
+:root {
+  /* Colores */
+  --brand-primary: #4FBF8B;
+  --brand-dark: #030303;
+  --brand-yellow: #F4F1EA;
+  
+  /* Colores de fondo oscuro (para decks magistrales) */
+  --bg-dark: #030303;
+  --bg-dark-surface: rgba(255, 255, 255, 0.03);
+  --bg-dark-border: rgba(255, 255, 255, 0.08);
+  
+  /* Colores de texto oscuro */
+  --text-dark-primary: #FFFFFF;
+  --text-dark-secondary: #A1A1AA;
+  --text-dark-tertiary: #808080;
+  --color-secondary: #A1A1AA;
+  
+  /* Colores de fondo claro (para labs y páginas de contenido) */
+  --bg-light: #F4F1EA;
+  --bg-light-surface: #FFFFFF;
+  --bg-light-border: #E5E7EB;
+  
+  /* Colores de texto claro */
+  --text-light-primary: #0F172A;
+  --text-light-secondary: #64748B;
+  --text-light-tertiary: #94A3B8;
+  
+  /* Colores de acento */
+  --accent-cyan: #4FBF8B;
+  --accent-green: #10B981;
+  --accent-red: #EF4444;
+  --accent-yellow: #F4F1EA;
+  
+  /* Colores semánticos */
+  --success: #10B981;
+  --error: #EF4444;
+  --warning: #F59E0B;
+  --info: #4FBF8B;
+  
+  /* Tipografía */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
+  
+  /* Pesos de fuente */
+  --font-light: 300;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+  --font-black: 900;
+  
+  /* Espaciado */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  
+  /* Radios de borde */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  
+  /* Sombras */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  
+  /* Transiciones */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Z-index */
+  --z-base: 0;
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-overlay: 1200;
+  --z-modal: 1300;
+  --z-toast: 1400;
+}
+
+/* Reset básico */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: var(--font-normal);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tema oscuro por defecto para decks */
+[data-theme="dark"] {
+  background-color: var(--bg-dark);
+  color: var(--text-dark-primary);
+}
+
+/* Tema claro para laboratorios y páginas de contenido */
+[data-theme="light"] {
+  background-color: var(--bg-light);
+  color: var(--text-light-primary);
+}
+
+/* Utilidades de texto */
+.text-primary { color: var(--text-light-primary); }
+.text-secondary { color: var(--text-light-secondary); }
+.text-tertiary { color: var(--text-light-tertiary); }
+.text-accent { color: var(--accent-cyan); }
+
+/* Soporte para impresión */
+@media print {
+  html {
+    font-size: 12pt;
+    scroll-behavior: auto;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  
+  @page {
+    margin: 1cm;
+  }
+}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 3 - De notas a borrador estructurado">
+    <title>Lab 1.3 - De notas a borrador estructurado</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 1.3</div>
+                <h1 class="lab-title">De notas a borrador estructurado</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Equipo completo (revisan juntos)</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Copilot en Word</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">20 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Las notas de la entrevista tienen información valiosa pero están desordenadas. Copilot puede convertirlas en un borrador de proceso estructurado.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Convertir las notas de la entrevista en un borrador de proceso numerado con responsables, entradas y salidas por paso.
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Abre el documento con las notas de la entrevista en Word (debe estar guardado en OneDrive o SharePoint).</li><li class="lab-step">Abre el panel de Copilot en Word (botón Copilot en la cinta o ícono en la esquina superior derecha).</li><li class="lab-step">Pide a Copilot que convierta las notas en una lista numerada de pasos. Usa este prompt o uno similar.</li><li class="lab-step">Revisa el borrador que Copilot genera. Marca con [VERIFICAR] cualquier paso, responsable o detalle que no esté claro o que Copilot haya inventado.</li><li class="lab-step">El equipo corrige el borrador contra su conocimiento del proceso real. Anota al menos 2 correcciones hechas.</li><li class="lab-step">Guarda el documento como 'Borrador_Proceso_[NOMBRE].docx'.</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-1/Notas-Entrevista-Ejemplo.docx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">Notas-Entrevista-Ejemplo.docx</div>
+                    <div class="download-desc">Ejemplo de notas de entrevista de un proceso ficticio (Solicitud de compra)</div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+                <div class="prompt-card">
+                    <div class="prompt-card-header">
+                        <span class="prompt-label">Prompt</span>
+                    </div>
+                    
+                    <div class="prompt-variants-note">
+                        <strong>Nota:</strong> Este prompt funciona igual en Microsoft 365 Copilot y en Copilot Chat (Basic).
+                    </div>
+                    <div class="prompt-note-before-copy"><strong>Antes de copiar el prompt:</strong> Este prompt lo ejecutas DENTRO de Word con el documento de notas de entrevista abierto. No hay placeholders que reemplazar: [VERIFICAR] es una marca que Copilot debe incluir en su respuesta cuando haga suposiciones.</div>
+                    <div class="prompt-variant">
+                        <div class="prompt-variant-header">
+                            Prompt (funciona en ambas versiones)
+                            <button class="btn-copiar" aria-label="Copiar prompt (funciona en ambas versiones)">COPIAR</button>
+                        </div>
+                        <div class="prompt-content">Resume esta entrevista como un proceso: lista numerada de pasos principales, responsable de cada paso, entradas que necesita, salidas que produce y sistemas o herramientas usados. Marca con <span class="prompt-variables">[VERIFICAR]</span> lo que no quede claro en las notas o que debas suponer.</div>
+                    </div>
+                    
+                    <div class="prompt-attribution">Fuente: Adaptado de pnp/copilot-prompts m365-meeting-summary-transcript • Licencia: MIT</div>
+                </div>
+                
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Borrador de proceso numerado con responsable, entrada y salida por paso.
+                        </div>
+                        
+                        
+        <div class="lab-success">
+            <div class="lab-success-title">ESTÁ BIEN SI</div>
+            <div class="lab-success-content">El borrador tiene entre 5 y 12 pasos numerados, cada paso indica quién lo hace, y el equipo ha corregido al menos 2 cosas que Copilot generó mal o inventó.</div>
+        </div>
+        
+                        
+        <div class="lab-warning">
+            <div class="lab-warning-title">OJO CON ESTO</div>
+            <div class="lab-warning-content">Copilot a veces inventa roles o sistemas que no existen en la organización. No te fíes al 100%, revisa con el equipo.</div>
+        </div>
+        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content">El equipo identifica al menos 2 correcciones que hicieron al borrador de Copilot (responsables incorrectos, pasos que Copilot fusionó o separó mal, detalles inventados).</div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://github.com/pnp/copilot-prompts/tree/main/samples/prompts/m365-meeting-summary-transcript" target="_blank" rel="noopener">pnp m365-meeting-summary-transcript</a>
+                        <span class="ref-meta">inglés • MIT, con atribución</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://github.com/pnp/copilot-prompts/tree/main/samples/prompts/m365-change-impacts" target="_blank" rel="noopener">pnp m365-change-impacts</a>
+                        <span class="ref-meta">inglés • MIT, con atribución</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://support.microsoft.com/es-es/word/copilot/create-a-summary-of-your-document-with-copilot-in-word" target="_blank" rel="noopener">Resumir un documento con Copilot en Word</a>
+                        <span class="ref-meta">español • Solo enlace</span>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <a href="https://support.microsoft.com/es-es/microsoft-365-copilot/how-reference-and-document-lengths-affect-copilot-responses" target="_blank" rel="noopener">Cómo afectan las referencias y la longitud</a>
+                        <span class="ref-meta">inglés • Solo enlace</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-2.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-4.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>

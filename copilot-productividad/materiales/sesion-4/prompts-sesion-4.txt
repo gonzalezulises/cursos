@@ -1,0 +1,370 @@
+# Prompts de la Sesión 4: Limpieza y normalización de información
+# Transforma tu productividad con IA
+# ==============================================================================
+
+## Demo 1: Diagnóstico de calidad
+
+PROMPT:
+Analiza la calidad de esta tabla: columnas con formatos inconsistentes, celdas vacías y posibles duplicados. Dame un resumen con las columnas problemáticas y ejemplos de cada problema.
+
+CONTEXTO: 
+Panel de Copilot en Excel con tabla de 300+ filas. Busca completitud (celdas vacías), unicidad (duplicados), consistencia (formatos mixtos) y validez (valores fuera de rango).
+
+---
+
+## Demo 2: Normalización de formatos
+
+PROMPT NOMBRES:
+Agrega una columna 'Nombre_Normalizado' con el nombre en formato Nombre Propio sin espacios dobles.
+
+PROMPT FECHAS:
+Agrega una columna 'Fecha_Normalizada' en formato dd/mm/aaaa.
+
+PROMPT PROVINCIAS:
+Agrega una columna 'Provincia_Normalizada' usando la lista oficial de provincias de Panamá (sin abreviaturas).
+
+CONTEXTO:
+Ejecutar prompts uno por uno, NO todos juntos. Revisar fórmulas sugeridas antes de aplicar a todas las filas.
+
+---
+
+## Demo 3: Duplicados y valores atípicos
+
+PROMPT DUPLICADOS:
+Resalta las filas con cédulas duplicadas.
+
+PROMPT RANGO:
+Resalta las filas con montos fuera del rango 0 a 10,000.
+
+PROMPT CONTEO:
+Cuenta cuántos duplicados hay y cuántos valores fuera de rango.
+
+CONTEXTO:
+Usar formato condicional para resaltar visualmente. NO eliminar duplicados sin revisar manualmente primero.
+
+---
+
+## Demo 4: De correos a tabla
+
+PROMPT:
+Convierte estas 10 solicitudes de correo en una tabla con 6 columnas: Fecha, Solicitante, Tipo (Suministros/Servicios/Equipos), Prioridad (Alta/Media/Baja), Monto estimado, Estado (Pendiente/En proceso/Aprobada). Si la información no está en el correo, marca como 'sin dato'. Presenta solo la tabla.
+
+[PEGAR AQUÍ LOS 10 CORREOS]
+
+CONTEXTO:
+Copilot Chat (funciona igual con licencia completa o gratuita). NO puede inventar información que no esté en los correos.
+
+---
+
+## Demo 5: Diccionario de datos
+
+PROMPT:
+Redacta un diccionario de datos de esta tabla con 6 columnas: Columna, Descripción, Tipo de dato, Formato esperado, Regla de validación, Ejemplo. Incluye todas las columnas de la tabla final (originales y normalizadas).
+
+CONTEXTO:
+Copilot Chat con referencia al archivo Excel final limpio. El diccionario documenta QUÉ es cada columna y QUÉ reglas aplicar.
+
+---
+
+## Laboratorio 1: Diagnóstico de calidad
+
+PROMPT (Copilot en Excel):
+Analiza la calidad de esta tabla e identifica: 1) Columnas con celdas vacías (calcula porcentaje de completitud), 2) Columnas con formatos inconsistentes (fechas, nombres, números), 3) Posibles valores duplicados en columnas que deberían ser únicas, 4) Valores que parecen atípicos o fuera de rango. Dame un resumen con ejemplos concretos de cada problema.
+
+ALTERNATIVA (Copilot Chat gratuito):
+Exporta tu tabla a CSV, abre en editor de texto, copia 50 filas de muestra y pégalas en Copilot Chat: "Analiza esta muestra de datos. Identifica: 1) Columnas con valores vacíos, 2) Formatos inconsistentes, 3) Posibles duplicados, 4) Valores atípicos. Dame un resumen con ejemplos."
+
+---
+
+## Laboratorio 2: Normalización de nombres
+
+PROMPT (Copilot en Excel):
+Agrega una columna llamada 'Nombre_Normalizado' que tome los valores de la columna [NOMBRE_COLUMNA] y los convierta a: formato Nombre Propio (primera letra de cada palabra en mayúscula, resto en minúscula), sin espacios dobles, sin espacios al inicio o al final. Usa fórmulas que funcionen en todas las filas.
+
+ALTERNATIVA (Copilot Chat gratuito):
+Necesito normalizar una columna de nombres en Excel. Dame la fórmula que: 1) Convierte texto a formato Nombre Propio (primera letra mayúscula, resto minúscula), 2) Elimina espacios dobles, 3) Elimina espacios al inicio y al final. La columna original está en B2:B300. Explica la fórmula paso a paso.
+
+---
+
+## Laboratorio 3: Normalización de fechas
+
+PROMPT (Copilot en Excel):
+Agrega una columna 'Fecha_Normalizada' que convierta todos los valores de la columna [NOMBRE_COLUMNA] al formato dd/mm/aaaa. La columna original tiene fechas en múltiples formatos (dd/mm/aaaa, mm/dd/aaaa, aaaa-mm-dd, texto). Detecta automáticamente el formato de cada celda y unifícalos a dd/mm/aaaa. Si una fecha no se puede interpretar, marca como 'REVISAR'.
+
+ALTERNATIVA (Copilot Chat gratuito):
+Tengo una columna en Excel (C2:C300) con fechas en formatos mixtos: dd/mm/aaaa, mm/dd/aaaa, aaaa-mm-dd, y texto como '15 marzo 2026'. Dame una fórmula que: 1) Detecte el formato de cada celda, 2) Convierta todas las fechas a dd/mm/aaaa, 3) Si no puede interpretar la fecha, devuelva 'REVISAR'. Explica cómo usar la fórmula.
+
+---
+
+## Laboratorio 4: Normalización de provincias
+
+PROMPT (Copilot en Excel):
+Agrega una columna 'Provincia_Normalizada' que convierta los valores de [NOMBRE_COLUMNA] a la lista oficial de provincias de Panamá: Panamá, Coclé, Colón, Chiriquí, Herrera, Los Santos, Veraguas, Bocas del Toro, Darién, Panamá Oeste. Mapea variantes comunes: PANAMA → Panamá, Pma. → Panamá, Ciudad de Panamá → Panamá, Chiriqui → Chiriquí. Si un valor no se puede mapear, devuelve 'REVISAR: [valor original]'.
+
+ALTERNATIVA (Copilot Chat gratuito):
+Necesito normalizar provincias de Panamá en Excel. Lista oficial: Panamá, Coclé, Colón, Chiriquí, Herrera, Los Santos, Veraguas, Bocas del Toro, Darién, Panamá Oeste. Columna original (D2:D300) tiene variantes: PANAMA, Pma., Panama, Ciudad de Panama, Chiriqui. Dame una fórmula que: 1) Mapee variantes a la provincia correcta, 2) Respete acentos (Panamá, Coclé, Chiriquí), 3) Devuelva 'REVISAR: [valor]' si no encuentra coincidencia. Explica la fórmula.
+
+---
+
+## Laboratorio 5: Detección de duplicados
+
+PROMPT (Copilot en Excel):
+Resalta con formato condicional las filas que tienen valores duplicados en la columna [NOMBRE_COLUMNA]. Quiero identificar registros donde la misma cédula / correo / ID aparece más de una vez. Además, agrega una columna 'Es_Duplicado' que diga 'Sí' si el valor se repite, 'No' si es único.
+
+ALTERNATIVA (Copilot Chat gratuito):
+Necesito detectar duplicados en Excel. Columna E2:E300 tiene cédulas. Dame: 1) Fórmula de formato condicional para resaltar celdas duplicadas, 2) Fórmula para una nueva columna que diga 'Sí' si la cédula se repite, 'No' si es única, 3) Fórmula para contar cuántas veces aparece cada cédula. Explica paso a paso.
+
+---
+
+## Laboratorio 6: Validación de rangos
+
+PROMPT (Copilot en Excel):
+Resalta con formato condicional (color rojo) las celdas de la columna [NOMBRE_COLUMNA] que estén fuera del rango [MÍNIMO] a [MÁXIMO]. Además, agrega una columna 'Fuera_de_Rango' que diga 'Sí' si el valor no está en el rango válido, 'No' si está OK. Cuenta cuántos valores están fuera de rango.
+
+ALTERNATIVA (Copilot Chat gratuito):
+Necesito validar rangos en Excel. Columna F2:F300 tiene montos que deben estar entre 0 y 10,000. Dame: 1) Fórmula de formato condicional para resaltar en rojo valores < 0 o > 10,000, 2) Fórmula para columna que diga 'Sí' si está fuera de rango, 'No' si es válido, 3) Fórmula para contar valores fuera de rango. Explica paso a paso.
+
+---
+
+## Laboratorio 7: De texto a tabla
+
+PROMPT (funciona igual con Copilot completo o Chat gratuito):
+Convierte estos 10 correos de solicitud en una tabla con 6 columnas: Fecha (dd/mm/aaaa), Solicitante (nombre completo), Tipo (Suministros / Servicios / Equipos), Prioridad (Alta / Media / Baja), Monto estimado (número o 'sin dato'), Estado (Pendiente / En proceso / Aprobada / Rechazada). Si una información no está en el correo, marca como 'sin dato'. NO inventes información. Presenta solo la tabla en formato que pueda copiar a Excel.
+
+[PEGA AQUÍ LOS 10 CORREOS]
+
+---
+
+## Laboratorio 8: Diccionario de datos
+
+PROMPT (Copilot Chat con licencia completa):
+Analiza la tabla en este archivo Excel y redacta un diccionario de datos con 6 columnas: Columna (nombre), Descripción (qué representa), Tipo de dato (Texto / Número / Fecha / Categoría), Formato esperado (ej: dd/mm/aaaa, Nombre Propio, números enteros), Regla de validación (rango, valores permitidos), Ejemplo (un valor real válido). Incluye TODAS las columnas de la tabla. Presenta en formato tabla que pueda copiar a Word.
+
+ALTERNATIVA (Copilot Chat gratuito):
+Ayúdame a crear un diccionario de datos. Mi tabla Excel tiene estas columnas: [LISTA LAS COLUMNAS]. Para cada una, genera una tabla con: Columna, Descripción, Tipo de dato (Texto/Número/Fecha), Formato esperado, Regla de validación, Ejemplo válido. Por ejemplo, para 'Nombre_Normalizado': Descripción: Nombre del solicitante | Tipo: Texto | Formato: Nombre Propio (primera letra mayúscula) | Regla: Sin espacios dobles, sin caracteres especiales | Ejemplo: Juan Pérez. Haz lo mismo para las demás columnas.
+
+---
+
+# TIPS GENERALES
+
+## Preparación de archivo para Copilot en Excel:
+1. Convierte el rango a Tabla (Insertar > Tabla)
+2. Guarda en OneDrive o SharePoint
+3. Activa autoguardado (esquina superior izquierda)
+4. Encabezados únicos y claros (sin duplicados)
+
+## Validación antes de aplicar cambios:
+1. Revisa manualmente 10-20 filas de muestra
+2. Verifica casos borde (acentos, ñ, caracteres especiales)
+3. NUNCA reemplaces columna original sin verificar primero
+4. Guarda copia del archivo original
+
+## Límites de Copilot en Excel:
+- Funciona mejor con tablas < 10,000 filas
+- Genera fórmulas estándar (no macros ni VBA)
+- NO elimina filas ni guarda archivos automáticamente
+- Puede equivocarse: SIEMPRE valida manualmente
+
+## Documentación:
+- Guarda el diccionario de datos JUNTO al archivo Excel
+- Documenta reglas de limpieza aplicadas
+- Registra cuántos duplicados eliminaste y por qué
+- Comparte el diccionario con el equipo
+
+---
+
+# FUENTES Y LICENCIAS
+
+Repositorio fuente de técnicas:
+- pnp/copilot-prompts (GitHub) - Licencia MIT
+- URL: https://github.com/pnp/copilot-prompts
+
+Documentación oficial:
+- Microsoft Support: Copilot in Excel
+- URL: https://support.microsoft.com/office/copilot-in-excel
+
+Contenido educativo:
+- Licencia: CC BY 4.0 (reconocimiento)
+- Instructor: Ulises González
+
+---
+
+Última actualización: Noviembre 2026
+Sesión 4: Limpieza, organización y normalización de información con Copilot
+
+================================================================================
+CLASE MAGISTRAL: PROMPTS DE LAS DEMOS CON SUS ANEXOS (material ficticio, contexto Fundación Ejemplo)
+================================================================================
+
+ANEXO 1 · DEMOS 1, 5 Y 6: DIAGNOSTICAR Y DEPURAR: Registro de postulaciones a becas (1000 filas)
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Analiza la calidad de esta tabla.
+
+CON LICENCIA (archivo Anexo-01_Postulaciones-becas.xlsx):
+Revisa este registro antes del comité. Por columna: vacíos, duplicados, formatos distintos y valores fuera de regla (monto de 5 000 a 40 000; fecha del 1/3 al 30/4/2026). Tabla: Columna, Problema, Filas, Ejemplo. No cambies datos. Archivo: /Anexo-01_Postulaciones-becas.xlsx
+
+PASO 2 (mismo chat):
+Resalta en naranja las filas cuya cédula se repite y en rojo las que tienen el monto fuera de 5 000 a 40 000 o vacío. Luego dime cuántas cédulas repetidas y cuántos montos fuera de regla hay, con sus ID. No borres ninguna fila.
+
+PASO 3 (mismo chat):
+De las cédulas repetidas, clasifica cada par: misma persona (el nombre coincide al normalizar) o posible error de captura (nombres distintos). Para la misma persona, marca cuál conservar: la postulación más reciente. Tabla: Cédula, ID, Nombre, Fecha, Clasificación, Conservar. No borres filas.
+
+ANEXO 2 · DEMO 2: NORMALIZAR EN COLUMNAS NUEVAS: Registro de investigadores (800 filas)
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Arregla los formatos.
+
+CON LICENCIA (archivo Anexo-02_Investigadores.xlsx):
+Agrega columnas nuevas sin tocar las originales: Institucion_normalizada (nombre oficial completo, sin siglas), Grado_normalizado (Licenciatura, Maestría o Doctorado), SNI_normalizado (Candidato, Nacional I, II o III, o Distinguido) y ORCID_normalizado (0000-0000-0000-0000; REVISAR si no tiene 16 dígitos). Archivo: /Anexo-02_Investigadores.xlsx
+
+ANEXO 3 · DEMO 3: LIMPIAR DATOS CON COPILOT: Asistentes a talleres de vocaciones científicas (1000 filas)
+--------------------------------------------------------------------------------
+SI NO TIENES LIMPIAR DATOS (Copilot en Excel · Editar):
+En columnas nuevas, corrige mayúsculas, tildes y espacios de más en Colegio, Provincia, Estudiante y Taller, y convierte Edad a número. Dime cuántas celdas cambiaste por columna.
+
+ANEXO 4 · DEMOS 4 Y 7: SEPARAR COLUMNAS Y RESUMIR: Pagos a becarios en el exterior (1000 filas)
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Separa las columnas.
+
+CON LICENCIA (archivo Anexo-04_Pagos-manutencion.xlsx):
+Separa Destino en Ciudad y País (nombre oficial) y Monto en Moneda (EUR, USD, GBP o CAD) e Importe (número). Escribe REVISAR si no puedes separarlo con certeza. Al final, dime si un botón de Excel lo habría hecho igual. Archivo: /Anexo-04_Pagos-manutencion.xlsx
+
+PASO 2 (mismo chat):
+En una hoja nueva, crea una tabla dinámica con País en filas y Moneda en columnas: suma de Importe y número de pagos. Dime qué país concentra más pagos de manutención.
+
+ANEXO 5 · DEMO 8: COLUMNAS CALCULADAS: Desembolsos de proyectos de I+D (300 filas)
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Agrega una columna de avance.
+
+CON LICENCIA (archivo Anexo-05_Desembolsos-proyectos.xlsx):
+Para el informe a la alta dirección, agrega columnas con fórmula: Porcentaje_desembolsado, Saldo_pendiente y Alerta («Revisar» si va por debajo del 50 % con 6 meses o menos, o sin informe al día). Explica cada fórmula. Archivo: /Anexo-05_Desembolsos-proyectos.xlsx
+
+ANEXO 6 · DEMO 9: DE CORREOS A TABLA: Correos de la Ventanilla de consultas
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Organiza estos correos.
+
+Correos recibidos en la Ventanilla de consultas, semana del 6 al 10 de abril (ficticios)
+Correo 1. Lunes 6 de abril. De: Yariela Pinzón. «Buenos días, soy de Chiriquí. Postulé a la beca de maestría y la plataforma me dice que falta el certificado de notas, pero ya lo subí dos veces. La convocatoria cierra el 30. ¿Qué hago?»
+Correo 2. Lunes 6 de abril. De: Colegio San Vicente, Veraguas. «Queremos inscribir 3 proyectos en la Feria Científica Juvenil. ¿Hasta cuándo hay plazo?»
+Correo 3. Martes 7 de abril. De: Dr. Ernesto Jaén. «Investigador principal del proyecto ID-2025-009. El segundo desembolso no ha llegado y tenemos salidas de campo programadas para mayo.»
+Correo 4. Martes 7 de abril. De: Katherine Villarreal. «¿La beca de maestría cubre programas a distancia?»
+Correo 5. Miércoles 8 de abril. De: Rubén Solís, Panamá Oeste. «No puedo entrar a la plataforma: olvidé mi contraseña y el enlace de recuperación no llega. Necesito terminar hoy.»
+Correo 6. Miércoles 8 de abril. De: Universidad del Istmo Central (ficticia). «Solicitamos una charla de vocaciones científicas para 120 estudiantes en mayo.»
+Correo 7. Jueves 9 de abril. De: Nathalie Chen. «Soy becaria doctoral en Valencia. Necesito una constancia de beca para renovar mi visado antes del 20 de abril.»
+Correo 8. Jueves 9 de abril. De: Abdiel Ríos, Darién. «En mi comunidad no hay buena señal. ¿Puedo entregar la postulación en papel?»
+Correo 9. Viernes 10 de abril. De: Mónica Zapata. «¿Dónde consulto los resultados de la convocatoria de I+D 2025?»
+Correo 10. Viernes 10 de abril. De: sin firma. «La plataforma se cae cada vez que intento guardar el formulario.»
+
+CON LICENCIA (archivo Anexo-06_Correos-ventanilla.docx):
+Pasa los 10 correos a una tabla: Fecha, Remitente, Tema (Becas, Convocatorias, Feria, Vocaciones o Plataforma), Provincia, Pedido en una línea y Urgencia (Alta si el plazo venció o vence a 10 días o menos del 10 de abril). Si falta un dato, «sin dato». Archivo: /Anexo-06_Correos-ventanilla.docx
+
+SIN LICENCIA (anexo pegado):
+Pasa los 10 correos a una tabla: Fecha, Remitente, Tema (Becas, Convocatorias, Feria, Vocaciones o Plataforma), Provincia, Pedido en una línea y Urgencia (Alta si el plazo venció o vence a 10 días o menos del 10 de abril). Si falta un dato, «sin dato».
+
+Correos:
+«Correos recibidos en la Ventanilla de consultas, semana del 6 al 10 de abril (ficticios)
+Correo 1. Lunes 6 de abril. De: Yariela Pinzón. «Buenos días, soy de Chiriquí. Postulé a la beca de maestría y la plataforma me dice que falta el certificado de notas, pero ya lo subí dos veces. La convocatoria cierra el 30. ¿Qué hago?»
+Correo 2. Lunes 6 de abril. De: Colegio San Vicente, Veraguas. «Queremos inscribir 3 proyectos en la Feria Científica Juvenil. ¿Hasta cuándo hay plazo?»
+Correo 3. Martes 7 de abril. De: Dr. Ernesto Jaén. «Investigador principal del proyecto ID-2025-009. El segundo desembolso no ha llegado y tenemos salidas de campo programadas para mayo.»
+Correo 4. Martes 7 de abril. De: Katherine Villarreal. «¿La beca de maestría cubre programas a distancia?»
+Correo 5. Miércoles 8 de abril. De: Rubén Solís, Panamá Oeste. «No puedo entrar a la plataforma: olvidé mi contraseña y el enlace de recuperación no llega. Necesito terminar hoy.»
+Correo 6. Miércoles 8 de abril. De: Universidad del Istmo Central (ficticia). «Solicitamos una charla de vocaciones científicas para 120 estudiantes en mayo.»
+Correo 7. Jueves 9 de abril. De: Nathalie Chen. «Soy becaria doctoral en Valencia. Necesito una constancia de beca para renovar mi visado antes del 20 de abril.»
+Correo 8. Jueves 9 de abril. De: Abdiel Ríos, Darién. «En mi comunidad no hay buena señal. ¿Puedo entregar la postulación en papel?»
+Correo 9. Viernes 10 de abril. De: Mónica Zapata. «¿Dónde consulto los resultados de la convocatoria de I+D 2025?»
+Correo 10. Viernes 10 de abril. De: sin firma. «La plataforma se cae cada vez que intento guardar el formulario.»»
+
+ANEXO 7 · DEMO 10: DEL PDF A UNA TABLA: Acta de calificación de la Feria Científica Juvenil
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+Haz una tabla con esto.
+
+Acta de calificación, Feria Científica Juvenil 2026, etapa regional (ficticia)
+Reunido el jurado el 15 de mayo de 2026, se califican los proyectos presentados. Puntaje sobre 100.
+## Proyectos calificados
+1. «Filtro de agua con semillas de moringa», Colegio José Daniel Crespo (Herrera), categoría Ciencias Ambientales. Puntaje: 87.
+2. Colegio Richard Neumann, de Colón, presentó «Ladrillos con plástico reciclado» en Ingeniería y obtuvo noventa y dos puntos.
+3. «App para medir ruido en el aula» (Tecnología), Instituto Profesional y Técnico de Veraguas, Veraguas: 78 pts.
+4. «Bioplástico de cáscara de yuca», Escuela Secundaria de Penonomé, Coclé. Ciencias Ambientales. Calificación final 91.5.
+5. Categoría Salud: «Repelente natural con citronela», Colegio Félix Olivares Contreras (Chiriquí), ochenta y uno.
+6. «Huerto hidropónico escolar», Centro Educativo de Chepo, provincia de Panamá, Agricultura, 84/100.
+7. «Detector de humedad para cultivos», Colegio Abel Bravo, Chiriquí, Tecnología. Puntaje: 88.
+8. «Mapas de manglares con drones», Instituto Urracá, Veraguas, Ciencias Ambientales. El jurado no consignó el puntaje en esta acta.
+9. «Compost acelerado con lombrices», Colegio de Los Santos, Agricultura: 76 puntos.
+10. Ingeniería: «Turbina de agua para comunidades», Colegio Bilingüe de Bocas del Toro (Bocas del Toro), setenta y nueve.
+## Firmas
+Jurado regional. Los puntajes se publicarán tras la revisión del comité.
+
+CON LICENCIA (archivo Anexo-07_Acta-feria-cientifica.pdf):
+Extrae los proyectos del acta en una tabla: N.º, Proyecto, Colegio, Provincia, Categoría y Puntaje (número de 0 a 100; convierte los escritos en letras). Si falta un dato, «sin dato». Ordena por puntaje, de mayor a menor. Archivo: /Anexo-07_Acta-feria-cientifica.pdf
+
+SIN LICENCIA (anexo pegado):
+Extrae los proyectos del acta en una tabla: N.º, Proyecto, Colegio, Provincia, Categoría y Puntaje (número de 0 a 100; convierte los escritos en letras). Si falta un dato, «sin dato». Ordena por puntaje, de mayor a menor.
+
+Acta:
+«Acta de calificación, Feria Científica Juvenil 2026, etapa regional (ficticia)
+Reunido el jurado el 15 de mayo de 2026, se califican los proyectos presentados. Puntaje sobre 100.
+## Proyectos calificados
+1. «Filtro de agua con semillas de moringa», Colegio José Daniel Crespo (Herrera), categoría Ciencias Ambientales. Puntaje: 87.
+2. Colegio Richard Neumann, de Colón, presentó «Ladrillos con plástico reciclado» en Ingeniería y obtuvo noventa y dos puntos.
+3. «App para medir ruido en el aula» (Tecnología), Instituto Profesional y Técnico de Veraguas, Veraguas: 78 pts.
+4. «Bioplástico de cáscara de yuca», Escuela Secundaria de Penonomé, Coclé. Ciencias Ambientales. Calificación final 91.5.
+5. Categoría Salud: «Repelente natural con citronela», Colegio Félix Olivares Contreras (Chiriquí), ochenta y uno.
+6. «Huerto hidropónico escolar», Centro Educativo de Chepo, provincia de Panamá, Agricultura, 84/100.
+7. «Detector de humedad para cultivos», Colegio Abel Bravo, Chiriquí, Tecnología. Puntaje: 88.
+8. «Mapas de manglares con drones», Instituto Urracá, Veraguas, Ciencias Ambientales. El jurado no consignó el puntaje en esta acta.
+9. «Compost acelerado con lombrices», Colegio de Los Santos, Agricultura: 76 puntos.
+10. Ingeniería: «Turbina de agua para comunidades», Colegio Bilingüe de Bocas del Toro (Bocas del Toro), setenta y nueve.
+## Firmas
+Jurado regional. Los puntajes se publicarán tras la revisión del comité.»
+
+ANEXO 8 · DEMOS 11 Y 12: CUIDAR EL ORIGEN Y DOCUMENTAR: Reglas de captura del registro de postulaciones
+--------------------------------------------------------------------------------
+PROMPT VAGO:
+¿Cómo evito errores en el formulario?
+
+Reglas de captura del registro de postulaciones a becas de maestría (versión ficticia para la clase)
+## Para qué sirven
+Todo registro que entra a la base de postulaciones debe cumplir estas reglas antes de pasar al comité de becas.
+## Reglas por campo
+- ID: P- seguido de tres dígitos, único.
+- Fecha de postulación: dd/mm/aaaa, dentro de la ventana de la convocatoria (1 de marzo a 30 de abril de 2026).
+- Nombre: nombre propio (primera letra en mayúscula), sin espacios dobles ni al inicio o al final.
+- Cédula: formato provincia-tomo-asiento sin ceros a la izquierda (ejemplo 8-745-1120); una postulación por cédula.
+- Provincia: nombre oficial completo, sin abreviar: Bocas del Toro, Coclé, Colón, Chiriquí, Darién, Herrera, Los Santos, Panamá, Panamá Oeste o Veraguas.
+- Correo: obligatorio, con formato nombre@dominio.
+- Área: Salud, Agricultura, Ambiente, Ingeniería o Ciencias sociales.
+- Monto solicitado: número en balboas, sin símbolo, entre 5 000 y 40 000.
+- Estado: Recibida, En revisión, Completa o Incompleta.
+## Qué hacer con un registro que no cumple
+Se corrige en una columna nueva y se conserva el dato original. Si una cédula se repite, se mantiene la postulación más reciente y se avisa al postulante. Ningún registro se borra sin anotar el motivo.
+
+CON LICENCIA (archivo Anexo-08_Reglas-captura.docx):
+Con estas reglas, diseña cómo evitar que los errores vuelvan a entrar. Por campo: Regla, Validación de datos en Excel (tipo y mensaje) y Pregunta equivalente en Microsoft Forms. Marca [REVISAR] lo que Excel no valide. Archivo: /Anexo-08_Reglas-captura.docx
+
+SIN LICENCIA (anexo pegado):
+Con estas reglas, diseña cómo evitar que los errores vuelvan a entrar. Por campo: Regla, Validación de datos en Excel (tipo y mensaje) y Pregunta equivalente en Microsoft Forms. Marca [REVISAR] lo que Excel no valide.
+
+Reglas:
+«Reglas de captura del registro de postulaciones a becas de maestría (versión ficticia para la clase)
+## Para qué sirven
+Todo registro que entra a la base de postulaciones debe cumplir estas reglas antes de pasar al comité de becas.
+## Reglas por campo
+- ID: P- seguido de tres dígitos, único.
+- Fecha de postulación: dd/mm/aaaa, dentro de la ventana de la convocatoria (1 de marzo a 30 de abril de 2026).
+- Nombre: nombre propio (primera letra en mayúscula), sin espacios dobles ni al inicio o al final.
+- Cédula: formato provincia-tomo-asiento sin ceros a la izquierda (ejemplo 8-745-1120); una postulación por cédula.
+- Provincia: nombre oficial completo, sin abreviar: Bocas del Toro, Coclé, Colón, Chiriquí, Darién, Herrera, Los Santos, Panamá, Panamá Oeste o Veraguas.
+- Correo: obligatorio, con formato nombre@dominio.
+- Área: Salud, Agricultura, Ambiente, Ingeniería o Ciencias sociales.
+- Monto solicitado: número en balboas, sin símbolo, entre 5 000 y 40 000.
+- Estado: Recibida, En revisión, Completa o Incompleta.
+## Qué hacer con un registro que no cumple
+Se corrige en una columna nueva y se conserva el dato original. Si una cédula se repite, se mantiene la postulación más reciente y se avisa al postulante. Ningún registro se borra sin anotar el motivo.»
+
+PASO 2 (mismo chat):
+Ahora redacta el diccionario de datos de /Anexo-01_Postulaciones-becas.xlsx aplicando estas reglas. Tabla con Columna, Descripción, Tipo de dato, Formato esperado, Regla de validación y Ejemplo válido. Incluye las columnas normalizadas. Al final, lista las reglas que la tabla actual incumple.

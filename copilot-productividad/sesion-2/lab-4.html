@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio 4 - Few-shot con formato de tablas personalizadas">
+    <title>Lab 2.4 - Few-shot con formato de tablas personalizadas</title>
+    <link rel="icon" href="../static/favicon.png?v=e7343f768d">
+    <link rel="stylesheet" href="../static/css/fonts.css?v=151ee64d77">
+    <link rel="stylesheet" href="../static/css/tokens.css?v=4080df5cb7">
+    <link rel="stylesheet" href="../static/css/lab.css?v=22543c2048">
+</head>
+<body>
+    <div class="lab-page" data-theme="light">
+        <div class="lab-container">
+            <div class="lab-header">
+                <div class="lab-label">LABORATORIO 2.4</div>
+                <h1 class="lab-title">Few-shot con formato de tablas personalizadas</h1>
+                
+                <div class="lab-meta">
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">QUIÉN</span>
+                        <span class="lab-meta-value">Todos los participantes</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">HERRAMIENTA</span>
+                        <span class="lab-meta-value">Microsoft 365 Copilot</span>
+                    </div>
+                    <div class="lab-meta-item">
+                        <span class="lab-meta-label">DURACIÓN ESTIMADA</span>
+                        <span class="lab-meta-value">10 minutos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lab-content">
+                <div class="lab-column">
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">SITUACIÓN</h2>
+                        <div class="lab-section-content">
+                            Necesitas una tabla de seguimiento de proyectos con columnas específicas y los estatus institucionales (Iniciado, En proceso, Bloqueado, Completado).
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">QUÉ TIENES QUE DECIDIR / HACER</h2>
+                        <div class="lab-section-content">
+                            Usar una tabla de ejemplo como modelo para generar otra con las mismas columnas y códigos
+                        </div>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">PASO A PASO</h2>
+                        <ol class="lab-steps">
+                            <li class="lab-step">Abre Copilot Chat o Word con Copilot (Copilot Chat sin licencia si no la tienes).</li><li class="lab-step">Mira la tabla de ejemplo: columnas, formato de los IDs (P-001) y de las fechas.</li><li class="lab-step">Escribe el prompt con los datos de los 5 proyectos, para qué se usará la tabla y el ejemplo como fuente (con «/» elige ejemplo-tabla-seguimiento.docx; sin licencia, pega la tabla).</li><li class="lab-step">Pide expresamente que mantenga columnas y códigos, y que no copie las filas del ejemplo.</li><li class="lab-step">Pega el resultado en plantilla-seguimiento-proyectos.xlsx y comprueba que cada valor cayó en su columna.</li>
+                        </ol>
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">ARCHIVOS NECESARIOS</h2>
+            <div class="lab-downloads">
+            <a href="../materiales/sesion-2/ejemplo-tabla-seguimiento.docx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">ejemplo-tabla-seguimiento.docx</div>
+                    <div class="download-desc"></div>
+                </div>
+            </a>
+            
+            <a href="../materiales/sesion-2/plantilla-seguimiento-proyectos.xlsx" class="download-item" download>
+                <svg class="download-icon icon-file-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <div class="download-info">
+                    <div class="download-name">plantilla-seguimiento-proyectos.xlsx</div>
+                    <div class="download-desc"></div>
+                </div>
+            </a>
+            </div>
+        </div>
+        
+                </div>
+                
+                <div class="lab-column">
+                    
+        <div class="lab-prompts">
+            <h2>Prompts de Copilot</h2>
+            
+            <div class="prompt-variants-note">
+                <strong>Diferencia de licencias:</strong> Microsoft 365 Copilot tiene acceso a tus archivos de OneDrive/SharePoint. Copilot Chat (Basic) solo usa lo que pegues en el prompt.
+            </div>
+            
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Con licencia Microsoft 365 Copilot (Premium)
+                    <button class="btn-copiar" aria-label="Copiar prompt con licencia Premium">COPIAR</button>
+                </div>
+                <div class="prompt-content">Crea una tabla de seguimiento con estos 5 proyectos:
+- Actualización del sitio web: María García, Iniciado, 20%, 30-abr-2026
+- Capacitación del personal: Carlos Ruiz, En proceso, 75%, 20-mar-2026
+- Compra de equipos: Laura Torres, Bloqueado, 0%, 15-may-2026
+- Renovación de licencias: Pedro Martín, Completado, 100%, 10-feb-2026
+- Plan de contingencia: Sofía Ramírez, En proceso, 40%, 30-mar-2026
+
+La usará la coordinación para el seguimiento semanal en Excel.
+
+Usa la tabla de /ejemplo-tabla-seguimiento.docx como modelo: mismas columnas en el mismo orden (ID, Proyecto, Responsable, Estatus, Avance %, Fecha límite), mismo formato de fecha y solo los estatus Iniciado, En proceso, Bloqueado o Completado. No copies las filas del ejemplo.
+
+Numera los IDs de P-003 a P-007 y entrega solo la tabla, lista para pegar en Excel.</div>
+            </div>
+            <div class="prompt-variant">
+                <div class="prompt-variant-header">
+                    Sin licencia: Copilot Chat (Basic)
+                    <button class="btn-copiar" aria-label="Copiar prompt sin licencia">COPIAR</button>
+                </div>
+                <div class="prompt-content">Crea una tabla de seguimiento con estos 5 proyectos:
+- Actualización del sitio web: María García, Iniciado, 20%, 30-abr-2026
+- Capacitación del personal: Carlos Ruiz, En proceso, 75%, 20-mar-2026
+- Compra de equipos: Laura Torres, Bloqueado, 0%, 15-may-2026
+- Renovación de licencias: Pedro Martín, Completado, 100%, 10-feb-2026
+- Plan de contingencia: Sofía Ramírez, En proceso, 40%, 30-mar-2026
+
+La usará la coordinación para el seguimiento semanal en Excel.
+
+Usa esta tabla como modelo: mismas columnas en el mismo orden, mismo formato de fecha y solo los estatus Iniciado, En proceso, Bloqueado o Completado. No copies sus filas.
+
+| ID | Proyecto | Responsable | Estatus | Avance % | Fecha límite |
+| P-001 | Migración servidor | Juan Pérez | En proceso | 60% | 31-mar-2026 |
+| P-002 | Auditoría interna | Ana López | Completado | 100% | 15-feb-2026 |
+
+Numera los IDs de P-003 a P-007 y entrega solo la tabla, lista para pegar en Excel.</div>
+            </div>
+            
+            <div class="prompt-attribution">Fuente: Técnica de aprendizaje por ejemplos (few-shot) aplicada a tablas • Licencia: Contenido educativo bajo CC BY 4.0</div>
+        </div>
+        
+                    
+                    <div class="lab-section">
+                        <h2 class="lab-section-title">CON QUÉ SALES</h2>
+                        <div class="lab-section-content">
+                            Tabla de seguimiento con 5 proyectos en el formato del ejemplo
+                        </div>
+                        
+                        
+                        
+                    </div>
+                    
+                    
+        <div class="lab-section">
+            <h2 class="lab-section-title">VERIFICACIÓN DE ÉXITO</h2>
+            <div class="lab-section-content"><ul class="verificacion-lista"><li>La tabla tiene las 6 columnas del ejemplo, en el mismo orden</li><li>Los IDs van de P-003 a P-007 y las fechas siguen el formato del ejemplo</li><li>Los estatus son solo Iniciado, En proceso, Bloqueado o Completado, y no aparecen filas del ejemplo</li></ul></div>
+        </div>
+        
+                    
+                <div class="lab-section para-profundizar">
+                    <h2 class="lab-section-title">PARA PROFUNDIZAR</h2>
+                    <div class="ref-list">
+                    <div class="ref-item">
+                        <a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/structured-outputs" target="_blank" rel="noopener">Structured Output with AI - Microsoft</a>
+                        <span class="ref-meta">Enlace externo</span>
+                    </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+            
+            <nav class="lab-nav">
+                <a href="index.html" class="lab-nav-link">
+                    ← Volver a la sesión
+                </a>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="lab-3.html" class="lab-nav-link">← Lab anterior</a>
+                    <a href="lab-5.html" class="lab-nav-link">Lab siguiente →</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+    <script src="../static/js/copiar-prompt.js?v=90659cc7f2"></script>
+</body>
+</html>
